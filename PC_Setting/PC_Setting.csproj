@@ -84,11 +84,11 @@
     <Compile Include="Kernel\GUI\Local Security.Designer.cs">
       <DependentUpon>Local Security.cs</DependentUpon>
     </Compile>
-    <Compile Include="_utility\Component\MainSubMenu.cs">
-      <SubType>Form</SubType>
+    <Compile Include="_utility\Component\MainMenuControl.cs">
+      <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="_utility\Component\MainSubMenu.Designer.cs">
-      <DependentUpon>MainSubMenu.cs</DependentUpon>
+    <Compile Include="_utility\Component\MainMenuControl.Designer.cs">
+      <DependentUpon>MainMenuControl.cs</DependentUpon>
     </Compile>
     <Compile Include="_utility\Component\Menu_TabControl.cs">
       <SubType>UserControl</SubType>
@@ -97,6 +97,7 @@
       <DependentUpon>Menu_TabControl.cs</DependentUpon>
     </Compile>
     <Compile Include="_utility\CrossThread.cs" />
+    <Compile Include="_utility\_enum.cs" />
     <EmbeddedResource Include="MainForm.resx">
       <DependentUpon>MainForm.cs</DependentUpon>
     </EmbeddedResource>
@@ -112,8 +113,8 @@
     <EmbeddedResource Include="Kernel\GUI\Local Security.resx">
       <DependentUpon>Local Security.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="_utility\Component\MainSubMenu.resx">
-      <DependentUpon>MainSubMenu.cs</DependentUpon>
+    <EmbeddedResource Include="_utility\Component\MainMenuControl.resx">
+      <DependentUpon>MainMenuControl.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="_utility\Component\Menu_TabControl.resx">
       <DependentUpon>Menu_TabControl.cs</DependentUpon>

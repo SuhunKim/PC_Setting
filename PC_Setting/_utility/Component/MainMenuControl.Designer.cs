@@ -1,17 +1,17 @@
 ﻿
-namespace PC_Setting._utility.Component
+namespace PC_Setting
 {
-	partial class MainSubMenu
+	partial class MainMenuControl
 	{
-		/// <summary>
-		/// Required designer variable.
+		/// <summary> 
+		/// 필수 디자이너 변수입니다.
 		/// </summary>
 		private System.ComponentModel.IContainer components = null;
 
-		/// <summary>
-		/// Clean up any resources being used.
+		/// <summary> 
+		/// 사용 중인 모든 리소스를 정리합니다.
 		/// </summary>
-		/// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+		/// <param name="disposing">관리되는 리소스를 삭제해야 하면 true이고, 그렇지 않으면 false입니다.</param>
 		protected override void Dispose(bool disposing)
 		{
 			if (disposing && (components != null))
@@ -21,11 +21,11 @@ namespace PC_Setting._utility.Component
 			base.Dispose(disposing);
 		}
 
-		#region Windows Form Designer generated code
+		#region 구성 요소 디자이너에서 생성한 코드
 
-		/// <summary>
-		/// Required method for Designer support - do not modify
-		/// the contents of this method with the code editor.
+		/// <summary> 
+		/// 디자이너 지원에 필요한 메서드입니다. 
+		/// 이 메서드의 내용을 코드 편집기로 수정하지 마세요.
 		/// </summary>
 		private void InitializeComponent()
 		{
@@ -45,11 +45,10 @@ namespace PC_Setting._utility.Component
 			this.button8.Name = "button8";
 			this.button8.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
 			this.button8.Size = new System.Drawing.Size(175, 28);
-			this.button8.TabIndex = 1;
+			this.button8.TabIndex = 4;
 			this.button8.Text = "Sub Menu 2";
 			this.button8.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 			this.button8.UseVisualStyleBackColor = false;
-			this.button8.Click += new System.EventHandler(this.OnSub2btnClick);
 			// 
 			// button7
 			// 
@@ -62,11 +61,10 @@ namespace PC_Setting._utility.Component
 			this.button7.Name = "button7";
 			this.button7.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
 			this.button7.Size = new System.Drawing.Size(175, 28);
-			this.button7.TabIndex = 2;
+			this.button7.TabIndex = 5;
 			this.button7.Text = "Sub Menu 1";
 			this.button7.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 			this.button7.UseVisualStyleBackColor = false;
-			this.button7.Click += new System.EventHandler(this.OnSub1btnClick);
 			// 
 			// m_btnMain1
 			// 
@@ -79,22 +77,20 @@ namespace PC_Setting._utility.Component
 			this.m_btnMain1.Name = "m_btnMain1";
 			this.m_btnMain1.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
 			this.m_btnMain1.Size = new System.Drawing.Size(175, 35);
-			this.m_btnMain1.TabIndex = 3;
+			this.m_btnMain1.TabIndex = 6;
 			this.m_btnMain1.Text = "Main Menu";
 			this.m_btnMain1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 			this.m_btnMain1.UseVisualStyleBackColor = false;
-			this.m_btnMain1.Click += new System.EventHandler(this.OnMainbtnClick);
 			// 
-			// MainSubMenu
+			// MainMenuControl
 			// 
-			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-			this.ClientSize = new System.Drawing.Size(175, 207);
+			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
+			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.Controls.Add(this.button8);
 			this.Controls.Add(this.button7);
 			this.Controls.Add(this.m_btnMain1);
-			this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
-			this.Name = "MainSubMenu";
-			this.Text = "MainSubMenu";
+			this.Name = "MainMenuControl";
+			this.Size = new System.Drawing.Size(175, 200);
 			this.ResumeLayout(false);
 
 		}

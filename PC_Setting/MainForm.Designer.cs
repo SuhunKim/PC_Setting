@@ -32,7 +32,6 @@ namespace PC_Setting
 			this.panel1 = new System.Windows.Forms.Panel();
 			this.m_lbTitle = new System.Windows.Forms.Label();
 			this.button6 = new System.Windows.Forms.Button();
-			this.menu_TabControl1 = new PC_Setting.Menu_TabControl();
 			this.label1 = new System.Windows.Forms.Label();
 			this.panel1.SuspendLayout();
 			this.SuspendLayout();
@@ -67,13 +66,6 @@ namespace PC_Setting
 			this.button6.UseVisualStyleBackColor = true;
 			this.button6.Click += new System.EventHandler(this.button6_Click);
 			// 
-			// menu_TabControl1
-			// 
-			this.menu_TabControl1.Location = new System.Drawing.Point(0, 28);
-			this.menu_TabControl1.Name = "menu_TabControl1";
-			this.menu_TabControl1.Size = new System.Drawing.Size(800, 420);
-			this.menu_TabControl1.TabIndex = 2;
-			// 
 			// label1
 			// 
 			this.label1.AutoSize = true;
@@ -90,7 +82,6 @@ namespace PC_Setting
 			this.ClientSize = new System.Drawing.Size(800, 500);
 			this.Controls.Add(this.label1);
 			this.Controls.Add(this.button6);
-			this.Controls.Add(this.menu_TabControl1);
 			this.Controls.Add(this.panel1);
 			this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
 			this.Name = "MainForm";
@@ -106,7 +97,6 @@ namespace PC_Setting
 		private System.Windows.Forms.Panel panel1;
 		private System.Windows.Forms.Label m_lbTitle;
 		private System.Windows.Forms.Button button6;
-		private Menu_TabControl menu_TabControl1;
 		private System.Windows.Forms.Label label1;
 	}
 }

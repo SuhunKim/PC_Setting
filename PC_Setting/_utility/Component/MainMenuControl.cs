@@ -8,9 +8,9 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace PC_Setting._utility.Component
+namespace PC_Setting
 {
-	public partial class MainSubMenu : Form
+	public partial class MainMenuControl : UserControl
 	{
 		#region class member
 
@@ -22,11 +22,10 @@ namespace PC_Setting._utility.Component
 
 		#region class initialize
 
-		public MainSubMenu()
+		public MainMenuControl()
 		{
 			InitializeComponent();
 		}
-
 		public void Initialize()
 		{
 
@@ -79,8 +78,5 @@ namespace PC_Setting._utility.Component
 		#region class public
 
 		#endregion
-
-
-
 	}
 }
