@@ -1,0 +1,128 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{E149E896-0F04-439C-845C-6A915F887264}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>PC_Setting</RootNamespace>
+    <AssemblyName>PC_Setting</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\_bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="APS.FORM.SHEET">
+      <HintPath>..\..\..\..\자동화관련 프로그램\98. Driver\2025\FORM DLL\APS.FORM.SHEET.dll</HintPath>
+    </Reference>
+    <Reference Include="DotNetZip">
+      <HintPath>..\..\..\..\자동화관련 프로그램\98. Driver\2025\FORM DLL\DotNetZip.dll</HintPath>
+    </Reference>
+    <Reference Include="LocalSecurityEditor, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\LocalSecurityEditor.1.0.0\lib\net472\LocalSecurityEditor.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="unvell.ReoGrid">
+      <HintPath>..\..\..\..\자동화관련 프로그램\98. Driver\2025\FORM DLL\unvell.ReoGrid.dll</HintPath>
+    </Reference>
+    <Reference Include="unvell.ReoGrid.resources">
+      <HintPath>..\..\..\..\자동화관련 프로그램\98. Driver\2025\FORM DLL\2.3.0.1\it\unvell.ReoGrid.resources.dll</HintPath>
+    </Reference>
+    <Reference Include="unvell.ReoScript">
+      <HintPath>..\..\..\..\자동화관련 프로그램\98. Driver\2025\FORM DLL\unvell.ReoScript.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Kernel\Configuration\LocalSecurity\01_Password\clSystemAccess.cs" />
+    <Compile Include="Kernel\Configuration\LocalSecurity\02_EventAudit\clEventAudit.cs" />
+    <Compile Include="Kernel\Configuration\LocalSecurity\03_PrivilegeRights\clPrivilegeRights.cs" />
+    <Compile Include="Kernel\Configuration\UserRight\UserRights.cs" />
+    <Compile Include="Kernel\Configuration\UserRight\UserRightsCatalog.cs" />
+    <Compile Include="Kernel\Configuration\UserRight\UserRightState.cs" />
+    <Compile Include="MainForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MainForm.Designer.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Kernel\GUI\Local Security.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Kernel\GUI\Local Security.Designer.cs">
+      <DependentUpon>Local Security.cs</DependentUpon>
+    </Compile>
+    <Compile Include="_utility\Component\Menu_TabControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="_utility\Component\Menu_TabControl.Designer.cs">
+      <DependentUpon>Menu_TabControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="_utility\CrossThread.cs" />
+    <EmbeddedResource Include="MainForm.resx">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Kernel\GUI\Local Security.resx">
+      <DependentUpon>Local Security.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="_utility\Component\Menu_TabControl.resx">
+      <DependentUpon>Menu_TabControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

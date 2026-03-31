@@ -1,0 +1,871 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LocalSecurityEditor</name>
+    </assembly>
+    <members>
+        <member name="T:LocalSecurityEditor.Diagnostics">
+            <summary>
+            Optional diagnostics callbacks. Assign handlers in your application to capture
+            internal library events without adding logging dependencies.
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.Diagnostics.OnError">
+            <summary>
+            Invoked when a non-fatal error occurs inside the library (e.g., exceptions during dispose).
+            First argument is a short message describing the context; second is the exception instance.
+            If <c>null</c>, the library does not emit diagnostics.
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.Diagnostics.OnInfo">
+            <summary>
+            Invoked to emit informational messages (rarely used). If <c>null</c>, no info messages are produced.
+            </summary>
+        </member>
+        <member name="T:LocalSecurityEditor.LsaWrapper">
+             <summary>
+             Thin managed wrapper around the Windows Local Security Authority (LSA) policy APIs
+             used to enumerate, add and remove User Rights Assignments for accounts on a machine.
+             </summary>
+             <remarks>
+             Thread safety
+             - This type is safe to share across threads. It synchronizes access with a per-instance
+               ReaderWriterLockSlim.
+             - Read operations (GetPrivileges, GetPrincipals) enter a read lock and may run in parallel.
+             - Write operations (AddPrivileges, RemovePrivileges) and Dispose enter a write lock and are
+               mutually exclusive with reads and other writes. Dispose blocks until in-flight operations
+               complete and then closes the underlying LSA policy handle.
+             - Methods throw ObjectDisposedException when invoked after Dispose.
+            
+             Guidance
+             - Prefer batching related changes on a single instance. For heavy fan-out reads you may
+               create separate instances or rely on concurrent reads via the shared instance.
+             - LSA calls are blocking; consider calling from background threads (see async wrappers
+               on the higher-level UserRights facade) if integrating with UI code.
+             </remarks>
+        </member>
+        <member name="M:LocalSecurityEditor.LsaWrapper.#ctor">
+            <summary>
+            Creates an instance bound to the local machine.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.LsaWrapper.#ctor(System.String)">
+            <summary>
+            Creates an instance bound to a specified remote system or the local
+            system when <paramref name="systemName"/> is <c>null</c>.
+            </summary>
+            <param name="systemName">NetBIOS or DNS name of the target computer, or <c>null</c> for local.</param>
+            <exception cref="T:System.UnauthorizedAccessException">Insufficient rights to open the LSA policy.</exception>
+            <exception cref="T:System.OutOfMemoryException">System reports insufficient resources.</exception>
+            <exception cref="T:System.ComponentModel.Win32Exception">Other LSA-related failures. Inspect <see cref="P:System.ComponentModel.Win32Exception.NativeErrorCode"/>.</exception>
+        </member>
+        <member name="M:LocalSecurityEditor.LsaWrapper.GetPrivileges(LocalSecurityEditor.UserRightsAssignment)">
+            <summary>
+            Returns a list of domain-qualified account names having the specified user right.
+            </summary>
+            <param name="privilege">The user right (privilege) to query.</param>
+            <returns>Array of account names (e.g. <c>DOMAIN\\User</c> or <c>BUILTIN\\Administrators</c>).</returns>
+            <exception cref="T:System.UnauthorizedAccessException">Caller lacks required permissions.</exception>
+            <exception cref="T:System.OutOfMemoryException">System reports insufficient resources.</exception>
+            <exception cref="T:System.ComponentModel.Win32Exception">Underlying LSA call failed with a native error.</exception>
+        </member>
+        <member name="M:LocalSecurityEditor.LsaWrapper.GetPrincipals(LocalSecurityEditor.UserRightsAssignment)">
+            <summary>
+            Returns rich principal information (both SID and account name) for a given user right.
+            </summary>
+            <param name="privilege">The user right (privilege) to query.</param>
+            <returns>An array of <see cref="T:LocalSecurityEditor.PrincipalInfo"/> entries describing principals with the right.</returns>
+            <exception cref="T:System.UnauthorizedAccessException">Caller lacks required permissions.</exception>
+            <exception cref="T:System.OutOfMemoryException">System reports insufficient resources.</exception>
+            <exception cref="T:System.ComponentModel.Win32Exception">Underlying LSA call failed with a native error.</exception>
+        </member>
+        <member name="M:LocalSecurityEditor.LsaWrapper.AddPrivileges(System.String,LocalSecurityEditor.UserRightsAssignment)">
+            <summary>
+            Grants a user right to the specified account or SID string.
+            </summary>
+            <param name="account">Account name (e.g. <c>DOMAIN\\User</c>, <c>BUILTIN\\Administrators</c>) or SID string.</param>
+            <param name="privilege">The user right (privilege) to grant.</param>
+            <exception cref="T:System.UnauthorizedAccessException">Caller lacks required permissions.</exception>
+            <exception cref="T:System.OutOfMemoryException">System reports insufficient resources.</exception>
+            <exception cref="T:System.ComponentModel.Win32Exception">Underlying LSA call failed with a native error.</exception>
+        </member>
+        <member name="M:LocalSecurityEditor.LsaWrapper.RemovePrivileges(System.String,LocalSecurityEditor.UserRightsAssignment)">
+            <summary>
+            Remove principal/account from UserRightsAssignment
+            </summary>
+            <param name="account"></param>
+            <param name="privilege"></param>
+        </member>
+        <member name="M:LocalSecurityEditor.LsaWrapper.TestReturnValue(System.UInt32)">
+            <summary>
+            Validates an NTSTATUS-like return value from an LSA call and throws when it indicates failure.
+            </summary>
+            <param name="returnValue">The native return value.</param>
+            <exception cref="T:System.UnauthorizedAccessException">Access was denied by the LSA.</exception>
+            <exception cref="T:System.OutOfMemoryException">System reports insufficient resources.</exception>
+            <exception cref="T:System.ComponentModel.Win32Exception">For other failures, exposes the translated Win32 error.</exception>
+        </member>
+        <member name="M:LocalSecurityEditor.LsaWrapper.Dispose">
+            <summary>
+            Releases the underlying LSA policy handle.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.LsaWrapper.Finalize">
+            <summary>
+            Finalizer ensuring that native resources are released when <see cref="M:LocalSecurityEditor.LsaWrapper.Dispose"/> is not called.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.LsaWrapper.InitLsaString(System.String)">
+            <summary>
+            Creates an <see cref="T:LocalSecurityEditor.LSA_UNICODE_STRING"/> from the specified string.
+            </summary>
+            <param name="s">The string to convert.</param>
+            <returns>The initialized <see cref="T:LocalSecurityEditor.LSA_UNICODE_STRING"/>.</returns>
+            <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="s"/> is null or empty.</exception>
+            <exception cref="T:System.ArgumentException">Thrown when the string exceeds 32 KB.</exception>
+        </member>
+        <member name="T:LocalSecurityEditor.NTService">
+            <summary>
+            Class to generate a SID for a service name such as NT Service\ADSync, NT Service\MSSQLSERVER, NT Service\himds
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.NTService.GenerateSID(System.String)">
+            <summary>
+            Generates the sid for a service name.
+            </summary>
+            <param name="serviceName">Name of the service.</param>
+            <returns>A string representing the SID of the service</returns>
+            <example>
+            <code>
+            string serviceName = "ADSync";
+            string serviceSid = NTService.GenerateSID(serviceName);
+            Console.WriteLine("The SID for the service '" + serviceName + "' is: " + serviceSid);
+            </code>
+            </example>
+        </member>
+        <member name="T:LocalSecurityEditor.PrincipalInfo">
+            <summary>
+            Represents an account principal with both SID and (optionally) domain-qualified name.
+            </summary>
+        </member>
+        <member name="P:LocalSecurityEditor.PrincipalInfo.SidString">
+            <summary>
+            String representation of the account's SID (e.g. <c>S-1-5-21-...</c>).
+            </summary>
+        </member>
+        <member name="P:LocalSecurityEditor.PrincipalInfo.Domain">
+            <summary>
+            Domain of the account when available (e.g. <c>CONTOSO</c> or <c>BUILTIN</c>).
+            </summary>
+        </member>
+        <member name="P:LocalSecurityEditor.PrincipalInfo.Name">
+            <summary>
+            Account name without domain qualification.
+            </summary>
+        </member>
+        <member name="P:LocalSecurityEditor.PrincipalInfo.Use">
+            <summary>
+            Classification of the SID as resolved by Windows (user, group, alias, etc.).
+            </summary>
+        </member>
+        <member name="P:LocalSecurityEditor.PrincipalInfo.AccountName">
+            <summary>
+            Fully qualified account name in <c>DOMAIN\\Name</c> form when the domain is known; otherwise just <see cref="P:LocalSecurityEditor.PrincipalInfo.Name"/>.
+            </summary>
+        </member>
+        <member name="P:LocalSecurityEditor.PrincipalInfo.Sid">
+            <summary>
+            Strongly-typed <see cref="T:System.Security.Principal.SecurityIdentifier"/> created lazily from <see cref="P:LocalSecurityEditor.PrincipalInfo.SidString"/>.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.PrincipalInfo.#ctor(System.String,System.String,System.String,LocalSecurityEditor.SidNameUse)">
+            <summary>
+            Initializes a new instance of <see cref="T:LocalSecurityEditor.PrincipalInfo"/>.
+            </summary>
+            <param name="sidString">String SID of the principal.</param>
+            <param name="domain">Domain name or <c>null</c>.</param>
+            <param name="name">Account name or <c>null</c>.</param>
+            <param name="use">SID classification.</param>
+        </member>
+        <member name="M:LocalSecurityEditor.PrincipalInfo.ToString">
+            <summary>
+            Returns a human-friendly representation containing the account name (when available) and SID.
+            </summary>
+        </member>
+        <member name="T:LocalSecurityEditor.SidNameUse">
+            <summary>
+            Mirrors the Windows SID_NAME_USE classification.
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.SidNameUse.User">
+            <summary>User account.</summary>
+        </member>
+        <member name="F:LocalSecurityEditor.SidNameUse.Group">
+            <summary>Group account.</summary>
+        </member>
+        <member name="F:LocalSecurityEditor.SidNameUse.Domain">
+            <summary>Domain SID.</summary>
+        </member>
+        <member name="F:LocalSecurityEditor.SidNameUse.Alias">
+            <summary>Alias or local group.</summary>
+        </member>
+        <member name="F:LocalSecurityEditor.SidNameUse.KnownGroup">
+            <summary>Well-known built-in group.</summary>
+        </member>
+        <member name="F:LocalSecurityEditor.SidNameUse.DeletedAccount">
+            <summary>Deleted account.</summary>
+        </member>
+        <member name="F:LocalSecurityEditor.SidNameUse.Invalid">
+            <summary>Invalid SID.</summary>
+        </member>
+        <member name="F:LocalSecurityEditor.SidNameUse.Unknown">
+            <summary>Unknown SID type.</summary>
+        </member>
+        <member name="F:LocalSecurityEditor.SidNameUse.Computer">
+            <summary>Computer account.</summary>
+        </member>
+        <member name="T:LocalSecurityEditor.UserRights">
+            <summary>
+            Object-oriented facade for managing User Rights Assignments.
+            </summary>
+        </member>
+        <member name="P:LocalSecurityEditor.UserRights.SystemName">
+            <summary>
+            Target system name this instance operates on, or <c>null</c> for the local machine.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRights.#ctor(System.String)">
+            <summary>
+            Creates a manager for the local machine.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRights.Get">
+            <summary>
+            Enumerates the state of all user rights on the local machine.
+            </summary>
+            <returns>Collection of <see cref="T:LocalSecurityEditor.UserRightState"/> objects.</returns>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRights.Get(System.String)">
+            <summary>
+            Enumerates the state of all user rights on a remote machine.
+            </summary>
+            <param name="systemName">Target computer name.</param>
+            <returns>Collection of <see cref="T:LocalSecurityEditor.UserRightState"/> objects.</returns>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRights.Get(LocalSecurityEditor.UserRightsAssignment)">
+            <summary>
+            Lists principals assigned to a specific user right.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRights.GetState(LocalSecurityEditor.UserRightsAssignment)">
+            <summary>
+            Gets the full state for a specific user right including metadata and principals.
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRights.s_allRights">
+            <summary>
+            Enumerates the state for all user rights.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRights.Enumerate">
+            <summary>
+            Enumerates the state for all user rights.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRights.EnumerateLazy">
+            <summary>
+            Lazily enumerates the state for all user rights (one item at a time).
+            Helpful when streaming results or when you do not need the full materialized list.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRights.GetStateAsync(LocalSecurityEditor.UserRightsAssignment,System.Threading.CancellationToken)">
+            <summary>
+            Asynchronously gets the full state for a specific user right.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRights.EnumerateAsync(System.Threading.CancellationToken)">
+            <summary>
+            Asynchronously enumerates the state for all user rights.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRights.GetByRightAsync(System.Threading.CancellationToken)">
+            <summary>
+            Asynchronously returns a map keyed by <see cref="T:LocalSecurityEditor.UserRightsAssignment"/>.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRights.GetByShortNameAsync(System.StringComparer,System.Threading.CancellationToken)">
+            <summary>
+            Asynchronously returns a map keyed by the short name of each right.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRights.AddAsync(LocalSecurityEditor.UserRightsAssignment,System.Collections.Generic.IEnumerable{System.String},System.Threading.CancellationToken)">
+            <summary>
+            Asynchronously grants a right to each of the specified principals.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRights.RemoveAsync(LocalSecurityEditor.UserRightsAssignment,System.Collections.Generic.IEnumerable{System.String},System.Threading.CancellationToken)">
+            <summary>
+            Asynchronously removes a right from each of the specified principals.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRights.SetAsync(LocalSecurityEditor.UserRightsAssignment,System.Collections.Generic.IEnumerable{System.String},System.Threading.CancellationToken)">
+            <summary>
+            Asynchronously sets the exact principal set for a given right.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRights.GetByRight">
+            <summary>
+            Returns a map keyed by <see cref="T:LocalSecurityEditor.UserRightsAssignment"/> for convenient lookup.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRights.GetByShortName(System.StringComparer)">
+            <summary>
+            Returns a map keyed by the short name of each right (e.g. <c>SeDebugPrivilege</c>).
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRights.Add(LocalSecurityEditor.UserRightsAssignment,System.Collections.Generic.IEnumerable{System.String})">
+            <summary>
+            Grants a right to each of the specified principals.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRights.Add(LocalSecurityEditor.UserRightsAssignment,System.String[])">
+            <summary>
+            Grants a right to one or more principals.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRights.Remove(LocalSecurityEditor.UserRightsAssignment,System.Collections.Generic.IEnumerable{System.String})">
+            <summary>
+            Removes a right from each of the specified principals.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRights.Remove(LocalSecurityEditor.UserRightsAssignment,System.String[])">
+            <summary>
+            Removes a right from one or more principals.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRights.Set(LocalSecurityEditor.UserRightsAssignment,System.Collections.Generic.IEnumerable{System.String})">
+            <summary>
+            Sets the exact principal set for a given right. Adds missing entries and removes extras.
+            Returns a summary of changes performed.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRights.Set(LocalSecurityEditor.UserRightsAssignment,System.Collections.Generic.IEnumerable{System.String},System.Collections.Generic.IReadOnlyList{LocalSecurityEditor.PrincipalInfo})">
+            <summary>
+            Reconciles the right using a provided snapshot of existing principals to avoid re-querying.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRights.Add(LocalSecurityEditor.UserRightsAssignment,System.Collections.Generic.IEnumerable{System.Security.Principal.IdentityReference})">
+            <summary>
+            Grants a right to a collection of identities (any <see cref="T:System.Security.Principal.IdentityReference"/>).
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRights.Add(LocalSecurityEditor.UserRightsAssignment,System.Collections.Generic.IEnumerable{System.Security.Principal.SecurityIdentifier})">
+            <summary>
+            Grants a right to a collection of SIDs.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRights.Remove(LocalSecurityEditor.UserRightsAssignment,System.Collections.Generic.IEnumerable{System.Security.Principal.IdentityReference})">
+            <summary>
+            Removes a right from a collection of identities (any <see cref="T:System.Security.Principal.IdentityReference"/>).
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRights.Remove(LocalSecurityEditor.UserRightsAssignment,System.Collections.Generic.IEnumerable{System.Security.Principal.SecurityIdentifier})">
+            <summary>
+            Removes a right from a collection of SIDs.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRights.Dispose">
+            <summary>
+            Releases unmanaged resources held by this instance.
+            </summary>
+        </member>
+        <member name="T:LocalSecurityEditor.UserRightSetResult">
+            <summary>
+            Result summary for Set operation.
+            </summary>
+        </member>
+        <member name="P:LocalSecurityEditor.UserRightSetResult.Right">
+            <summary>
+            The right that was reconciled.
+            </summary>
+        </member>
+        <member name="P:LocalSecurityEditor.UserRightSetResult.Added">
+            <summary>
+            Principals that were granted the right during the operation.
+            </summary>
+        </member>
+        <member name="P:LocalSecurityEditor.UserRightSetResult.Removed">
+            <summary>
+            Principals that had the right removed during the operation.
+            </summary>
+        </member>
+        <member name="P:LocalSecurityEditor.UserRightSetResult.Changed">
+            <summary>
+            Indicates whether any changes were made.
+            </summary>
+        </member>
+        <member name="P:LocalSecurityEditor.UserRightSetResult.Unresolved">
+            <summary>
+            Principals that could not be resolved to SIDs during the Set operation.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRightSetResult.#ctor(LocalSecurityEditor.UserRightsAssignment,System.Collections.Generic.IEnumerable{System.String},System.Collections.Generic.IEnumerable{System.String})">
+            <summary>
+            Creates a new result instance.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRightSetResult.#ctor(LocalSecurityEditor.UserRightsAssignment,System.Collections.Generic.IEnumerable{System.String},System.Collections.Generic.IEnumerable{System.String},System.Collections.Generic.IEnumerable{System.String})">
+            <summary>
+            Creates a new result instance including unresolved principals.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRightSetResult.ToString">
+            <summary>
+            Returns a concise summary string for diagnostics.
+            </summary>
+        </member>
+        <member name="T:LocalSecurityEditor.UserRightsAssignment">
+            <summary>
+            List of constants used for UserRightsAssignment
+            Each user right has a constant name and a Group Policy name associated with it.
+            The constant names are used when referring to the user right in log events.
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeTrustedCredManAccessPrivilege">
+            <summary>
+            Access Credential Manager as a trusted caller
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeNetworkLogonRight">
+            <summary>
+            Access this computer from the network
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeTcbPrivilege">
+            <summary>
+            Act as part of the operating system
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeMachineAccountPrivilege">
+            <summary>
+            Add workstations to domain
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeIncreaseQuotaPrivilege">
+            <summary>
+            Adjust memory quotas for a process
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeInteractiveLogonRight">
+            <summary>
+            Allow log on locally
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeRemoteInteractiveLogonRight">
+            <summary>
+            Allow log on through Remote Desktop Services
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeBackupPrivilege">
+            <summary>
+            Back up files and directories
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeChangeNotifyPrivilege">
+            <summary>
+            Bypass traverse checking
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeSystemtimePrivilege">
+            <summary>
+            Change the system time
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeTimeZonePrivilege">
+            <summary>
+            Change the time zone
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeCreatePagefilePrivilege">
+            <summary>
+            Create a pagefile
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeCreateTokenPrivilege">
+            <summary>
+            Create a token object
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeCreateGlobalPrivilege">
+            <summary>
+            Create global objects
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeCreatePermanentPrivilege">
+            <summary>
+            Create permanent shared objects
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeCreateSymbolicLinkPrivilege">
+            <summary>
+            Create symbolic links
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeDebugPrivilege">
+            <summary>
+            Debug programs
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeDenyNetworkLogonRight">
+            <summary>
+            Deny access this computer from the network
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeDenyBatchLogonRight">
+            <summary>
+            Deny log on as a batch job
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeDenyServiceLogonRight">
+            <summary>
+            Deny log on as a service
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeDenyInteractiveLogonRight">
+            <summary>
+            Deny log on locally
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeDenyRemoteInteractiveLogonRight">
+            <summary>
+            Deny log on through Remote Desktop Services
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeEnableDelegationPrivilege">
+            <summary>
+            Enable computer and user accounts to be trusted for delegation
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeRemoteShutdownPrivilege">
+            <summary>
+            Force shutdown from a remote system
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeAuditPrivilege">
+            <summary>
+            Generate security audits
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeImpersonatePrivilege">
+            <summary>
+            Impersonate a client after authentication
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeIncreaseWorkingSetPrivilege">
+            <summary>
+            Increase a process working set
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeIncreaseBasePriorityPrivilege">
+            <summary>
+            Increase scheduling priority
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeLoadDriverPrivilege">
+            <summary>
+            Load and unload device drivers
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeLockMemoryPrivilege">
+            <summary>
+            Lock pages in memory
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeBatchLogonRight">
+            <summary>
+            Log on as a batch job
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeServiceLogonRight">
+            <summary>
+            Log on as a service
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeSecurityPrivilege">
+            <summary>
+            Manage auditing and security log
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeRelabelPrivilege">
+            <summary>
+            Modify an object label
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeSystemEnvironmentPrivilege">
+            <summary>
+            Modify firmware environment values
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeManageVolumePrivilege">
+            <summary>
+            Perform volume maintenance tasks
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeProfileSingleProcessPrivilege">
+            <summary>
+            Profile single process
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeSystemProfilePrivilege">
+            <summary>
+            Profile system performance
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeUndockPrivilege">
+            <summary>
+            Remove computer from docking station
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeAssignPrimaryTokenPrivilege">
+            <summary>
+            Replace a process level token
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeRestorePrivilege">
+            <summary>
+            Restore files and directories
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeShutdownPrivilege">
+            <summary>
+            Shut down the system
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeSyncAgentPrivilege">
+            <summary>
+            Synchronize directory service data
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeTakeOwnershipPrivilege">
+            <summary>
+            Take ownership of files or other objects
+            </summary>
+        </member>
+        <member name="F:LocalSecurityEditor.UserRightsAssignment.SeDelegateSessionUserImpersonatePrivilege">
+            <summary>
+            Obtain an impersonation token for another user in the same session
+            </summary>
+        </member>
+        <member name="T:LocalSecurityEditor.UserRightsAssignmentExtensions">
+            <summary>
+            Convenience extensions for querying and modifying User Rights using
+            the <see cref="T:LocalSecurityEditor.UserRights"/> facade with a fluent syntax.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRightsAssignmentExtensions.Get(LocalSecurityEditor.UserRightsAssignment,System.String)">
+            <summary>
+            Gets the current state for a specific right.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRightsAssignmentExtensions.GetAsync(LocalSecurityEditor.UserRightsAssignment,System.String,System.Threading.CancellationToken)">
+            <summary>
+            Asynchronously gets the current state for a specific right.
+            Note: creates a short-lived <see cref="T:LocalSecurityEditor.UserRights"/>; for many calls prefer reusing an instance.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRightsAssignmentExtensions.Add(LocalSecurityEditor.UserRightsAssignment,System.String,System.String)">
+            <summary>
+            Grants the specified right to a principal.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRightsAssignmentExtensions.AddAsync(LocalSecurityEditor.UserRightsAssignment,System.String,System.String,System.Threading.CancellationToken)">
+            <summary>
+            Asynchronously grants the specified right to a principal.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRightsAssignmentExtensions.Add(LocalSecurityEditor.UserRightsAssignment,System.Collections.Generic.IEnumerable{System.String},System.String)">
+            <summary>
+            Grants the specified right to a sequence of principals.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRightsAssignmentExtensions.AddAsync(LocalSecurityEditor.UserRightsAssignment,System.Collections.Generic.IEnumerable{System.String},System.String,System.Threading.CancellationToken)">
+            <summary>
+            Asynchronously grants the specified right to a sequence of principals.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRightsAssignmentExtensions.Remove(LocalSecurityEditor.UserRightsAssignment,System.String,System.String)">
+            <summary>
+            Removes the specified right from a principal.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRightsAssignmentExtensions.RemoveAsync(LocalSecurityEditor.UserRightsAssignment,System.String,System.String,System.Threading.CancellationToken)">
+            <summary>
+            Asynchronously removes the specified right from a principal.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRightsAssignmentExtensions.Remove(LocalSecurityEditor.UserRightsAssignment,System.Collections.Generic.IEnumerable{System.String},System.String)">
+            <summary>
+            Removes the specified right from a sequence of principals.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRightsAssignmentExtensions.RemoveAsync(LocalSecurityEditor.UserRightsAssignment,System.Collections.Generic.IEnumerable{System.String},System.String,System.Threading.CancellationToken)">
+            <summary>
+            Asynchronously removes the specified right from a sequence of principals.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRightsAssignmentExtensions.Set(LocalSecurityEditor.UserRightsAssignment,System.Collections.Generic.IEnumerable{System.String},System.String)">
+            <summary>
+            Reconciles the right so that exactly the provided principals remain, returning a summary of changes.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRightsAssignmentExtensions.Set(LocalSecurityEditor.UserRightsAssignment,LocalSecurityEditor.UserRights,System.Collections.Generic.IEnumerable{System.String})">
+            <summary>
+            Reconciles the right using an existing manager instance (more efficient for bulk operations).
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRightsAssignmentExtensions.Add(LocalSecurityEditor.UserRightsAssignment,LocalSecurityEditor.UserRights,System.String)">
+            <summary>
+            Grants the specified right to a principal using an existing manager instance (bulk-friendly).
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRightsAssignmentExtensions.Add(LocalSecurityEditor.UserRightsAssignment,LocalSecurityEditor.UserRights,System.Collections.Generic.IEnumerable{System.String})">
+            <summary>
+            Grants the specified right to a sequence of principals using an existing manager instance.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRightsAssignmentExtensions.Remove(LocalSecurityEditor.UserRightsAssignment,LocalSecurityEditor.UserRights,System.String)">
+            <summary>
+            Removes the specified right from a principal using an existing manager instance.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRightsAssignmentExtensions.Remove(LocalSecurityEditor.UserRightsAssignment,LocalSecurityEditor.UserRights,System.Collections.Generic.IEnumerable{System.String})">
+            <summary>
+            Removes the specified right from a sequence of principals using an existing manager instance.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRightsAssignmentExtensions.SetAsync(LocalSecurityEditor.UserRightsAssignment,System.Collections.Generic.IEnumerable{System.String},System.String,System.Threading.CancellationToken)">
+            <summary>
+            Asynchronously reconciles the right so that exactly the provided principals remain.
+            </summary>
+        </member>
+        <member name="T:LocalSecurityEditor.UserRightDefinition">
+            <summary>
+            Describes the metadata associated with a Windows user right (short name, display name and description).
+            </summary>
+        </member>
+        <member name="P:LocalSecurityEditor.UserRightDefinition.Right">
+            <summary>
+            The user right identifier.
+            </summary>
+        </member>
+        <member name="P:LocalSecurityEditor.UserRightDefinition.ShortName">
+            <summary>
+            Short system name of the right (e.g. <c>SeDebugPrivilege</c>).
+            </summary>
+        </member>
+        <member name="P:LocalSecurityEditor.UserRightDefinition.Name">
+            <summary>
+            Friendly display name of the right.
+            </summary>
+        </member>
+        <member name="P:LocalSecurityEditor.UserRightDefinition.Description">
+            <summary>
+            Human-readable description of what the right allows.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRightDefinition.#ctor(LocalSecurityEditor.UserRightsAssignment,System.String,System.String,System.String)">
+            <summary>
+            Creates a new definition for a user right.
+            </summary>
+        </member>
+        <member name="T:LocalSecurityEditor.UserRightState">
+            <summary>
+            Represents the current assignment state of a user right including the list of principals.
+            </summary>
+        </member>
+        <member name="P:LocalSecurityEditor.UserRightState.Right">
+            <summary>
+            The user right this state describes.
+            </summary>
+        </member>
+        <member name="P:LocalSecurityEditor.UserRightState.ShortName">
+            <summary>
+            Short system name of the right.
+            </summary>
+        </member>
+        <member name="P:LocalSecurityEditor.UserRightState.Name">
+            <summary>
+            Friendly display name of the right.
+            </summary>
+        </member>
+        <member name="P:LocalSecurityEditor.UserRightState.Description">
+            <summary>
+            Human-readable description of the right.
+            </summary>
+        </member>
+        <member name="P:LocalSecurityEditor.UserRightState.Principals">
+            <summary>
+            Principals currently assigned the right.
+            </summary>
+        </member>
+        <member name="P:LocalSecurityEditor.UserRightState.Count">
+            <summary>
+            Number of principals assigned the right.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRightState.#ctor(LocalSecurityEditor.UserRightDefinition,System.Collections.Generic.IReadOnlyList{LocalSecurityEditor.PrincipalInfo})">
+            <summary>
+            Creates a <see cref="T:LocalSecurityEditor.UserRightState"/> from the given definition and principal list.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.UserRightState.ToString">
+            <summary>
+            Returns a concise summary string for diagnostics.
+            </summary>
+        </member>
+        <member name="T:LocalSecurityEditor.Win32SecurityIdentifier">
+            <summary>
+            Helper wrapper around <see cref="P:LocalSecurityEditor.Win32SecurityIdentifier.SecurityIdentifier"/> that pins the underlying
+            binary form in memory and exposes a stable unmanaged address for P/Invoke calls.
+            </summary>
+        </member>
+        <member name="P:LocalSecurityEditor.Win32SecurityIdentifier.SecurityIdentifier">
+            <summary>
+            The strongly typed SID represented by this instance.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.Win32SecurityIdentifier.#ctor(System.String)">
+            <summary>
+            Creates an instance from an account name or SID string.
+            </summary>
+            <param name="principal">Account name (e.g. <c>DOMAIN\\User</c>) or SID string.</param>
+            <exception cref="T:System.Security.Principal.IdentityNotMappedException">Thrown when the account cannot be resolved to a SID.</exception>
+            <exception cref="T:System.ArgumentException">Thrown when the supplied SID string is invalid.</exception>
+        </member>
+        <member name="M:LocalSecurityEditor.Win32SecurityIdentifier.#ctor(System.Security.Principal.IdentityReference)">
+            <summary>
+            Creates an instance from an <see cref="T:System.Security.Principal.IdentityReference"/> by translating to a <see cref="P:LocalSecurityEditor.Win32SecurityIdentifier.SecurityIdentifier"/>.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.Win32SecurityIdentifier.#ctor(System.Security.Principal.SecurityIdentifier)">
+            <summary>
+            Creates an instance from an existing <see cref="P:LocalSecurityEditor.Win32SecurityIdentifier.SecurityIdentifier"/>.
+            </summary>
+        </member>
+        <member name="P:LocalSecurityEditor.Win32SecurityIdentifier.Address">
+            <summary>
+            Provides a pointer to the pinned binary SID suitable for native APIs.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.Win32SecurityIdentifier.Dispose">
+            <summary>
+            Releases the pinned buffer and suppresses finalization.
+            </summary>
+        </member>
+        <member name="M:LocalSecurityEditor.Win32SecurityIdentifier.Dispose(System.Boolean)">
+            <summary>
+            Implements the dispose pattern.
+            </summary>
+        </member>
+    </members>
+</doc>
