@@ -84,6 +84,12 @@
     <Compile Include="Kernel\GUI\Local Security.Designer.cs">
       <DependentUpon>Local Security.cs</DependentUpon>
     </Compile>
+    <Compile Include="_utility\Component\MainSubMenu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="_utility\Component\MainSubMenu.Designer.cs">
+      <DependentUpon>MainSubMenu.cs</DependentUpon>
+    </Compile>
     <Compile Include="_utility\Component\Menu_TabControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -105,6 +111,9 @@
     </Compile>
     <EmbeddedResource Include="Kernel\GUI\Local Security.resx">
       <DependentUpon>Local Security.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="_utility\Component\MainSubMenu.resx">
+      <DependentUpon>MainSubMenu.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="_utility\Component\Menu_TabControl.resx">
       <DependentUpon>Menu_TabControl.cs</DependentUpon>

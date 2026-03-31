@@ -50,6 +50,7 @@ namespace PC_Setting
 			m_lb_test.Location = new Point(225, 100);
 			m_lb_test.Text = "TEST";
 
+			//UserRights Nuget
 			UserRights userrights = new UserRights();
 			var a = UserRights.Get();
 			

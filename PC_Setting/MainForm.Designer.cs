@@ -39,23 +39,23 @@ namespace PC_Setting
 			// 
 			// panel1
 			// 
-			this.panel1.BackColor = System.Drawing.SystemColors.AppWorkspace;
+			this.panel1.BackColor = System.Drawing.Color.White;
 			this.panel1.Controls.Add(this.m_lbTitle);
 			this.panel1.Location = new System.Drawing.Point(0, 0);
 			this.panel1.Name = "panel1";
-			this.panel1.Size = new System.Drawing.Size(802, 30);
+			this.panel1.Size = new System.Drawing.Size(802, 28);
 			this.panel1.TabIndex = 0;
 			// 
 			// m_lbTitle
 			// 
 			this.m_lbTitle.Font = new System.Drawing.Font("굴림", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
 			this.m_lbTitle.ForeColor = System.Drawing.SystemColors.ControlDarkDark;
-			this.m_lbTitle.Location = new System.Drawing.Point(200, 1);
+			this.m_lbTitle.Location = new System.Drawing.Point(27, 1);
 			this.m_lbTitle.Name = "m_lbTitle";
-			this.m_lbTitle.Size = new System.Drawing.Size(158, 28);
+			this.m_lbTitle.Size = new System.Drawing.Size(94, 26);
 			this.m_lbTitle.TabIndex = 0;
 			this.m_lbTitle.Text = "PC Setting";
-			this.m_lbTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+			this.m_lbTitle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 			// 
 			// button6
 			// 
@@ -69,7 +69,7 @@ namespace PC_Setting
 			// 
 			// menu_TabControl1
 			// 
-			this.menu_TabControl1.Location = new System.Drawing.Point(0, 30);
+			this.menu_TabControl1.Location = new System.Drawing.Point(0, 28);
 			this.menu_TabControl1.Name = "menu_TabControl1";
 			this.menu_TabControl1.Size = new System.Drawing.Size(800, 420);
 			this.menu_TabControl1.TabIndex = 2;
@@ -87,7 +87,7 @@ namespace PC_Setting
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-			this.ClientSize = new System.Drawing.Size(800, 450);
+			this.ClientSize = new System.Drawing.Size(800, 500);
 			this.Controls.Add(this.label1);
 			this.Controls.Add(this.button6);
 			this.Controls.Add(this.menu_TabControl1);
