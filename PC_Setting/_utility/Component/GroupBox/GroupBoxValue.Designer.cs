@@ -30,9 +30,9 @@ namespace PC_Setting
 		private void InitializeComponent()
 		{
 			this.m_gbSetting1 = new System.Windows.Forms.GroupBox();
-			this.m_checkbox1 = new System.Windows.Forms.CheckBox();
-			this.m_lbValue = new System.Windows.Forms.Label();
 			this.m_numericUD = new System.Windows.Forms.NumericUpDown();
+			this.m_lbValue = new System.Windows.Forms.Label();
+			this.m_checkbox1 = new System.Windows.Forms.CheckBox();
 			this.m_gbSetting1.SuspendLayout();
 			((System.ComponentModel.ISupportInitialize)(this.m_numericUD)).BeginInit();
 			this.SuspendLayout();
@@ -42,7 +42,7 @@ namespace PC_Setting
 			this.m_gbSetting1.Controls.Add(this.m_numericUD);
 			this.m_gbSetting1.Controls.Add(this.m_lbValue);
 			this.m_gbSetting1.Controls.Add(this.m_checkbox1);
-			this.m_gbSetting1.Font = new System.Drawing.Font("나눔고딕", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.m_gbSetting1.Font = new System.Drawing.Font("나눔고딕", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
 			this.m_gbSetting1.Location = new System.Drawing.Point(0, 0);
 			this.m_gbSetting1.Name = "m_gbSetting1";
 			this.m_gbSetting1.Size = new System.Drawing.Size(580, 100);
@@ -50,26 +50,9 @@ namespace PC_Setting
 			this.m_gbSetting1.TabStop = false;
 			this.m_gbSetting1.Text = "groupBox1";
 			// 
-			// m_checkbox1
-			// 
-			this.m_checkbox1.AutoSize = true;
-			this.m_checkbox1.Location = new System.Drawing.Point(6, 20);
-			this.m_checkbox1.Name = "m_checkbox1";
-			this.m_checkbox1.Size = new System.Drawing.Size(100, 19);
-			this.m_checkbox1.TabIndex = 0;
-			this.m_checkbox1.Text = "Item Include";
-			this.m_checkbox1.UseVisualStyleBackColor = true;
-			// 
-			// m_lbValue
-			// 
-			this.m_lbValue.Location = new System.Drawing.Point(24, 50);
-			this.m_lbValue.Name = "m_lbValue";
-			this.m_lbValue.Size = new System.Drawing.Size(100, 15);
-			this.m_lbValue.TabIndex = 1;
-			this.m_lbValue.Text = "label1 : ";
-			// 
 			// m_numericUD
 			// 
+			this.m_numericUD.Font = new System.Drawing.Font("나눔고딕", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
 			this.m_numericUD.Location = new System.Drawing.Point(134, 49);
 			this.m_numericUD.Name = "m_numericUD";
 			this.m_numericUD.Size = new System.Drawing.Size(116, 22);
@@ -79,6 +62,26 @@ namespace PC_Setting
             0,
             0,
             0});
+			// 
+			// m_lbValue
+			// 
+			this.m_lbValue.Font = new System.Drawing.Font("나눔고딕", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.m_lbValue.Location = new System.Drawing.Point(24, 50);
+			this.m_lbValue.Name = "m_lbValue";
+			this.m_lbValue.Size = new System.Drawing.Size(100, 15);
+			this.m_lbValue.TabIndex = 1;
+			this.m_lbValue.Text = "label1 : ";
+			// 
+			// m_checkbox1
+			// 
+			this.m_checkbox1.AutoSize = true;
+			this.m_checkbox1.Font = new System.Drawing.Font("나눔고딕", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.m_checkbox1.Location = new System.Drawing.Point(6, 20);
+			this.m_checkbox1.Name = "m_checkbox1";
+			this.m_checkbox1.Size = new System.Drawing.Size(100, 19);
+			this.m_checkbox1.TabIndex = 0;
+			this.m_checkbox1.Text = "Item Include";
+			this.m_checkbox1.UseVisualStyleBackColor = true;
 			// 
 			// GroupBoxValue
 			// 

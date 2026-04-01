@@ -16,8 +16,10 @@ namespace PC_Setting
 {
 	public partial class MainForm : Form
 	{
-		#region class Member
-
+		#region class member
+		// System Access
+		public int m_iPasswordComplexity { get; set; }
+		public int m_iMinimumPasswordLength { get; set; }
 
 		// Event Audit
 		public int m_iAuditAccountManage { get; set; }
@@ -37,10 +39,45 @@ namespace PC_Setting
 
 		#endregion
 
-
+		#region class initialize
+		/// <summary>
+		/// 
+		/// </summary>
 		public MainForm()
 		{
 			InitializeComponent();
+		}
+		/// <summary>
+		/// 
+		/// </summary>
+		public void Initialize()
+		{
+
+		}
+		#endregion
+
+		#region class private
+
+		#endregion
+
+		#region class public
+
+		#endregion
+
+		private void OnMainMenuClicked(object sender, EventArgs e)
+		{
+			//Menu_Main menuMain = (Menu_Main)sender;
+			Button button = (Button)sender;
+
+			int iTag = Convert.ToInt32(button.Tag.ToString());
+
+
+
+		}
+
+		private void OnSubMenuClicked(object sender, EventArgs e)
+		{
+
 		}
 
 		private void button6_Click(object sender, EventArgs e)

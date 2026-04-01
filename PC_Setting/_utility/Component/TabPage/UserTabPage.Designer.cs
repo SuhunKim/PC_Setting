@@ -1,17 +1,17 @@
 ﻿
 namespace PC_Setting
 {
-	partial class AccountPolicy
+	partial class UserTabPage
 	{
-		/// <summary>
-		/// Required designer variable.
+		/// <summary> 
+		/// 필수 디자이너 변수입니다.
 		/// </summary>
 		private System.ComponentModel.IContainer components = null;
 
-		/// <summary>
-		/// Clean up any resources being used.
+		/// <summary> 
+		/// 사용 중인 모든 리소스를 정리합니다.
 		/// </summary>
-		/// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+		/// <param name="disposing">관리되는 리소스를 삭제해야 하면 true이고, 그렇지 않으면 false입니다.</param>
 		protected override void Dispose(bool disposing)
 		{
 			if (disposing && (components != null))
@@ -21,11 +21,11 @@ namespace PC_Setting
 			base.Dispose(disposing);
 		}
 
-		#region Windows Form Designer generated code
+		#region 구성 요소 디자이너에서 생성한 코드
 
-		/// <summary>
-		/// Required method for Designer support - do not modify
-		/// the contents of this method with the code editor.
+		/// <summary> 
+		/// 디자이너 지원에 필요한 메서드입니다. 
+		/// 이 메서드의 내용을 코드 편집기로 수정하지 마세요.
 		/// </summary>
 		private void InitializeComponent()
 		{
@@ -36,13 +36,13 @@ namespace PC_Setting
 			// 
 			// m_lbSubTitle
 			// 
+			this.m_lbSubTitle.AutoSize = true;
 			this.m_lbSubTitle.Font = new System.Drawing.Font("나눔고딕", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.m_lbSubTitle.Location = new System.Drawing.Point(0, 0);
+			this.m_lbSubTitle.Location = new System.Drawing.Point(3, 0);
 			this.m_lbSubTitle.Name = "m_lbSubTitle";
-			this.m_lbSubTitle.Size = new System.Drawing.Size(40, 17);
-			this.m_lbSubTitle.TabIndex = 16;
+			this.m_lbSubTitle.Size = new System.Drawing.Size(36, 17);
+			this.m_lbSubTitle.TabIndex = 12;
 			this.m_lbSubTitle.Text = "설정";
-			this.m_lbSubTitle.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
 			// 
 			// pictureBox1
 			// 
@@ -50,21 +50,21 @@ namespace PC_Setting
 			this.pictureBox1.Location = new System.Drawing.Point(6, 21);
 			this.pictureBox1.Name = "pictureBox1";
 			this.pictureBox1.Size = new System.Drawing.Size(580, 1);
-			this.pictureBox1.TabIndex = 15;
+			this.pictureBox1.TabIndex = 11;
 			this.pictureBox1.TabStop = false;
 			// 
-			// AccountPolicy
+			// UserTabPage
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-			this.ClientSize = new System.Drawing.Size(600, 500);
+			this.BackColor = System.Drawing.Color.WhiteSmoke;
 			this.Controls.Add(this.m_lbSubTitle);
 			this.Controls.Add(this.pictureBox1);
-			this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
-			this.Name = "AccountPolicy";
-			this.Text = "AccountPolicy";
+			this.Name = "UserTabPage";
+			this.Size = new System.Drawing.Size(597, 500);
 			((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
 			this.ResumeLayout(false);
+			this.PerformLayout();
 
 		}
 

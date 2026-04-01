@@ -17,7 +17,7 @@ namespace PC_Setting
 			InitializeComponent();
 		}
 
-		#region property
+		#region class property
 		/// <summary>
 		/// 
 		/// </summary>
@@ -45,6 +45,21 @@ namespace PC_Setting
 			set
 			{
 				m_checkbox1.Text = value;
+			}
+		}
+
+		/// <summary>
+		/// 
+		/// </summary>
+		public bool _IncludeCheckValue
+		{
+			get
+			{
+				return m_checkbox1.Checked;
+			}
+			set
+			{
+				m_checkbox1.Checked = value;
 			}
 		}
 		/// <summary>
