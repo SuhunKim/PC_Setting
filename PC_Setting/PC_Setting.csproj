@@ -64,12 +64,15 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Kernel\Configuration\LocalSecurity\01_Password\clSystemAccess.cs" />
-    <Compile Include="Kernel\Configuration\LocalSecurity\02_EventAudit\clEventAudit.cs" />
-    <Compile Include="Kernel\Configuration\LocalSecurity\03_PrivilegeRights\clPrivilegeRights.cs" />
-    <Compile Include="Kernel\Configuration\UserRight\UserRights.cs" />
-    <Compile Include="Kernel\Configuration\UserRight\UserRightsCatalog.cs" />
-    <Compile Include="Kernel\Configuration\UserRight\UserRightState.cs" />
+    <Compile Include="Kernel\Configuration\LocalSecurityModel\01_Password\clSystemAccess.cs" />
+    <Compile Include="Kernel\Configuration\LocalSecurityModel\02_EventAudit\clEventAudit.cs" />
+    <Compile Include="Kernel\Configuration\LocalSecurityModel\03_PrivilegeRights\clPrivilegeRights.cs" />
+    <Compile Include="Kernel\GUI\01_암호정책\AccountPolicy.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Kernel\GUI\01_암호정책\AccountPolicy.Designer.cs">
+      <DependentUpon>AccountPolicy.cs</DependentUpon>
+    </Compile>
     <Compile Include="MainForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -78,11 +81,23 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Kernel\GUI\Local Security.cs">
+    <Compile Include="_utility\Component\GroupBox\GroupBoxCheck.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Kernel\GUI\Local Security.Designer.cs">
-      <DependentUpon>Local Security.cs</DependentUpon>
+    <Compile Include="_utility\Component\GroupBox\GroupBoxCheck.Designer.cs">
+      <DependentUpon>GroupBoxCheck.cs</DependentUpon>
+    </Compile>
+    <Compile Include="_utility\Component\GroupBox\GroupBoxRadio.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="_utility\Component\GroupBox\GroupBoxRadio.Designer.cs">
+      <DependentUpon>GroupBoxRadio.cs</DependentUpon>
+    </Compile>
+    <Compile Include="_utility\Component\GroupBox\GroupBoxValue.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="_utility\Component\GroupBox\GroupBoxValue.Designer.cs">
+      <DependentUpon>GroupBoxValue.cs</DependentUpon>
     </Compile>
     <Compile Include="_utility\Component\MainMenuControl.cs">
       <SubType>UserControl</SubType>
@@ -96,8 +111,17 @@
     <Compile Include="_utility\Component\Menu_TabControl.Designer.cs">
       <DependentUpon>Menu_TabControl.cs</DependentUpon>
     </Compile>
+    <Compile Include="_utility\Component\UserTabPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="_utility\Component\UserTabPage.Designer.cs">
+      <DependentUpon>UserTabPage.cs</DependentUpon>
+    </Compile>
     <Compile Include="_utility\CrossThread.cs" />
     <Compile Include="_utility\_enum.cs" />
+    <EmbeddedResource Include="Kernel\GUI\01_암호정책\AccountPolicy.resx">
+      <DependentUpon>AccountPolicy.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="MainForm.resx">
       <DependentUpon>MainForm.cs</DependentUpon>
     </EmbeddedResource>
@@ -110,14 +134,23 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
-    <EmbeddedResource Include="Kernel\GUI\Local Security.resx">
-      <DependentUpon>Local Security.cs</DependentUpon>
+    <EmbeddedResource Include="_utility\Component\GroupBox\GroupBoxCheck.resx">
+      <DependentUpon>GroupBoxCheck.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="_utility\Component\GroupBox\GroupBoxRadio.resx">
+      <DependentUpon>GroupBoxRadio.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="_utility\Component\GroupBox\GroupBoxValue.resx">
+      <DependentUpon>GroupBoxValue.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="_utility\Component\MainMenuControl.resx">
       <DependentUpon>MainMenuControl.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="_utility\Component\Menu_TabControl.resx">
       <DependentUpon>Menu_TabControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="_utility\Component\UserTabPage.resx">
+      <DependentUpon>UserTabPage.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
@@ -133,6 +166,8 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Folder Include="Kernel\GUI\02_로컬정책\" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

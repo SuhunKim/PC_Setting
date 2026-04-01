@@ -55,8 +55,7 @@ namespace PC_Setting
 			var a = UserRights.Get();
 			
 			
-			CrossThread.LabelCrossThread(label1, DateTime.Now.ToString());
-			label1.Location = m_lb_test.Location;
+
 
 
 			SetPassWordComplexity(true);

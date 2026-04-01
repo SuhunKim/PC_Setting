@@ -8,11 +8,11 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace PC_Setting.UI
+namespace PC_Setting
 {
-	public partial class UserControl1 : UserControl
+	public partial class GroupBoxCheck : UserControl
 	{
-		public UserControl1()
+		public GroupBoxCheck()
 		{
 			InitializeComponent();
 		}

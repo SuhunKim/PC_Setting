@@ -1,7 +1,7 @@
 ﻿
-namespace PC_Setting.UI
+namespace PC_Setting
 {
-	partial class UserControl1
+	partial class GroupBoxRadio
 	{
 		/// <summary> 
 		/// 필수 디자이너 변수입니다.
@@ -31,12 +31,13 @@ namespace PC_Setting.UI
 		{
 			this.SuspendLayout();
 			// 
-			// UserControl1
+			// GroupBoxRadio
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-			this.Name = "UserControl1";
-			this.Size = new System.Drawing.Size(600, 420);
+			this.BackColor = System.Drawing.Color.WhiteSmoke;
+			this.Name = "GroupBoxRadio";
+			this.Size = new System.Drawing.Size(580, 100);
 			this.ResumeLayout(false);
 
 		}
