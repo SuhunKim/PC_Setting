@@ -5,6 +5,7 @@
 	/// </summary>
 	public enum eMainMenu
 	{
+		Info = 0,
 		Policy = 10,
 		ComputerMgr = 20,
 

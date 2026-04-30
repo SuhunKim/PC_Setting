@@ -42,7 +42,9 @@ namespace PC_Setting
 			this.m_MenuSetting = new System.Windows.Forms.Button();
 			this.m_MenuComputerMgr = new System.Windows.Forms.Button();
 			this.m_SubMenuPassword = new System.Windows.Forms.Button();
+			this.m_MenuInfo = new System.Windows.Forms.Button();
 			this.m_MenuPolicy = new System.Windows.Forms.Button();
+			this.panel3 = new System.Windows.Forms.Panel();
 			this.panel1.SuspendLayout();
 			this.panel2.SuspendLayout();
 			this.SuspendLayout();
@@ -91,6 +93,7 @@ namespace PC_Setting
 			this.panel2.Controls.Add(this.m_MenuSetting);
 			this.panel2.Controls.Add(this.m_MenuComputerMgr);
 			this.panel2.Controls.Add(this.m_SubMenuPassword);
+			this.panel2.Controls.Add(this.m_MenuInfo);
 			this.panel2.Controls.Add(this.m_MenuPolicy);
 			this.panel2.Dock = System.Windows.Forms.DockStyle.Left;
 			this.panel2.Location = new System.Drawing.Point(0, 28);
@@ -104,7 +107,7 @@ namespace PC_Setting
 			this.button5.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
 			this.button5.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.button5.Font = new System.Drawing.Font("나눔고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.button5.Location = new System.Drawing.Point(12, 294);
+			this.button5.Location = new System.Drawing.Point(9, 332);
 			this.button5.Margin = new System.Windows.Forms.Padding(0);
 			this.button5.Name = "button5";
 			this.button5.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
@@ -121,7 +124,7 @@ namespace PC_Setting
 			this.button3.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
 			this.button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.button3.Font = new System.Drawing.Font("나눔고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.button3.Location = new System.Drawing.Point(12, 201);
+			this.button3.Location = new System.Drawing.Point(9, 239);
 			this.button3.Margin = new System.Windows.Forms.Padding(0);
 			this.button3.Name = "button3";
 			this.button3.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
@@ -138,7 +141,7 @@ namespace PC_Setting
 			this.button4.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
 			this.button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.button4.Font = new System.Drawing.Font("나눔고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.button4.Location = new System.Drawing.Point(12, 267);
+			this.button4.Location = new System.Drawing.Point(9, 305);
 			this.button4.Margin = new System.Windows.Forms.Padding(0);
 			this.button4.Name = "button4";
 			this.button4.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
@@ -155,7 +158,7 @@ namespace PC_Setting
 			this.button2.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
 			this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.button2.Font = new System.Drawing.Font("나눔고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.button2.Location = new System.Drawing.Point(12, 174);
+			this.button2.Location = new System.Drawing.Point(9, 212);
 			this.button2.Margin = new System.Windows.Forms.Padding(0);
 			this.button2.Name = "button2";
 			this.button2.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
@@ -172,7 +175,7 @@ namespace PC_Setting
 			this.m_SubMenuPrivilege.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
 			this.m_SubMenuPrivilege.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.m_SubMenuPrivilege.Font = new System.Drawing.Font("나눔고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.m_SubMenuPrivilege.Location = new System.Drawing.Point(12, 100);
+			this.m_SubMenuPrivilege.Location = new System.Drawing.Point(9, 138);
 			this.m_SubMenuPrivilege.Margin = new System.Windows.Forms.Padding(0);
 			this.m_SubMenuPrivilege.Name = "m_SubMenuPrivilege";
 			this.m_SubMenuPrivilege.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
@@ -189,7 +192,7 @@ namespace PC_Setting
 			this.m_SubMenuAudit.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
 			this.m_SubMenuAudit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.m_SubMenuAudit.Font = new System.Drawing.Font("나눔고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.m_SubMenuAudit.Location = new System.Drawing.Point(12, 73);
+			this.m_SubMenuAudit.Location = new System.Drawing.Point(9, 111);
 			this.m_SubMenuAudit.Margin = new System.Windows.Forms.Padding(0);
 			this.m_SubMenuAudit.Name = "m_SubMenuAudit";
 			this.m_SubMenuAudit.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
@@ -206,7 +209,7 @@ namespace PC_Setting
 			this.m_MenuSetting.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
 			this.m_MenuSetting.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.m_MenuSetting.Font = new System.Drawing.Font("나눔고딕", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.m_MenuSetting.Location = new System.Drawing.Point(12, 240);
+			this.m_MenuSetting.Location = new System.Drawing.Point(9, 278);
 			this.m_MenuSetting.Margin = new System.Windows.Forms.Padding(0);
 			this.m_MenuSetting.Name = "m_MenuSetting";
 			this.m_MenuSetting.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -223,7 +226,7 @@ namespace PC_Setting
 			this.m_MenuComputerMgr.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
 			this.m_MenuComputerMgr.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.m_MenuComputerMgr.Font = new System.Drawing.Font("나눔고딕", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.m_MenuComputerMgr.Location = new System.Drawing.Point(12, 147);
+			this.m_MenuComputerMgr.Location = new System.Drawing.Point(9, 185);
 			this.m_MenuComputerMgr.Margin = new System.Windows.Forms.Padding(0);
 			this.m_MenuComputerMgr.Name = "m_MenuComputerMgr";
 			this.m_MenuComputerMgr.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -240,7 +243,7 @@ namespace PC_Setting
 			this.m_SubMenuPassword.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
 			this.m_SubMenuPassword.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.m_SubMenuPassword.Font = new System.Drawing.Font("나눔고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.m_SubMenuPassword.Location = new System.Drawing.Point(12, 46);
+			this.m_SubMenuPassword.Location = new System.Drawing.Point(9, 84);
 			this.m_SubMenuPassword.Margin = new System.Windows.Forms.Padding(0);
 			this.m_SubMenuPassword.Name = "m_SubMenuPassword";
 			this.m_SubMenuPassword.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
@@ -252,13 +255,31 @@ namespace PC_Setting
 			this.m_SubMenuPassword.UseVisualStyleBackColor = false;
 			this.m_SubMenuPassword.Click += new System.EventHandler(this.OnSubMenuClicked);
 			// 
+			// m_MenuInfo
+			// 
+			this.m_MenuInfo.BackColor = System.Drawing.Color.Gainsboro;
+			this.m_MenuInfo.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
+			this.m_MenuInfo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.m_MenuInfo.Font = new System.Drawing.Font("나눔고딕", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.m_MenuInfo.Location = new System.Drawing.Point(9, 16);
+			this.m_MenuInfo.Margin = new System.Windows.Forms.Padding(0);
+			this.m_MenuInfo.Name = "m_MenuInfo";
+			this.m_MenuInfo.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+			this.m_MenuInfo.Size = new System.Drawing.Size(172, 28);
+			this.m_MenuInfo.TabIndex = 0;
+			this.m_MenuInfo.Tag = "0";
+			this.m_MenuInfo.Text = "PC 정보";
+			this.m_MenuInfo.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.m_MenuInfo.UseVisualStyleBackColor = false;
+			this.m_MenuInfo.Click += new System.EventHandler(this.OnMainMenuClicked);
+			// 
 			// m_MenuPolicy
 			// 
 			this.m_MenuPolicy.BackColor = System.Drawing.Color.Gainsboro;
 			this.m_MenuPolicy.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
 			this.m_MenuPolicy.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.m_MenuPolicy.Font = new System.Drawing.Font("나눔고딕", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.m_MenuPolicy.Location = new System.Drawing.Point(12, 19);
+			this.m_MenuPolicy.Location = new System.Drawing.Point(9, 57);
 			this.m_MenuPolicy.Margin = new System.Windows.Forms.Padding(0);
 			this.m_MenuPolicy.Name = "m_MenuPolicy";
 			this.m_MenuPolicy.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -270,12 +291,21 @@ namespace PC_Setting
 			this.m_MenuPolicy.UseVisualStyleBackColor = false;
 			this.m_MenuPolicy.Click += new System.EventHandler(this.OnMainMenuClicked);
 			// 
+			// panel3
+			// 
+			this.panel3.Dock = System.Windows.Forms.DockStyle.Left;
+			this.panel3.Location = new System.Drawing.Point(200, 28);
+			this.panel3.Name = "panel3";
+			this.panel3.Size = new System.Drawing.Size(600, 500);
+			this.panel3.TabIndex = 7;
+			// 
 			// MainForm
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.BackColor = System.Drawing.Color.WhiteSmoke;
 			this.ClientSize = new System.Drawing.Size(800, 528);
+			this.Controls.Add(this.panel3);
 			this.Controls.Add(this.panel2);
 			this.Controls.Add(this.panel1);
 			this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
@@ -303,6 +333,8 @@ namespace PC_Setting
 		private System.Windows.Forms.Button m_MenuComputerMgr;
 		private System.Windows.Forms.Button m_SubMenuPassword;
 		private System.Windows.Forms.Button m_MenuPolicy;
+		private System.Windows.Forms.Button m_MenuInfo;
+		private System.Windows.Forms.Panel panel3;
 	}
 }
 

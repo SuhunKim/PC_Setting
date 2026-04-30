@@ -8,11 +8,11 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace PC_Setting
+namespace PC_Setting.Kernel.GUI._02_로컬정책
 {
-	public partial class PrivilegeRights : Form
+	public partial class _2_PrivilegeRights : UserControl
 	{
-		public PrivilegeRights()
+		public _2_PrivilegeRights()
 		{
 			InitializeComponent();
 		}

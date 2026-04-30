@@ -64,28 +64,38 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Kernel\Configuration\LocalSecurityModel\01_Password\clSystemAccess.cs" />
-    <Compile Include="Kernel\Configuration\LocalSecurityModel\02_EventAudit\clEventAudit.cs" />
-    <Compile Include="Kernel\Configuration\LocalSecurityModel\03_PrivilegeRights\clPrivilegeRights.cs">
-      <SubType>Form</SubType>
-    </Compile>
+    <Compile Include="Kernel\Configuration\LocalSecurityModel\01_Password\clSystemAccessManager.cs" />
+    <Compile Include="Kernel\Configuration\LocalSecurityModel\02_EventAudit\clEventAuditManager.cs" />
+    <Compile Include="Kernel\Configuration\LocalSecurityModel\03_PrivilegeRights\PrivilegeRightsManager.cs" />
     <Compile Include="Kernel\GUI\01_암호정책\01_AccountPolicy.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Kernel\GUI\01_암호정책\01_AccountPolicy.Designer.cs">
       <DependentUpon>01_AccountPolicy.cs</DependentUpon>
     </Compile>
-    <Compile Include="Kernel\GUI\02_로컬정책\01_EventAudit.cs">
-      <SubType>Form</SubType>
+    <Compile Include="Kernel\GUI\01_암호정책\UserAccountPolicy.cs">
+      <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Kernel\GUI\02_로컬정책\01_EventAudit.Designer.cs">
-      <DependentUpon>01_EventAudit.cs</DependentUpon>
+    <Compile Include="Kernel\GUI\01_암호정책\UserAccountPolicy.Designer.cs">
+      <DependentUpon>UserAccountPolicy.cs</DependentUpon>
     </Compile>
     <Compile Include="Kernel\GUI\02_로컬정책\02_PrivilegeRights.cs">
-      <SubType>Form</SubType>
+      <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="Kernel\GUI\02_로컬정책\02_PrivilegeRights.Designer.cs">
       <DependentUpon>02_PrivilegeRights.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Kernel\GUI\02_로컬정책\01_UserEventAudit.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Kernel\GUI\02_로컬정책\01_UserEventAudit.Designer.cs">
+      <DependentUpon>01_UserEventAudit.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Kernel\GUI\00_UserInformation.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Kernel\GUI\00_UserInformation.Designer.cs">
+      <DependentUpon>00_UserInformation.cs</DependentUpon>
     </Compile>
     <Compile Include="MainForm.cs">
       <SubType>Form</SubType>
@@ -127,11 +137,14 @@
     </Compile>
     <Compile Include="_utility\CrossThread.cs" />
     <Compile Include="_utility\_enum.cs" />
+    <EmbeddedResource Include="Kernel\GUI\00_UserInformation.resx">
+      <DependentUpon>00_UserInformation.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Kernel\GUI\01_암호정책\01_AccountPolicy.resx">
       <DependentUpon>01_AccountPolicy.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Kernel\GUI\02_로컬정책\01_EventAudit.resx">
-      <DependentUpon>01_EventAudit.cs</DependentUpon>
+    <EmbeddedResource Include="Kernel\GUI\02_로컬정책\01_UserEventAudit.resx">
+      <DependentUpon>01_UserEventAudit.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Kernel\GUI\02_로컬정책\02_PrivilegeRights.resx">
       <DependentUpon>02_PrivilegeRights.cs</DependentUpon>

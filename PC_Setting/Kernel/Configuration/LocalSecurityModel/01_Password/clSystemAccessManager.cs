@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace PC_Setting
 {
-	class clSystemAccess
+	public class clSystemAccessMgr
 	{
 		//암호 정책		[System Access]
 		//	암호는 복잡성을 만족해야함(사용)		"PasswordComplexity"
@@ -24,7 +24,7 @@ namespace PC_Setting
 		#endregion
 
 		#region class initialize
-		public clSystemAccess()
+		public clSystemAccessMgr()
 		{
 
 		}

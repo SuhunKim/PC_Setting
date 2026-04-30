@@ -1,6 +1,6 @@
 ﻿namespace PC_Setting
 {
-	class EventAudit
+	public class EventAuditManager
 	{
 		//감사 정책			[Event Audit]
 		//0 = 없음 / 1 = 성공 / 2 = 실패 / 3 = 성공 + 실패
