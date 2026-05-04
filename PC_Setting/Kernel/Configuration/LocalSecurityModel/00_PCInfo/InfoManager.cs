@@ -243,12 +243,13 @@ namespace PC_Setting
 
 			List<string> listMac = new List<string>();
 			listMac = GetMacAddress();
+			 
 
-
+			//Windows Update는 로딩시 제외
 			//Update 갱신 버튼 클릭시에만 작동하도록 변경해야함
-			WindowsUpdateInfo info = GetLastUpdateWindow();
+			//WindowsUpdateInfo info = GetLastUpdateWindow();
 			
-			string sLastUpdate = ConvertUpdateInfoToText(info);
+			//string sLastUpdate = ConvertUpdateInfoToText(info);
 
 
 
@@ -266,7 +267,7 @@ namespace PC_Setting
 
 			pcinfo.OSVersion = sVersion;
 			pcinfo.MacAddress = listMac;
-			pcinfo.LastUpdate = sLastUpdate;
+			//pcinfo.LastUpdate = sLastUpdate;
 
 			pcinfo.IsFDeskInstalled = bFdeskInstall;
 			pcinfo.IsEPSInstalled = bEPSInstall;

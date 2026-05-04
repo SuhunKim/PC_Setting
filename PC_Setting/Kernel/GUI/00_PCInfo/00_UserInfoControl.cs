@@ -7,8 +7,7 @@ namespace PC_Setting
 	public partial class UserInforControl : UserControl
 	{
 		#region class member
-		public event Action RefreshRequested;
-
+		private DateTime m_lastUpdateCheckTime;
 
 		/// <summary>
 		/// 
@@ -72,25 +71,7 @@ namespace PC_Setting
 		#endregion
 
 		#region class private
-		//private void UIRefreshPCinfo()
-		//{
-		//	try
-		//	{
-		//		clPCInfo pcinfo = InfoManager.GetPCInfo();
 
-		//		CrossThread.LabelCrossThread(m_lbOS, pcinfo.OSVersion);
-		//		CrossThread.LabelCrossThread(m_lbMacAddr,pcinfo.MacAddress);
-		//		CrossThread.LabelCrossThread(m_lbUpdate,pcinfo.LastUpdate);
-		//		CrossThread.LabelCrossThread(m_lbfDesk,pcinfo.IsFDeskInstalled.ToString());
-		//		CrossThread.LabelCrossThread(m_lbEPS,pcinfo.IsEPSInstalled.ToString());
-		//		CrossThread.LabelCrossThread(m_lbV3,pcinfo.IsV3Installed.ToString());
-		//	}
-		//	catch (Exception)
-		//	{
-
-		//		throw;
-		//	}
-		//}
 		#endregion
 
 		#region class public
@@ -101,9 +82,19 @@ namespace PC_Setting
 			{
 				clPCInfo pcinfo = InfoManager.GetPCInfo();
 
-				CrossThread.LabelCrossThread(m_lbOS, pcinfo.OSVersion);
-				CrossThread.LabelCrossThread(m_lbMacAddr, string.Join(" / ",pcinfo.MacAddress));
-				CrossThread.LabelCrossThread(m_lbUpdate, pcinfo.LastUpdate);
+				CrossThread.LabelCrossThread(m_lbOS, pcinfo.OSVersion);ㅊ
+				CrossThread.LabelCrossThread(m_lbMacAddr, string.Join(" / ", pcinfo.MacAddress));
+
+				if (m_lastUpdateCheckTime == null)
+				{
+					CrossThread.LabelCrossThread(m_lbUpdate, "업데이트 확인 필요.");
+				}
+				else
+				{
+					CrossThread.LabelCrossThread(m_lbUpdate, pcinfo.LastUpdate);
+					//m_lastUpdateCheckTime
+				}
+
 				CrossThread.LabelCrossThread(m_lbfDesk, pcinfo.IsFDeskInstalled.ToString());
 				CrossThread.LabelCrossThread(m_lbEPS, pcinfo.IsEPSInstalled.ToString());
 				CrossThread.LabelCrossThread(m_lbV3, pcinfo.IsV3Installed.ToString());
@@ -121,9 +112,7 @@ namespace PC_Setting
 		{
 			try
 			{
-				//UIRefreshPCinfo();
 				RefreshPCinfo();
-
 			}
 			catch (Exception)
 			{
@@ -135,10 +124,6 @@ namespace PC_Setting
 			try
 			{
 				RefreshPCinfo();
-
-
-
-
 			}
 			catch (Exception)
 			{
