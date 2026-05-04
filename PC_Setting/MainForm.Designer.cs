@@ -250,7 +250,6 @@ namespace PC_Setting
 			this.m_SubMenuPassword.Text = "암호 정책";
 			this.m_SubMenuPassword.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 			this.m_SubMenuPassword.UseVisualStyleBackColor = false;
-			this.m_SubMenuPassword.Click += new System.EventHandler(this.OnSubMenuClicked);
 			// 
 			// m_MenuInfo
 			// 

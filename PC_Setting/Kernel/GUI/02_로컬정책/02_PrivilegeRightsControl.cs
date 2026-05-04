@@ -12,6 +12,43 @@ namespace PC_Setting
 {
 	public partial class PrivilegeRightsControl : UserControl
 	{
+		#region class member
+
+		/// <summary>
+		/// 
+		/// </summary>
+		private MainForm m_mainControl;
+		#endregion
+
+		#region class properties
+
+		/// <summary>
+		/// 
+		/// </summary>
+		public MainForm MainForm
+		{
+			get
+			{
+				return m_mainControl;
+			}
+			set
+			{
+				m_mainControl = value;
+			}
+		}
+		#endregion
+
+		#region class initialize
+
+		#endregion
+
+		#region class private
+
+		#endregion
+
+		#region class public
+
+		#endregion
 		public PrivilegeRightsControl()
 		{
 			InitializeComponent();

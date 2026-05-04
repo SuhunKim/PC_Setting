@@ -30,6 +30,19 @@ namespace PC_Setting
 		private void InitializeComponent()
 		{
 			this.userTabPage2 = new PC_Setting.UserTabPage();
+			this.label1 = new System.Windows.Forms.Label();
+			this.label2 = new System.Windows.Forms.Label();
+			this.label3 = new System.Windows.Forms.Label();
+			this.label4 = new System.Windows.Forms.Label();
+			this.label5 = new System.Windows.Forms.Label();
+			this.m_lbOS = new System.Windows.Forms.Label();
+			this.m_lbMacAddr = new System.Windows.Forms.Label();
+			this.m_lbUpdate = new System.Windows.Forms.Label();
+			this.m_lbfDesk = new System.Windows.Forms.Label();
+			this.m_lbEPS = new System.Windows.Forms.Label();
+			this.label11 = new System.Windows.Forms.Label();
+			this.m_lbV3 = new System.Windows.Forms.Label();
+			this.button1 = new System.Windows.Forms.Button();
 			this.SuspendLayout();
 			// 
 			// userTabPage2
@@ -41,19 +54,164 @@ namespace PC_Setting
 			this.userTabPage2.Size = new System.Drawing.Size(600, 500);
 			this.userTabPage2.TabIndex = 14;
 			// 
+			// label1
+			// 
+			this.label1.AutoSize = true;
+			this.label1.Location = new System.Drawing.Point(41, 48);
+			this.label1.Name = "label1";
+			this.label1.Size = new System.Drawing.Size(69, 12);
+			this.label1.TabIndex = 15;
+			this.label1.Text = "OS Version";
+			// 
+			// label2
+			// 
+			this.label2.AutoSize = true;
+			this.label2.Location = new System.Drawing.Point(41, 87);
+			this.label2.Name = "label2";
+			this.label2.Size = new System.Drawing.Size(45, 12);
+			this.label2.TabIndex = 15;
+			this.label2.Text = "MAC : ";
+			// 
+			// label3
+			// 
+			this.label3.AutoSize = true;
+			this.label3.Location = new System.Drawing.Point(41, 129);
+			this.label3.Name = "label3";
+			this.label3.Size = new System.Drawing.Size(99, 12);
+			this.label3.TabIndex = 15;
+			this.label3.Text = "Windows Update";
+			// 
+			// label4
+			// 
+			this.label4.AutoSize = true;
+			this.label4.Location = new System.Drawing.Point(41, 177);
+			this.label4.Name = "label4";
+			this.label4.Size = new System.Drawing.Size(75, 12);
+			this.label4.TabIndex = 15;
+			this.label4.Text = "Install_fDesk";
+			// 
+			// label5
+			// 
+			this.label5.AutoSize = true;
+			this.label5.Location = new System.Drawing.Point(41, 221);
+			this.label5.Name = "label5";
+			this.label5.Size = new System.Drawing.Size(68, 12);
+			this.label5.TabIndex = 15;
+			this.label5.Text = "Install_EPS";
+			// 
+			// m_lbOS
+			// 
+			this.m_lbOS.AutoSize = true;
+			this.m_lbOS.Location = new System.Drawing.Point(153, 48);
+			this.m_lbOS.Name = "m_lbOS";
+			this.m_lbOS.Size = new System.Drawing.Size(38, 12);
+			this.m_lbOS.TabIndex = 15;
+			this.m_lbOS.Text = "label1";
+			// 
+			// m_lbMacAddr
+			// 
+			this.m_lbMacAddr.AutoSize = true;
+			this.m_lbMacAddr.Location = new System.Drawing.Point(153, 87);
+			this.m_lbMacAddr.Name = "m_lbMacAddr";
+			this.m_lbMacAddr.Size = new System.Drawing.Size(38, 12);
+			this.m_lbMacAddr.TabIndex = 15;
+			this.m_lbMacAddr.Text = "label1";
+			// 
+			// m_lbUpdate
+			// 
+			this.m_lbUpdate.AutoSize = true;
+			this.m_lbUpdate.Location = new System.Drawing.Point(153, 129);
+			this.m_lbUpdate.Name = "m_lbUpdate";
+			this.m_lbUpdate.Size = new System.Drawing.Size(38, 12);
+			this.m_lbUpdate.TabIndex = 15;
+			this.m_lbUpdate.Text = "label1";
+			// 
+			// m_lbfDesk
+			// 
+			this.m_lbfDesk.AutoSize = true;
+			this.m_lbfDesk.Location = new System.Drawing.Point(153, 177);
+			this.m_lbfDesk.Name = "m_lbfDesk";
+			this.m_lbfDesk.Size = new System.Drawing.Size(38, 12);
+			this.m_lbfDesk.TabIndex = 15;
+			this.m_lbfDesk.Text = "label1";
+			// 
+			// m_lbEPS
+			// 
+			this.m_lbEPS.AutoSize = true;
+			this.m_lbEPS.Location = new System.Drawing.Point(153, 221);
+			this.m_lbEPS.Name = "m_lbEPS";
+			this.m_lbEPS.Size = new System.Drawing.Size(38, 12);
+			this.m_lbEPS.TabIndex = 15;
+			this.m_lbEPS.Text = "label1";
+			// 
+			// label11
+			// 
+			this.label11.AutoSize = true;
+			this.label11.Location = new System.Drawing.Point(42, 262);
+			this.label11.Name = "label11";
+			this.label11.Size = new System.Drawing.Size(58, 12);
+			this.label11.TabIndex = 15;
+			this.label11.Text = "Install_V3";
+			// 
+			// m_lbV3
+			// 
+			this.m_lbV3.AutoSize = true;
+			this.m_lbV3.Location = new System.Drawing.Point(153, 262);
+			this.m_lbV3.Name = "m_lbV3";
+			this.m_lbV3.Size = new System.Drawing.Size(38, 12);
+			this.m_lbV3.TabIndex = 15;
+			this.m_lbV3.Text = "label1";
+			// 
+			// button1
+			// 
+			this.button1.Location = new System.Drawing.Point(488, 35);
+			this.button1.Name = "button1";
+			this.button1.Size = new System.Drawing.Size(100, 25);
+			this.button1.TabIndex = 16;
+			this.button1.Text = "GetInfo";
+			this.button1.UseVisualStyleBackColor = true;
+			this.button1.Click += new System.EventHandler(this.OnInformationClick);
+			// 
 			// UserInforControl
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+			this.Controls.Add(this.button1);
+			this.Controls.Add(this.m_lbV3);
+			this.Controls.Add(this.m_lbEPS);
+			this.Controls.Add(this.label11);
+			this.Controls.Add(this.label5);
+			this.Controls.Add(this.m_lbfDesk);
+			this.Controls.Add(this.label4);
+			this.Controls.Add(this.m_lbUpdate);
+			this.Controls.Add(this.label3);
+			this.Controls.Add(this.m_lbMacAddr);
+			this.Controls.Add(this.label2);
+			this.Controls.Add(this.m_lbOS);
+			this.Controls.Add(this.label1);
 			this.Controls.Add(this.userTabPage2);
 			this.Name = "UserInforControl";
 			this.Size = new System.Drawing.Size(600, 500);
 			this.ResumeLayout(false);
+			this.PerformLayout();
 
 		}
 
 		#endregion
 
 		private UserTabPage userTabPage2;
+		private System.Windows.Forms.Label label1;
+		private System.Windows.Forms.Label label2;
+		private System.Windows.Forms.Label label3;
+		private System.Windows.Forms.Label label4;
+		private System.Windows.Forms.Label label5;
+		private System.Windows.Forms.Label m_lbOS;
+		private System.Windows.Forms.Label m_lbMacAddr;
+		private System.Windows.Forms.Label m_lbUpdate;
+		private System.Windows.Forms.Label m_lbfDesk;
+		private System.Windows.Forms.Label m_lbEPS;
+		private System.Windows.Forms.Label label11;
+		private System.Windows.Forms.Label m_lbV3;
+		private System.Windows.Forms.Button button1;
 	}
 }

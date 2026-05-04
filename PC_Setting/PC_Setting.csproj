@@ -47,6 +47,7 @@
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Management" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -67,15 +68,17 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Kernel\Configuration\LocalSecurityModel\00_PCInfo\clInfoManager.cs" />
+    <Compile Include="Kernel\Configuration\LocalSecurityModel\00_PCInfo\clPCInfo.cs" />
+    <Compile Include="Kernel\Configuration\LocalSecurityModel\00_PCInfo\InfoManager.cs" />
     <Compile Include="Kernel\Configuration\LocalSecurityModel\01_Password\clSystemAccessManager.cs" />
     <Compile Include="Kernel\Configuration\LocalSecurityModel\02_EventAudit\clEventAuditManager.cs" />
     <Compile Include="Kernel\Configuration\LocalSecurityModel\03_PrivilegeRights\PrivilegeRightsManager.cs" />
-    <Compile Include="Kernel\GUI\01_암호정책\01_UserAccountPolicyControl.cs">
+    <Compile Include="Kernel\GUI\00_ControlPresenter.cs" />
+    <Compile Include="Kernel\GUI\01_암호정책\01_AccountPolicyControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Kernel\GUI\01_암호정책\01_UserAccountPolicyControl.Designer.cs">
-      <DependentUpon>01_UserAccountPolicyControl.cs</DependentUpon>
+    <Compile Include="Kernel\GUI\01_암호정책\01_AccountPolicyControl.Designer.cs">
+      <DependentUpon>01_AccountPolicyControl.cs</DependentUpon>
     </Compile>
     <Compile Include="Kernel\GUI\02_로컬정책\02_PrivilegeRightsControl.cs">
       <SubType>UserControl</SubType>
@@ -83,11 +86,11 @@
     <Compile Include="Kernel\GUI\02_로컬정책\02_PrivilegeRightsControl.Designer.cs">
       <DependentUpon>02_PrivilegeRightsControl.cs</DependentUpon>
     </Compile>
-    <Compile Include="Kernel\GUI\02_로컬정책\01_UserEventAuditControl.cs">
+    <Compile Include="Kernel\GUI\02_로컬정책\01_EventAuditControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Kernel\GUI\02_로컬정책\01_UserEventAuditControl.Designer.cs">
-      <DependentUpon>01_UserEventAuditControl.cs</DependentUpon>
+    <Compile Include="Kernel\GUI\02_로컬정책\01_EventAuditControl.Designer.cs">
+      <DependentUpon>01_EventAuditControl.cs</DependentUpon>
     </Compile>
     <Compile Include="Kernel\GUI\00_PCInfo\00_UserInfoControl.cs">
       <SubType>UserControl</SubType>
@@ -138,11 +141,11 @@
     <EmbeddedResource Include="Kernel\GUI\00_PCInfo\00_UserInfoControl.resx">
       <DependentUpon>00_UserInfoControl.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Kernel\GUI\01_암호정책\01_UserAccountPolicyControl.resx">
-      <DependentUpon>01_UserAccountPolicyControl.cs</DependentUpon>
+    <EmbeddedResource Include="Kernel\GUI\01_암호정책\01_AccountPolicyControl.resx">
+      <DependentUpon>01_AccountPolicyControl.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Kernel\GUI\02_로컬정책\01_UserEventAuditControl.resx">
-      <DependentUpon>01_UserEventAuditControl.cs</DependentUpon>
+    <EmbeddedResource Include="Kernel\GUI\02_로컬정책\01_EventAuditControl.resx">
+      <DependentUpon>01_EventAuditControl.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Kernel\GUI\02_로컬정책\02_PrivilegeRightsControl.resx">
       <DependentUpon>02_PrivilegeRightsControl.cs</DependentUpon>

@@ -18,20 +18,20 @@ namespace PC_Setting
 		private bool mouseDown;
 		private Point lastLocation;
 
-		private clInfoManager m_infoManager;
+		/// <summary>
+		/// 
+		/// </summary>
+		private InfoManager m_infoManager;
+		/// <summary>
+		/// 
+		/// </summary>
+		private ControlPresenter m_controlPresenter;
+
 
 		/// <summary>
 		/// HashMenu
 		/// </summary>
 		private Dictionary<int, Control> m_MenuCache = new Dictionary<int, Control>();
-		/// <summary>
-		/// Control Member
-		/// </summary>
-		private UserInforControl					m_controlUserInfo;
-		private UserAccountPolicyControl	m_controlUserAccountPolicy;
-		private UserEventAuditControl			m_controlUserEventAudit;
-		private PrivilegeRightsControl		m_controlPrivilegeRights;
-
 
 		// System Access
 		public int m_iPasswordComplexity { get; set; }
@@ -55,6 +55,25 @@ namespace PC_Setting
 
 		#endregion
 
+		#region class properties
+		public InfoManager InfoManager
+		{
+			get
+			{
+				return m_infoManager;
+			}
+		}
+
+
+		public UserInforControl UserInforControl
+		{
+			get
+			{
+				return m_controlPresenter.UserInforControl;
+			}
+		}
+		#endregion
+
 		#region class initialize
 		/// <summary>
 		/// 
@@ -74,28 +93,72 @@ namespace PC_Setting
 		/// </summary>
 		public void Initialize()
 		{
-			bool bSuccess = false;
+			try
+			{
+				bool bSuccess = false;
 
-			Initialize_Menu();
+				//Manager Init
+				bSuccess = Initialize_Manager();
+
+				//Control Init
+				bSuccess = Initialize_Control();
+
+				//Menu
+				Initialize_Menu();
+			}
+			catch (Exception)
+			{
+
+				throw;
+			}
+		}
+		/// <summary>
+		/// 
+		/// </summary>
+		private bool Initialize_Manager()
+		{
+			try
+			{
+				bool bSuccess = false;
+
+
+				//PC Info 
+				m_infoManager = new InfoManager();
+				bSuccess = m_infoManager.Initialize();
 
 
 
-			//Manager Init
-			m_infoManager = new clInfoManager();
-			bSuccess = m_infoManager.Initialize();
+
+				return bSuccess;
+			}
+			catch (Exception)
+			{
+				return false;
+			}
+		}
+		/// <summary>
+		/// 
+		/// </summary>
+		/// <returns></returns>
+		private bool Initialize_Control()
+		{
+			try
+			{
+				bool bSuccess = true;
+
+				m_controlPresenter = new ControlPresenter(this);
+				bSuccess &= m_controlPresenter.Initialize();
 
 
-			//Control Init
-			m_controlUserInfo = new UserInforControl();
-			//m_controlUserInfo
-			m_controlUserAccountPolicy = new UserAccountPolicyControl();
-			m_controlUserEventAudit=new UserEventAuditControl();
-			m_controlPrivilegeRights=new PrivilegeRightsControl();
 
 
+				return bSuccess;
+			}
+			catch (Exception)
+			{
 
-
-
+				return false;
+			}
 		}
 		/// <summary>
 		/// 
@@ -146,6 +209,66 @@ namespace PC_Setting
 
 		#region class public
 
+		#endregion
+
+		#region  event
+		/// <summary>
+		/// 
+		/// </summary>
+		private void OnMainMenuClicked(object sender, EventArgs e)
+		{
+			//Menu_Main menuMain = (Menu_Main)sender;
+			Button button = (Button)sender;
+
+			int iTag = Convert.ToInt32(button.Tag.ToString());
+
+			UIMenuChanged(iTag);
+		}
+		/// <summary>
+		/// 
+		/// </summary>
+		private void UIMenuChanged(int iTag)
+		{
+			try
+			{
+				//Control ctrl = null;
+				UserControl currentpage = null;
+
+				//if (m_MenuCache.ContainsKey(iTag))
+				//{
+				//	ctrl = m_MenuCache[iTag];
+				//}
+				//else
+				//{
+				//}
+					switch (iTag)
+					{
+						case 0:
+							UserInforControl.RefreshPCinfo();
+							currentpage = UserInforControl;
+							break;
+
+
+						default:
+							break;
+					}
+				// 0
+				// 10 11 12 13 20 21 22 90 91 92
+				if (!(currentpage is null))
+				{
+					currentpage.Dock = DockStyle.Fill;
+				}
+
+				panel3.Controls.Clear();
+				panel3.Controls.Add(currentpage);
+
+			}
+			catch (Exception ex)
+			{
+				MessageBox.Show(ex.Message);
+
+			}
+		}
 		#endregion
 
 		#region class utility
@@ -204,56 +327,8 @@ namespace PC_Setting
 		}
 		#endregion
 
-		private void OnMainMenuClicked(object sender, EventArgs e)
-		{
-			//Menu_Main menuMain = (Menu_Main)sender;
-			Button button = (Button)sender;
-
-			int iTag = Convert.ToInt32(button.Tag.ToString());
-
-			UIMenuChanged(iTag);
 
 
-		}
-		/// <summary>
-		/// 
-		/// </summary>
-		private void UIMenuChanged(int iTag)
-		{
-			try
-			{
-				Control ctrl = null;
-
-				if (m_MenuCache.ContainsKey(iTag))
-				{
-					ctrl = m_MenuCache[iTag];
-				}
-				else
-				{
-					switch (iTag)
-					{
-
-						default:
-							break;
-					}
-				}
-				// 0 10 11 12 13 20 21 22 90 91 92
-
-				panel3.Controls.Clear();
-				panel3.Controls.Add(ctrl);
-
-			}
-			catch (Exception)
-			{
-
-				throw;
-			}
-		}
-
-		private void OnSubMenuClicked(object sender, EventArgs e)
-		{
-
-		}
 
 		private void button6_Click(object sender, EventArgs e)
 		{
@@ -274,6 +349,11 @@ namespace PC_Setting
 
 
 		}
+
+
+
+
+
 		/// <summary>
 		/// 
 		/// </summary>

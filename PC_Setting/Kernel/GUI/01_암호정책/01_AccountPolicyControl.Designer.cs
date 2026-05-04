@@ -1,7 +1,7 @@
 ﻿
 namespace PC_Setting
 {
-	partial class UserAccountPolicyControl
+	partial class AccountPolicyControl
 	{
 		/// <summary> 
 		/// 필수 디자이너 변수입니다.
@@ -137,13 +137,13 @@ namespace PC_Setting
 			this.userTabPage2.Size = new System.Drawing.Size(592, 500);
 			this.userTabPage2.TabIndex = 15;
 			// 
-			// UserAccountPolicyControl
+			// AccountPolicyControl
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.Controls.Add(this.m_gbSetting1);
 			this.Controls.Add(this.userTabPage2);
-			this.Name = "UserAccountPolicyControl";
+			this.Name = "AccountPolicyControl";
 			this.Size = new System.Drawing.Size(592, 500);
 			this.m_gbSetting1.ResumeLayout(false);
 			this.m_gbSetting1.PerformLayout();
