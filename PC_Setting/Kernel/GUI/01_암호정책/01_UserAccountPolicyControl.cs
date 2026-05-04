@@ -8,11 +8,11 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace PC_Setting.Kernel.GUI
+namespace PC_Setting
 {
-	public partial class UserInformation : UserControl
+	public partial class UserAccountPolicyControl : UserControl
 	{
-		public UserInformation()
+		public UserAccountPolicyControl()
 		{
 			InitializeComponent();
 		}

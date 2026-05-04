@@ -1,7 +1,7 @@
 ﻿
 namespace PC_Setting
 {
-	partial class UserEventAudit
+	partial class UserEventAuditControl
 	{
 		/// <summary> 
 		/// 필수 디자이너 변수입니다.

@@ -36,6 +36,9 @@
     <Reference Include="APS.FORM.SHEET">
       <HintPath>..\..\..\..\자동화관련 프로그램\98. Driver\2025\FORM DLL\APS.FORM.SHEET.dll</HintPath>
     </Reference>
+    <Reference Include="APS.ICON">
+      <HintPath>..\..\..\..\_Project\A6_IT_BRP\_source\1. CIM\SDC.A6.BIP.UV\_bin\APS.ICON.dll</HintPath>
+    </Reference>
     <Reference Include="DotNetZip">
       <HintPath>..\..\..\..\자동화관련 프로그램\98. Driver\2025\FORM DLL\DotNetZip.dll</HintPath>
     </Reference>
@@ -64,38 +67,33 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Kernel\Configuration\LocalSecurityModel\00_PCInfo\clInfoManager.cs" />
     <Compile Include="Kernel\Configuration\LocalSecurityModel\01_Password\clSystemAccessManager.cs" />
     <Compile Include="Kernel\Configuration\LocalSecurityModel\02_EventAudit\clEventAuditManager.cs" />
     <Compile Include="Kernel\Configuration\LocalSecurityModel\03_PrivilegeRights\PrivilegeRightsManager.cs" />
-    <Compile Include="Kernel\GUI\01_암호정책\01_AccountPolicy.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Kernel\GUI\01_암호정책\01_AccountPolicy.Designer.cs">
-      <DependentUpon>01_AccountPolicy.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Kernel\GUI\01_암호정책\UserAccountPolicy.cs">
+    <Compile Include="Kernel\GUI\01_암호정책\01_UserAccountPolicyControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Kernel\GUI\01_암호정책\UserAccountPolicy.Designer.cs">
-      <DependentUpon>UserAccountPolicy.cs</DependentUpon>
+    <Compile Include="Kernel\GUI\01_암호정책\01_UserAccountPolicyControl.Designer.cs">
+      <DependentUpon>01_UserAccountPolicyControl.cs</DependentUpon>
     </Compile>
-    <Compile Include="Kernel\GUI\02_로컬정책\02_PrivilegeRights.cs">
+    <Compile Include="Kernel\GUI\02_로컬정책\02_PrivilegeRightsControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Kernel\GUI\02_로컬정책\02_PrivilegeRights.Designer.cs">
-      <DependentUpon>02_PrivilegeRights.cs</DependentUpon>
+    <Compile Include="Kernel\GUI\02_로컬정책\02_PrivilegeRightsControl.Designer.cs">
+      <DependentUpon>02_PrivilegeRightsControl.cs</DependentUpon>
     </Compile>
-    <Compile Include="Kernel\GUI\02_로컬정책\01_UserEventAudit.cs">
+    <Compile Include="Kernel\GUI\02_로컬정책\01_UserEventAuditControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Kernel\GUI\02_로컬정책\01_UserEventAudit.Designer.cs">
-      <DependentUpon>01_UserEventAudit.cs</DependentUpon>
+    <Compile Include="Kernel\GUI\02_로컬정책\01_UserEventAuditControl.Designer.cs">
+      <DependentUpon>01_UserEventAuditControl.cs</DependentUpon>
     </Compile>
-    <Compile Include="Kernel\GUI\00_UserInformation.cs">
+    <Compile Include="Kernel\GUI\00_PCInfo\00_UserInfoControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Kernel\GUI\00_UserInformation.Designer.cs">
-      <DependentUpon>00_UserInformation.cs</DependentUpon>
+    <Compile Include="Kernel\GUI\00_PCInfo\00_UserInfoControl.Designer.cs">
+      <DependentUpon>00_UserInfoControl.cs</DependentUpon>
     </Compile>
     <Compile Include="MainForm.cs">
       <SubType>Form</SubType>
@@ -137,17 +135,17 @@
     </Compile>
     <Compile Include="_utility\CrossThread.cs" />
     <Compile Include="_utility\_enum.cs" />
-    <EmbeddedResource Include="Kernel\GUI\00_UserInformation.resx">
-      <DependentUpon>00_UserInformation.cs</DependentUpon>
+    <EmbeddedResource Include="Kernel\GUI\00_PCInfo\00_UserInfoControl.resx">
+      <DependentUpon>00_UserInfoControl.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Kernel\GUI\01_암호정책\01_AccountPolicy.resx">
-      <DependentUpon>01_AccountPolicy.cs</DependentUpon>
+    <EmbeddedResource Include="Kernel\GUI\01_암호정책\01_UserAccountPolicyControl.resx">
+      <DependentUpon>01_UserAccountPolicyControl.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Kernel\GUI\02_로컬정책\01_UserEventAudit.resx">
-      <DependentUpon>01_UserEventAudit.cs</DependentUpon>
+    <EmbeddedResource Include="Kernel\GUI\02_로컬정책\01_UserEventAuditControl.resx">
+      <DependentUpon>01_UserEventAuditControl.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Kernel\GUI\02_로컬정책\02_PrivilegeRights.resx">
-      <DependentUpon>02_PrivilegeRights.cs</DependentUpon>
+    <EmbeddedResource Include="Kernel\GUI\02_로컬정책\02_PrivilegeRightsControl.resx">
+      <DependentUpon>02_PrivilegeRightsControl.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="MainForm.resx">
       <DependentUpon>MainForm.cs</DependentUpon>
@@ -160,6 +158,7 @@
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
     </Compile>
     <EmbeddedResource Include="_utility\Component\GroupBox\GroupBoxCheck.resx">
       <DependentUpon>GroupBoxCheck.cs</DependentUpon>
@@ -190,6 +189,10 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <None Include="Image\minimum.png" />
+    <None Include="Image\Maximum.png" />
+    <None Include="Image\close.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

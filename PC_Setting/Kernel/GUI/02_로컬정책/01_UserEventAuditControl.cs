@@ -8,11 +8,11 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace PC_Setting.Kernel.GUI._01_암호정책
+namespace PC_Setting
 {
-	public partial class UserAccountPolicy : UserControl
+	public partial class UserEventAuditControl : UserControl
 	{
-		public UserAccountPolicy()
+		public  UserEventAuditControl()
 		{
 			InitializeComponent();
 		}

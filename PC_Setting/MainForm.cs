@@ -1,22 +1,38 @@
-﻿using System;
+﻿using LocalSecurityEditor;
+using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
-using Kornic.BlockControlFoundation;
-using LocalSecurityEditor;
 
 namespace PC_Setting
 {
 	public partial class MainForm : Form
 	{
 		#region class member
+		/// <summary>
+		/// Mouse Move
+		/// </summary>
+		private bool mouseDown;
+		private Point lastLocation;
+
+		private clInfoManager m_infoManager;
+
+		/// <summary>
+		/// HashMenu
+		/// </summary>
+		private Dictionary<int, Control> m_MenuCache = new Dictionary<int, Control>();
+		/// <summary>
+		/// Control Member
+		/// </summary>
+		private UserInforControl					m_controlUserInfo;
+		private UserAccountPolicyControl	m_controlUserAccountPolicy;
+		private UserEventAuditControl			m_controlUserEventAudit;
+		private PrivilegeRightsControl		m_controlPrivilegeRights;
+
+
 		// System Access
 		public int m_iPasswordComplexity { get; set; }
 		public int m_iMinimumPasswordLength { get; set; }
@@ -46,14 +62,82 @@ namespace PC_Setting
 		public MainForm()
 		{
 			InitializeComponent();
+
+			m_MenuCache = new Dictionary<int, Control>();
+
+			Initialize();
+
+			UIMenuChanged(0);
 		}
 		/// <summary>
 		/// 
 		/// </summary>
 		public void Initialize()
 		{
+			bool bSuccess = false;
+
+			Initialize_Menu();
+
+
+
+			//Manager Init
+			m_infoManager = new clInfoManager();
+			bSuccess = m_infoManager.Initialize();
+
+
+			//Control Init
+			m_controlUserInfo = new UserInforControl();
+			//m_controlUserInfo
+			m_controlUserAccountPolicy = new UserAccountPolicyControl();
+			m_controlUserEventAudit=new UserEventAuditControl();
+			m_controlPrivilegeRights=new PrivilegeRightsControl();
+
+
+
+
 
 		}
+		/// <summary>
+		/// 
+		/// </summary>
+		private void Initialize_Menu()
+		{
+			try
+			{
+				int iIndex = 0;
+
+				//Dictionary<eMainMenu, List<string>> hashMainToSubMenu = new Dictionary<eMainMenu, List<string>>();
+
+				//foreach (Control control in m_listFormControl)
+				//{
+				//	Menu_Sub menu_Sub = new Menu_Sub();
+				//	menu_Sub.Initialize("SubIcon.arrow_down.png");
+				//	menu_Sub._SubMenu_Index = iIndex;
+				//	menu_Sub._SubMenu_IsSelected = false;
+				//	menu_Sub._SubMenu_TitleText = control.Text;
+				//	menu_Sub.SubMenuClicked += OnSubMenuClicked;
+
+				//	eMainMenu eMain = GetMainMenuEnum(iIndex);
+
+				//	if (!hashMainToSubMenu.ContainsKey(eMain))
+				//	{
+				//		hashMainToSubMenu.Add(eMain, new List<Menu_Sub>());
+				//	}
+
+				//	hashMainToSubMenu[eMain].Add(menu_Sub);
+				//	m_listMenuSub.Add(menu_Sub);
+
+				//	iIndex++;
+				//}
+
+				//Initialize_SubMenuDetail(hashMainToSubMenu);
+			}
+			catch (System.Exception ex)
+			{
+
+			}
+		}
+
 		#endregion
 
 		#region class private
@@ -64,6 +148,62 @@ namespace PC_Setting
 
 		#endregion
 
+		#region class utility
+		/// <summary>
+		/// 
+		/// </summary>
+		private void lbl_title_MouseDown(object sender, MouseEventArgs e)
+		{
+			if (e.Button == MouseButtons.Left)
+			{
+				mouseDown = true;
+				lastLocation = e.Location;
+			}
+		}
+		/// <summary>
+		/// 
+		/// </summary>
+		private void lbl_title_MouseUp(object sender, MouseEventArgs e)
+		{
+			mouseDown = false;
+		}
+		/// <summary>
+		/// 
+		/// </summary>
+		private void lbl_title_MouseMove(object sender, MouseEventArgs e)
+		{
+			if (mouseDown)
+			{
+				this.Location = new Point(
+						(this.Location.X - lastLocation.X) + e.X,
+						(this.Location.Y - lastLocation.Y) + e.Y);
+
+				this.Update();
+			}
+		}
+		/// <summary>
+		/// minimum
+		/// </summary>
+		private void OnMinMouseClick(object sender, MouseEventArgs e)
+		{
+			this.WindowState = FormWindowState.Minimized;
+		}
+		/// <summary>
+		/// 
+		/// </summary>
+		private void UIMaxMouseClick(object sender, MouseEventArgs e)
+		{
+
+		}
+		/// <summary>
+		/// 
+		/// </summary>
+		private void UICloseMouseClick(object sender, MouseEventArgs e)
+		{
+			this.Close();
+		}
+		#endregion
+
 		private void OnMainMenuClicked(object sender, EventArgs e)
 		{
 			//Menu_Main menuMain = (Menu_Main)sender;
@@ -71,8 +211,43 @@ namespace PC_Setting
 
 			int iTag = Convert.ToInt32(button.Tag.ToString());
 
+			UIMenuChanged(iTag);
 
 
+		}
+		/// <summary>
+		/// 
+		/// </summary>
+		private void UIMenuChanged(int iTag)
+		{
+			try
+			{
+				Control ctrl = null;
+
+				if (m_MenuCache.ContainsKey(iTag))
+				{
+					ctrl = m_MenuCache[iTag];
+				}
+				else
+				{
+					switch (iTag)
+					{
+
+						default:
+							break;
+					}
+				}
+				// 0 10 11 12 13 20 21 22 90 91 92
+
+				panel3.Controls.Clear();
+				panel3.Controls.Add(ctrl);
+
+			}
+			catch (Exception)
+			{
+
+				throw;
+			}
 		}
 
 		private void OnSubMenuClicked(object sender, EventArgs e)
@@ -90,8 +265,8 @@ namespace PC_Setting
 			//UserRights Nuget
 			UserRights userrights = new UserRights();
 			var a = UserRights.Get();
-			
-			
+
+
 
 
 
@@ -133,11 +308,11 @@ namespace PC_Setting
 
 
 				int iIndex = 0;
-				
+
 				string sPasswordComplexity = lines.FirstOrDefault(x => x.Contains("PasswordComplexity"));
 				iIndex = lines.IndexOf(sPasswordComplexity);
 
-				sPasswordComplexity = sPasswordComplexity.Replace("= 0", "= 1");	//적용 되는 것 확인완료 
+				sPasswordComplexity = sPasswordComplexity.Replace("= 0", "= 1");  //적용 되는 것 확인완료 
 				lines[iIndex] = sPasswordComplexity;
 
 
@@ -150,11 +325,11 @@ namespace PC_Setting
 
 
 			}
-			catch (Exception ex )
+			catch (Exception ex)
 			{
 
 				throw;
-			}		
+			}
 		}
 		/// <summary>
 		/// 
@@ -164,14 +339,14 @@ namespace PC_Setting
 			try
 			{
 
-			Process p = new Process();
-			p.StartInfo.FileName = file;
-			p.StartInfo.Arguments = args;
-			p.StartInfo.Verb = "runas"; // 관리자 권한
-			p.StartInfo.UseShellExecute = true;
-			p.Start();
+				Process p = new Process();
+				p.StartInfo.FileName = file;
+				p.StartInfo.Arguments = args;
+				p.StartInfo.Verb = "runas"; // 관리자 권한
+				p.StartInfo.UseShellExecute = true;
+				p.Start();
 
-			p.WaitForExit();
+				p.WaitForExit();
 			}
 			catch (Exception)
 			{
@@ -179,5 +354,7 @@ namespace PC_Setting
 				throw;
 			}
 		}
+
+
 	}
 }

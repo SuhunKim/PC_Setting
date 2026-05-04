@@ -1,7 +1,7 @@
 ﻿
-namespace PC_Setting.Kernel.GUI._01_암호정책
+namespace PC_Setting
 {
-	partial class UserAccountPolicy
+	partial class UserInforControl
 	{
 		/// <summary> 
 		/// 필수 디자이너 변수입니다.
@@ -29,10 +29,31 @@ namespace PC_Setting.Kernel.GUI._01_암호정책
 		/// </summary>
 		private void InitializeComponent()
 		{
-			components = new System.ComponentModel.Container();
+			this.userTabPage2 = new PC_Setting.UserTabPage();
+			this.SuspendLayout();
+			// 
+			// userTabPage2
+			// 
+			this.userTabPage2._subTitle = "PC 정보";
+			this.userTabPage2.BackColor = System.Drawing.Color.WhiteSmoke;
+			this.userTabPage2.Location = new System.Drawing.Point(0, 0);
+			this.userTabPage2.Name = "userTabPage2";
+			this.userTabPage2.Size = new System.Drawing.Size(600, 500);
+			this.userTabPage2.TabIndex = 14;
+			// 
+			// UserInforControl
+			// 
+			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+			this.Controls.Add(this.userTabPage2);
+			this.Name = "UserInforControl";
+			this.Size = new System.Drawing.Size(600, 500);
+			this.ResumeLayout(false);
+
 		}
 
 		#endregion
+
+		private UserTabPage userTabPage2;
 	}
 }

@@ -1,17 +1,17 @@
 ﻿
 namespace PC_Setting
 {
-	partial class AccountPolicy
+	partial class UserAccountPolicyControl
 	{
-		/// <summary>
-		/// Required designer variable.
+		/// <summary> 
+		/// 필수 디자이너 변수입니다.
 		/// </summary>
 		private System.ComponentModel.IContainer components = null;
 
-		/// <summary>
-		/// Clean up any resources being used.
+		/// <summary> 
+		/// 사용 중인 모든 리소스를 정리합니다.
 		/// </summary>
-		/// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+		/// <param name="disposing">관리되는 리소스를 삭제해야 하면 true이고, 그렇지 않으면 false입니다.</param>
 		protected override void Dispose(bool disposing)
 		{
 			if (disposing && (components != null))
@@ -21,11 +21,11 @@ namespace PC_Setting
 			base.Dispose(disposing);
 		}
 
-		#region Windows Form Designer generated code
+		#region 구성 요소 디자이너에서 생성한 코드
 
-		/// <summary>
-		/// Required method for Designer support - do not modify
-		/// the contents of this method with the code editor.
+		/// <summary> 
+		/// 디자이너 지원에 필요한 메서드입니다. 
+		/// 이 메서드의 내용을 코드 편집기로 수정하지 마세요.
 		/// </summary>
 		private void InitializeComponent()
 		{
@@ -54,7 +54,7 @@ namespace PC_Setting
 			this.m_gbSetting1.Location = new System.Drawing.Point(8, 45);
 			this.m_gbSetting1.Name = "m_gbSetting1";
 			this.m_gbSetting1.Size = new System.Drawing.Size(580, 100);
-			this.m_gbSetting1.TabIndex = 12;
+			this.m_gbSetting1.TabIndex = 14;
 			this.m_gbSetting1.TabStop = false;
 			this.m_gbSetting1.Text = "암호 정책";
 			// 
@@ -135,18 +135,16 @@ namespace PC_Setting
 			this.userTabPage2.Location = new System.Drawing.Point(0, 0);
 			this.userTabPage2.Name = "userTabPage2";
 			this.userTabPage2.Size = new System.Drawing.Size(592, 500);
-			this.userTabPage2.TabIndex = 13;
+			this.userTabPage2.TabIndex = 15;
 			// 
-			// AccountPolicy
+			// UserAccountPolicyControl
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-			this.ClientSize = new System.Drawing.Size(600, 500);
 			this.Controls.Add(this.m_gbSetting1);
 			this.Controls.Add(this.userTabPage2);
-			this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
-			this.Name = "AccountPolicy";
-			this.Text = "AccountPolicy";
+			this.Name = "UserAccountPolicyControl";
+			this.Size = new System.Drawing.Size(592, 500);
 			this.m_gbSetting1.ResumeLayout(false);
 			this.m_gbSetting1.PerformLayout();
 			((System.ComponentModel.ISupportInitialize)(this.m_numericUD)).EndInit();
@@ -155,13 +153,14 @@ namespace PC_Setting
 		}
 
 		#endregion
+
 		private System.Windows.Forms.GroupBox m_gbSetting1;
-		private System.Windows.Forms.NumericUpDown m_numericUD;
-		private System.Windows.Forms.CheckBox m_checkbox1;
 		private System.Windows.Forms.Label label1;
 		private System.Windows.Forms.RadioButton radioButton2;
 		private System.Windows.Forms.RadioButton radioButton1;
 		private System.Windows.Forms.CheckBox checkBox1;
+		private System.Windows.Forms.NumericUpDown m_numericUD;
+		private System.Windows.Forms.CheckBox m_checkbox1;
 		private UserTabPage userTabPage2;
 	}
 }

@@ -1,7 +1,7 @@
 ﻿
-namespace PC_Setting.Kernel.GUI._02_로컬정책
+namespace PC_Setting
 {
-	partial class _2_PrivilegeRights
+	partial class PrivilegeRightsControl
 	{
 		/// <summary> 
 		/// 필수 디자이너 변수입니다.
@@ -202,13 +202,13 @@ namespace PC_Setting.Kernel.GUI._02_로컬정책
 			this.userTabPage1.Size = new System.Drawing.Size(597, 500);
 			this.userTabPage1.TabIndex = 15;
 			// 
-			// _2_PrivilegeRights
+			// PrivilegeRightsControl
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.Controls.Add(this.groupBox1);
 			this.Controls.Add(this.userTabPage1);
-			this.Name = "_2_PrivilegeRights";
+			this.Name = "PrivilegeRightsControl";
 			this.Size = new System.Drawing.Size(600, 500);
 			this.groupBox1.ResumeLayout(false);
 			this.groupBox1.PerformLayout();

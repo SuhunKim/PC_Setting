@@ -10,11 +10,30 @@ using System.Windows.Forms;
 
 namespace PC_Setting
 {
-	public partial class UserEventAudit : UserControl
+	public partial class UserInforControl : UserControl
 	{
-		public  UserEventAudit()
+		#region class member
+
+		#endregion
+
+		#region class properties
+
+		#endregion
+
+		#region class initialize
+		public UserInforControl()
 		{
 			InitializeComponent();
 		}
+
+		#endregion
+
+		#region class private
+
+		#endregion
+
+		#region class public
+
+		#endregion
 	}
 }
