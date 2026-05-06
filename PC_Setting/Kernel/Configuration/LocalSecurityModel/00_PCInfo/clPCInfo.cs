@@ -16,11 +16,6 @@ namespace PC_Setting
 			get;
 			set;
 		}
-		public string LastUpdate
-		{
-			get;
-			set;
-		}
 		public List<string> MacAddress
 		{
 			get;
@@ -43,6 +38,10 @@ namespace PC_Setting
 			set;
 		}
 
+		public clWindowsUpdateInfo Updateinfo
+		{
+			get;set;
+		}
 		public DateTime lastUpdateCheckTime
 		{
 			get;
@@ -63,7 +62,7 @@ namespace PC_Setting
 		#endregion
 	}
 
-	public class WindowsUpdateInfo
+	public class clWindowsUpdateInfo
 	{
 		public bool IsUpToDate { get; set; }
 		public int UpdateCount { get; set; }
@@ -73,9 +72,9 @@ namespace PC_Setting
 
 	public class WindowsUpdateChecker
 	{
-		public WindowsUpdateInfo CheckUpdates()
+		public clWindowsUpdateInfo CheckUpdates()
 		{
-			WindowsUpdateInfo result = new WindowsUpdateInfo();
+			clWindowsUpdateInfo result = new clWindowsUpdateInfo();
 
 			try
 			{

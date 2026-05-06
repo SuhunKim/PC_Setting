@@ -9,12 +9,10 @@ namespace PC_Setting
 	public class InfoManager
 	{
 		#region class member
-		//private string m_sOSversionInfo;
-		//private string m_sLastUpdate;
-		//private string m_sMacAddress;
-		//private bool m_bIsFDeskInstalled;
-		//private bool m_bIsEPSInstalled;
-		//private bool m_bIsV3Installed;
+		/// <summary>
+		/// 
+		/// </summary>
+		private clPCInfo m_pcinfo;
 
 		/// <summary>
 		/// 
@@ -27,73 +25,21 @@ namespace PC_Setting
 		#endregion
 
 		#region class properties
-		//public string OSVersion
-		//{
-		//	get
-		//	{
-		//		return m_sOSversionInfo;
-		//	}
-		//	set
-		//	{
-		//		m_sOSversionInfo = value;
-		//	}
-		//}
-		//public string LastUpdate
-		//{
-		//	get
-		//	{
-		//		return m_sLastUpdate;
-		//	}
-		//	set
-		//	{
-		//		m_sLastUpdate = value;
-		//	}
-		//}
-		//public string MacAddress
-		//{
-		//	get
-		//	{
-		//		return m_sMacAddress;
-		//	}
-		//	set
-		//	{
-		//		m_sMacAddress = value;
-		//	}
-		//}
-
-		//public bool IsFDeskInstalled
-		//{
-		//	get
-		//	{
-		//		return m_bIsFDeskInstalled;
-		//	}
-		//	set
-		//	{
-		//		m_bIsFDeskInstalled = value;
-		//	}
-		//}
-		//public bool IsEPSInstalled
-		//{
-		//	get
-		//	{
-		//		return m_bIsEPSInstalled;
-		//	}
-		//	set
-		//	{
-		//		m_bIsEPSInstalled = value;
-		//	}
-		//}
-		//public bool IsV3Installed
-		//{
-		//	get
-		//	{
-		//		return m_bIsV3Installed;
-		//	}
-		//	set
-		//	{
-		//		m_bIsV3Installed = value;
-		//	}
-		//}
+		/// <summary>
+		/// Only Get PC Info Property
+		/// </summary>
+		public clPCInfo PCInfo
+		{
+			get;
+		}
+		public string LastUpdateToString
+		{
+			get
+			{
+				return ConvertUpdateInfoToText(m_pcinfo.Updateinfo);
+			}
+		}
+	
 		#endregion
 
 		#region class initialize
@@ -102,7 +48,7 @@ namespace PC_Setting
 		/// </summary>
 		public InfoManager()
 		{
-
+			m_pcinfo = new clPCInfo();
 		}
 		/// <summary>
 		/// 
@@ -113,15 +59,7 @@ namespace PC_Setting
 			{
 				bool bSuccess = true;
 
-				//string os = Environment.OSVersion.ToString();
-				//if (os is null)
-				//{
-				//	bSuccess = false;
-				//}
-
 				this.InfoDataChanged += OnInfodataChanged;
-
-
 
 				return bSuccess;
 			}
@@ -136,6 +74,9 @@ namespace PC_Setting
 		#endregion
 
 		#region class private
+		/// <summary>
+		/// 
+		/// </summary>
 		private bool isInstalled(string fileName)
 		{
 			var key = Microsoft.Win32.Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall");
@@ -152,7 +93,6 @@ namespace PC_Setting
 			return false;
 
 		}
-
 		/// <summary>
 		/// 
 		/// </summary>
@@ -222,63 +162,57 @@ namespace PC_Setting
 				return null;
 			}
 		}
-		/// <summary>
-		/// 
-		/// </summary>
-		private WindowsUpdateInfo GetLastUpdateWindow()
-		{
-			WindowsUpdateChecker checker = new WindowsUpdateChecker();
-			return checker.CheckUpdates();
-		}
-
 		#endregion
 
 		#region class public
+		/// <summary>
+		/// 
+		/// </summary>
 		public clPCInfo GetPCInfo()
 		{
-			clPCInfo pcinfo = new clPCInfo();
+			//clPCInfo pcinfo = new clPCInfo();
+
+			//pcinfo.OSVersion = GetWindowsVersion();
+			//pcinfo.MacAddress = GetMacAddress();
 
 
-			string sVersion = GetWindowsVersion();
+			//pcinfo.IsFDeskInstalled = isInstalled("fDesk");
+			//pcinfo.IsEPSInstalled = isInstalled("EPS");
+			//pcinfo.IsV3Installed = isInstalled("V3");
 
-			List<string> listMac = new List<string>();
-			listMac = GetMacAddress();
-			 
+			//return pcinfo;
 
-			//Windows Update는 로딩시 제외
-			//Update 갱신 버튼 클릭시에만 작동하도록 변경해야함
-			//WindowsUpdateInfo info = GetLastUpdateWindow();
-			
-			//string sLastUpdate = ConvertUpdateInfoToText(info);
+			m_pcinfo.OSVersion = GetWindowsVersion();
+			m_pcinfo.MacAddress = GetMacAddress();
 
+			m_pcinfo.IsFDeskInstalled = isInstalled("fDesk");
+			m_pcinfo.IsEPSInstalled = isInstalled("EPS");
+			m_pcinfo.IsV3Installed = isInstalled("V3");
 
-
-
-
-
-
-			bool bFdeskInstall = isInstalled("fDesk");
-			bool bEPSInstall = isInstalled("EPS");
-			bool bV3Install = isInstalled("V3");
-
-
-
-
-
-			pcinfo.OSVersion = sVersion;
-			pcinfo.MacAddress = listMac;
-			//pcinfo.LastUpdate = sLastUpdate;
-
-			pcinfo.IsFDeskInstalled = bFdeskInstall;
-			pcinfo.IsEPSInstalled = bEPSInstall;
-			pcinfo.IsV3Installed = bV3Install;
-
-			return pcinfo;
+			return m_pcinfo;
 		}
 		/// <summary>
 		/// 
 		/// </summary>
-		private string ConvertUpdateInfoToText(WindowsUpdateInfo info)
+		public clWindowsUpdateInfo GetLastUpdate()
+		{
+			try
+			{
+				WindowsUpdateChecker checker = new WindowsUpdateChecker();
+				m_pcinfo.Updateinfo = checker.CheckUpdates();
+				
+				return m_pcinfo.Updateinfo;
+			}
+			catch (Exception)
+			{
+
+				throw;
+			}
+		}
+		/// <summary>
+		/// 
+		/// </summary>
+		private string ConvertUpdateInfoToText(clWindowsUpdateInfo info)
 		{
 			string statusText;
 

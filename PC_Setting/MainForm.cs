@@ -244,7 +244,7 @@ namespace PC_Setting
 					switch (iTag)
 					{
 						case 0:
-							UserInforControl.RefreshPCinfo();
+							//UserInforControl.RefreshPCinfo();
 							currentpage = UserInforControl;
 							break;
 
@@ -332,20 +332,20 @@ namespace PC_Setting
 
 		private void button6_Click(object sender, EventArgs e)
 		{
-			Label m_lb_test = new Label();
+			//Label m_lb_test = new Label();
 
-			m_lb_test.Location = new Point(225, 100);
-			m_lb_test.Text = "TEST";
+			//m_lb_test.Location = new Point(225, 100);
+			//m_lb_test.Text = "TEST";
 
-			//UserRights Nuget
-			UserRights userrights = new UserRights();
-			var a = UserRights.Get();
-
-
+			////UserRights Nuget
+			//UserRights userrights = new UserRights();
+			//var a = UserRights.Get();
 
 
 
-			SetPassWordComplexity(true);
+
+
+			//SetPassWordComplexity(true);
 
 
 		}
