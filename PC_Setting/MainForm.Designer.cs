@@ -42,6 +42,7 @@ namespace PC_Setting
 			this.m_MenuComputerMgr = new System.Windows.Forms.Button();
 			this.m_SubMenuInfo = new System.Windows.Forms.Button();
 			this.m_SubMenuPassword = new System.Windows.Forms.Button();
+			this.m_MenuMain = new System.Windows.Forms.Button();
 			this.m_MenuInfo = new System.Windows.Forms.Button();
 			this.m_MenuPolicy = new System.Windows.Forms.Button();
 			this.panel3 = new System.Windows.Forms.Panel();
@@ -49,7 +50,6 @@ namespace PC_Setting
 			this.m_btnmin = new System.Windows.Forms.Button();
 			this.m_btnMax = new System.Windows.Forms.Button();
 			this.m_btnClose = new System.Windows.Forms.Button();
-			this.m_MenuMain = new System.Windows.Forms.Button();
 			this.panel2.SuspendLayout();
 			this.tableLayoutPanel1.SuspendLayout();
 			this.SuspendLayout();
@@ -282,13 +282,31 @@ namespace PC_Setting
 			this.m_SubMenuPassword.UseVisualStyleBackColor = false;
 			this.m_SubMenuPassword.Click += new System.EventHandler(this.OnMainMenuClicked);
 			// 
+			// m_MenuMain
+			// 
+			this.m_MenuMain.BackColor = System.Drawing.Color.Gainsboro;
+			this.m_MenuMain.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
+			this.m_MenuMain.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.m_MenuMain.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.m_MenuMain.Location = new System.Drawing.Point(9, 12);
+			this.m_MenuMain.Margin = new System.Windows.Forms.Padding(0);
+			this.m_MenuMain.Name = "m_MenuMain";
+			this.m_MenuMain.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+			this.m_MenuMain.Size = new System.Drawing.Size(172, 28);
+			this.m_MenuMain.TabIndex = 0;
+			this.m_MenuMain.Tag = "0";
+			this.m_MenuMain.Text = "Main";
+			this.m_MenuMain.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.m_MenuMain.UseVisualStyleBackColor = false;
+			this.m_MenuMain.Click += new System.EventHandler(this.OnMainMenuClicked);
+			// 
 			// m_MenuInfo
 			// 
 			this.m_MenuInfo.BackColor = System.Drawing.Color.Gainsboro;
 			this.m_MenuInfo.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
 			this.m_MenuInfo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.m_MenuInfo.Font = new System.Drawing.Font("나눔고딕", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.m_MenuInfo.Location = new System.Drawing.Point(9, 49);
+			this.m_MenuInfo.Location = new System.Drawing.Point(9, 50);
 			this.m_MenuInfo.Margin = new System.Windows.Forms.Padding(0);
 			this.m_MenuInfo.Name = "m_MenuInfo";
 			this.m_MenuInfo.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -320,6 +338,7 @@ namespace PC_Setting
 			// 
 			// panel3
 			// 
+			this.panel3.BackColor = System.Drawing.Color.Transparent;
 			this.panel3.Dock = System.Windows.Forms.DockStyle.Left;
 			this.panel3.Location = new System.Drawing.Point(200, 25);
 			this.panel3.Name = "panel3";
@@ -345,6 +364,7 @@ namespace PC_Setting
 			this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
 			this.tableLayoutPanel1.Size = new System.Drawing.Size(800, 25);
 			this.tableLayoutPanel1.TabIndex = 0;
+			this.tableLayoutPanel1.Visible = false;
 			// 
 			// m_btnmin
 			// 
@@ -379,36 +399,20 @@ namespace PC_Setting
 			this.m_btnClose.UseVisualStyleBackColor = true;
 			this.m_btnClose.MouseClick += new System.Windows.Forms.MouseEventHandler(this.UICloseMouseClick);
 			// 
-			// m_MenuMain
-			// 
-			this.m_MenuMain.BackColor = System.Drawing.Color.Gainsboro;
-			this.m_MenuMain.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
-			this.m_MenuMain.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.m_MenuMain.Font = new System.Drawing.Font("나눔고딕", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.m_MenuMain.Location = new System.Drawing.Point(9, 12);
-			this.m_MenuMain.Margin = new System.Windows.Forms.Padding(0);
-			this.m_MenuMain.Name = "m_MenuMain";
-			this.m_MenuMain.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-			this.m_MenuMain.Size = new System.Drawing.Size(172, 28);
-			this.m_MenuMain.TabIndex = 0;
-			this.m_MenuMain.Tag = "0";
-			this.m_MenuMain.Text = "Main";
-			this.m_MenuMain.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			this.m_MenuMain.UseVisualStyleBackColor = false;
-			this.m_MenuMain.Click += new System.EventHandler(this.OnMainMenuClicked);
-			// 
 			// MainForm
 			// 
-			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
-			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-			this.BackColor = System.Drawing.Color.WhiteSmoke;
+			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
+			this.BackColor = System.Drawing.Color.White;
 			this.ClientSize = new System.Drawing.Size(800, 525);
 			this.Controls.Add(this.panel3);
 			this.Controls.Add(this.panel2);
 			this.Controls.Add(this.tableLayoutPanel1);
-			this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+			this.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+			this.MaximizeBox = false;
 			this.Name = "MainForm";
-			this.Text = "Form1";
+			this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+			this.Text = "PC SETTINGS";
 			this.panel2.ResumeLayout(false);
 			this.tableLayoutPanel1.ResumeLayout(false);
 			this.ResumeLayout(false);

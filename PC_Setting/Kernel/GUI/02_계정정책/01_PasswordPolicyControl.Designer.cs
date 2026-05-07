@@ -145,12 +145,14 @@ namespace PC_Setting
 			// 
 			// button2
 			// 
+			this.button2.BackColor = System.Drawing.Color.White;
+			this.button2.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
 			this.button2.Location = new System.Drawing.Point(382, 35);
 			this.button2.Name = "button2";
-			this.button2.Size = new System.Drawing.Size(100, 25);
+			this.button2.Size = new System.Drawing.Size(100, 30);
 			this.button2.TabIndex = 17;
 			this.button2.Text = "Refresh";
-			this.button2.UseVisualStyleBackColor = true;
+			this.button2.UseVisualStyleBackColor = false;
 			this.button2.Click += new System.EventHandler(this.OnRefreshClick);
 			// 
 			// userTabPage2

@@ -46,7 +46,7 @@ namespace PC_Setting
 			// 
 			// groupBox1
 			// 
-			this.groupBox1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(240)))));
+			this.groupBox1.BackColor = System.Drawing.Color.White;
 			this.groupBox1.Controls.Add(this.listBox2);
 			this.groupBox1.Controls.Add(this.listBox1);
 			this.groupBox1.Controls.Add(this.label2);
@@ -196,7 +196,7 @@ namespace PC_Setting
 			// userTabPage1
 			// 
 			this.userTabPage1._subTitle = "설정";
-			this.userTabPage1.BackColor = System.Drawing.Color.WhiteSmoke;
+			this.userTabPage1.BackColor = System.Drawing.Color.White;
 			this.userTabPage1.Location = new System.Drawing.Point(0, 0);
 			this.userTabPage1.Name = "userTabPage1";
 			this.userTabPage1.Size = new System.Drawing.Size(597, 500);
@@ -206,6 +206,7 @@ namespace PC_Setting
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+			this.BackColor = System.Drawing.Color.White;
 			this.Controls.Add(this.groupBox1);
 			this.Controls.Add(this.userTabPage1);
 			this.Name = "PrivilegeRightsControl";

@@ -11,7 +11,7 @@ namespace PC_Setting
 
 		private UserInforControl m_controlUserInfo;
 		private PasswordPolicyControl m_controlPasswordPolicy;
-		private EventAuditControl m_controlUserEventAudit;
+		private EventAuditControl m_controlEventAudit;
 
 		private PrivilegeRightsControl m_controlPrivilegeRights;
 		#endregion
@@ -40,7 +40,7 @@ namespace PC_Setting
 		/// <summary>
 		/// 암호 정책
 		/// </summary>
-		public PasswordPolicyControl AccountPolicyControl
+		public PasswordPolicyControl PasswordPolicyControl
 		{
 			get
 			{
@@ -54,7 +54,7 @@ namespace PC_Setting
 		{
 			get
 			{
-				return m_controlUserEventAudit;
+				return m_controlEventAudit;
 			}
 		}
 
@@ -98,6 +98,11 @@ namespace PC_Setting
 				bool bSuccess = true;
 				bool bInitial = true;
 
+				m_controlBasic = new BasicControl();
+				m_controlBasic.MainForm = m_mainform;
+				bInitial &= m_controlBasic.Initialize();
+
+
 				// 00 PC Info
 				m_controlUserInfo = new UserInforControl();
 				m_controlUserInfo.MainForm = m_mainform;
@@ -110,9 +115,9 @@ namespace PC_Setting
 				bInitial &= m_controlPasswordPolicy.Initialize();
 
 				// 02 Local Policy
-				m_controlUserEventAudit = new EventAuditControl();
-				m_controlUserEventAudit.MainForm = m_mainform;
-				//bInitial &= m_controlUserEventAudit.Initialize();
+				m_controlEventAudit = new EventAuditControl();
+				m_controlEventAudit.MainForm = m_mainform;
+				bInitial &= m_controlEventAudit.Initialize();
 
 				m_controlPrivilegeRights = new PrivilegeRightsControl();
 				m_controlPrivilegeRights.MainForm = m_mainform;

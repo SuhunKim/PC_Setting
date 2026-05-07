@@ -68,6 +68,24 @@ namespace PC_Setting
 			InitializeComponent();
 		}
 
+
+		public bool Initialize()
+		{
+			try
+			{
+
+
+				//InfoManager.InfoDataChanged += OnInfoChangeEvent;
+
+				return true;
+			}
+			catch (Exception)
+			{
+				return false;
+			}
+
+
+		}
 		#endregion
 
 		#region class private

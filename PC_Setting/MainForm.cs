@@ -26,7 +26,7 @@ namespace PC_Setting
 		/// </summary>
 		private InfoManager m_infoManager;
 		private PasswordPolicyManager m_PasswordPolicyManager;
-
+		private EventAuditManager m_EventAuditManager;
 
 		/// <summary>
 		/// 
@@ -61,9 +61,16 @@ namespace PC_Setting
 				return m_PasswordPolicyManager;
 			}
 		}
+		public EventAuditManager EventAuditManager
+		{
+			get
+			{
+				return m_EventAuditManager;
+			}
+		}  
 		/// <summary>
-		/// GUI
-		/// </summary>
+				/// GUI
+				/// </summary>
 		public BasicControl BasicControl
 		{
 			get
@@ -78,11 +85,19 @@ namespace PC_Setting
 				return m_controlPresenter.UserInforControl;
 			}
 		}
-		public PasswordPolicyControl AccountPolicyControl
+		public PasswordPolicyControl PasswordPolicyControl
 		{
 			get
 			{
-				return m_controlPresenter.AccountPolicyControl;
+				return m_controlPresenter.PasswordPolicyControl;
+			}
+		}
+
+		public EventAuditControl EventAuditControl
+		{
+			get
+			{
+				return m_controlPresenter.EventAuditControl;
 			}
 		}
 
@@ -153,6 +168,8 @@ namespace PC_Setting
 				m_PasswordPolicyManager = new PasswordPolicyManager();
 				bSuccess = m_PasswordPolicyManager.Initialize();
 
+				m_EventAuditManager = new EventAuditManager();
+				bSuccess = m_EventAuditManager.Initialize();
 
 
 				return bSuccess;
@@ -316,9 +333,9 @@ namespace PC_Setting
 
 					case (int)eMainMenu.Information:	return UserInforControl;
 
-					case (int)eMainMenu.Policy_Account: return AccountPolicyControl;
+					case (int)eMainMenu.Policy_Password: return PasswordPolicyControl;
 
-					case (int)eMainMenu.Local_EventAudit: return null;
+					case (int)eMainMenu.Policy_EventAudit: return EventAuditControl;
 
 					case (int)eMainMenu.Local_PrivilegeRight: return null;
 
@@ -414,89 +431,91 @@ namespace PC_Setting
 
 
 		}
+
+
 		/*	Test
 
-		/// <summary>
-		/// 
-		/// </summary>
-		private void SetPassWordComplexity(bool bComplex)
+/// <summary>
+/// 
+/// </summary>
+private void SetPassWordComplexity(bool bComplex)
+{
+	try
+	{
+		string sProjectPath = System.Environment.CurrentDirectory;
+		string tempPath = Path.Combine(sProjectPath, "exportBackup.inf");
+		string dbPath = Path.Combine(sProjectPath, "secedit.sdb");
+
+		// 1. 현재 정책 export
+		RunProcess("secedit", $"/export /cfg \"{tempPath}\"");
+
+		// 2. 파일 읽기
+		var lines = File.ReadAllLines(tempPath).ToList();
+
+		bool bfound = false;
+
+
+		for (int i = 0; i < lines.Count; i++)
 		{
-			try
+			//암호 복잡성 만족 - PasswordComplexity
+			if (lines[i].Trim().StartsWith("PasswordComplexity"))
 			{
-				string sProjectPath = System.Environment.CurrentDirectory;
-				string tempPath = Path.Combine(sProjectPath, "exportBackup.inf");
-				string dbPath = Path.Combine(sProjectPath, "secedit.sdb");
-
-				// 1. 현재 정책 export
-				RunProcess("secedit", $"/export /cfg \"{tempPath}\"");
-
-				// 2. 파일 읽기
-				var lines = File.ReadAllLines(tempPath).ToList();
-
-				bool bfound = false;
-
-
-				for (int i = 0; i < lines.Count; i++)
-				{
-					//암호 복잡성 만족 - PasswordComplexity
-					if (lines[i].Trim().StartsWith("PasswordComplexity"))
-					{
-						//lines[i] = $"PasswordComplexity = {(bComplex ? 1 : 0)}";
-						//found = true;
-						break;
-					}
-					//암호 최소 길이 
-				}
-
-
-				int iIndex = 0;
-
-				string sPasswordComplexity = lines.FirstOrDefault(x => x.Contains("PasswordComplexity"));
-				iIndex = lines.IndexOf(sPasswordComplexity);
-
-				sPasswordComplexity = sPasswordComplexity.Replace("= 0", "= 1");  //적용 되는 것 확인완료 
-				lines[iIndex] = sPasswordComplexity;
-
-
-
-				//ReWrite
-				File.WriteAllLines(tempPath, lines);
-
-				// 4. 다시 적용
-				RunProcess("secedit", $"/configure /db \"{dbPath}\" /cfg \"{tempPath}\" /areas SECURITYPOLICY");
-
-
+				//lines[i] = $"PasswordComplexity = {(bComplex ? 1 : 0)}";
+				//found = true;
+				break;
 			}
-			catch (Exception ex)
-			{
-
-				throw;
-			}
-		}
-		/// <summary>
-		/// 
-		/// </summary>
-		private void RunProcess(string file, string args)
-		{
-			try
-			{
-
-				Process p = new Process();
-				p.StartInfo.FileName = file;
-				p.StartInfo.Arguments = args;
-				p.StartInfo.Verb = "runas"; // 관리자 권한
-				p.StartInfo.UseShellExecute = true;
-				p.Start();
-
-				p.WaitForExit();
-			}
-			catch (Exception)
-			{
-
-				throw;
-			}
+			//암호 최소 길이 
 		}
 
-		*/
+
+		int iIndex = 0;
+
+		string sPasswordComplexity = lines.FirstOrDefault(x => x.Contains("PasswordComplexity"));
+		iIndex = lines.IndexOf(sPasswordComplexity);
+
+		sPasswordComplexity = sPasswordComplexity.Replace("= 0", "= 1");  //적용 되는 것 확인완료 
+		lines[iIndex] = sPasswordComplexity;
+
+
+
+		//ReWrite
+		File.WriteAllLines(tempPath, lines);
+
+		// 4. 다시 적용
+		RunProcess("secedit", $"/configure /db \"{dbPath}\" /cfg \"{tempPath}\" /areas SECURITYPOLICY");
+
+
+	}
+	catch (Exception ex)
+	{
+
+		throw;
+	}
+}
+/// <summary>
+/// 
+/// </summary>
+private void RunProcess(string file, string args)
+{
+	try
+	{
+
+		Process p = new Process();
+		p.StartInfo.FileName = file;
+		p.StartInfo.Arguments = args;
+		p.StartInfo.Verb = "runas"; // 관리자 권한
+		p.StartInfo.UseShellExecute = true;
+		p.Start();
+
+		p.WaitForExit();
+	}
+	catch (Exception)
+	{
+
+		throw;
+	}
+}
+
+*/
 	}
 }

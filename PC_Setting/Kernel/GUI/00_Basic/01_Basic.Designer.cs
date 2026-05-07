@@ -35,7 +35,7 @@ namespace PC_Setting
 			// userTabPage
 			// 
 			this.userTabPage._subTitle = "PC Setting ";
-			this.userTabPage.BackColor = System.Drawing.Color.WhiteSmoke;
+			this.userTabPage.BackColor = System.Drawing.Color.White;
 			this.userTabPage.Location = new System.Drawing.Point(0, 0);
 			this.userTabPage.Name = "userTabPage";
 			this.userTabPage.Size = new System.Drawing.Size(600, 500);
@@ -45,6 +45,7 @@ namespace PC_Setting
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+			this.BackColor = System.Drawing.Color.White;
 			this.Controls.Add(this.userTabPage);
 			this.Name = "BasicControl";
 			this.Size = new System.Drawing.Size(600, 500);
