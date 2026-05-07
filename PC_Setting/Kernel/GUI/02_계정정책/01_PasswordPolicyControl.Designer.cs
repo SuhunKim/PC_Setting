@@ -1,7 +1,7 @@
 ﻿
 namespace PC_Setting
 {
-	partial class AccountPolicyControl
+	partial class PasswordPolicyControl
 	{
 		/// <summary> 
 		/// 필수 디자이너 변수입니다.
@@ -36,9 +36,9 @@ namespace PC_Setting
 			this.checkBox1 = new System.Windows.Forms.CheckBox();
 			this.m_numericPasswordLen = new System.Windows.Forms.NumericUpDown();
 			this.m_checkbox1 = new System.Windows.Forms.CheckBox();
-			this.userTabPage2 = new PC_Setting.UserTabPage();
 			this.button1 = new System.Windows.Forms.Button();
 			this.button2 = new System.Windows.Forms.Button();
+			this.userTabPage2 = new PC_Setting.UserTabPage();
 			this.m_gbSetting1.SuspendLayout();
 			((System.ComponentModel.ISupportInitialize)(this.m_numericPasswordLen)).BeginInit();
 			this.SuspendLayout();
@@ -132,23 +132,15 @@ namespace PC_Setting
 			this.m_checkbox1.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
 			this.m_checkbox1.UseVisualStyleBackColor = true;
 			// 
-			// userTabPage2
-			// 
-			this.userTabPage2._subTitle = "보안 설정";
-			this.userTabPage2.BackColor = System.Drawing.Color.WhiteSmoke;
-			this.userTabPage2.Location = new System.Drawing.Point(0, 0);
-			this.userTabPage2.Name = "userTabPage2";
-			this.userTabPage2.Size = new System.Drawing.Size(592, 500);
-			this.userTabPage2.TabIndex = 15;
-			// 
 			// button1
 			// 
+			this.button1.BackColor = System.Drawing.SystemColors.ActiveCaption;
 			this.button1.Location = new System.Drawing.Point(488, 35);
 			this.button1.Name = "button1";
 			this.button1.Size = new System.Drawing.Size(100, 25);
 			this.button1.TabIndex = 17;
-			this.button1.Text = "Refresh";
-			this.button1.UseVisualStyleBackColor = true;
+			this.button1.Text = "Apply";
+			this.button1.UseVisualStyleBackColor = false;
 			this.button1.Click += new System.EventHandler(this.OnSaveClick);
 			// 
 			// button2
@@ -161,7 +153,16 @@ namespace PC_Setting
 			this.button2.UseVisualStyleBackColor = true;
 			this.button2.Click += new System.EventHandler(this.OnRefreshClick);
 			// 
-			// AccountPolicyControl
+			// userTabPage2
+			// 
+			this.userTabPage2._subTitle = "보안 설정";
+			this.userTabPage2.BackColor = System.Drawing.Color.WhiteSmoke;
+			this.userTabPage2.Location = new System.Drawing.Point(0, 0);
+			this.userTabPage2.Name = "userTabPage2";
+			this.userTabPage2.Size = new System.Drawing.Size(592, 500);
+			this.userTabPage2.TabIndex = 15;
+			// 
+			// PasswordPolicyControl
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -169,7 +170,7 @@ namespace PC_Setting
 			this.Controls.Add(this.button1);
 			this.Controls.Add(this.m_gbSetting1);
 			this.Controls.Add(this.userTabPage2);
-			this.Name = "AccountPolicyControl";
+			this.Name = "PasswordPolicyControl";
 			this.Size = new System.Drawing.Size(592, 500);
 			this.m_gbSetting1.ResumeLayout(false);
 			this.m_gbSetting1.PerformLayout();

@@ -10,7 +10,7 @@ namespace PC_Setting
 		private BasicControl m_controlBasic;
 
 		private UserInforControl m_controlUserInfo;
-		private AccountPolicyControl m_controlPasswordPolicy;
+		private PasswordPolicyControl m_controlPasswordPolicy;
 		private EventAuditControl m_controlUserEventAudit;
 
 		private PrivilegeRightsControl m_controlPrivilegeRights;
@@ -40,7 +40,7 @@ namespace PC_Setting
 		/// <summary>
 		/// 암호 정책
 		/// </summary>
-		public AccountPolicyControl AccountPolicyControl
+		public PasswordPolicyControl AccountPolicyControl
 		{
 			get
 			{
@@ -105,7 +105,7 @@ namespace PC_Setting
 
 
 				// 01 Password Policy
-				m_controlPasswordPolicy = new AccountPolicyControl();
+				m_controlPasswordPolicy = new PasswordPolicyControl();
 				m_controlPasswordPolicy.MainForm = m_mainform;
 				bInitial &= m_controlPasswordPolicy.Initialize();
 

@@ -36,6 +36,27 @@ namespace PC_Setting
 				m_mainControl = value;
 			}
 		}
+		/// <summary>
+		/// 
+		/// </summary>
+		public InfoManager InfoManager
+		{
+			get
+			{
+				return MainForm.InfoManager;
+			}
+		}
+		/// <summary>
+		/// 
+		/// </summary>
+		public PasswordPolicyManager SystemAccessManager
+		{
+			get
+			{
+				return MainForm.PasswordPolicyManager;
+			}
+
+		}
 		#endregion
 
 		#region class initialize

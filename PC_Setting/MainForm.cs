@@ -25,7 +25,7 @@ namespace PC_Setting
 		/// 
 		/// </summary>
 		private InfoManager m_infoManager;
-		private SystemAccessManager m_AccessManager;
+		private PasswordPolicyManager m_PasswordPolicyManager;
 
 
 		/// <summary>
@@ -54,11 +54,11 @@ namespace PC_Setting
 				return m_infoManager;
 			}
 		}
-		public SystemAccessManager SystemAccessManager
+		public PasswordPolicyManager PasswordPolicyManager
 		{
 			get
 			{
-				return m_AccessManager;
+				return m_PasswordPolicyManager;
 			}
 		}
 		/// <summary>
@@ -78,7 +78,7 @@ namespace PC_Setting
 				return m_controlPresenter.UserInforControl;
 			}
 		}
-		public AccountPolicyControl AccountPolicyControl
+		public PasswordPolicyControl AccountPolicyControl
 		{
 			get
 			{
@@ -150,8 +150,8 @@ namespace PC_Setting
 				bSuccess = m_infoManager.Initialize();
 
 				//암호정책
-				m_AccessManager = new SystemAccessManager();
-				bSuccess = m_AccessManager.Initialize();
+				m_PasswordPolicyManager = new PasswordPolicyManager();
+				bSuccess = m_PasswordPolicyManager.Initialize();
 
 
 

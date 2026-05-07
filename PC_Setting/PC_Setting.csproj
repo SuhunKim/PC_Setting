@@ -71,7 +71,7 @@
     <Compile Include="Kernel\Configuration\LocalSecurityModel\00_PCInfo\clPCInfo.cs" />
     <Compile Include="Kernel\Configuration\LocalSecurityModel\00_PCInfo\InfoManager.cs" />
     <Compile Include="Kernel\Configuration\LocalSecurityModel\01_Password\clPasswordPolicy.cs" />
-    <Compile Include="Kernel\Configuration\LocalSecurityModel\01_Password\SystemAccessManager.cs" />
+    <Compile Include="Kernel\Configuration\LocalSecurityModel\01_Password\PasswordPolicyManager.cs" />
     <Compile Include="Kernel\Configuration\LocalSecurityModel\02_EventAudit\clEventAuditManager.cs" />
     <Compile Include="Kernel\Configuration\LocalSecurityModel\03_PrivilegeRights\PrivilegeRightsManager.cs" />
     <Compile Include="Kernel\GUI\00_Basic\01_Basic.cs">
@@ -81,11 +81,11 @@
       <DependentUpon>01_Basic.cs</DependentUpon>
     </Compile>
     <Compile Include="Kernel\GUI\00_ControlPresenter.cs" />
-    <Compile Include="Kernel\GUI\02_암호정책\01_AccountPolicyControl.cs">
+    <Compile Include="Kernel\GUI\02_계정정책\01_PasswordPolicyControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Kernel\GUI\02_암호정책\01_AccountPolicyControl.Designer.cs">
-      <DependentUpon>01_AccountPolicyControl.cs</DependentUpon>
+    <Compile Include="Kernel\GUI\02_계정정책\01_PasswordPolicyControl.Designer.cs">
+      <DependentUpon>01_PasswordPolicyControl.cs</DependentUpon>
     </Compile>
     <Compile Include="Kernel\GUI\03_로컬정책\02_PrivilegeRightsControl.cs">
       <SubType>UserControl</SubType>
@@ -151,8 +151,8 @@
     <EmbeddedResource Include="Kernel\GUI\01_PCInfo\01_UserInfoControl.resx">
       <DependentUpon>01_UserInfoControl.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Kernel\GUI\02_암호정책\01_AccountPolicyControl.resx">
-      <DependentUpon>01_AccountPolicyControl.cs</DependentUpon>
+    <EmbeddedResource Include="Kernel\GUI\02_계정정책\01_PasswordPolicyControl.resx">
+      <DependentUpon>01_PasswordPolicyControl.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Kernel\GUI\03_로컬정책\01_EventAuditControl.resx">
       <DependentUpon>01_EventAuditControl.cs</DependentUpon>
