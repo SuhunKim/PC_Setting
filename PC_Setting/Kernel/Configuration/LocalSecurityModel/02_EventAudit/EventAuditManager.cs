@@ -1,4 +1,6 @@
-﻿namespace PC_Setting
+﻿using System.Collections.Generic;
+
+namespace PC_Setting
 {
 	public class EventAuditManager
 	{
@@ -19,6 +21,7 @@
 
 
 		#region class member
+		private Dictionary<string, int> m_hashEventAudit;
 
 		#endregion
 

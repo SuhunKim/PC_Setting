@@ -59,6 +59,8 @@ namespace PC_Setting
 			this.checkBox2 = new System.Windows.Forms.CheckBox();
 			this.checkBox4 = new System.Windows.Forms.CheckBox();
 			this.checkBox3 = new System.Windows.Forms.CheckBox();
+			this.button2 = new System.Windows.Forms.Button();
+			this.button1 = new System.Windows.Forms.Button();
 			this.groupBox1.SuspendLayout();
 			this.SuspendLayout();
 			// 
@@ -425,13 +427,34 @@ namespace PC_Setting
 			this.checkBox3.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
 			this.checkBox3.UseVisualStyleBackColor = true;
 			// 
-			// _2_UserEventAudit
+			// button2
+			// 
+			this.button2.Location = new System.Drawing.Point(382, 35);
+			this.button2.Name = "button2";
+			this.button2.Size = new System.Drawing.Size(100, 25);
+			this.button2.TabIndex = 18;
+			this.button2.Text = "Refresh";
+			this.button2.UseVisualStyleBackColor = true;
+			// 
+			// button1
+			// 
+			this.button1.BackColor = System.Drawing.SystemColors.ActiveCaption;
+			this.button1.Location = new System.Drawing.Point(488, 35);
+			this.button1.Name = "button1";
+			this.button1.Size = new System.Drawing.Size(100, 25);
+			this.button1.TabIndex = 19;
+			this.button1.Text = "Apply";
+			this.button1.UseVisualStyleBackColor = false;
+			// 
+			// EventAuditControl
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+			this.Controls.Add(this.button2);
+			this.Controls.Add(this.button1);
 			this.Controls.Add(this.groupBox1);
 			this.Controls.Add(this.userTabPage1);
-			this.Name = "_2_UserEventAudit";
+			this.Name = "EventAuditControl";
 			this.Size = new System.Drawing.Size(600, 500);
 			this.groupBox1.ResumeLayout(false);
 			this.groupBox1.PerformLayout();
@@ -471,5 +494,7 @@ namespace PC_Setting
 		private System.Windows.Forms.CheckBox checkBox2;
 		private System.Windows.Forms.CheckBox checkBox4;
 		private System.Windows.Forms.CheckBox checkBox3;
+		private System.Windows.Forms.Button button2;
+		private System.Windows.Forms.Button button1;
 	}
 }

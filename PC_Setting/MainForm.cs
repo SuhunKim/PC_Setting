@@ -395,7 +395,6 @@ namespace PC_Setting
 
 
 
-
 		private void button6_Click(object sender, EventArgs e)
 		{
 			//Label m_lb_test = new Label();
@@ -415,6 +414,7 @@ namespace PC_Setting
 
 
 		}
+		/*	Test
 
 		/// <summary>
 		/// 
@@ -497,6 +497,6 @@ namespace PC_Setting
 			}
 		}
 
-
+		*/
 	}
 }
