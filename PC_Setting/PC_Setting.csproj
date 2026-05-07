@@ -70,33 +70,40 @@
   <ItemGroup>
     <Compile Include="Kernel\Configuration\LocalSecurityModel\00_PCInfo\clPCInfo.cs" />
     <Compile Include="Kernel\Configuration\LocalSecurityModel\00_PCInfo\InfoManager.cs" />
-    <Compile Include="Kernel\Configuration\LocalSecurityModel\01_Password\clSystemAccessManager.cs" />
+    <Compile Include="Kernel\Configuration\LocalSecurityModel\01_Password\clPasswordPolicy.cs" />
+    <Compile Include="Kernel\Configuration\LocalSecurityModel\01_Password\SystemAccessManager.cs" />
     <Compile Include="Kernel\Configuration\LocalSecurityModel\02_EventAudit\clEventAuditManager.cs" />
     <Compile Include="Kernel\Configuration\LocalSecurityModel\03_PrivilegeRights\PrivilegeRightsManager.cs" />
-    <Compile Include="Kernel\GUI\00_ControlPresenter.cs" />
-    <Compile Include="Kernel\GUI\01_암호정책\01_AccountPolicyControl.cs">
+    <Compile Include="Kernel\GUI\00_Basic\01_Basic.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Kernel\GUI\01_암호정책\01_AccountPolicyControl.Designer.cs">
+    <Compile Include="Kernel\GUI\00_Basic\01_Basic.Designer.cs">
+      <DependentUpon>01_Basic.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Kernel\GUI\00_ControlPresenter.cs" />
+    <Compile Include="Kernel\GUI\02_암호정책\01_AccountPolicyControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Kernel\GUI\02_암호정책\01_AccountPolicyControl.Designer.cs">
       <DependentUpon>01_AccountPolicyControl.cs</DependentUpon>
     </Compile>
-    <Compile Include="Kernel\GUI\02_로컬정책\02_PrivilegeRightsControl.cs">
+    <Compile Include="Kernel\GUI\03_로컬정책\02_PrivilegeRightsControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Kernel\GUI\02_로컬정책\02_PrivilegeRightsControl.Designer.cs">
+    <Compile Include="Kernel\GUI\03_로컬정책\02_PrivilegeRightsControl.Designer.cs">
       <DependentUpon>02_PrivilegeRightsControl.cs</DependentUpon>
     </Compile>
-    <Compile Include="Kernel\GUI\02_로컬정책\01_EventAuditControl.cs">
+    <Compile Include="Kernel\GUI\03_로컬정책\01_EventAuditControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Kernel\GUI\02_로컬정책\01_EventAuditControl.Designer.cs">
+    <Compile Include="Kernel\GUI\03_로컬정책\01_EventAuditControl.Designer.cs">
       <DependentUpon>01_EventAuditControl.cs</DependentUpon>
     </Compile>
-    <Compile Include="Kernel\GUI\00_PCInfo\00_UserInfoControl.cs">
+    <Compile Include="Kernel\GUI\01_PCInfo\01_UserInfoControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Kernel\GUI\00_PCInfo\00_UserInfoControl.Designer.cs">
-      <DependentUpon>00_UserInfoControl.cs</DependentUpon>
+    <Compile Include="Kernel\GUI\01_PCInfo\01_UserInfoControl.Designer.cs">
+      <DependentUpon>01_UserInfoControl.cs</DependentUpon>
     </Compile>
     <Compile Include="MainForm.cs">
       <SubType>Form</SubType>
@@ -138,16 +145,19 @@
     </Compile>
     <Compile Include="_utility\CrossThread.cs" />
     <Compile Include="_utility\_enum.cs" />
-    <EmbeddedResource Include="Kernel\GUI\00_PCInfo\00_UserInfoControl.resx">
-      <DependentUpon>00_UserInfoControl.cs</DependentUpon>
+    <EmbeddedResource Include="Kernel\GUI\00_Basic\01_Basic.resx">
+      <DependentUpon>01_Basic.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Kernel\GUI\01_암호정책\01_AccountPolicyControl.resx">
+    <EmbeddedResource Include="Kernel\GUI\01_PCInfo\01_UserInfoControl.resx">
+      <DependentUpon>01_UserInfoControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Kernel\GUI\02_암호정책\01_AccountPolicyControl.resx">
       <DependentUpon>01_AccountPolicyControl.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Kernel\GUI\02_로컬정책\01_EventAuditControl.resx">
+    <EmbeddedResource Include="Kernel\GUI\03_로컬정책\01_EventAuditControl.resx">
       <DependentUpon>01_EventAuditControl.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Kernel\GUI\02_로컬정책\02_PrivilegeRightsControl.resx">
+    <EmbeddedResource Include="Kernel\GUI\03_로컬정책\02_PrivilegeRightsControl.resx">
       <DependentUpon>02_PrivilegeRightsControl.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="MainForm.resx">

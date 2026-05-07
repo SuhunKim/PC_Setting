@@ -75,7 +75,7 @@ namespace PC_Setting
 		/// <summary>
 		/// async Update Check
 		/// </summary>
-		private async void OnInformationClick(object sender, EventArgs e)
+		private async void OnCheckUpdateClick(object sender, EventArgs e)
 		{
 			try
 			{
@@ -130,13 +130,14 @@ namespace PC_Setting
 
 				CrossThread.LabelCrossThread(m_lbOS, pcinfo.OSVersion);
 				CrossThread.LabelCrossThread(m_lbMacAddr, string.Join(" / ", pcinfo.MacAddress));
+
 				//update는 비동기로 이동
+				if (InfoManager.PCInfo.Updateinfo is null)
+					CrossThread.LabelCrossThread(m_lbUpdate, "업데이트 확인 필요."/*InfoManager.LastUpdateToString*/);
+
 				CrossThread.LabelCrossThread(m_lbfDesk, pcinfo.IsFDeskInstalled ? "설치됨" : "미설치");
 				CrossThread.LabelCrossThread(m_lbEPS, pcinfo.IsEPSInstalled ? "설치됨" : "미설치");
 				CrossThread.LabelCrossThread(m_lbV3, pcinfo.IsV3Installed ? "설치됨" : "미설치");
-				//CrossThread.LabelCrossThread(m_lbfDesk, pcinfo.IsFDeskInstalled.ToString());
-				//CrossThread.LabelCrossThread(m_lbEPS, pcinfo.IsEPSInstalled.ToString());
-				//CrossThread.LabelCrossThread(m_lbV3, pcinfo.IsV3Installed.ToString());
 			}
 			catch (Exception)
 			{

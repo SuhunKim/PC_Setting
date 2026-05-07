@@ -1,5 +1,4 @@
-﻿using LocalSecurityEditor;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
@@ -17,45 +16,37 @@ namespace PC_Setting
 		/// </summary>
 		private bool mouseDown;
 		private Point lastLocation;
+		/// <summary>
+		/// 
+		/// </summary>
+		private int m_iCurrentMenu;
 
 		/// <summary>
 		/// 
 		/// </summary>
 		private InfoManager m_infoManager;
+		private SystemAccessManager m_AccessManager;
+
+
 		/// <summary>
 		/// 
 		/// </summary>
 		private ControlPresenter m_controlPresenter;
-
-
 		/// <summary>
 		/// HashMenu
 		/// </summary>
 		private Dictionary<int, Control> m_MenuCache = new Dictionary<int, Control>();
-
-		// System Access
-		public int m_iPasswordComplexity { get; set; }
-		public int m_iMinimumPasswordLength { get; set; }
-
-		// Event Audit
-		public int m_iAuditAccountManage { get; set; }
-		public int m_iAuditAccountLogon { get; set; }
-		public int m_iAuditLogonEvents { get; set; }
-		public int m_iAuditPolicyChange { get; set; }
-		public int m_iAuditSystemEvents { get; set; }
-
-		// Privilege Rights
-		public string m_sSeSecurityPrivilege { get; set; }
-		public string m_sSeNetworkLogonRight { get; set; }
-		public string m_sSeInteractiveLogonRight { get; set; }
-		public string m_sSeShutdownPrivilege { get; set; }
-		public string m_sSeRemoteShutdownPrivilege { get; set; }
-		public string m_sSeTakeOwnershipPrivilege { get; set; }
-		public string m_sSeAuditPrivilege { get; set; }
+		/// <summary>
+		/// Hash CueeentMenu <Main,Sub>
+		/// </summary>
+		private Dictionary<int, int> m_lastMenuHistory = new Dictionary<int, int>();
 
 		#endregion
 
 		#region class properties
+		/// <summary>
+		/// Manager
+		/// </summary>
 		public InfoManager InfoManager
 		{
 			get
@@ -63,8 +54,23 @@ namespace PC_Setting
 				return m_infoManager;
 			}
 		}
-
-
+		public SystemAccessManager SystemAccessManager
+		{
+			get
+			{
+				return m_AccessManager;
+			}
+		}
+		/// <summary>
+		/// GUI
+		/// </summary>
+		public BasicControl BasicControl
+		{
+			get
+			{
+				return m_controlPresenter.BasicControl;
+			}
+		}
 		public UserInforControl UserInforControl
 		{
 			get
@@ -72,6 +78,14 @@ namespace PC_Setting
 				return m_controlPresenter.UserInforControl;
 			}
 		}
+		public AccountPolicyControl AccountPolicyControl
+		{
+			get
+			{
+				return m_controlPresenter.AccountPolicyControl;
+			}
+		}
+
 		#endregion
 
 		#region class initialize
@@ -83,10 +97,19 @@ namespace PC_Setting
 			InitializeComponent();
 
 			m_MenuCache = new Dictionary<int, Control>();
+			m_iCurrentMenu = 0;
+
+			m_lastMenuHistory[0] = 0;
+			m_lastMenuHistory[10] = 11;
+			m_lastMenuHistory[20] = 21;
+			m_lastMenuHistory[30] = 31;
+			m_lastMenuHistory[40] = 41;
+
+			m_lastMenuHistory[90] = 91;
 
 			Initialize();
 
-			UIMenuChanged(0);
+			UIMenuChanged(m_iCurrentMenu);
 		}
 		/// <summary>
 		/// 
@@ -126,6 +149,9 @@ namespace PC_Setting
 				m_infoManager = new InfoManager();
 				bSuccess = m_infoManager.Initialize();
 
+				//암호정책
+				m_AccessManager = new SystemAccessManager();
+				bSuccess = m_AccessManager.Initialize();
 
 
 
@@ -217,10 +243,37 @@ namespace PC_Setting
 		/// </summary>
 		private void OnMainMenuClicked(object sender, EventArgs e)
 		{
-			//Menu_Main menuMain = (Menu_Main)sender;
 			Button button = (Button)sender;
 
-			int iTag = Convert.ToInt32(button.Tag.ToString());
+			if (button.Tag == null)
+				return;
+
+			int iTag = Convert.ToInt32(button.Tag);
+			int iCategory = (iTag / 10) * 10;
+			int iSubMenu = iTag % 10;
+
+			if (iSubMenu == 0)
+			{
+				if (m_lastMenuHistory.ContainsKey(iCategory))
+				{
+					iTag = m_lastMenuHistory[iCategory]; //히스토리로 지정
+				}
+				else
+				{
+					iTag = iCategory + 1; //첫번쨰 서브메뉴
+				}
+			}
+			else
+			{
+				m_lastMenuHistory[iCategory] = iTag;
+			}
+
+
+
+			if (m_iCurrentMenu == iTag)
+			{
+				return;
+			}
 
 			UIMenuChanged(iTag);
 		}
@@ -231,42 +284,55 @@ namespace PC_Setting
 		{
 			try
 			{
-				//Control ctrl = null;
-				UserControl currentpage = null;
+				UserControl currentpage = GetPagetoTag(iTag);
 
-				//if (m_MenuCache.ContainsKey(iTag))
-				//{
-				//	ctrl = m_MenuCache[iTag];
-				//}
-				//else
-				//{
-				//}
-					switch (iTag)
-					{
-						case 0:
-							//UserInforControl.RefreshPCinfo();
-							currentpage = UserInforControl;
-							break;
+				if (currentpage == null)
+					return;
+
+				panel3.SuspendLayout();
 
 
-						default:
-							break;
-					}
-				// 0
-				// 10 11 12 13 20 21 22 90 91 92
-				if (!(currentpage is null))
-				{
-					currentpage.Dock = DockStyle.Fill;
-				}
-
+				currentpage.Dock = DockStyle.Fill;
 				panel3.Controls.Clear();
 				panel3.Controls.Add(currentpage);
+
+				panel3.ResumeLayout();
+
+				m_iCurrentMenu = iTag;
 
 			}
 			catch (Exception ex)
 			{
 				MessageBox.Show(ex.Message);
+			}
+		}
+		private UserControl GetPagetoTag(int iTag)
+		{
+			try
+			{
+				switch (iTag)
+				{
+					case (int)eMainMenu.Basic: return BasicControl;
 
+					case (int)eMainMenu.Information:	return UserInforControl;
+
+					case (int)eMainMenu.Policy_Account: return AccountPolicyControl;
+
+					case (int)eMainMenu.Local_EventAudit: return null;
+
+					case (int)eMainMenu.Local_PrivilegeRight: return null;
+
+					case (int)eMainMenu.ComputerMgr: return null;
+
+					case (int)eMainMenu.Setting: return null;
+
+					default:
+						return null;
+				}
+			}
+			catch (Exception)
+			{
+				return null;
 			}
 		}
 		#endregion
@@ -349,10 +415,6 @@ namespace PC_Setting
 
 
 		}
-
-
-
-
 
 		/// <summary>
 		/// 

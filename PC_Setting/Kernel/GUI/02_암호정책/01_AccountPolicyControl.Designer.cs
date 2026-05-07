@@ -31,27 +31,29 @@ namespace PC_Setting
 		{
 			this.m_gbSetting1 = new System.Windows.Forms.GroupBox();
 			this.label1 = new System.Windows.Forms.Label();
-			this.radioButton2 = new System.Windows.Forms.RadioButton();
-			this.radioButton1 = new System.Windows.Forms.RadioButton();
+			this.m_radioComplexityNotuse = new System.Windows.Forms.RadioButton();
+			this.m_radioComplexity = new System.Windows.Forms.RadioButton();
 			this.checkBox1 = new System.Windows.Forms.CheckBox();
-			this.m_numericUD = new System.Windows.Forms.NumericUpDown();
+			this.m_numericPasswordLen = new System.Windows.Forms.NumericUpDown();
 			this.m_checkbox1 = new System.Windows.Forms.CheckBox();
 			this.userTabPage2 = new PC_Setting.UserTabPage();
+			this.button1 = new System.Windows.Forms.Button();
+			this.button2 = new System.Windows.Forms.Button();
 			this.m_gbSetting1.SuspendLayout();
-			((System.ComponentModel.ISupportInitialize)(this.m_numericUD)).BeginInit();
+			((System.ComponentModel.ISupportInitialize)(this.m_numericPasswordLen)).BeginInit();
 			this.SuspendLayout();
 			// 
 			// m_gbSetting1
 			// 
 			this.m_gbSetting1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(240)))));
 			this.m_gbSetting1.Controls.Add(this.label1);
-			this.m_gbSetting1.Controls.Add(this.radioButton2);
-			this.m_gbSetting1.Controls.Add(this.radioButton1);
+			this.m_gbSetting1.Controls.Add(this.m_radioComplexityNotuse);
+			this.m_gbSetting1.Controls.Add(this.m_radioComplexity);
 			this.m_gbSetting1.Controls.Add(this.checkBox1);
-			this.m_gbSetting1.Controls.Add(this.m_numericUD);
+			this.m_gbSetting1.Controls.Add(this.m_numericPasswordLen);
 			this.m_gbSetting1.Controls.Add(this.m_checkbox1);
 			this.m_gbSetting1.Font = new System.Drawing.Font("나눔고딕", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.m_gbSetting1.Location = new System.Drawing.Point(8, 45);
+			this.m_gbSetting1.Location = new System.Drawing.Point(8, 66);
 			this.m_gbSetting1.Name = "m_gbSetting1";
 			this.m_gbSetting1.Size = new System.Drawing.Size(580, 100);
 			this.m_gbSetting1.TabIndex = 14;
@@ -67,27 +69,29 @@ namespace PC_Setting
 			this.label1.TabIndex = 5;
 			this.label1.Text = "character";
 			// 
-			// radioButton2
+			// m_radioComplexityNotuse
 			// 
-			this.radioButton2.AutoSize = true;
-			this.radioButton2.Location = new System.Drawing.Point(344, 35);
-			this.radioButton2.Name = "radioButton2";
-			this.radioButton2.Size = new System.Drawing.Size(81, 19);
-			this.radioButton2.TabIndex = 4;
-			this.radioButton2.Text = "사용 안 함";
-			this.radioButton2.UseVisualStyleBackColor = true;
+			this.m_radioComplexityNotuse.AutoSize = true;
+			this.m_radioComplexityNotuse.Location = new System.Drawing.Point(344, 35);
+			this.m_radioComplexityNotuse.Name = "m_radioComplexityNotuse";
+			this.m_radioComplexityNotuse.Size = new System.Drawing.Size(81, 19);
+			this.m_radioComplexityNotuse.TabIndex = 4;
+			this.m_radioComplexityNotuse.Tag = "NotUse";
+			this.m_radioComplexityNotuse.Text = "사용 안 함";
+			this.m_radioComplexityNotuse.UseVisualStyleBackColor = true;
 			// 
-			// radioButton1
+			// m_radioComplexity
 			// 
-			this.radioButton1.AutoSize = true;
-			this.radioButton1.Checked = true;
-			this.radioButton1.Location = new System.Drawing.Point(232, 35);
-			this.radioButton1.Name = "radioButton1";
-			this.radioButton1.Size = new System.Drawing.Size(49, 19);
-			this.radioButton1.TabIndex = 4;
-			this.radioButton1.TabStop = true;
-			this.radioButton1.Text = "사용";
-			this.radioButton1.UseVisualStyleBackColor = true;
+			this.m_radioComplexity.AutoSize = true;
+			this.m_radioComplexity.Checked = true;
+			this.m_radioComplexity.Location = new System.Drawing.Point(232, 35);
+			this.m_radioComplexity.Name = "m_radioComplexity";
+			this.m_radioComplexity.Size = new System.Drawing.Size(49, 19);
+			this.m_radioComplexity.TabIndex = 4;
+			this.m_radioComplexity.TabStop = true;
+			this.m_radioComplexity.Tag = "Use";
+			this.m_radioComplexity.Text = "사용";
+			this.m_radioComplexity.UseVisualStyleBackColor = true;
 			// 
 			// checkBox1
 			// 
@@ -102,14 +106,14 @@ namespace PC_Setting
 			this.checkBox1.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
 			this.checkBox1.UseVisualStyleBackColor = true;
 			// 
-			// m_numericUD
+			// m_numericPasswordLen
 			// 
-			this.m_numericUD.Font = new System.Drawing.Font("나눔고딕", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.m_numericUD.Location = new System.Drawing.Point(232, 63);
-			this.m_numericUD.Name = "m_numericUD";
-			this.m_numericUD.Size = new System.Drawing.Size(116, 22);
-			this.m_numericUD.TabIndex = 2;
-			this.m_numericUD.Value = new decimal(new int[] {
+			this.m_numericPasswordLen.Font = new System.Drawing.Font("나눔고딕", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.m_numericPasswordLen.Location = new System.Drawing.Point(232, 63);
+			this.m_numericPasswordLen.Name = "m_numericPasswordLen";
+			this.m_numericPasswordLen.Size = new System.Drawing.Size(116, 22);
+			this.m_numericPasswordLen.TabIndex = 2;
+			this.m_numericPasswordLen.Value = new decimal(new int[] {
             8,
             0,
             0,
@@ -137,17 +141,39 @@ namespace PC_Setting
 			this.userTabPage2.Size = new System.Drawing.Size(592, 500);
 			this.userTabPage2.TabIndex = 15;
 			// 
+			// button1
+			// 
+			this.button1.Location = new System.Drawing.Point(488, 35);
+			this.button1.Name = "button1";
+			this.button1.Size = new System.Drawing.Size(100, 25);
+			this.button1.TabIndex = 17;
+			this.button1.Text = "Refresh";
+			this.button1.UseVisualStyleBackColor = true;
+			this.button1.Click += new System.EventHandler(this.OnSaveClick);
+			// 
+			// button2
+			// 
+			this.button2.Location = new System.Drawing.Point(382, 35);
+			this.button2.Name = "button2";
+			this.button2.Size = new System.Drawing.Size(100, 25);
+			this.button2.TabIndex = 17;
+			this.button2.Text = "Refresh";
+			this.button2.UseVisualStyleBackColor = true;
+			this.button2.Click += new System.EventHandler(this.OnRefreshClick);
+			// 
 			// AccountPolicyControl
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+			this.Controls.Add(this.button2);
+			this.Controls.Add(this.button1);
 			this.Controls.Add(this.m_gbSetting1);
 			this.Controls.Add(this.userTabPage2);
 			this.Name = "AccountPolicyControl";
 			this.Size = new System.Drawing.Size(592, 500);
 			this.m_gbSetting1.ResumeLayout(false);
 			this.m_gbSetting1.PerformLayout();
-			((System.ComponentModel.ISupportInitialize)(this.m_numericUD)).EndInit();
+			((System.ComponentModel.ISupportInitialize)(this.m_numericPasswordLen)).EndInit();
 			this.ResumeLayout(false);
 
 		}
@@ -156,11 +182,13 @@ namespace PC_Setting
 
 		private System.Windows.Forms.GroupBox m_gbSetting1;
 		private System.Windows.Forms.Label label1;
-		private System.Windows.Forms.RadioButton radioButton2;
-		private System.Windows.Forms.RadioButton radioButton1;
+		private System.Windows.Forms.RadioButton m_radioComplexityNotuse;
+		private System.Windows.Forms.RadioButton m_radioComplexity;
 		private System.Windows.Forms.CheckBox checkBox1;
-		private System.Windows.Forms.NumericUpDown m_numericUD;
+		private System.Windows.Forms.NumericUpDown m_numericPasswordLen;
 		private System.Windows.Forms.CheckBox m_checkbox1;
 		private UserTabPage userTabPage2;
+		private System.Windows.Forms.Button button1;
+		private System.Windows.Forms.Button button2;
 	}
 }

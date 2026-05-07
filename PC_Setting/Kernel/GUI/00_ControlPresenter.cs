@@ -7,18 +7,62 @@ namespace PC_Setting
 		#region class member
 		private MainForm m_mainform;
 
+		private BasicControl m_controlBasic;
+
 		private UserInforControl m_controlUserInfo;
-		private AccountPolicyControl m_controlUserAccountPolicy;
+		private AccountPolicyControl m_controlPasswordPolicy;
 		private EventAuditControl m_controlUserEventAudit;
+
 		private PrivilegeRightsControl m_controlPrivilegeRights;
 		#endregion
 
 		#region class properties
+		/// <summary>
+		/// BasicControl
+		/// </summary>
+		public BasicControl BasicControl
+		{
+			get
+			{
+				return m_controlBasic;
+			}
+		}
+		/// <summary>
+		/// PC Info
+		/// </summary>
 		public UserInforControl UserInforControl
 		{
 			get
 			{
 				return m_controlUserInfo;
+			}
+		}
+		/// <summary>
+		/// 암호 정책
+		/// </summary>
+		public AccountPolicyControl AccountPolicyControl
+		{
+			get
+			{
+				return m_controlPasswordPolicy;
+			}
+		}
+		/// <summary>
+		/// 로컬 정책
+		/// </summary>
+		public EventAuditControl EventAuditControl
+		{
+			get
+			{
+				return m_controlUserEventAudit;
+			}
+		}
+
+		public PrivilegeRightsControl PrivilegeRightsControl
+		{
+			get
+			{
+				return m_controlPrivilegeRights;
 			}
 		}
 		#endregion
@@ -61,15 +105,18 @@ namespace PC_Setting
 
 
 				// 01 Password Policy
-				m_controlUserAccountPolicy = new AccountPolicyControl();
-				m_controlUserAccountPolicy.MainForm = m_mainform;
+				m_controlPasswordPolicy = new AccountPolicyControl();
+				m_controlPasswordPolicy.MainForm = m_mainform;
+				bInitial &= m_controlPasswordPolicy.Initialize();
 
 				// 02 Local Policy
 				m_controlUserEventAudit = new EventAuditControl();
 				m_controlUserEventAudit.MainForm = m_mainform;
+				//bInitial &= m_controlUserEventAudit.Initialize();
 
 				m_controlPrivilegeRights = new PrivilegeRightsControl();
 				m_controlPrivilegeRights.MainForm = m_mainform;
+				//bInitial &= m_controlPrivilegeRights.Initialize();
 
 
 

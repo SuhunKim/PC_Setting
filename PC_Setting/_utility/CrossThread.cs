@@ -453,6 +453,28 @@ namespace Kornic.BlockControlFoundation
 			}
 		}
 
+		//shkim numeric
+		public delegate void ReloadNumericValue(NumericUpDown numeric, int value);
+		/// <summary>
+		/// 
+		/// </summary>
+		public static void NumericUpDownCrossThread(NumericUpDown numeric, int value)
+		{
+			try
+			{
+				if (numeric.InvokeRequired)
+				{
+					ReloadNumericValue reload = new ReloadNumericValue(NumericUpDownCrossThread);
+					numeric.Invoke(reload, new object[] { numeric, value });
+				}
+				else
+				{
+					numeric.Value = value;
+				}
+			}
+			catch { }
+		}
+
 
 		#region cross spread methods
 

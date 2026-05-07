@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 namespace PC_Setting
 {
-	public partial class AccountPolicyControl : UserControl
+	public partial class BasicControl : UserControl
 	{
 		#region class member
 
@@ -39,6 +39,13 @@ namespace PC_Setting
 		#endregion
 
 		#region class initialize
+		/// <summary>
+		/// 
+		/// </summary>
+		public BasicControl()
+		{
+			InitializeComponent();
+		}
 
 		#endregion
 
@@ -49,9 +56,5 @@ namespace PC_Setting
 		#region class public
 
 		#endregion
-		public AccountPolicyControl()
-		{
-			InitializeComponent();
-		}
 	}
 }

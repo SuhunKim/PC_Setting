@@ -172,7 +172,7 @@ namespace PC_Setting
 			this.button2.TabIndex = 16;
 			this.button2.Text = "Check Update";
 			this.button2.UseVisualStyleBackColor = true;
-			this.button2.Click += new System.EventHandler(this.OnInformationClick);
+			this.button2.Click += new System.EventHandler(this.OnCheckUpdateClick);
 			// 
 			// userTabPage2
 			// 

@@ -30,7 +30,7 @@ namespace PC_Setting
 		/// </summary>
 		public clPCInfo PCInfo
 		{
-			get;
+			get { return m_pcinfo; }
 		}
 		public string LastUpdateToString
 		{
