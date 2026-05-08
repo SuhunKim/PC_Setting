@@ -57,6 +57,21 @@ namespace PC_Setting
 			}
 
 		}
+
+		public EventAuditManager EventAuditManager
+		{
+			get
+			{
+				return MainForm.EventAuditManager;
+			}
+		}
+		public PrivilegeRightsManager PrivilegeRightsManager
+		{
+			get
+			{
+				return MainForm.PrivilegeRightsManager;
+			}
+		}
 		#endregion
 
 		#region class initialize

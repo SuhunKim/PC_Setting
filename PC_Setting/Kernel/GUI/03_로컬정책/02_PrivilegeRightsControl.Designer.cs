@@ -41,6 +41,8 @@ namespace PC_Setting
 			this.checkBox2 = new System.Windows.Forms.CheckBox();
 			this.checkBox3 = new System.Windows.Forms.CheckBox();
 			this.userTabPage1 = new PC_Setting.UserTabPage();
+			this.button4 = new System.Windows.Forms.Button();
+			this.button3 = new System.Windows.Forms.Button();
 			this.groupBox1.SuspendLayout();
 			this.SuspendLayout();
 			// 
@@ -58,9 +60,9 @@ namespace PC_Setting
 			this.groupBox1.Controls.Add(this.checkBox2);
 			this.groupBox1.Controls.Add(this.checkBox3);
 			this.groupBox1.Font = new System.Drawing.Font("나눔고딕", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.groupBox1.Location = new System.Drawing.Point(8, 45);
+			this.groupBox1.Location = new System.Drawing.Point(8, 81);
 			this.groupBox1.Name = "groupBox1";
-			this.groupBox1.Size = new System.Drawing.Size(580, 443);
+			this.groupBox1.Size = new System.Drawing.Size(580, 407);
 			this.groupBox1.TabIndex = 16;
 			this.groupBox1.TabStop = false;
 			this.groupBox1.Text = "사용자 권한 할당";
@@ -202,11 +204,36 @@ namespace PC_Setting
 			this.userTabPage1.Size = new System.Drawing.Size(597, 500);
 			this.userTabPage1.TabIndex = 15;
 			// 
+			// button4
+			// 
+			this.button4.BackColor = System.Drawing.Color.White;
+			this.button4.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.button4.Location = new System.Drawing.Point(488, 33);
+			this.button4.Name = "button4";
+			this.button4.Size = new System.Drawing.Size(100, 30);
+			this.button4.TabIndex = 23;
+			this.button4.Text = "Apply";
+			this.button4.UseVisualStyleBackColor = false;
+			// 
+			// button3
+			// 
+			this.button3.BackColor = System.Drawing.Color.White;
+			this.button3.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.button3.Location = new System.Drawing.Point(382, 33);
+			this.button3.Name = "button3";
+			this.button3.Size = new System.Drawing.Size(100, 30);
+			this.button3.TabIndex = 22;
+			this.button3.Text = "Refresh";
+			this.button3.UseVisualStyleBackColor = false;
+			this.button3.Click += new System.EventHandler(this.OnCheckClick);
+			// 
 			// PrivilegeRightsControl
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.BackColor = System.Drawing.Color.White;
+			this.Controls.Add(this.button4);
+			this.Controls.Add(this.button3);
 			this.Controls.Add(this.groupBox1);
 			this.Controls.Add(this.userTabPage1);
 			this.Name = "PrivilegeRightsControl";
@@ -231,5 +258,7 @@ namespace PC_Setting
 		private System.Windows.Forms.CheckBox checkBox2;
 		private System.Windows.Forms.CheckBox checkBox3;
 		private UserTabPage userTabPage1;
+		private System.Windows.Forms.Button button4;
+		private System.Windows.Forms.Button button3;
 	}
 }

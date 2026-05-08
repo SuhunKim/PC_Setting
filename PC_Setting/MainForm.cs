@@ -1,9 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Drawing;
-using System.IO;
-using System.Linq;
 using System.Windows.Forms;
 
 namespace PC_Setting
@@ -27,6 +24,7 @@ namespace PC_Setting
 		private InfoManager m_infoManager;
 		private PasswordPolicyManager m_PasswordPolicyManager;
 		private EventAuditManager m_EventAuditManager;
+		private PrivilegeRightsManager m_PrivilegeRightsManager;
 
 		/// <summary>
 		/// 
@@ -67,10 +65,15 @@ namespace PC_Setting
 			{
 				return m_EventAuditManager;
 			}
-		}  
+		}
+		public PrivilegeRightsManager PrivilegeRightsManager
+		{
+			get { return m_PrivilegeRightsManager; }
+		}
+
 		/// <summary>
-				/// GUI
-				/// </summary>
+		/// GUI
+		/// </summary>
 		public BasicControl BasicControl
 		{
 			get
@@ -168,8 +171,13 @@ namespace PC_Setting
 				m_PasswordPolicyManager = new PasswordPolicyManager();
 				bSuccess = m_PasswordPolicyManager.Initialize();
 
+				//감사정책
 				m_EventAuditManager = new EventAuditManager();
 				bSuccess = m_EventAuditManager.Initialize();
+
+				//사용자 권한 할당 
+				m_PrivilegeRightsManager = new PrivilegeRightsManager();
+				bSuccess = m_PrivilegeRightsManager.Initialize();
 
 
 				return bSuccess;
@@ -331,7 +339,7 @@ namespace PC_Setting
 				{
 					case (int)eMainMenu.Basic: return BasicControl;
 
-					case (int)eMainMenu.Information:	return UserInforControl;
+					case (int)eMainMenu.Information: return UserInforControl;
 
 					case (int)eMainMenu.Policy_Password: return PasswordPolicyControl;
 

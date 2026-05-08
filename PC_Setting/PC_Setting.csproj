@@ -74,6 +74,7 @@
     <Compile Include="Kernel\Configuration\LocalSecurityModel\01_Password\PasswordPolicyManager.cs" />
     <Compile Include="Kernel\Configuration\LocalSecurityModel\02_EventAudit\clEventAudit.cs" />
     <Compile Include="Kernel\Configuration\LocalSecurityModel\02_EventAudit\EventAuditManager.cs" />
+    <Compile Include="Kernel\Configuration\LocalSecurityModel\03_PrivilegeRights\clPrivilegeRights.cs" />
     <Compile Include="Kernel\Configuration\LocalSecurityModel\03_PrivilegeRights\PrivilegeRightsManager.cs" />
     <Compile Include="Kernel\GUI\00_Basic\01_Basic.cs">
       <SubType>UserControl</SubType>

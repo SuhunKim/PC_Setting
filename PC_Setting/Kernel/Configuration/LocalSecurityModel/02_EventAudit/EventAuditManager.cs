@@ -26,9 +26,7 @@ namespace PC_Setting
 
 
 		#region class member
-		private clEventAudit m_eventAutidcl;
-		private Dictionary<eEventAudit, int> m_hashEventAudit;
-
+		private clEventAudit m_eventAutitcl;
 		#endregion
 
 		#region class property
@@ -36,7 +34,7 @@ namespace PC_Setting
 		{
 			get
 			{
-				return m_eventAutidcl;
+				return m_eventAutitcl;
 			}
 		}
 		#endregion
@@ -276,7 +274,7 @@ namespace PC_Setting
 			}
 			catch (Exception ex) { System.Diagnostics.Debug.WriteLine(ex.Message); }
 
-			m_eventAutidcl = model;
+			m_eventAutitcl = model;
 			return model;
 		}
 
@@ -371,7 +369,7 @@ namespace PC_Setting
 
 		//	}
 
-		//	m_eventAutidcl = model;
+		//	m_eventAutitcl = model;
 
 		//	return model;
 		//}
