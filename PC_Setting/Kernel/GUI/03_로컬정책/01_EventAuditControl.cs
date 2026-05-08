@@ -214,6 +214,7 @@ namespace PC_Setting
 						value = model.AuditItems[key];
 					}
 
+					//row.EnableCheckBox.Checked = (value != 0);
 					row.SuccessCheckBox.Checked = (value == 1 || value == 3);
 
 					row.FailureCheckBox.Checked = (value == 2 || value == 3);
@@ -230,7 +231,6 @@ namespace PC_Setting
 			try
 			{
 
-				// ⭐ secpol/mmc 체크
 				if (IsSecurityPolicyEditorRunning())
 				{
 					MessageBox.Show("로컬 보안 정책 창을 닫은 후 다시 시도해주세요.");
@@ -238,7 +238,7 @@ namespace PC_Setting
 					return;
 				}
 
-				clEventAudit model = new clEventAudit();
+				clEventAudit Applymodel = new clEventAudit();
 
 				List<eEventAudit> enabledList = new List<eEventAudit>();
 
@@ -273,18 +273,18 @@ namespace PC_Setting
 						value = 2;
 					}
 
-					model.AuditItems[key] = value;
+					Applymodel.AuditItems[key] = value;
 				}
 
 				// ⭐ 변경 여부 확인
-				if (!IsChanged(model))
+				if (!IsChanged(Applymodel))
 				{
 					MessageBox.Show("변경된 항목이 없습니다.");
 
 					return;
 				}
 
-				bool result = EventAuditManager.SetAuditPolicy(model, enabledList);
+				bool result = EventAuditManager.SetAuditPolicy(Applymodel, enabledList);
 
 				if (!result)
 				{
