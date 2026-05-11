@@ -66,7 +66,7 @@ namespace PC_Setting
             this.ColStatus});
 			dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
 			dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Window;
-			dataGridViewCellStyle1.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			dataGridViewCellStyle1.Font = new System.Drawing.Font("나눔고딕", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
 			dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.ControlText;
 			dataGridViewCellStyle1.Padding = new System.Windows.Forms.Padding(5);
 			dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
@@ -119,8 +119,9 @@ namespace PC_Setting
 			this.button4.Name = "button4";
 			this.button4.Size = new System.Drawing.Size(100, 30);
 			this.button4.TabIndex = 23;
-			this.button4.Text = "Apply";
+			this.button4.Text = "Edit Open";
 			this.button4.UseVisualStyleBackColor = false;
+			this.button4.Click += new System.EventHandler(this.OnEditOpenClick);
 			// 
 			// button3
 			// 

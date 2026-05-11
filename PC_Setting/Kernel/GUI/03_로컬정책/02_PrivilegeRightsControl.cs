@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -165,6 +166,40 @@ namespace PC_Setting
 				if (sender is Button btn) btn.Enabled = true;
 			}
 		}
+		private void OnEditOpenClick(object sender, EventArgs e)
+		{
+			// 더블클릭 시 관리자에게 안내 후 보안 정책 창 열기
+			var result = MessageBox.Show("설정을 변경하기 위해 로컬 보안 정책 창을 여시겠습니까?\n\n" +
+																	 "[보안 설정] -> [로컬 정책] -> [사용자 권한 할당] 메뉴에서 수정하세요.",
+																	 "설정 변경 안내", MessageBoxButtons.YesNo, MessageBoxIcon.Information);
+
+			if (result == DialogResult.Yes)
+			{
+				try
+				{
+					// 로컬 보안 정책 관리 콘솔(msc) 실행	
+					//Process.Start(new ProcessStartInfo("secpol.msc"));																	1
+	
+					//Process.Start(new ProcessStartInfo("secpol.msc") { UseShellExecute = true });					2
+
+					//var psi = new ProcessStartInfo																													3
+					//{
+					//	FileName = "secpol.msc",
+					//	UseShellExecute = true, // 반드시 true여야 .msc 실행 가능
+					//	Verb = "runas" // 관리자 권한으로 실행 시도
+					//};
+
+					//Process.Start(psi);
+
+					Process.Start("mmc.exe", "secpol.msc");			//4
+
+				}
+				catch (Exception ex)
+				{
+					MessageBox.Show($"창을 열 수 없습니다: {ex.Message}");
+				}
+			}
+		}
 		#endregion
 
 		#region private
@@ -233,8 +268,8 @@ namespace PC_Setting
 		{
 			RefreshData();
 		}
-		#endregion
 
+		#endregion
 
 	}
 }
