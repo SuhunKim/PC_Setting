@@ -5,7 +5,7 @@ using System.Windows.Forms;
 
 namespace PC_Setting
 {
-	public partial class UserInforControl : UserControl
+	public partial class UserInforControl : UserControl, IMenuPage
 	{
 		#region class member
 		private DateTime m_lastUpdateCheckTime;
@@ -121,6 +121,10 @@ namespace PC_Setting
 		#endregion
 
 		#region class public
+		public void OnMenuSelected()
+		{
+			RefreshPCinfo();
+		}
 
 		public void RefreshPCinfo()
 		{

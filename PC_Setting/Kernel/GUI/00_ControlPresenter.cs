@@ -2,7 +2,7 @@
 
 namespace PC_Setting
 {
-	class ControlPresenter
+public	class ControlPresenter
 	{
 		#region class member
 		private MainForm m_mainform;
@@ -114,14 +114,15 @@ namespace PC_Setting
 				m_controlPasswordPolicy.MainForm = m_mainform;
 				bInitial &= m_controlPasswordPolicy.Initialize();
 
-				// 02 Local Policy
+				// Local Policy - Event Audit
 				m_controlEventAudit = new EventAuditControl();
 				m_controlEventAudit.MainForm = m_mainform;
 				bInitial &= m_controlEventAudit.Initialize();
 
+				// Local Policy - Privilege Rights
 				m_controlPrivilegeRights = new PrivilegeRightsControl();
 				m_controlPrivilegeRights.MainForm = m_mainform;
-				//bInitial &= m_controlPrivilegeRights.Initialize();
+				bInitial &= m_controlPrivilegeRights.Initialize();
 
 
 
@@ -145,5 +146,13 @@ namespace PC_Setting
 
 		#endregion
 
+	}
+
+	public interface IMenuPage
+	{
+		/// <summary>
+		/// menu 선택 시 호출되는 함수
+		/// </summary>
+		void OnMenuSelected();
 	}
 }

@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 namespace PC_Setting
 {
-	public partial class BasicControl : UserControl
+	public partial class BasicControl : UserControl, IMenuPage
 	{
 		#region class member
 
@@ -104,11 +104,20 @@ namespace PC_Setting
 		#endregion
 
 		#region class private
-
+		private void Refresh()
+		{
+			//InfoManager.Refresh();
+			//SystemAccessManager.Refresh();
+			//EventAuditManager.Refresh();
+			//PrivilegeRightsManager.Refresh();
+		}
 		#endregion
 
 		#region class public
-
+		public void OnMenuSelected()
+		{
+			Refresh();
+		}
 		#endregion
 	}
 }

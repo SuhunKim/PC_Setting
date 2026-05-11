@@ -1,47 +1,41 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace PC_Setting
 {
-	public partial class PrivilegeRightsControl : UserControl
+	public partial class PrivilegeRightsControl : UserControl, IMenuPage
 	{
-		#region class member
-
+		#region class constant
 		/// <summary>
-		/// 
+		/// Column Header 
 		/// </summary>
+
+		public const int DEF_COLUMN_NUM_NAME = 0;
+		public const int DEF_COLUMN_NUM_CURRENT = 1;
+		public const int DEF_COLUMN_NUM_STANDARD = 2;
+		public const int DEF_COLUMN_NUM_STATUS = 3;
+		public const string DEF_COL_NAME = "Name";
+		public const string DEF_COL_CURRENT = "Current";
+		public const string DEF_COL_STANDARD = "Standard";
+		public const string DEF_COL_STATUS = "Status";
+
+		#endregion
+
+		#region class member
 		private MainForm m_mainControl;
 		#endregion
 
 		#region class properties
-
-		/// <summary>
-		/// 
-		/// </summary>
 		public MainForm MainForm
 		{
-			get
-			{
-				return m_mainControl;
-			}
-			set
-			{
-				m_mainControl = value;
-			}
+			get { return m_mainControl; }
+			set { m_mainControl = value; }
 		}
+
 		public PrivilegeRightsManager PrivilegeRightsManager
 		{
-			get
-			{
-				return MainForm.PrivilegeRightsManager;
-			}
+			get { return MainForm.PrivilegeRightsManager; }
 		}
 		#endregion
 
@@ -50,13 +44,60 @@ namespace PC_Setting
 		{
 			InitializeComponent();
 		}
+
 		public bool Initialize()
 		{
 			try
 			{
-				//InfoManager.InfoDataChanged += OnInfoChangeEvent;
+				bool bsuccess = true;
 
-				//Initial_AuditRows();
+				bsuccess &= Initialize_DataGridView();
+				return true;
+			}
+			catch (Exception)
+			{
+				return false;
+			}
+		}
+		/// <summary>
+		/// 
+		/// </summary>
+		private bool Initialize_DataGridView()
+		{
+			try
+			{
+
+				// Initialize() 또는 그리드 설정 부분에 추가
+				dgvRights.DefaultCellStyle.WrapMode = DataGridViewTriState.True;
+				dgvRights.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
+				dgvRights.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+				dgvRights.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None; // 수동 제어 우선
+				dgvRights.RowHeadersVisible = false;      // 왼쪽 끝의 화살표 열 제거
+				dgvRights.AllowUserToAddRows = false;     // 맨 아래 빈 줄 제거
+				dgvRights.AllowUserToResizeRows = false;  // 행 높이 수동 조절 막기
+
+				//그리드 기본 디자인 설정
+
+				dgvRights.AllowUserToAddRows = false;
+
+				// 1. 특정 컬럼이 남는 공간을 비율로 채우게 설정
+				dgvRights.Columns[0].HeaderText = DEF_COL_NAME; // "항목";
+				dgvRights.Columns[0].Width = 150;                                                               //dgvRights.Columns["ColName"].Width = 150;
+				dgvRights.Columns[0].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft; // 항목명은 왼쪽 정렬
+
+				dgvRights.Columns[1].HeaderText = DEF_COL_CURRENT;
+				dgvRights.Columns[1].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;                     //dgvRights.Columns["ColCurrent"].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+				dgvRights.Columns[1].FillWeight = 50; // 비율 50%																						 //dgvRights.Columns["ColCurrent"].FillWeight = 50; // 비율 50%
+				dgvRights.Columns[1].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft; // 계정 이름은 왼쪽 정렬
+
+				dgvRights.Columns[2].HeaderText = DEF_COL_STANDARD;
+				dgvRights.Columns[2].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;                    //dgvRights.Columns["ColStandard"].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+				dgvRights.Columns[2].FillWeight = 40; // 비율 40%																						 //dgvRights.Columns["ColStandard"].FillWeight = 40; // 비율 40%
+				dgvRights.Columns[2].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft; // 권장 기준 설명도 왼쪽 정렬
+
+				dgvRights.Columns[3].HeaderText = DEF_COL_STATUS;
+				dgvRights.Columns[3].Width = 70;                                                              //dgvRights.Columns["ColStatus"].Width = 70;
+				dgvRights.Columns[3].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter; // 상태는 중앙 정렬
 
 				return true;
 			}
@@ -67,36 +108,131 @@ namespace PC_Setting
 		}
 		#endregion
 
-		#region class private
-		private void UpdateUI(clPrivilegeRights data)
+		#region event
+		private void OnRefreshClick(object sender, EventArgs e)
 		{
-			// 예: 리스트뷰 항목 갱신
-			// listView1.Items.Clear();
-			foreach (var entry in data.RightsMap)
+			try
 			{
-				var item = new ListViewItem(entry.Key.ToString());
-				item.SubItems.Add(entry.Value.AssignedUsers);
-				item.BackColor = entry.Value.IsSecure ? Color.LightGreen : Color.LightPink;
-				// listView1.Items.Add(item);
+				// 버튼 비활성화 (로딩 중 클릭 방지)
+				if (sender is Button btn) btn.Enabled = false;
+
+				// 1. Manager에서 데이터 긁어오기 (SID 검증 및 이름 변환 완료된 상태)
+				var privilegeData = PrivilegeRightsManager.GetCurrentRights();
+
+				// 2. DataGridView 갱신 시작
+				dgvRights.Rows.Clear();
+
+				foreach (ePrivilegeRight type in Enum.GetValues(typeof(ePrivilegeRight)))
+				{
+					if (!privilegeData.RightsMap.ContainsKey(type)) continue;
+
+					var item = privilegeData.RightsMap[type];
+
+					int rowIndex = dgvRights.Rows.Add();
+					DataGridViewRow row = dgvRights.Rows[rowIndex];
+
+					// [항목] (한글 이름 + 코드명)
+					row.Cells[0].Value = string.Format("{0}\n", item.DisplayName);    //string.Format("{0}\n({1})", item.DisplayName, type);
+
+					// [현재 설정] (번역된 계정 이름들)
+					row.Cells[1].Value = item.AssignedUsers;
+
+					// [권장 기준]
+					row.Cells[2].Value = PrivilegeRightsManager.GetStandardDescription(type);
+
+					// [상태]
+					if (item.IsSecure)
+					{
+						row.Cells[3].Value = "PASS";
+						row.Cells[3].Style.ForeColor = Color.Green;
+						row.DefaultCellStyle.BackColor = Color.White;
+					}
+					else
+					{
+						row.Cells[3].Value = "FAIL";
+						row.Cells[3].Style.ForeColor = Color.Red;
+						row.DefaultCellStyle.BackColor = Color.MistyRose; // 직관적인 미흡 표시
+					}
+				}
+			}
+			catch (Exception ex)
+			{
+				MessageBox.Show(string.Format("데이터 조회 중 오류: {0}", ex.Message));
+			}
+			finally
+			{
+				// 버튼 활성화 복구
+				if (sender is Button btn) btn.Enabled = true;
 			}
 		}
-
 		#endregion
 
-		#region class public
-
-		#endregion
-
-		#region event
-		private void OnCheckClick(object sender, EventArgs e)
+		#region private
+		/// <summary>
+		/// 
+		/// </summary>
+		private void RefreshData()
 		{
-			// 1. 데이터 가져오기 (Manager 호출)
-			var resultModel = PrivilegeRightsManager.GetCurrentRights();
+			try
+			{
+				// Manager에서 데이터 가져오기
+				var privilegeData = PrivilegeRightsManager.GetCurrentRights();
 
-			// 2. UI 갱신 (ListView나 Grid 등에 데이터 뿌리기)
-			UpdateUI(resultModel);
+				// UI(DataGridView) 업데이트 로직
+				UpdateGrid(privilegeData);
+			}
+			catch (Exception ex)
+			{
+				MessageBox.Show($"데이터 갱신 중 오류: {ex.Message}");
+			}
 		}
+		/// <summary>
+		/// 
+		/// </summary>
+		private void UpdateGrid(clPrivilegeRights data)
+		{
+			dgvRights.Rows.Clear();
+			foreach (ePrivilegeRight type in Enum.GetValues(typeof(ePrivilegeRight)))
+			{
+				if (!data.RightsMap.ContainsKey(type)) continue;
 
+				var item = data.RightsMap[type];
+				int rowIndex = dgvRights.Rows.Add();
+				DataGridViewRow row = dgvRights.Rows[rowIndex];
+
+				row.Cells["ColName"].Value = $"{item.DisplayName}\n({type})";
+				row.Cells["ColCurrent"].Value = item.AssignedUsers;
+				row.Cells["ColStandard"].Value = PrivilegeRightsManager.GetStandardDescription(type);
+
+				// 상태 코드에 따른 스타일 적용
+				ApplyStatusStyle(row, item.IsSecure);
+			}
+		}
+		/// <summary>
+		/// 
+		/// </summary>
+		private void ApplyStatusStyle(DataGridViewRow row, bool isSecure)
+		{
+			if (isSecure)
+			{
+				row.Cells[DEF_COLUMN_NUM_STATUS].Value = "PASS";
+				row.Cells[DEF_COLUMN_NUM_STATUS].Style.ForeColor = Color.Green;
+				row.DefaultCellStyle.BackColor = Color.White; // 정상은 하얀색
+			}
+			else
+			{
+				row.Cells[DEF_COLUMN_NUM_STATUS].Value = "FAIL";
+				row.Cells[DEF_COLUMN_NUM_STATUS].Style.ForeColor = Color.Red;
+				row.DefaultCellStyle.BackColor = Color.MistyRose; // 미흡은 연한 분홍색
+			}
+		}
+		#endregion
+
+		#region public
+		public void OnMenuSelected()
+		{
+			RefreshData();
+		}
 		#endregion
 
 

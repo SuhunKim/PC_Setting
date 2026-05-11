@@ -5,7 +5,7 @@ using System.Windows.Forms;
 
 namespace PC_Setting
 {
-	public partial class EventAuditControl : UserControl
+	public partial class EventAuditControl : UserControl, IMenuPage
 	{
 		#region class member
 
@@ -84,7 +84,7 @@ namespace PC_Setting
 
 
 
-			AddAuditRow(eEventAudit.AuditObjectAccess	, m_cbAccessEnable, m_cbAccessFailure, m_cbAccessSuccess);
+			AddAuditRow(eEventAudit.AuditObjectAccess, m_cbAccessEnable, m_cbAccessFailure, m_cbAccessSuccess);
 			AddAuditRow(eEventAudit.AuditAccountManage, m_cbMgrEnable, m_cbMgrFailure, m_cbMgrSuccess);
 			AddAuditRow(eEventAudit.AuditAccountLogon, m_cbAccountLogonEnable, m_cbAccountLogonFailure, m_cbAccountLogonSuccess);
 			AddAuditRow(eEventAudit.AuditPrivilegeUse, m_cbPrivilegeUseEnable, m_cbPrivilegeUseFailure, m_cbPrivilegeUseSuccess);
@@ -183,17 +183,7 @@ namespace PC_Setting
 
 			return false;
 		}
-		#endregion
-
-		#region class public
-
-		#endregion
-
-		#region event
-		/// <summary>
-		/// 
-		/// </summary>
-		private void OnRefreshClick(object sender, EventArgs e)
+		private void RefreshData()
 		{
 			try
 			{
@@ -225,6 +215,28 @@ namespace PC_Setting
 			{
 				MessageBox.Show(ex.Message);
 			}
+
+		}
+
+		#endregion
+
+		#region class public
+		/// <summary>
+		/// Menu Selected
+		/// </summary>
+		public void OnMenuSelected()
+		{
+			RefreshData();
+		}
+		#endregion
+
+		#region event
+		/// <summary>
+		/// 
+		/// </summary>
+		private void OnRefreshClick(object sender, EventArgs e)
+		{
+			RefreshData();
 		}
 		private void OnApplyClick(object sender, EventArgs e)
 		{

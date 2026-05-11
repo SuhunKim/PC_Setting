@@ -5,7 +5,7 @@ using System.Windows.Forms;
 
 namespace PC_Setting
 {
-	public partial class PasswordPolicyControl : UserControl
+	public partial class PasswordPolicyControl : UserControl, IMenuPage
 	{
 		#region class member
 
@@ -103,6 +103,8 @@ namespace PC_Setting
 
 			return false;
 		}
+
+
 		#endregion
 
 		#region class public
@@ -135,6 +137,10 @@ namespace PC_Setting
 			{
 
 			}
+		}
+		public void OnMenuSelected()
+		{
+			RefreshPasswordPolicy();
 		}
 		#endregion
 

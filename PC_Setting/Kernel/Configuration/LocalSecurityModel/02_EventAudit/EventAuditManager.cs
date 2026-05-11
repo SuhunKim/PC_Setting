@@ -106,7 +106,7 @@ namespace PC_Setting
 					psi.FileName = "auditpol.exe"; // cmd.exe 거치지 않고 직접 호출이 더 안정적
 
 					// 카테고리 명칭에 공백이 있을 수 있으므로 반드시 큰따옴표로 감쌉니다.
-					psi.Arguments = $"/set /category:\"{categoryName}\" /success:{success} /failure:{failure}";
+					psi.Arguments = string.Format("/set /category: \\{0}\\ /success:{1} /failure:{2}", categoryName, success, failure);
 
 					psi.Verb = "runas";         // 관리자 권한 필수
 					psi.UseShellExecute = true; // Verb="runas"를 위해 true 유지
@@ -119,7 +119,7 @@ namespace PC_Setting
 						if (proc.ExitCode != 0)
 						{
 							// 에러 발생 시 디버그 출력 (어떤 항목에서 에러 났는지 확인용)
-							System.Diagnostics.Debug.WriteLine($"Failed: {categoryName}, ExitCode: {proc.ExitCode}");
+							System.Diagnostics.Debug.WriteLine(string.Format("Failed: {0}, ExitCode: {1}", categoryName, proc.ExitCode)); // $);
 							result = false;
 						}
 					}
