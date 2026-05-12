@@ -34,7 +34,6 @@ namespace PC_Setting
 			this.label3 = new System.Windows.Forms.Label();
 			this.label4 = new System.Windows.Forms.Label();
 			this.label5 = new System.Windows.Forms.Label();
-			this.m_lbOS = new System.Windows.Forms.Label();
 			this.m_lbMacAddr = new System.Windows.Forms.Label();
 			this.m_lbUpdate = new System.Windows.Forms.Label();
 			this.m_lbfDesk = new System.Windows.Forms.Label();
@@ -44,11 +43,13 @@ namespace PC_Setting
 			this.button1 = new System.Windows.Forms.Button();
 			this.button2 = new System.Windows.Forms.Button();
 			this.userTabPage2 = new PC_Setting.UserTabPage();
+			this.m_tbOS = new System.Windows.Forms.TextBox();
 			this.SuspendLayout();
 			// 
 			// label1
 			// 
 			this.label1.AutoSize = true;
+			this.label1.BackColor = System.Drawing.Color.White;
 			this.label1.Location = new System.Drawing.Point(41, 48);
 			this.label1.Name = "label1";
 			this.label1.Size = new System.Drawing.Size(69, 12);
@@ -58,6 +59,7 @@ namespace PC_Setting
 			// label2
 			// 
 			this.label2.AutoSize = true;
+			this.label2.BackColor = System.Drawing.Color.White;
 			this.label2.Location = new System.Drawing.Point(41, 87);
 			this.label2.Name = "label2";
 			this.label2.Size = new System.Drawing.Size(45, 12);
@@ -67,6 +69,7 @@ namespace PC_Setting
 			// label3
 			// 
 			this.label3.AutoSize = true;
+			this.label3.BackColor = System.Drawing.Color.White;
 			this.label3.Location = new System.Drawing.Point(41, 129);
 			this.label3.Name = "label3";
 			this.label3.Size = new System.Drawing.Size(99, 12);
@@ -76,6 +79,7 @@ namespace PC_Setting
 			// label4
 			// 
 			this.label4.AutoSize = true;
+			this.label4.BackColor = System.Drawing.Color.White;
 			this.label4.Location = new System.Drawing.Point(41, 177);
 			this.label4.Name = "label4";
 			this.label4.Size = new System.Drawing.Size(75, 12);
@@ -85,24 +89,17 @@ namespace PC_Setting
 			// label5
 			// 
 			this.label5.AutoSize = true;
+			this.label5.BackColor = System.Drawing.Color.White;
 			this.label5.Location = new System.Drawing.Point(41, 221);
 			this.label5.Name = "label5";
 			this.label5.Size = new System.Drawing.Size(68, 12);
 			this.label5.TabIndex = 15;
 			this.label5.Text = "Install_EPS";
 			// 
-			// m_lbOS
-			// 
-			this.m_lbOS.AutoSize = true;
-			this.m_lbOS.Location = new System.Drawing.Point(153, 48);
-			this.m_lbOS.Name = "m_lbOS";
-			this.m_lbOS.Size = new System.Drawing.Size(38, 12);
-			this.m_lbOS.TabIndex = 15;
-			this.m_lbOS.Text = "label1";
-			// 
 			// m_lbMacAddr
 			// 
 			this.m_lbMacAddr.AutoSize = true;
+			this.m_lbMacAddr.BackColor = System.Drawing.Color.White;
 			this.m_lbMacAddr.Location = new System.Drawing.Point(153, 87);
 			this.m_lbMacAddr.Name = "m_lbMacAddr";
 			this.m_lbMacAddr.Size = new System.Drawing.Size(38, 12);
@@ -112,6 +109,7 @@ namespace PC_Setting
 			// m_lbUpdate
 			// 
 			this.m_lbUpdate.AutoSize = true;
+			this.m_lbUpdate.BackColor = System.Drawing.Color.White;
 			this.m_lbUpdate.Location = new System.Drawing.Point(153, 129);
 			this.m_lbUpdate.Name = "m_lbUpdate";
 			this.m_lbUpdate.Size = new System.Drawing.Size(38, 12);
@@ -121,6 +119,7 @@ namespace PC_Setting
 			// m_lbfDesk
 			// 
 			this.m_lbfDesk.AutoSize = true;
+			this.m_lbfDesk.BackColor = System.Drawing.Color.White;
 			this.m_lbfDesk.Location = new System.Drawing.Point(153, 177);
 			this.m_lbfDesk.Name = "m_lbfDesk";
 			this.m_lbfDesk.Size = new System.Drawing.Size(38, 12);
@@ -130,6 +129,7 @@ namespace PC_Setting
 			// m_lbEPS
 			// 
 			this.m_lbEPS.AutoSize = true;
+			this.m_lbEPS.BackColor = System.Drawing.Color.White;
 			this.m_lbEPS.Location = new System.Drawing.Point(153, 221);
 			this.m_lbEPS.Name = "m_lbEPS";
 			this.m_lbEPS.Size = new System.Drawing.Size(38, 12);
@@ -139,6 +139,7 @@ namespace PC_Setting
 			// label11
 			// 
 			this.label11.AutoSize = true;
+			this.label11.BackColor = System.Drawing.Color.White;
 			this.label11.Location = new System.Drawing.Point(42, 262);
 			this.label11.Name = "label11";
 			this.label11.Size = new System.Drawing.Size(58, 12);
@@ -148,6 +149,7 @@ namespace PC_Setting
 			// m_lbV3
 			// 
 			this.m_lbV3.AutoSize = true;
+			this.m_lbV3.BackColor = System.Drawing.Color.White;
 			this.m_lbV3.Location = new System.Drawing.Point(153, 262);
 			this.m_lbV3.Name = "m_lbV3";
 			this.m_lbV3.Size = new System.Drawing.Size(38, 12);
@@ -177,15 +179,29 @@ namespace PC_Setting
 			// userTabPage2
 			// 
 			this.userTabPage2._subTitle = "PC 정보";
-			this.userTabPage2.BackColor = System.Drawing.Color.WhiteSmoke;
+			this.userTabPage2.BackColor = System.Drawing.Color.White;
 			this.userTabPage2.Location = new System.Drawing.Point(0, 0);
 			this.userTabPage2.Name = "userTabPage2";
 			this.userTabPage2.Size = new System.Drawing.Size(600, 500);
 			this.userTabPage2.TabIndex = 14;
 			// 
+			// m_tbOS
+			// 
+			this.m_tbOS.BackColor = System.Drawing.Color.White;
+			this.m_tbOS.BorderStyle = System.Windows.Forms.BorderStyle.None;
+			this.m_tbOS.Cursor = System.Windows.Forms.Cursors.Arrow;
+			this.m_tbOS.Location = new System.Drawing.Point(155, 45);
+			this.m_tbOS.Name = "m_tbOS";
+			this.m_tbOS.ReadOnly = true;
+			this.m_tbOS.Size = new System.Drawing.Size(100, 14);
+			this.m_tbOS.TabIndex = 17;
+			this.m_tbOS.Text = "PC Version";
+			// 
 			// UserInforControl
 			// 
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
+			this.BackColor = System.Drawing.Color.White;
+			this.Controls.Add(this.m_tbOS);
 			this.Controls.Add(this.button2);
 			this.Controls.Add(this.button1);
 			this.Controls.Add(this.m_lbV3);
@@ -198,7 +214,6 @@ namespace PC_Setting
 			this.Controls.Add(this.label3);
 			this.Controls.Add(this.m_lbMacAddr);
 			this.Controls.Add(this.label2);
-			this.Controls.Add(this.m_lbOS);
 			this.Controls.Add(this.label1);
 			this.Controls.Add(this.userTabPage2);
 			this.Name = "UserInforControl";
@@ -216,7 +231,6 @@ namespace PC_Setting
 		private System.Windows.Forms.Label label3;
 		private System.Windows.Forms.Label label4;
 		private System.Windows.Forms.Label label5;
-		private System.Windows.Forms.Label m_lbOS;
 		private System.Windows.Forms.Label m_lbMacAddr;
 		private System.Windows.Forms.Label m_lbUpdate;
 		private System.Windows.Forms.Label m_lbfDesk;
@@ -225,5 +239,6 @@ namespace PC_Setting
 		private System.Windows.Forms.Label m_lbV3;
 		private System.Windows.Forms.Button button1;
 		private System.Windows.Forms.Button button2;
+		private System.Windows.Forms.TextBox m_tbOS;
 	}
 }

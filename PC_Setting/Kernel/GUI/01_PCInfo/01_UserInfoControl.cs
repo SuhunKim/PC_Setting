@@ -132,7 +132,7 @@ namespace PC_Setting
 			{
 				clPCInfo pcinfo = InfoManager.GetPCInfo();
 
-				CrossThread.LabelCrossThread(m_lbOS, pcinfo.OSVersion);
+				CrossThread.TextBoxCrossThread(m_tbOS, pcinfo.OSVersion);
 				CrossThread.LabelCrossThread(m_lbMacAddr, string.Join(" / ", pcinfo.MacAddress));
 
 				//update는 비동기로 이동

@@ -29,16 +29,17 @@ namespace PC_Setting
 		/// </summary>
 		private void InitializeComponent()
 		{
-			System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+			System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
 			this.groupBox1 = new System.Windows.Forms.GroupBox();
 			this.dgvRights = new System.Windows.Forms.DataGridView();
 			this.ColName = new System.Windows.Forms.DataGridViewTextBoxColumn();
 			this.ColCurrent = new System.Windows.Forms.DataGridViewTextBoxColumn();
 			this.ColStandard = new System.Windows.Forms.DataGridViewTextBoxColumn();
 			this.ColStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
-			this.button4 = new System.Windows.Forms.Button();
-			this.button3 = new System.Windows.Forms.Button();
+			this.m_btnEditorOpen = new System.Windows.Forms.Button();
+			this.m_btnRefresh = new System.Windows.Forms.Button();
 			this.userTabPage1 = new PC_Setting.UserTabPage();
+			this.label1 = new System.Windows.Forms.Label();
 			this.groupBox1.SuspendLayout();
 			((System.ComponentModel.ISupportInitialize)(this.dgvRights)).BeginInit();
 			this.SuspendLayout();
@@ -64,15 +65,15 @@ namespace PC_Setting
             this.ColCurrent,
             this.ColStandard,
             this.ColStatus});
-			dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-			dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Window;
-			dataGridViewCellStyle1.Font = new System.Drawing.Font("나눔고딕", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.ControlText;
-			dataGridViewCellStyle1.Padding = new System.Windows.Forms.Padding(5);
-			dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-			dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-			dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-			this.dgvRights.DefaultCellStyle = dataGridViewCellStyle1;
+			dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+			dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
+			dataGridViewCellStyle2.Font = new System.Drawing.Font("나눔고딕", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
+			dataGridViewCellStyle2.Padding = new System.Windows.Forms.Padding(5);
+			dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+			dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+			dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+			this.dgvRights.DefaultCellStyle = dataGridViewCellStyle2;
 			this.dgvRights.Location = new System.Drawing.Point(6, 39);
 			this.dgvRights.MultiSelect = false;
 			this.dgvRights.Name = "dgvRights";
@@ -111,29 +112,29 @@ namespace PC_Setting
 			this.ColStatus.ReadOnly = true;
 			this.ColStatus.Width = 70;
 			// 
-			// button4
+			// m_btnEditorOpen
 			// 
-			this.button4.BackColor = System.Drawing.Color.White;
-			this.button4.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.button4.Location = new System.Drawing.Point(488, 33);
-			this.button4.Name = "button4";
-			this.button4.Size = new System.Drawing.Size(100, 30);
-			this.button4.TabIndex = 23;
-			this.button4.Text = "Edit Open";
-			this.button4.UseVisualStyleBackColor = false;
-			this.button4.Click += new System.EventHandler(this.OnEditOpenClick);
+			this.m_btnEditorOpen.BackColor = System.Drawing.Color.White;
+			this.m_btnEditorOpen.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.m_btnEditorOpen.Location = new System.Drawing.Point(488, 33);
+			this.m_btnEditorOpen.Name = "m_btnEditorOpen";
+			this.m_btnEditorOpen.Size = new System.Drawing.Size(100, 30);
+			this.m_btnEditorOpen.TabIndex = 23;
+			this.m_btnEditorOpen.Text = "Editor Open";
+			this.m_btnEditorOpen.UseVisualStyleBackColor = false;
+			this.m_btnEditorOpen.Click += new System.EventHandler(this.OnEditOpenClick);
 			// 
-			// button3
+			// m_btnRefresh
 			// 
-			this.button3.BackColor = System.Drawing.Color.White;
-			this.button3.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.button3.Location = new System.Drawing.Point(382, 33);
-			this.button3.Name = "button3";
-			this.button3.Size = new System.Drawing.Size(100, 30);
-			this.button3.TabIndex = 22;
-			this.button3.Text = "Refresh";
-			this.button3.UseVisualStyleBackColor = false;
-			this.button3.Click += new System.EventHandler(this.OnRefreshClick);
+			this.m_btnRefresh.BackColor = System.Drawing.Color.White;
+			this.m_btnRefresh.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.m_btnRefresh.Location = new System.Drawing.Point(382, 33);
+			this.m_btnRefresh.Name = "m_btnRefresh";
+			this.m_btnRefresh.Size = new System.Drawing.Size(100, 30);
+			this.m_btnRefresh.TabIndex = 22;
+			this.m_btnRefresh.Text = "Refresh";
+			this.m_btnRefresh.UseVisualStyleBackColor = false;
+			this.m_btnRefresh.Click += new System.EventHandler(this.OnRefreshClick);
 			// 
 			// userTabPage1
 			// 
@@ -144,12 +145,24 @@ namespace PC_Setting
 			this.userTabPage1.Size = new System.Drawing.Size(597, 500);
 			this.userTabPage1.TabIndex = 15;
 			// 
+			// label1
+			// 
+			this.label1.AutoSize = true;
+			this.label1.Font = new System.Drawing.Font("맑은 고딕", 9F);
+			this.label1.ForeColor = System.Drawing.Color.Maroon;
+			this.label1.Location = new System.Drawing.Point(12, 43);
+			this.label1.Name = "label1";
+			this.label1.Size = new System.Drawing.Size(276, 15);
+			this.label1.TabIndex = 24;
+			this.label1.Text = "※ 사용자 권한 할당 항목을 직접 관리해야 합니다.";
+			// 
 			// PrivilegeRightsControl
 			// 
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
 			this.BackColor = System.Drawing.Color.White;
-			this.Controls.Add(this.button4);
-			this.Controls.Add(this.button3);
+			this.Controls.Add(this.label1);
+			this.Controls.Add(this.m_btnEditorOpen);
+			this.Controls.Add(this.m_btnRefresh);
 			this.Controls.Add(this.groupBox1);
 			this.Controls.Add(this.userTabPage1);
 			this.Name = "PrivilegeRightsControl";
@@ -157,6 +170,7 @@ namespace PC_Setting
 			this.groupBox1.ResumeLayout(false);
 			((System.ComponentModel.ISupportInitialize)(this.dgvRights)).EndInit();
 			this.ResumeLayout(false);
+			this.PerformLayout();
 
 		}
 
@@ -164,12 +178,13 @@ namespace PC_Setting
 
 		private System.Windows.Forms.GroupBox groupBox1;
 		private UserTabPage userTabPage1;
-		private System.Windows.Forms.Button button4;
-		private System.Windows.Forms.Button button3;
+		private System.Windows.Forms.Button m_btnEditorOpen;
+		private System.Windows.Forms.Button m_btnRefresh;
 		private System.Windows.Forms.DataGridView dgvRights;
 		private System.Windows.Forms.DataGridViewTextBoxColumn ColName;
 		private System.Windows.Forms.DataGridViewTextBoxColumn ColCurrent;
 		private System.Windows.Forms.DataGridViewTextBoxColumn ColStandard;
 		private System.Windows.Forms.DataGridViewTextBoxColumn ColStatus;
+		private System.Windows.Forms.Label label1;
 	}
 }
