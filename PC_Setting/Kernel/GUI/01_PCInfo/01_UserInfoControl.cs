@@ -1,5 +1,8 @@
 ﻿using Kornic.BlockControlFoundation;
 using System;
+using System.Diagnostics;
+using System.Drawing;
+using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -133,15 +136,19 @@ namespace PC_Setting
 				clPCInfo pcinfo = InfoManager.GetPCInfo();
 
 				CrossThread.TextBoxCrossThread(m_tbOS, pcinfo.OSVersion);
-				CrossThread.LabelCrossThread(m_lbMacAddr, string.Join(" / ", pcinfo.MacAddress));
+				CrossThread.TextBoxCrossThread(m_tbMacAddr, string.Join("\r\n", pcinfo.MacAddress));
 
 				//update는 비동기로 이동
 				if (InfoManager.PCInfo.Updateinfo is null)
 					CrossThread.LabelCrossThread(m_lbUpdate, "업데이트 확인 필요."/*InfoManager.LastUpdateToString*/);
 
 				CrossThread.LabelCrossThread(m_lbfDesk, pcinfo.IsFDeskInstalled ? "설치됨" : "미설치");
+
+					CrossThread.LabelCrossThread(m_lbfDeskVersion, pcinfo.IsFDeskInstalled ? pcinfo.FDeskVersion : "");
+
 				CrossThread.LabelCrossThread(m_lbEPS, pcinfo.IsEPSInstalled ? "설치됨" : "미설치");
 				CrossThread.LabelCrossThread(m_lbV3, pcinfo.IsV3Installed ? "설치됨" : "미설치");
+
 			}
 			catch (Exception)
 			{
@@ -173,6 +180,74 @@ namespace PC_Setting
 		{
 			RefreshPCinfo();
 		}
+		/// <summary>
+		/// 
+		/// </summary>
+		[DllImport("user32.dll")]
+		private static extern IntPtr FindWindow(string lpClassName, string lpWindowName);
+
+		[DllImport("user32.dll")]
+		private static extern bool GetWindowRect(IntPtr hWnd, out Rectangle rect);
+		private async void OnCheckWindowSN(object sender, EventArgs e)
+		{
+			try
+			{
+				//ProcessStartInfo psi = new ProcessStartInfo();
+				//psi.FileName = "cmd.exe";
+
+				//// & 기호를 사용해서 여러 명령어를 순차적으로 실행합니다.
+				//// 1. echo [명령어] : 화면에 어떤 명령을 실행할지 출력
+				//// 2. slmgr /xpr : 실제 정품 인증 확인 실행
+				//// 3. 다시 echo로 안내 메시지 출력
+				//string command = "echo [실행 명령어] : slmgr /xpr & slmgr /xpr & echo. & echo 작업이 완료되었습니다. 팝업창을 확인하세요.";
+
+				//psi.Arguments = $"/k {command}";
+
+				//psi.Verb = "runas";
+				//psi.UseShellExecute = true;
+
+				//Process.Start(psi);
+				// 1. CMD 실행 (slmgr /xpr)
+				Process.Start(new ProcessStartInfo("cmd.exe", "/c slmgr /xpr") { Verb = "runas", UseShellExecute = true });
+
+				// 2. 팝업창이 뜰 때까지 비동기로 대기 (최대 10초)
+				IntPtr hWnd = IntPtr.Zero;
+				for (int i = 0; i < 20; i++)
+				{
+					await Task.Delay(500); // 0.5초 간격으로 확인
+																 // slmgr 팝업의 창 제목은 보통 "Windows Script Host"입니다.
+					hWnd = FindWindow(null, "Windows Script Host");
+					if (hWnd != IntPtr.Zero) break;
+				}
+
+				if (hWnd != IntPtr.Zero)
+				{
+					// 3. 해당 팝업 창의 위치 계산
+					Rectangle rect;
+					GetWindowRect(hWnd, out rect);
+					int width = rect.Width - rect.X;
+					int height = rect.Height - rect.Y;
+
+					// 4. 화면 캡처
+					using (Bitmap bitmap = new Bitmap(width, height))
+					{
+						using (Graphics g = Graphics.FromImage(bitmap))
+						{
+							g.CopyFromScreen(rect.X, rect.Y, 0, 0, new Size(width, height));
+						}
+
+						// 5. 클립보드에 복사
+						Clipboard.SetImage(bitmap);
+					}
+					MessageBox.Show("정품 인증 팝업을 캡처하여 클립보드에 저장했습니다!");
+				}
+			}
+			catch (Exception ex)
+			{
+				MessageBox.Show($"CMD 실행 실패: {ex.Message}");
+			}
+		}
 		#endregion
+
 	}
 }

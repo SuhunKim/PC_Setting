@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.NetworkInformation;
+using System.Security.Cryptography;
 
 namespace PC_Setting
 {
@@ -92,6 +93,39 @@ namespace PC_Setting
 
 			return false;
 
+		}
+		/// <summary>
+		/// 
+		/// </summary>
+		private string GetVersion(string fileName)
+		{
+			string[] registryPaths = {
+				@"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall",
+				@"SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall"
+		};
+
+			foreach (var path in registryPaths)
+			{
+				using (var key = Microsoft.Win32.Registry.LocalMachine.OpenSubKey(path))
+				{
+					if (key == null) continue;
+
+					foreach (var sub in key.GetSubKeyNames())
+					{
+						using (var subkey = key.OpenSubKey(sub))
+						{
+							var displayName = subkey.GetValue("DisplayName") as string;
+
+							if (!string.IsNullOrEmpty(displayName) && displayName.Contains(fileName))
+							{
+								// DisplayVersion 값을 읽어서 반환합니다.
+								return subkey.GetValue("DisplayVersion") as string ?? "Unknown";
+							}
+						}
+					}
+				}
+			}
+			return null; // 설치되지 않음
 		}
 		/// <summary>
 		/// 
@@ -189,6 +223,10 @@ namespace PC_Setting
 			m_pcinfo.IsEPSInstalled = isInstalled("EPS");
 			m_pcinfo.IsV3Installed = isInstalled("V3");
 
+			if (m_pcinfo.IsFDeskInstalled)
+			{
+				m_pcinfo.FDeskVersion = GetVersion(fDesk);
+			}
 			return m_pcinfo;
 		}
 		/// <summary>

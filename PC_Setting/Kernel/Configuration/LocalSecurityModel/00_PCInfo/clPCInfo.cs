@@ -38,6 +38,11 @@ namespace PC_Setting
 			set;
 		}
 
+		public string FDeskVersion
+		{
+			get;
+			set;
+		}
 		public clWindowsUpdateInfo Updateinfo
 		{
 			get;set;
