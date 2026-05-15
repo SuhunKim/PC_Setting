@@ -68,6 +68,8 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Kernel\Configuration\LocalAccount\01_Account\clLocalAccount.cs" />
+    <Compile Include="Kernel\Configuration\LocalAccount\01_Account\LocalAccountManager.cs" />
     <Compile Include="Kernel\Configuration\LocalSecurityModel\00_PCInfo\clPCInfo.cs" />
     <Compile Include="Kernel\Configuration\LocalSecurityModel\00_PCInfo\InfoManager.cs" />
     <Compile Include="Kernel\Configuration\LocalSecurityModel\01_Password\clPasswordPolicy.cs" />
@@ -106,6 +108,12 @@
     </Compile>
     <Compile Include="Kernel\GUI\01_PCInfo\01_UserInfoControl.Designer.cs">
       <DependentUpon>01_UserInfoControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Kernel\GUI\04_사용자 계정\LocalAccountControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Kernel\GUI\04_사용자 계정\LocalAccountControl.Designer.cs">
+      <DependentUpon>LocalAccountControl.cs</DependentUpon>
     </Compile>
     <Compile Include="MainForm.cs">
       <SubType>Form</SubType>
@@ -161,6 +169,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Kernel\GUI\03_로컬정책\02_PrivilegeRightsControl.resx">
       <DependentUpon>02_PrivilegeRightsControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Kernel\GUI\04_사용자 계정\LocalAccountControl.resx">
+      <DependentUpon>LocalAccountControl.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="MainForm.resx">
       <DependentUpon>MainForm.cs</DependentUpon>

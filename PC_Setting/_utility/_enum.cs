@@ -48,6 +48,11 @@
 		SeTakeOwnershipPrivilege,				// 파일 또는 다른 개체의 소유권 가져오기
 		SeAuditPrivilege								// 보안 감사 생성
 	}
+	public enum eLocalAccountPolicy
+	{
+		AdministratorRename, // Administrator 계정명 변경 여부
+		GuestAccountDisable  // Guest 계정 비활성화 여부
+	}
 }
 
      

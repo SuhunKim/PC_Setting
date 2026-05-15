@@ -25,6 +25,7 @@ namespace PC_Setting
 		private PasswordPolicyManager m_PasswordPolicyManager;
 		private EventAuditManager m_EventAuditManager;
 		private PrivilegeRightsManager m_PrivilegeRightsManager;
+		private LocalAccountManager m_LocalAccountManager;
 
 		/// <summary>
 		/// 
@@ -69,6 +70,10 @@ namespace PC_Setting
 		public PrivilegeRightsManager PrivilegeRightsManager
 		{
 			get { return m_PrivilegeRightsManager; }
+		}
+		public LocalAccountManager LocalAccountManager
+		{
+			get { return m_LocalAccountManager; }
 		}
 
 		/// <summary>
@@ -186,6 +191,10 @@ namespace PC_Setting
 				//사용자 권한 할당 
 				m_PrivilegeRightsManager = new PrivilegeRightsManager();
 				bSuccess = m_PrivilegeRightsManager.Initialize();
+
+				//사용자 계정 이름
+				m_LocalAccountManager = new LocalAccountManager();
+				bSuccess = m_LocalAccountManager.Initialize();
 
 
 				return bSuccess;

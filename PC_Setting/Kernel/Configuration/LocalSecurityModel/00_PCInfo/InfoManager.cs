@@ -225,7 +225,7 @@ namespace PC_Setting
 
 			if (m_pcinfo.IsFDeskInstalled)
 			{
-				m_pcinfo.FDeskVersion = GetVersion(fDesk);
+				m_pcinfo.FDeskVersion = GetVersion("fDesk");
 			}
 			return m_pcinfo;
 		}
