@@ -116,7 +116,13 @@ namespace PC_Setting
 				return m_controlPresenter.PrivilegeRightsControl;
 			}
 		}
-
+		public LocalAccountControl LocalAccountControl
+		{
+			get
+			{
+				return m_controlPresenter.LocalAccountControl;
+			}
+		}
 		#endregion
 
 		#region class initialize
@@ -369,6 +375,8 @@ namespace PC_Setting
 					case (int)eMainMenu.Policy_EventAudit: return EventAuditControl;
 
 					case (int)eMainMenu.Policy_PrivilegeRight: return PrivilegeRightsControl;
+
+					case (int)eMainMenu.Policy_UserAccount: return LocalAccountControl;
 
 					case (int)eMainMenu.ComputerMgr: return null;
 

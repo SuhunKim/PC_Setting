@@ -14,9 +14,10 @@
 		Policy_Password = 21,
 		Policy_EventAudit = 22,
 		Policy_PrivilegeRight = 23,
+		Policy_UserAccount = 24,
 
 		Local = 30,
-		//Local_EventAudit = 31,
+		Local_EventAudit = 31,
 
 		ComputerMgr = 40,
 

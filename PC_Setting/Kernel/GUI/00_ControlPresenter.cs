@@ -14,6 +14,8 @@ public	class ControlPresenter
 		private EventAuditControl m_controlEventAudit;
 
 		private PrivilegeRightsControl m_controlPrivilegeRights;
+
+		private	LocalAccountControl m_LocalAccountControl;
 		#endregion
 
 		#region class properties
@@ -63,6 +65,13 @@ public	class ControlPresenter
 			get
 			{
 				return m_controlPrivilegeRights;
+			}
+		}
+		public LocalAccountControl LocalAccountControl
+		{
+			get
+			{
+				return m_LocalAccountControl;
 			}
 		}
 		#endregion
@@ -124,7 +133,10 @@ public	class ControlPresenter
 				m_controlPrivilegeRights.MainForm = m_mainform;
 				bInitial &= m_controlPrivilegeRights.Initialize();
 
-
+				// Local Account 
+				m_LocalAccountControl = new LocalAccountControl();
+				m_LocalAccountControl.MainForm = m_mainform;
+				bInitial &= m_LocalAccountControl.Initiailze();
 
 
 

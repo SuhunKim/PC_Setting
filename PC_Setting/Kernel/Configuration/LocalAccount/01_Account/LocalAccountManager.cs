@@ -82,7 +82,10 @@ namespace PC_Setting
 					}
 				}
 			}
-			catch (Exception ex) { Console.WriteLine(ex.Message); }
+			catch (Exception ex)
+			{ 
+				Console.WriteLine(ex.Message);
+			}
 
 			return model;
 		}

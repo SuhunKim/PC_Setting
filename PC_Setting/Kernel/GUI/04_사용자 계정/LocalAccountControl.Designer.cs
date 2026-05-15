@@ -29,6 +29,16 @@
 		private void InitializeComponent()
 		{
 			this.userTabPage1 = new PC_Setting.UserTabPage();
+			this.m_dgvAccounts = new System.Windows.Forms.DataGridView();
+			this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+			this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+			this.Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+			this.Column4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+			this.panel1 = new System.Windows.Forms.Panel();
+			this.m_btnEditorOpen = new System.Windows.Forms.Button();
+			this.m_btnRefresh = new System.Windows.Forms.Button();
+			((System.ComponentModel.ISupportInitialize)(this.m_dgvAccounts)).BeginInit();
+			this.panel1.SuspendLayout();
 			this.SuspendLayout();
 			// 
 			// userTabPage1
@@ -40,14 +50,93 @@
 			this.userTabPage1.Size = new System.Drawing.Size(597, 500);
 			this.userTabPage1.TabIndex = 16;
 			// 
+			// m_dgvAccounts
+			// 
+			this.m_dgvAccounts.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+			this.m_dgvAccounts.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.Column1,
+            this.Column2,
+            this.Column3,
+            this.Column4});
+			this.m_dgvAccounts.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.m_dgvAccounts.Location = new System.Drawing.Point(0, 0);
+			this.m_dgvAccounts.Name = "m_dgvAccounts";
+			this.m_dgvAccounts.RowHeadersVisible = false;
+			this.m_dgvAccounts.RowTemplate.Height = 23;
+			this.m_dgvAccounts.Size = new System.Drawing.Size(576, 374);
+			this.m_dgvAccounts.TabIndex = 17;
+			// 
+			// Column1
+			// 
+			this.Column1.HeaderText = "항목";
+			this.Column1.Name = "Column1";
+			this.Column1.Width = 150;
+			// 
+			// Column2
+			// 
+			this.Column2.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+			this.Column2.FillWeight = 50F;
+			this.Column2.HeaderText = "현재 설정";
+			this.Column2.Name = "Column2";
+			// 
+			// Column3
+			// 
+			this.Column3.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+			this.Column3.FillWeight = 50F;
+			this.Column3.HeaderText = "권장 기준";
+			this.Column3.Name = "Column3";
+			// 
+			// Column4
+			// 
+			this.Column4.HeaderText = "상태";
+			this.Column4.Name = "Column4";
+			this.Column4.Width = 70;
+			// 
+			// panel1
+			// 
+			this.panel1.Controls.Add(this.m_dgvAccounts);
+			this.panel1.Location = new System.Drawing.Point(9, 110);
+			this.panel1.Name = "panel1";
+			this.panel1.Size = new System.Drawing.Size(576, 374);
+			this.panel1.TabIndex = 18;
+			// 
+			// m_btnEditorOpen
+			// 
+			this.m_btnEditorOpen.BackColor = System.Drawing.Color.White;
+			this.m_btnEditorOpen.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.m_btnEditorOpen.Location = new System.Drawing.Point(483, 43);
+			this.m_btnEditorOpen.Name = "m_btnEditorOpen";
+			this.m_btnEditorOpen.Size = new System.Drawing.Size(100, 30);
+			this.m_btnEditorOpen.TabIndex = 25;
+			this.m_btnEditorOpen.Text = "Editor Open";
+			this.m_btnEditorOpen.UseVisualStyleBackColor = false;
+			this.m_btnEditorOpen.Click += new System.EventHandler(this.OnEditOpenClick);
+			// 
+			// m_btnRefresh
+			// 
+			this.m_btnRefresh.BackColor = System.Drawing.Color.White;
+			this.m_btnRefresh.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.m_btnRefresh.Location = new System.Drawing.Point(377, 43);
+			this.m_btnRefresh.Name = "m_btnRefresh";
+			this.m_btnRefresh.Size = new System.Drawing.Size(100, 30);
+			this.m_btnRefresh.TabIndex = 24;
+			this.m_btnRefresh.Text = "Refresh";
+			this.m_btnRefresh.UseVisualStyleBackColor = false;
+			this.m_btnRefresh.Click += new System.EventHandler(this.OnRefreshClick);
+			// 
 			// LocalAccountControl
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.BackColor = System.Drawing.Color.White;
+			this.Controls.Add(this.m_btnEditorOpen);
+			this.Controls.Add(this.panel1);
+			this.Controls.Add(this.m_btnRefresh);
 			this.Controls.Add(this.userTabPage1);
 			this.Name = "LocalAccountControl";
 			this.Size = new System.Drawing.Size(600, 500);
+			((System.ComponentModel.ISupportInitialize)(this.m_dgvAccounts)).EndInit();
+			this.panel1.ResumeLayout(false);
 			this.ResumeLayout(false);
 
 		}
@@ -55,5 +144,13 @@
 		#endregion
 
 		private UserTabPage userTabPage1;
+		private System.Windows.Forms.DataGridView m_dgvAccounts;
+		private System.Windows.Forms.Panel panel1;
+		private System.Windows.Forms.Button m_btnEditorOpen;
+		private System.Windows.Forms.Button m_btnRefresh;
+		private System.Windows.Forms.DataGridViewTextBoxColumn Column1;
+		private System.Windows.Forms.DataGridViewTextBoxColumn Column2;
+		private System.Windows.Forms.DataGridViewTextBoxColumn Column3;
+		private System.Windows.Forms.DataGridViewTextBoxColumn Column4;
 	}
 }

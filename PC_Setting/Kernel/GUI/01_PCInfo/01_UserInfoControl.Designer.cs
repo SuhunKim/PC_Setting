@@ -44,10 +44,10 @@ namespace PC_Setting
 			this.m_tbOS = new System.Windows.Forms.TextBox();
 			this.m_tbMacAddr = new System.Windows.Forms.TextBox();
 			this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
+			this.panel1 = new System.Windows.Forms.Panel();
+			this.m_lbfDeskVersion = new System.Windows.Forms.Label();
 			this.button3 = new System.Windows.Forms.Button();
 			this.userTabPage2 = new PC_Setting.UserTabPage();
-			this.m_lbfDeskVersion = new System.Windows.Forms.Label();
-			this.panel1 = new System.Windows.Forms.Panel();
 			this.tableLayoutPanel1.SuspendLayout();
 			this.panel1.SuspendLayout();
 			this.SuspendLayout();
@@ -228,6 +228,26 @@ namespace PC_Setting
 			this.tableLayoutPanel1.Size = new System.Drawing.Size(440, 388);
 			this.tableLayoutPanel1.TabIndex = 19;
 			// 
+			// panel1
+			// 
+			this.panel1.Controls.Add(this.m_lbfDeskVersion);
+			this.panel1.Controls.Add(this.m_lbfDesk);
+			this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.panel1.Location = new System.Drawing.Point(103, 63);
+			this.panel1.Name = "panel1";
+			this.panel1.Size = new System.Drawing.Size(334, 24);
+			this.panel1.TabIndex = 20;
+			// 
+			// m_lbfDeskVersion
+			// 
+			this.m_lbfDeskVersion.AutoSize = true;
+			this.m_lbfDeskVersion.BackColor = System.Drawing.Color.White;
+			this.m_lbfDeskVersion.Location = new System.Drawing.Point(166, 0);
+			this.m_lbfDeskVersion.Name = "m_lbfDeskVersion";
+			this.m_lbfDeskVersion.Size = new System.Drawing.Size(38, 12);
+			this.m_lbfDeskVersion.TabIndex = 15;
+			this.m_lbfDeskVersion.Text = "label1";
+			// 
 			// button3
 			// 
 			this.button3.Location = new System.Drawing.Point(488, 78);
@@ -246,26 +266,6 @@ namespace PC_Setting
 			this.userTabPage2.Name = "userTabPage2";
 			this.userTabPage2.Size = new System.Drawing.Size(600, 500);
 			this.userTabPage2.TabIndex = 14;
-			// 
-			// m_lbfDeskVersion
-			// 
-			this.m_lbfDeskVersion.AutoSize = true;
-			this.m_lbfDeskVersion.BackColor = System.Drawing.Color.White;
-			this.m_lbfDeskVersion.Location = new System.Drawing.Point(166, 0);
-			this.m_lbfDeskVersion.Name = "m_lbfDeskVersion";
-			this.m_lbfDeskVersion.Size = new System.Drawing.Size(38, 12);
-			this.m_lbfDeskVersion.TabIndex = 15;
-			this.m_lbfDeskVersion.Text = "label1";
-			// 
-			// panel1
-			// 
-			this.panel1.Controls.Add(this.m_lbfDeskVersion);
-			this.panel1.Controls.Add(this.m_lbfDesk);
-			this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.panel1.Location = new System.Drawing.Point(103, 63);
-			this.panel1.Name = "panel1";
-			this.panel1.Size = new System.Drawing.Size(334, 24);
-			this.panel1.TabIndex = 20;
 			// 
 			// UserInforControl
 			// 
