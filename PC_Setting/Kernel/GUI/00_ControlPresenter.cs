@@ -166,5 +166,6 @@ public	class ControlPresenter
 		/// menu 선택 시 호출되는 함수
 		/// </summary>
 		void OnMenuSelected();
+
 	}
 }

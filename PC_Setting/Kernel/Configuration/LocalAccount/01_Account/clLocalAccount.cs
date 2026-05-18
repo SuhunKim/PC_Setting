@@ -25,7 +25,7 @@ namespace PC_Setting
 		/// </summary>
 		public clLocalAccount()
 		{
-
+			PolicyMap = new Dictionary<eLocalAccountPolicy, AccountPolicyItem>();
 		}
 		#endregion
 

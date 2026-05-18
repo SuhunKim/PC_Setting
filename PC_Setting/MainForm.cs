@@ -40,6 +40,9 @@ namespace PC_Setting
 		/// </summary>
 		private Dictionary<int, int> m_lastMenuHistory = new Dictionary<int, int>();
 
+
+		//260518 shkim Test UI
+		private shTheme shTheme;
 		#endregion
 
 		#region class properties
@@ -133,6 +136,7 @@ namespace PC_Setting
 		{
 			InitializeComponent();
 
+			Initialize_Form();
 			m_MenuCache = new Dictionary<int, Control>();
 			m_iCurrentMenu = 0;
 
@@ -148,6 +152,27 @@ namespace PC_Setting
 
 			UIMenuChanged(m_iCurrentMenu);
 		}
+
+		private void Initialize_Form()
+		{
+			this.Text = "PC Security Manager";
+			this.BackColor = shTheme.C_BG_DEEP;
+			this.ForeColor = shTheme.C_TEXT_DIM/*C_TEXT_PRI*/;
+			//this.FormBorderStyle = FormBorderStyle.None;
+			// 커스텀 타이틀바
+			this.StartPosition = FormStartPosition.CenterScreen;
+			//this.Size = new Size(880, 620);
+			this.Font = new Font("맑은 고딕", 9F, FontStyle.Regular);
+			this.DoubleBuffered = true;
+
+
+			//shTheme = new shTheme(this);
+
+			//shTheme.BuildTitleBar();
+			//shTheme.BuildSidebar();
+			//shTheme.BuildContentArea();
+		}
+
 		/// <summary>
 		/// 
 		/// </summary>
@@ -352,7 +377,7 @@ namespace PC_Setting
 				{
 					menuPage.OnMenuSelected();
 				}
-				
+
 
 			}
 			catch (Exception ex)
@@ -378,9 +403,11 @@ namespace PC_Setting
 
 					case (int)eMainMenu.Policy_UserAccount: return LocalAccountControl;
 
-					case (int)eMainMenu.ComputerMgr: return null;
+					//case (int)eMainMenu.Computer_EventLogPolicy: return null;
 
-					case (int)eMainMenu.Setting: return null;
+					//case (int)eMainMenu.Computer_NetworkSecurity: return null;
+
+
 
 					default:
 						return null;

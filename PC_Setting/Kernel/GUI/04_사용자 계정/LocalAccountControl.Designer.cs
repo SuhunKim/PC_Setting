@@ -28,7 +28,6 @@
 		/// </summary>
 		private void InitializeComponent()
 		{
-			this.userTabPage1 = new PC_Setting.UserTabPage();
 			this.m_dgvAccounts = new System.Windows.Forms.DataGridView();
 			this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
 			this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -37,18 +36,10 @@
 			this.panel1 = new System.Windows.Forms.Panel();
 			this.m_btnEditorOpen = new System.Windows.Forms.Button();
 			this.m_btnRefresh = new System.Windows.Forms.Button();
+			this.userTabPage1 = new PC_Setting.UserTabPage();
 			((System.ComponentModel.ISupportInitialize)(this.m_dgvAccounts)).BeginInit();
 			this.panel1.SuspendLayout();
 			this.SuspendLayout();
-			// 
-			// userTabPage1
-			// 
-			this.userTabPage1._subTitle = "설정";
-			this.userTabPage1.BackColor = System.Drawing.Color.White;
-			this.userTabPage1.Location = new System.Drawing.Point(0, 0);
-			this.userTabPage1.Name = "userTabPage1";
-			this.userTabPage1.Size = new System.Drawing.Size(597, 500);
-			this.userTabPage1.TabIndex = 16;
 			// 
 			// m_dgvAccounts
 			// 
@@ -59,6 +50,7 @@
             this.Column3,
             this.Column4});
 			this.m_dgvAccounts.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.m_dgvAccounts.GridColor = System.Drawing.Color.White;
 			this.m_dgvAccounts.Location = new System.Drawing.Point(0, 0);
 			this.m_dgvAccounts.Name = "m_dgvAccounts";
 			this.m_dgvAccounts.RowHeadersVisible = false;
@@ -123,6 +115,15 @@
 			this.m_btnRefresh.Text = "Refresh";
 			this.m_btnRefresh.UseVisualStyleBackColor = false;
 			this.m_btnRefresh.Click += new System.EventHandler(this.OnRefreshClick);
+			// 
+			// userTabPage1
+			// 
+			this.userTabPage1._subTitle = "사용자 계정 설정";
+			this.userTabPage1.BackColor = System.Drawing.Color.White;
+			this.userTabPage1.Location = new System.Drawing.Point(0, 0);
+			this.userTabPage1.Name = "userTabPage1";
+			this.userTabPage1.Size = new System.Drawing.Size(597, 500);
+			this.userTabPage1.TabIndex = 16;
 			// 
 			// LocalAccountControl
 			// 

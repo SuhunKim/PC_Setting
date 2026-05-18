@@ -180,7 +180,7 @@ namespace PC_Setting
 			this.m_tbOS.Location = new System.Drawing.Point(103, 3);
 			this.m_tbOS.Name = "m_tbOS";
 			this.m_tbOS.ReadOnly = true;
-			this.m_tbOS.Size = new System.Drawing.Size(100, 14);
+			this.m_tbOS.Size = new System.Drawing.Size(150, 14);
 			this.m_tbOS.TabIndex = 17;
 			this.m_tbOS.Text = "PC Version";
 			// 

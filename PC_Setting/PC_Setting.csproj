@@ -46,6 +46,7 @@
       <HintPath>..\packages\LocalSecurityEditor.1.0.0\lib\net472\LocalSecurityEditor.dll</HintPath>
     </Reference>
     <Reference Include="System" />
+    <Reference Include="System.Activities" />
     <Reference Include="System.Core" />
     <Reference Include="System.Management" />
     <Reference Include="System.Xml.Linq" />
@@ -147,11 +148,22 @@
     <Compile Include="_utility\Component\MainMenuControl.Designer.cs">
       <DependentUpon>MainMenuControl.cs</DependentUpon>
     </Compile>
+    <Compile Include="_utility\Component\NativeMethods.cs" />
+    <Compile Include="_utility\Component\PwPolicyControlEX.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="_utility\Component\PwPolicyControlEX.Designer.cs">
+      <DependentUpon>PwPolicyControlEX.cs</DependentUpon>
+    </Compile>
+    <Compile Include="_utility\Component\shTheme.cs" />
     <Compile Include="_utility\Component\TabPage\UserTabPage.cs">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="_utility\Component\TabPage\UserTabPage.Designer.cs">
       <DependentUpon>UserTabPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="_utility\Component\UserControlBase.cs">
+      <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="_utility\CrossThread.cs" />
     <Compile Include="_utility\_enum.cs" />

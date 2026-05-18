@@ -19,7 +19,9 @@
 		Local = 30,
 		Local_EventAudit = 31,
 
-		ComputerMgr = 40,
+		Computer = 40,
+		Computer_EventLogPolicy = 41,
+		Computer_NetworkSecurity = 42,
 
 		Setting = 90,
 
