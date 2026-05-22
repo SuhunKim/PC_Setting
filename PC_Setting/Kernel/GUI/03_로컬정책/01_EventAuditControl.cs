@@ -209,7 +209,7 @@ namespace PC_Setting
 
 					row.FailureCheckBox.Checked = (value == 2 || value == 3);
 				}
-				MessageBox.Show("새로고침 완료");
+				
 			}
 			catch (Exception ex)
 			{

@@ -69,6 +69,12 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Kernel\Configuration\ComputerManagement\01_EventViewer\clEventLogPolicy.cs" />
+    <Compile Include="Kernel\Configuration\ComputerManagement\01_EventViewer\EventLogPolicyManager.cs" />
+    <Compile Include="Kernel\Configuration\ComputerManagement\02_NetworkSecurity\clNetworkSecurity.cs" />
+    <Compile Include="Kernel\Configuration\ComputerManagement\02_NetworkSecurity\NetworkSecurityManager.cs" />
+    <Compile Include="Kernel\Configuration\ComputerManagement\03_NetBIOSPolicy\clNetbiosPolicy.cs" />
+    <Compile Include="Kernel\Configuration\ComputerManagement\03_NetBIOSPolicy\NetbiosPolicyManager.cs" />
     <Compile Include="Kernel\Configuration\LocalAccount\01_Account\clLocalAccount.cs" />
     <Compile Include="Kernel\Configuration\LocalAccount\01_Account\LocalAccountManager.cs" />
     <Compile Include="Kernel\Configuration\LocalSecurityModel\00_PCInfo\clPCInfo.cs" />
@@ -116,6 +122,24 @@
     <Compile Include="Kernel\GUI\04_사용자 계정\LocalAccountControl.Designer.cs">
       <DependentUpon>LocalAccountControl.cs</DependentUpon>
     </Compile>
+    <Compile Include="Kernel\GUI\05_컴퓨터 관리\01_EventLogPolicyControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Kernel\GUI\05_컴퓨터 관리\01_EventLogPolicyControl.Designer.cs">
+      <DependentUpon>01_EventLogPolicyControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Kernel\GUI\05_컴퓨터 관리\03_NetBIOSsettingControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Kernel\GUI\05_컴퓨터 관리\03_NetBIOSsettingControl.Designer.cs">
+      <DependentUpon>03_NetBIOSsettingControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Kernel\GUI\05_컴퓨터 관리\02_NetworkSecurityControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Kernel\GUI\05_컴퓨터 관리\02_NetworkSecurityControl.Designer.cs">
+      <DependentUpon>02_NetworkSecurityControl.cs</DependentUpon>
+    </Compile>
     <Compile Include="MainForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -148,22 +172,11 @@
     <Compile Include="_utility\Component\MainMenuControl.Designer.cs">
       <DependentUpon>MainMenuControl.cs</DependentUpon>
     </Compile>
-    <Compile Include="_utility\Component\NativeMethods.cs" />
-    <Compile Include="_utility\Component\PwPolicyControlEX.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="_utility\Component\PwPolicyControlEX.Designer.cs">
-      <DependentUpon>PwPolicyControlEX.cs</DependentUpon>
-    </Compile>
-    <Compile Include="_utility\Component\shTheme.cs" />
     <Compile Include="_utility\Component\TabPage\UserTabPage.cs">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="_utility\Component\TabPage\UserTabPage.Designer.cs">
       <DependentUpon>UserTabPage.cs</DependentUpon>
-    </Compile>
-    <Compile Include="_utility\Component\UserControlBase.cs">
-      <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="_utility\CrossThread.cs" />
     <Compile Include="_utility\_enum.cs" />
@@ -184,6 +197,15 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Kernel\GUI\04_사용자 계정\LocalAccountControl.resx">
       <DependentUpon>LocalAccountControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Kernel\GUI\05_컴퓨터 관리\01_EventLogPolicyControl.resx">
+      <DependentUpon>01_EventLogPolicyControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Kernel\GUI\05_컴퓨터 관리\02_NetworkSecurityControl.resx">
+      <DependentUpon>02_NetworkSecurityControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Kernel\GUI\05_컴퓨터 관리\03_NetBIOSsettingControl.resx">
+      <DependentUpon>03_NetBIOSsettingControl.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="MainForm.resx">
       <DependentUpon>MainForm.cs</DependentUpon>
@@ -231,6 +253,9 @@
     <None Include="Image\minimum.png" />
     <None Include="Image\Maximum.png" />
     <None Include="Image\close.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="_utility\Component\Theme\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

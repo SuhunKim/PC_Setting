@@ -15,7 +15,12 @@ public	class ControlPresenter
 
 		private PrivilegeRightsControl m_controlPrivilegeRights;
 
-		private	LocalAccountControl m_LocalAccountControl;
+		private LocalAccountControl m_LocalAccountControl;
+
+		private EventLogPolicyControl m_EventLogPolicyControl;
+
+		private NetworkSecurityControl m_NetworkSecurityControl;
+		private NetBIOSsettingControl m_NetBIOSsettingControl;
 		#endregion
 
 		#region class properties
@@ -72,6 +77,27 @@ public	class ControlPresenter
 			get
 			{
 				return m_LocalAccountControl;
+			}
+		}
+		public EventLogPolicyControl EventLogPolicyControl
+		{
+			get
+			{
+				return m_EventLogPolicyControl;
+			}
+		}
+		public NetworkSecurityControl NetworkSecurityControl
+		{
+			get
+			{
+				return m_NetworkSecurityControl;
+			}
+		}
+		public NetBIOSsettingControl NetBIOSsettingControl
+		{
+			get
+			{
+				return m_NetBIOSsettingControl;
 			}
 		}
 		#endregion
@@ -136,10 +162,19 @@ public	class ControlPresenter
 				// Local Account 
 				m_LocalAccountControl = new LocalAccountControl();
 				m_LocalAccountControl.MainForm = m_mainform;
-				bInitial &= m_LocalAccountControl.Initiailze();
+				bInitial &= m_LocalAccountControl.Initialize();
 
+				m_EventLogPolicyControl = new EventLogPolicyControl();
+				m_EventLogPolicyControl.MainForm = m_mainform;
+				bInitial &= m_EventLogPolicyControl.Initialize();
 
+				m_NetworkSecurityControl = new NetworkSecurityControl();
+				m_NetworkSecurityControl.MainForm = m_mainform;
+				bInitial &= m_NetworkSecurityControl.Initialize();
 
+				m_NetBIOSsettingControl = new NetBIOSsettingControl();
+				m_NetBIOSsettingControl.MainForm = m_mainform;
+				bInitial &= m_NetBIOSsettingControl.Initialize();
 
 				return bSuccess;
 			}

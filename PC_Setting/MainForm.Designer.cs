@@ -30,6 +30,7 @@ namespace PC_Setting
 		private void InitializeComponent()
 		{
 			this.panel2 = new System.Windows.Forms.Panel();
+			this.button1 = new System.Windows.Forms.Button();
 			this.button3 = new System.Windows.Forms.Button();
 			this.button2 = new System.Windows.Forms.Button();
 			this.m_SubMenuAccount = new System.Windows.Forms.Button();
@@ -48,6 +49,7 @@ namespace PC_Setting
 			// panel2
 			// 
 			this.panel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(200)))));
+			this.panel2.Controls.Add(this.button1);
 			this.panel2.Controls.Add(this.button3);
 			this.panel2.Controls.Add(this.button2);
 			this.panel2.Controls.Add(this.m_SubMenuAccount);
@@ -65,6 +67,24 @@ namespace PC_Setting
 			this.panel2.Size = new System.Drawing.Size(200, 525);
 			this.panel2.TabIndex = 6;
 			// 
+			// button1
+			// 
+			this.button1.BackColor = System.Drawing.Color.Gainsboro;
+			this.button1.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
+			this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.button1.Font = new System.Drawing.Font("나눔고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.button1.Location = new System.Drawing.Point(9, 355);
+			this.button1.Margin = new System.Windows.Forms.Padding(0);
+			this.button1.Name = "button1";
+			this.button1.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
+			this.button1.Size = new System.Drawing.Size(172, 28);
+			this.button1.TabIndex = 0;
+			this.button1.Tag = "43";
+			this.button1.Text = "NetBIOS over TCP/IP";
+			this.button1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.button1.UseVisualStyleBackColor = false;
+			this.button1.Click += new System.EventHandler(this.OnMainMenuClicked);
+			// 
 			// button3
 			// 
 			this.button3.BackColor = System.Drawing.Color.Gainsboro;
@@ -78,7 +98,7 @@ namespace PC_Setting
 			this.button3.Size = new System.Drawing.Size(172, 28);
 			this.button3.TabIndex = 0;
 			this.button3.Tag = "42";
-			this.button3.Text = "NetBIOS over TCP/IP";
+			this.button3.Text = "Network Security";
 			this.button3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 			this.button3.UseVisualStyleBackColor = false;
 			this.button3.Click += new System.EventHandler(this.OnMainMenuClicked);
@@ -304,6 +324,7 @@ namespace PC_Setting
 		private System.Windows.Forms.Button m_SubMenuInfo;
 		private System.Windows.Forms.Button m_MenuMain;
 		private System.Windows.Forms.Button m_SubMenuAccount;
+		private System.Windows.Forms.Button button1;
 	}
 }
 

@@ -26,6 +26,9 @@ namespace PC_Setting
 		private EventAuditManager m_EventAuditManager;
 		private PrivilegeRightsManager m_PrivilegeRightsManager;
 		private LocalAccountManager m_LocalAccountManager;
+		private EventLogPolicyManager m_EventLogPolicyManager;
+		private NetworkSecurityManager m_NetworkSecurityManager;
+		private NetbiosPolicyManager m_NetbiosPolicyManager;
 
 		/// <summary>
 		/// 
@@ -42,7 +45,7 @@ namespace PC_Setting
 
 
 		//260518 shkim Test UI
-		private shTheme shTheme;
+		//private shTheme shTheme;
 		#endregion
 
 		#region class properties
@@ -78,6 +81,21 @@ namespace PC_Setting
 		{
 			get { return m_LocalAccountManager; }
 		}
+		public EventLogPolicyManager EventLogPolicyManager
+		{
+			get { return m_EventLogPolicyManager; }
+		}
+		public NetworkSecurityManager NetworkSecurityManager
+		{
+			get { return m_NetworkSecurityManager; }
+		}
+		public NetbiosPolicyManager NetbiosPolicyManager
+		{
+			get { return m_NetbiosPolicyManager; }
+		}
+
+
+
 
 		/// <summary>
 		/// GUI
@@ -103,7 +121,6 @@ namespace PC_Setting
 				return m_controlPresenter.PasswordPolicyControl;
 			}
 		}
-
 		public EventAuditControl EventAuditControl
 		{
 			get
@@ -111,7 +128,6 @@ namespace PC_Setting
 				return m_controlPresenter.EventAuditControl;
 			}
 		}
-
 		public PrivilegeRightsControl PrivilegeRightsControl
 		{
 			get
@@ -124,6 +140,27 @@ namespace PC_Setting
 			get
 			{
 				return m_controlPresenter.LocalAccountControl;
+			}
+		}
+		public EventLogPolicyControl EventLogPolicyControl
+		{
+			get
+			{
+				return m_controlPresenter.EventLogPolicyControl;
+			}
+		}
+		public NetworkSecurityControl NetworkSecurityControl
+		{
+			get
+			{
+				return m_controlPresenter.NetworkSecurityControl;
+			}
+		}
+		public NetBIOSsettingControl NetBIOSsettingControl
+		{
+			get
+			{
+				return m_controlPresenter.NetBIOSsettingControl;
 			}
 		}
 		#endregion
@@ -155,15 +192,15 @@ namespace PC_Setting
 
 		private void Initialize_Form()
 		{
-			this.Text = "PC Security Manager";
-			this.BackColor = shTheme.C_BG_DEEP;
-			this.ForeColor = shTheme.C_TEXT_DIM/*C_TEXT_PRI*/;
+			//this.Text = "PC Security EventLogPolicyManager";
+			//this.BackColor = shTheme.C_BG_DEEP;
+			//this.ForeColor = shTheme.C_TEXT_DIM/*C_TEXT_PRI*/;
 			//this.FormBorderStyle = FormBorderStyle.None;
 			// 커스텀 타이틀바
-			this.StartPosition = FormStartPosition.CenterScreen;
+			//this.StartPosition = FormStartPosition.CenterScreen;
 			//this.Size = new Size(880, 620);
-			this.Font = new Font("맑은 고딕", 9F, FontStyle.Regular);
-			this.DoubleBuffered = true;
+			//this.Font = new Font("맑은 고딕", 9F, FontStyle.Regular);
+			//this.DoubleBuffered = true;
 
 
 			//shTheme = new shTheme(this);
@@ -182,7 +219,7 @@ namespace PC_Setting
 			{
 				bool bSuccess = false;
 
-				//Manager Init
+				//EventLogPolicyManager Init
 				bSuccess = Initialize_Manager();
 
 				//Control Init
@@ -227,6 +264,16 @@ namespace PC_Setting
 				m_LocalAccountManager = new LocalAccountManager();
 				bSuccess = m_LocalAccountManager.Initialize();
 
+				//컴퓨터관리 - 이벤트 뷰어
+				m_EventLogPolicyManager = new EventLogPolicyManager();
+				bSuccess = m_EventLogPolicyManager.Initialize();
+
+				//네트워크 보안 설정
+				m_NetworkSecurityManager = new NetworkSecurityManager();
+				bSuccess = m_NetworkSecurityManager.Initialize();
+
+				m_NetbiosPolicyManager = new NetbiosPolicyManager();
+				bSuccess = m_NetbiosPolicyManager.Initialize();
 
 				return bSuccess;
 			}
@@ -403,9 +450,11 @@ namespace PC_Setting
 
 					case (int)eMainMenu.Policy_UserAccount: return LocalAccountControl;
 
-					//case (int)eMainMenu.Computer_EventLogPolicy: return null;
+					case (int)eMainMenu.Computer_EventLogPolicy: return EventLogPolicyControl;
 
-					//case (int)eMainMenu.Computer_NetworkSecurity: return null;
+					case (int)eMainMenu.Computer_NetworkSecurity: return NetworkSecurityControl;
+
+					case (int)eMainMenu.Computer_NetBIOS: return NetBIOSsettingControl;
 
 
 

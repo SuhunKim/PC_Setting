@@ -22,6 +22,7 @@
 		Computer = 40,
 		Computer_EventLogPolicy = 41,
 		Computer_NetworkSecurity = 42,
+		Computer_NetBIOS= 43,
 
 		Setting = 90,
 
@@ -55,6 +56,16 @@
 	{
 		AdministratorRename, // Administrator 계정명 변경 여부
 		GuestAccountDisable  // Guest 계정 비활성화 여부
+	}
+	public enum eEventLogPolicy
+	{
+		SecurityLogRetention // 보안 로그 보관 정책
+	}
+	public enum eNetworkPolicy
+	{
+		DefaultShareFolder, // 공유 폴더
+		NullSession,        // Null Session 차단
+		NetbiosTcpip        // NetBIOS 사용 안 함
 	}
 }
 

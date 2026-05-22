@@ -37,7 +37,7 @@ namespace PC_Setting
 		{
 			InitializeComponent();
 		}
-		public bool Initiailze()
+		public bool Initialize()
 		{
 			try
 			{
