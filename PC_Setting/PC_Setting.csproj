@@ -32,6 +32,9 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>PC-Setting.ico</ApplicationIcon>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="APS.FORM.SHEET">
       <HintPath>..\..\..\..\자동화관련 프로그램\98. Driver\2025\FORM DLL\APS.FORM.SHEET.dll</HintPath>
@@ -256,6 +259,9 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="_utility\Component\Theme\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="PC-Setting.ico" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
