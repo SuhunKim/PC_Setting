@@ -173,8 +173,8 @@ namespace PC_Setting
 				foreach (NetworkInterface nic in NetworkInterface.GetAllNetworkInterfaces())
 				{
 					// 이더넷이나 무선랜이면서, MAC 주소가 비어있지 않은 경우만
-					if (nic.NetworkInterfaceType != NetworkInterfaceType.Loopback &&
-							nic.OperationalStatus == OperationalStatus.Up)
+					if (nic.NetworkInterfaceType != NetworkInterfaceType.Loopback
+							/*&&	nic.OperationalStatus == OperationalStatus.Up*/)
 					{
 						string mac = nic.GetPhysicalAddress().ToString();
 						if (!string.IsNullOrEmpty(mac))
