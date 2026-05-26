@@ -9,7 +9,7 @@ namespace PC_Setting
 {
 	public class PrivilegeRightsManager
 	{
-		#region constants
+		#region class constants
 		// PrivilegeManager.cs 내 상수 정의
 		private const string DEF_ADMIN_SID = "S-1-5-32-544";           // Administrators
 		private const string DEF_AUTH_USERS_SID = "S-1-5-11";          // Authenticated Users
@@ -36,7 +36,7 @@ namespace PC_Setting
 			{
 				bool bSuccess = true;
 
-				//this.InfoDataChanged += OnInfodataChanged;
+
 
 				return bSuccess;
 			}
@@ -72,9 +72,10 @@ namespace PC_Setting
 			};
 		}
 
-		// (도우미) 특정 SID들"만" 존재하는지 확인하는 함수
+		
 		private bool CheckOnlyAllowed(string rawUsers, params string[] allowedSids)
 		{
+			//특정 SID 존재하는지 확인
 			if (string.IsNullOrEmpty(rawUsers)) return false;
 
 			var currentSids = rawUsers.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)

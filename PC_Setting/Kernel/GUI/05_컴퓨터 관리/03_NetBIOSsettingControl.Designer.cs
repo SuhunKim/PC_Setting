@@ -41,6 +41,7 @@
 			this.label4 = new System.Windows.Forms.Label();
 			this.m_btnEditorOpen = new System.Windows.Forms.Button();
 			this.m_btnRefresh = new System.Windows.Forms.Button();
+			this.m_lbGlobalStatus = new System.Windows.Forms.Label();
 			this.m_gbSetting1.SuspendLayout();
 			this.SuspendLayout();
 			// 
@@ -66,6 +67,7 @@
 			// m_gbSetting1
 			// 
 			this.m_gbSetting1.BackColor = System.Drawing.Color.White;
+			this.m_gbSetting1.Controls.Add(this.m_lbGlobalStatus);
 			this.m_gbSetting1.Controls.Add(this.rbDisable);
 			this.m_gbSetting1.Controls.Add(this.rbEnable);
 			this.m_gbSetting1.Controls.Add(this.rbDefault);
@@ -78,7 +80,7 @@
 			this.m_gbSetting1.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
 			this.m_gbSetting1.Location = new System.Drawing.Point(21, 130);
 			this.m_gbSetting1.Name = "m_gbSetting1";
-			this.m_gbSetting1.Size = new System.Drawing.Size(565, 178);
+			this.m_gbSetting1.Size = new System.Drawing.Size(565, 226);
 			this.m_gbSetting1.TabIndex = 23;
 			this.m_gbSetting1.TabStop = false;
 			this.m_gbSetting1.Text = "NetBIOS 설정";
@@ -185,6 +187,15 @@
 			this.m_btnRefresh.UseVisualStyleBackColor = false;
 			this.m_btnRefresh.Click += new System.EventHandler(this.OnRefreshClick);
 			// 
+			// m_lbGlobalStatus
+			// 
+			this.m_lbGlobalStatus.AutoSize = true;
+			this.m_lbGlobalStatus.Location = new System.Drawing.Point(517, 197);
+			this.m_lbGlobalStatus.Name = "m_lbGlobalStatus";
+			this.m_lbGlobalStatus.Size = new System.Drawing.Size(35, 17);
+			this.m_lbGlobalStatus.TabIndex = 30;
+			this.m_lbGlobalStatus.Text = "FAIL";
+			// 
 			// NetBIOSsettingControl
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
@@ -217,5 +228,6 @@
 		private System.Windows.Forms.RadioButton rbDefault;
 		private System.Windows.Forms.Label m_lbSelected;
 		private System.Windows.Forms.Label label1;
+		private System.Windows.Forms.Label m_lbGlobalStatus;
 	}
 }

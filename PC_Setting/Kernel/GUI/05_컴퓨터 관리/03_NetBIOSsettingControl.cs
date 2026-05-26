@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Windows.Forms;
 
 namespace PC_Setting
@@ -82,9 +83,35 @@ namespace PC_Setting
 				lstAdapters.Items.Clear();
 				List<clNetbiosPolicy> adapters = Manager.GetAdapters();
 
+				bool isAllSecure = true; // 전체 PASS 여부를 판별할 변수
+
 				foreach (var adapter in adapters)
 				{
-					lstAdapters.Items.Add(adapter); // ToString()이 호출되어 Description이 표시됨
+					lstAdapters.Items.Add(adapter);
+
+					// 어댑터 중 단 하나라도 2(사용 안 함)가 아니라면 보안 취약(FAIL)으로 간주합니다.
+					if (adapter.NetbiosOptions != 2)
+					{
+						isAllSecure = false;
+					}
+				}
+
+				// 어댑터가 아예 없는 예외 상황 방지
+				if (adapters.Count == 0) isAllSecure = false;
+
+				// 💡 디자이너에 추가된 m_lbGlobalStatus 라벨의 텍스트와 색상 변경
+				if (m_lbGlobalStatus != null)
+				{
+					if (isAllSecure)
+					{
+						m_lbGlobalStatus.Text = "PASS";
+						m_lbGlobalStatus.ForeColor = Color.Green;
+					}
+					else
+					{
+						m_lbGlobalStatus.Text = "FAIL";
+						m_lbGlobalStatus.ForeColor = Color.Red;
+					}
 				}
 
 				if (lstAdapters.Items.Count > 0)
@@ -143,13 +170,12 @@ namespace PC_Setting
 				}
 
 				// Manager를 통해 실제 설정 적용
-				bool success = Manager.ApplyNetbiosSetting(selectedAdapter.Index, targetOption);
+				bool success = Manager.ApplyNetbiosSetting(selectedAdapter.SettingGUID, targetOption);
 
 				if (success)
 				{
 					MessageBox.Show($"[{selectedAdapter.Description}]\n설정이 성공적으로 적용되었습니다.", "적용 완료", MessageBoxButtons.OK, MessageBoxIcon.Information);
-					// 적용 완료 후 해당 아이템의 데이터 갱신을 위해 전체 목록 다시 불러오기
-					//RefreshAllAdapters();
+					RefreshAllAdapters();
 				}
 				else
 				{

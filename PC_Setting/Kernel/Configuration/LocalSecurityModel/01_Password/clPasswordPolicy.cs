@@ -1,4 +1,5 @@
-﻿
+﻿using System.Collections.Generic;
+
 namespace PC_Setting
 {
 	public class clPasswordPolicy
@@ -32,5 +33,13 @@ namespace PC_Setting
 
 		#endregion
 	}
-
+	public class CompareResult
+	{
+		public bool IsChanged { get; set; }
+		public List<string> ChangedItems { get; set; }
+		public CompareResult()
+		{
+			ChangedItems = new List<string>();
+		}
+	}
 }

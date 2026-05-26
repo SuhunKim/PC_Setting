@@ -21,7 +21,6 @@ namespace PC_Setting
 			get;
 			set;
 		}
-
 		public bool IsFDeskInstalled
 		{
 			get;
@@ -45,7 +44,7 @@ namespace PC_Setting
 		}
 		public clWindowsUpdateInfo Updateinfo
 		{
-			get;set;
+			get; set;
 		}
 		public DateTime lastUpdateCheckTime
 		{

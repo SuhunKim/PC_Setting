@@ -2,7 +2,7 @@
 
 namespace PC_Setting
 {
- public	class clPrivilegeRights
+	public class clPrivilegeRights
 	{
 
 		#region class member

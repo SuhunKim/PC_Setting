@@ -46,8 +46,6 @@ namespace PC_Setting
 			{
 				bool bSuccess = true;
 
-				//this.InfoDataChanged += OnInfodataChanged;
-
 				return bSuccess;
 			}
 			catch (Exception)
@@ -204,18 +202,16 @@ namespace PC_Setting
 			{
 				ProcessStartInfo psinfo = new ProcessStartInfo();
 
-				// 1. 리다이렉션 방지 경로 설정
 				string windir = Environment.GetEnvironmentVariable("WinDir");
 				string sysnative = Path.Combine(windir, "Sysnative");
 				string system32 = Path.Combine(windir, "System32");
 
-				// Sysnative 폴더가 존재하면(32비트로 실행 중이면) Sysnative 사용, 아니면 System32 사용
 				string auditPolPath = Directory.Exists(sysnative)
 						? Path.Combine(sysnative, "auditpol.exe")
 						: Path.Combine(system32, "auditpol.exe");
 
 				psinfo.FileName = auditPolPath;
-				psinfo.Arguments = "/get /category:*"; // 또는 "/get /category:*"
+				psinfo.Arguments = "/get /category:*";
 
 				psinfo.RedirectStandardOutput = true;
 				psinfo.UseShellExecute = false;
@@ -229,7 +225,6 @@ namespace PC_Setting
 					string output = proc.StandardOutput.ReadToEnd();
 					proc.WaitForExit();
 
-					// 디버깅용: 출력 결과가 비어있거나 도움말이면 바로 알림
 					if (string.IsNullOrEmpty(output) || output.Contains("사용법:"))
 					{
 						psinfo.Arguments = "/c \"auditpol /get /subcategory:*\"";
@@ -242,10 +237,9 @@ namespace PC_Setting
 
 					string[] lines = output.Split(new[] { "\r\n", "\n" }, StringSplitOptions.RemoveEmptyEntries);
 
-					// 파싱 로직 부분 수정
 					var sortedTypes = Enum.GetValues(typeof(eEventAudit))
 							.Cast<eEventAudit>()
-							.OrderByDescending(t => GetAuditKRName(t).Length) // 글자 수가 긴 것부터 정렬
+							.OrderByDescending(t => GetAuditKRName(t).Length)
 							.ToList();
 
 					foreach (string rawLine in lines)
@@ -256,7 +250,6 @@ namespace PC_Setting
 						{
 							string krName = GetAuditKRName(type);
 
-							// 핵심: IndexOf나 Contains를 쓰되, '계정 로그온'이 '로그온'을 가로채지 않도록 긴 것부터 검사
 							if (line.Contains(krName))
 							{
 								int val = 0;
@@ -265,7 +258,6 @@ namespace PC_Setting
 
 								model.AuditItems[type] = val;
 
-								// ★중요: 여기서 break를 해줘야 '계정 로그온'이 '로그온'에서 또 걸리지 않습니다.
 								break;
 							}
 						}
@@ -417,15 +409,15 @@ namespace PC_Setting
 		{
 			switch (type)
 			{
-				case eEventAudit.AuditObjectAccess:			return "개체 액세스";
-				case eEventAudit.AuditAccountManage:		return "계정 관리";
-				case eEventAudit.AuditAccountLogon:			return "계정 로그온";
-				case eEventAudit.AuditPrivilegeUse:			return "권한 사용";
-				case eEventAudit.AuditDSAccess:					return "DS 액세스";
-				case eEventAudit.AuditSystemEvents:			return "시스템";
-				case eEventAudit.AuditLogonEvents:			return "로그온/로그오프";
-				case eEventAudit.AuditPolicyChange:			return "정책 변경";
-				case eEventAudit.AuditProcessTracking:	return "세부 추적";
+				case eEventAudit.AuditObjectAccess: return "개체 액세스";
+				case eEventAudit.AuditAccountManage: return "계정 관리";
+				case eEventAudit.AuditAccountLogon: return "계정 로그온";
+				case eEventAudit.AuditPrivilegeUse: return "권한 사용";
+				case eEventAudit.AuditDSAccess: return "DS 액세스";
+				case eEventAudit.AuditSystemEvents: return "시스템";
+				case eEventAudit.AuditLogonEvents: return "로그온/로그오프";
+				case eEventAudit.AuditPolicyChange: return "정책 변경";
+				case eEventAudit.AuditProcessTracking: return "세부 추적";
 			}
 
 			return string.Empty;

@@ -3,7 +3,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.NetworkInformation;
-using System.Security.Cryptography;
 
 namespace PC_Setting
 {
@@ -40,7 +39,7 @@ namespace PC_Setting
 				return ConvertUpdateInfoToText(m_pcinfo.Updateinfo);
 			}
 		}
-	
+
 		#endregion
 
 		#region class initialize
@@ -80,7 +79,7 @@ namespace PC_Setting
 		/// </summary>
 		private bool isInstalled(string fileName)
 		{
-			var key = Microsoft.Win32.Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall");
+			var key = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall");
 
 			foreach (var sub in key.GetSubKeyNames())
 			{
@@ -134,7 +133,6 @@ namespace PC_Setting
 		{
 			try
 			{
-
 				RegistryKey key = RegistryKey.OpenBaseKey(
 							 RegistryHive.LocalMachine,
 							 RegistryView.Registry64)
@@ -181,7 +179,7 @@ namespace PC_Setting
 						string mac = nic.GetPhysicalAddress().ToString();
 						if (!string.IsNullOrEmpty(mac))
 						{
-							// 읽기 편하게 00-00-00-00-00-00 형식으로 변환
+							// 00-00-00-00-00-00 형식으로 변환
 							string formattedMac = string.Join("-", System.Linq.Enumerable.Range(0, 6)
 									.Select(i => mac.Substring(i * 2, 2)));
 							macList.Add(formattedMac);
@@ -204,18 +202,6 @@ namespace PC_Setting
 		/// </summary>
 		public clPCInfo GetPCInfo()
 		{
-			//clPCInfo pcinfo = new clPCInfo();
-
-			//pcinfo.OSVersion = GetWindowsVersion();
-			//pcinfo.MacAddress = GetMacAddress();
-
-
-			//pcinfo.IsFDeskInstalled = isInstalled("fDesk");
-			//pcinfo.IsEPSInstalled = isInstalled("EPS");
-			//pcinfo.IsV3Installed = isInstalled("V3");
-
-			//return pcinfo;
-
 			m_pcinfo.OSVersion = GetWindowsVersion();
 			m_pcinfo.MacAddress = GetMacAddress();
 
@@ -238,7 +224,7 @@ namespace PC_Setting
 			{
 				WindowsUpdateChecker checker = new WindowsUpdateChecker();
 				m_pcinfo.Updateinfo = checker.CheckUpdates();
-				
+
 				return m_pcinfo.Updateinfo;
 			}
 			catch (Exception)
@@ -282,25 +268,24 @@ namespace PC_Setting
 
 			return dt.ToString("yyyy-MM-dd HH:mm");
 		}
+		//private DateTime LoadLastCheckTime()
+		//{
+		//	var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"SOFTWARE\MyApp");
 
-		private DateTime LoadLastCheckTime()
-		{
-			var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"SOFTWARE\MyApp");
+		//	if (key == null)
+		//		return DateTime.MinValue;
 
-			if (key == null)
-				return DateTime.MinValue;
+		//	object val = key.GetValue("LastUpdateCheckTime");
 
-			object val = key.GetValue("LastUpdateCheckTime");
+		//	if (val == null)
+		//		return DateTime.MinValue;
 
-			if (val == null)
-				return DateTime.MinValue;
+		//	DateTime dt;
+		//	if (DateTime.TryParse(val.ToString(), out dt))
+		//		return dt;
 
-			DateTime dt;
-			if (DateTime.TryParse(val.ToString(), out dt))
-				return dt;
-
-			return DateTime.MinValue;
-		}
+		//	return DateTime.MinValue;
+		//}
 
 		#endregion
 
@@ -310,6 +295,7 @@ namespace PC_Setting
 		/// </summary>
 		private void OnInfodataChanged()
 		{
+			GetLastUpdate();
 		}
 		#endregion
 	}

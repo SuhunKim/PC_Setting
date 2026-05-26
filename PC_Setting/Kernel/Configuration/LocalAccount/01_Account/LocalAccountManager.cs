@@ -36,6 +36,9 @@ namespace PC_Setting
 		#endregion
 
 		#region class public
+		/// <summary>
+		/// 
+		/// </summary>
 		public clLocalAccount GetCurrentStatus()
 		{
 			clLocalAccount model = new clLocalAccount();
@@ -83,7 +86,7 @@ namespace PC_Setting
 				}
 			}
 			catch (Exception ex)
-			{ 
+			{
 				Console.WriteLine(ex.Message);
 			}
 

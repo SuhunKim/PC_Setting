@@ -127,7 +127,7 @@ namespace PC_Setting
 			this.m_SubMenuAccount.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
 			this.m_SubMenuAccount.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.m_SubMenuAccount.Font = new System.Drawing.Font("나눔고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.m_SubMenuAccount.Location = new System.Drawing.Point(9, 229);
+			this.m_SubMenuAccount.Location = new System.Drawing.Point(9, 228);
 			this.m_SubMenuAccount.Margin = new System.Windows.Forms.Padding(0);
 			this.m_SubMenuAccount.Name = "m_SubMenuAccount";
 			this.m_SubMenuAccount.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);

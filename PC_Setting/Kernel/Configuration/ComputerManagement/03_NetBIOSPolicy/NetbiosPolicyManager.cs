@@ -1,7 +1,7 @@
-﻿
+﻿using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
-using System.Management; // 프로젝트 참조 추가 필수
+using System.Management;
 
 namespace PC_Setting
 {
@@ -47,7 +47,6 @@ namespace PC_Setting
 
 			try
 			{
-				// NetConnectionID가 있는 어댑터만 찾습니다. (이 조건이 가상/시스템 어댑터를 걸러줍니다)
 				string query = "SELECT * FROM Win32_NetworkAdapter WHERE NetConnectionID IS NOT NULL";
 				using (ManagementObjectSearcher searcher = new ManagementObjectSearcher(query))
 				{
@@ -55,25 +54,44 @@ namespace PC_Setting
 					{
 						uint index = (uint)adapter["Index"];
 						string friendlyName = adapter["NetConnectionID"].ToString();
-
+						string settingGUID = "";
 						uint netbiosOption = 0;
 
-						// 찾은 어댑터의 Index를 가지고 NetBIOS 설정값을 조회합니다.
-						string configQuery = $"SELECT TcpipNetbiosOptions FROM Win32_NetworkAdapterConfiguration WHERE Index = {index}";
+						// 1. WMI에서 SettingGUID 가져오기
+						string configQuery = $"SELECT TcpipNetbiosOptions, SettingID FROM Win32_NetworkAdapterConfiguration WHERE Index = {index}";
 						using (ManagementObjectSearcher configSearcher = new ManagementObjectSearcher(configQuery))
 						{
 							foreach (ManagementObject config in configSearcher.Get())
 							{
-								// 값이 없으면 0(기본값) 처리
-								netbiosOption = (uint)(config["TcpipNetbiosOptions"] ?? 0u);
+								settingGUID = config["SettingID"]?.ToString();
+								netbiosOption = (uint)(config["TcpipNetbiosOptions"] ?? 0u); // WMI가 알고 있는 기본값
+							}
+						}
+
+						// 2. [핵심 해결책] 레지스트리에서 실제 저장된 값을 직접 읽어와서 덮어쓰기!
+						if (!string.IsNullOrEmpty(settingGUID))
+						{
+							string regPath = $@"SYSTEM\CurrentControlSet\Services\NetBT\Parameters\Interfaces\Tcpip_{settingGUID}";
+							using (RegistryKey key = Registry.LocalMachine.OpenSubKey(regPath))
+							{
+								if (key != null)
+								{
+									object regValue = key.GetValue("NetbiosOptions");
+									if (regValue != null)
+									{
+										// 레지스트리에 값이 존재하면, WMI 값을 무시하고 이 값을 사용합니다.
+										netbiosOption = Convert.ToUInt32(regValue);
+									}
+								}
 							}
 						}
 
 						adapterList.Add(new clNetbiosPolicy
 						{
 							Index = index,
-							Description = friendlyName, // "이더넷", "Wi-Fi" 등이 들어갑니다.
-							NetbiosOptions = netbiosOption
+							Description = friendlyName,
+							NetbiosOptions = netbiosOption,
+							SettingGUID = settingGUID
 						});
 					}
 				}
@@ -87,26 +105,23 @@ namespace PC_Setting
 		}
 
 		// 2. 특정 어댑터에 NetBIOS 설정 적용하기
-		public bool ApplyNetbiosSetting(uint adapterIndex, uint optionValue)
+		public bool ApplyNetbiosSetting(string settingID, uint optionValue)
 		{
+			if (string.IsNullOrEmpty(settingID)) return false;
+
 			try
 			{
-				// 특정 Index를 가진 어댑터를 찾습니다.
-				string query = $"SELECT * FROM Win32_NetworkAdapterConfiguration WHERE Index = {adapterIndex}";
-				using (ManagementObjectSearcher searcher = new ManagementObjectSearcher(query))
+				// NetBIOS 설정이 저장되는 정확한 레지스트리 경로입니다.
+				string regPath = $@"SYSTEM\CurrentControlSet\Services\NetBT\Parameters\Interfaces\Tcpip_{settingID}";
+
+				// true 파라미터를 주어 쓰기 권한으로 엽니다. (관리자 권한 필수)
+				using (RegistryKey key = Registry.LocalMachine.OpenSubKey(regPath, true))
 				{
-					foreach (ManagementObject obj in searcher.Get())
+					if (key != null)
 					{
-						// SetTcpipNetbios 메서드를 호출하기 위한 파라미터 세팅
-						ManagementBaseObject inParams = obj.GetMethodParameters("SetTcpipNetbios");
-						inParams["TcpipNetbiosOptions"] = optionValue;
-
-						// 실제 적용 실행 (관리자 권한 필요)
-						ManagementBaseObject outParams = obj.InvokeMethod("SetTcpipNetbios", inParams, null);
-
-						// 반환값 0은 성공, 1은 재부팅 후 성공을 의미합니다.
-						uint retVal = (uint)(outParams["ReturnValue"]);
-						return (retVal == 0 || retVal == 1);
+						// NetbiosOptions 값을 강제로 덮어씁니다. (0, 1, 2)
+						key.SetValue("NetbiosOptions", optionValue, RegistryValueKind.DWord);
+						return true;
 					}
 				}
 				return false;

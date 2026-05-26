@@ -78,7 +78,7 @@ namespace PC_Setting
 			this.label3.BackColor = System.Drawing.Color.White;
 			this.label3.Location = new System.Drawing.Point(3, 30);
 			this.label3.Name = "label3";
-			this.label3.Size = new System.Drawing.Size(60, 24);
+			this.label3.Size = new System.Drawing.Size(99, 12);
 			this.label3.TabIndex = 15;
 			this.label3.Text = "Windows Update";
 			// 
@@ -106,7 +106,7 @@ namespace PC_Setting
 			// 
 			this.m_lbUpdate.AutoSize = true;
 			this.m_lbUpdate.BackColor = System.Drawing.Color.White;
-			this.m_lbUpdate.Location = new System.Drawing.Point(103, 30);
+			this.m_lbUpdate.Location = new System.Drawing.Point(125, 30);
 			this.m_lbUpdate.Name = "m_lbUpdate";
 			this.m_lbUpdate.Size = new System.Drawing.Size(38, 12);
 			this.m_lbUpdate.TabIndex = 15;
@@ -126,7 +126,7 @@ namespace PC_Setting
 			// 
 			this.m_lbEPS.AutoSize = true;
 			this.m_lbEPS.BackColor = System.Drawing.Color.White;
-			this.m_lbEPS.Location = new System.Drawing.Point(103, 90);
+			this.m_lbEPS.Location = new System.Drawing.Point(125, 90);
 			this.m_lbEPS.Name = "m_lbEPS";
 			this.m_lbEPS.Size = new System.Drawing.Size(38, 12);
 			this.m_lbEPS.TabIndex = 15;
@@ -146,7 +146,7 @@ namespace PC_Setting
 			// 
 			this.m_lbV3.AutoSize = true;
 			this.m_lbV3.BackColor = System.Drawing.Color.White;
-			this.m_lbV3.Location = new System.Drawing.Point(103, 120);
+			this.m_lbV3.Location = new System.Drawing.Point(125, 120);
 			this.m_lbV3.Name = "m_lbV3";
 			this.m_lbV3.Size = new System.Drawing.Size(38, 12);
 			this.m_lbV3.TabIndex = 15;
@@ -177,7 +177,7 @@ namespace PC_Setting
 			this.m_tbOS.BackColor = System.Drawing.Color.White;
 			this.m_tbOS.BorderStyle = System.Windows.Forms.BorderStyle.None;
 			this.m_tbOS.Cursor = System.Windows.Forms.Cursors.Arrow;
-			this.m_tbOS.Location = new System.Drawing.Point(103, 3);
+			this.m_tbOS.Location = new System.Drawing.Point(125, 3);
 			this.m_tbOS.Name = "m_tbOS";
 			this.m_tbOS.ReadOnly = true;
 			this.m_tbOS.Size = new System.Drawing.Size(150, 14);
@@ -189,19 +189,19 @@ namespace PC_Setting
 			this.m_tbMacAddr.BackColor = System.Drawing.Color.White;
 			this.m_tbMacAddr.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
 			this.m_tbMacAddr.Cursor = System.Windows.Forms.Cursors.Arrow;
-			this.m_tbMacAddr.Location = new System.Drawing.Point(103, 153);
+			this.m_tbMacAddr.Location = new System.Drawing.Point(125, 153);
 			this.m_tbMacAddr.Multiline = true;
 			this.m_tbMacAddr.Name = "m_tbMacAddr";
 			this.m_tbMacAddr.ReadOnly = true;
 			this.m_tbMacAddr.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-			this.m_tbMacAddr.Size = new System.Drawing.Size(334, 94);
+			this.m_tbMacAddr.Size = new System.Drawing.Size(312, 94);
 			this.m_tbMacAddr.TabIndex = 18;
 			this.m_tbMacAddr.Text = "MAC Address";
 			// 
 			// tableLayoutPanel1
 			// 
 			this.tableLayoutPanel1.ColumnCount = 2;
-			this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 100F));
+			this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 122F));
 			this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
 			this.tableLayoutPanel1.Controls.Add(this.panel1, 1, 2);
 			this.tableLayoutPanel1.Controls.Add(this.label1, 0, 0);
@@ -233,9 +233,9 @@ namespace PC_Setting
 			this.panel1.Controls.Add(this.m_lbfDeskVersion);
 			this.panel1.Controls.Add(this.m_lbfDesk);
 			this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.panel1.Location = new System.Drawing.Point(103, 63);
+			this.panel1.Location = new System.Drawing.Point(125, 63);
 			this.panel1.Name = "panel1";
-			this.panel1.Size = new System.Drawing.Size(334, 24);
+			this.panel1.Size = new System.Drawing.Size(312, 24);
 			this.panel1.TabIndex = 20;
 			// 
 			// m_lbfDeskVersion

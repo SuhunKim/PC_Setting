@@ -1,6 +1,6 @@
-﻿using System;
-using System.Management; // WMI 사용
-using Microsoft.Win32;   // Registry 사용
+﻿using Microsoft.Win32;   
+using System;
+using System.Management;
 
 namespace PC_Setting
 {

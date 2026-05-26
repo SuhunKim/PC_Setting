@@ -239,7 +239,7 @@ namespace PC_Setting
 						// 5. 클립보드에 복사
 						Clipboard.SetImage(bitmap);
 					}
-					MessageBox.Show("정품 인증 팝업을 캡처하여 클립보드에 저장했습니다!");
+					//MessageBox.Show("정품 인증 팝업을 캡처하여 클립보드에 저장했습니다!");
 				}
 			}
 			catch (Exception ex)

@@ -1,6 +1,5 @@
 ﻿using System;
-using System.Diagnostics.Eventing.Reader; // 이벤트 로그 구성을 읽기 위해 필수 추가
-using System.IO;
+using System.Diagnostics.Eventing.Reader; 
 
 namespace PC_Setting
 {

@@ -10,7 +10,7 @@ namespace PC_Setting
 	public class PasswordPolicyManager
 	{
 		//암호 정책		[System Access]
-		//	암호는 복잡성을 만족해야함(사용)		"PasswordComplexity"
+		//암호는 복잡성을 만족해야함(사용)		"PasswordComplexity"
 		//최소 암호 길이(8문자)									"MinimumPasswordLength"
 
 
@@ -179,7 +179,7 @@ namespace PC_Setting
 				}
 				else if (line.StartsWith("PasswordComplexity"))  //암호는 복잡성을 만족해야 함
 				{
-					clmodel.PasswordComplexityEnabled =GetIntValue(line) == 1;
+					clmodel.PasswordComplexityEnabled = GetIntValue(line) == 1;
 					m_PasswordPolicy.PasswordComplexityEnabled = clmodel.PasswordComplexityEnabled;
 				}
 				//else if (line.StartsWith("MaximumPasswordAge"))
@@ -221,17 +221,17 @@ namespace PC_Setting
 		/// <summary>
 		/// 
 		/// </summary>
-		public CompareResult ComparePolicy(clPasswordPolicy oldvalue ,clPasswordPolicy newvalue)
+		public CompareResult ComparePolicy(clPasswordPolicy oldvalue, clPasswordPolicy newvalue)
 		{
-			CompareResult result =new CompareResult();
+			CompareResult result = new CompareResult();
 
-			if (oldvalue.MinPasswordLength !=newvalue.MinPasswordLength)
+			if (oldvalue.MinPasswordLength != newvalue.MinPasswordLength)
 			{
 				result.IsChanged = true;
 				result.ChangedItems.Add("최소 암호 길이");
 			}
 
-			if (oldvalue.PasswordComplexityEnabled !=newvalue.PasswordComplexityEnabled)
+			if (oldvalue.PasswordComplexityEnabled != newvalue.PasswordComplexityEnabled)
 			{
 				result.IsChanged = true;
 				result.ChangedItems.Add("암호 복잡성");
@@ -243,15 +243,5 @@ namespace PC_Setting
 
 
 	}
-	public class CompareResult
-	{
-		public bool IsChanged { get; set; }
-		public List<string> ChangedItems { get; set; }
-		public CompareResult()
-		{
-			ChangedItems = new List<string>();
-		}
 
-
-	}
 }
