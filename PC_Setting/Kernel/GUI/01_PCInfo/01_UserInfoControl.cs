@@ -87,15 +87,16 @@ namespace PC_Setting
 				button2.Enabled = false;
 
 				clPCInfo pcinfo = new clPCInfo();
-				pcinfo.Updateinfo	= await Task.Run(()=>{
+				pcinfo.Updateinfo = await Task.Run(() =>
+				{
 					return InfoManager.GetLastUpdate();
 				});
 
-				button2.Enabled = true;	// Update 확인 버튼 Encable
+				button2.Enabled = true; // Update 확인 버튼 Encable
 
 				m_lastUpdateCheckTime = DateTime.Now;
 				pcinfo.lastUpdateCheckTime = DateTime.Now;
-				
+
 				RefreshUpdateInfo();
 			}
 			catch (Exception)
@@ -144,7 +145,7 @@ namespace PC_Setting
 
 				CrossThread.LabelCrossThread(m_lbfDesk, pcinfo.IsFDeskInstalled ? "설치됨" : "미설치");
 
-					CrossThread.LabelCrossThread(m_lbfDeskVersion, pcinfo.IsFDeskInstalled ? pcinfo.FDeskVersion : "");
+				CrossThread.LabelCrossThread(m_lbfDeskVersion, pcinfo.IsFDeskInstalled ? pcinfo.FDeskVersion : "");
 
 				CrossThread.LabelCrossThread(m_lbEPS, pcinfo.IsEPSInstalled ? "설치됨" : "미설치");
 				CrossThread.LabelCrossThread(m_lbV3, pcinfo.IsV3Installed ? "설치됨" : "미설치");

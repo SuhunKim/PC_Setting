@@ -37,12 +37,15 @@
 			this.m_btnEditorOpen = new System.Windows.Forms.Button();
 			this.m_btnRefresh = new System.Windows.Forms.Button();
 			this.userTabPage1 = new PC_Setting.UserTabPage();
+			this.groupBox1 = new System.Windows.Forms.GroupBox();
 			((System.ComponentModel.ISupportInitialize)(this.m_dgvAccounts)).BeginInit();
 			this.panel1.SuspendLayout();
+			this.groupBox1.SuspendLayout();
 			this.SuspendLayout();
 			// 
 			// m_dgvAccounts
 			// 
+			this.m_dgvAccounts.BackgroundColor = System.Drawing.SystemColors.Control;
 			this.m_dgvAccounts.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
 			this.m_dgvAccounts.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.Column1,
@@ -55,7 +58,7 @@
 			this.m_dgvAccounts.Name = "m_dgvAccounts";
 			this.m_dgvAccounts.RowHeadersVisible = false;
 			this.m_dgvAccounts.RowTemplate.Height = 23;
-			this.m_dgvAccounts.Size = new System.Drawing.Size(576, 374);
+			this.m_dgvAccounts.Size = new System.Drawing.Size(576, 362);
 			this.m_dgvAccounts.TabIndex = 17;
 			// 
 			// Column1
@@ -87,9 +90,9 @@
 			// panel1
 			// 
 			this.panel1.Controls.Add(this.m_dgvAccounts);
-			this.panel1.Location = new System.Drawing.Point(9, 110);
+			this.panel1.Location = new System.Drawing.Point(6, 39);
 			this.panel1.Name = "panel1";
-			this.panel1.Size = new System.Drawing.Size(576, 374);
+			this.panel1.Size = new System.Drawing.Size(576, 362);
 			this.panel1.TabIndex = 18;
 			// 
 			// m_btnEditorOpen
@@ -125,18 +128,31 @@
 			this.userTabPage1.Size = new System.Drawing.Size(597, 500);
 			this.userTabPage1.TabIndex = 16;
 			// 
+			// groupBox1
+			// 
+			this.groupBox1.BackColor = System.Drawing.Color.White;
+			this.groupBox1.Controls.Add(this.panel1);
+			this.groupBox1.Font = new System.Drawing.Font("나눔고딕", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.groupBox1.Location = new System.Drawing.Point(8, 81);
+			this.groupBox1.Name = "groupBox1";
+			this.groupBox1.Size = new System.Drawing.Size(580, 407);
+			this.groupBox1.TabIndex = 26;
+			this.groupBox1.TabStop = false;
+			this.groupBox1.Text = "사용자 권한 할당";
+			// 
 			// LocalAccountControl
 			// 
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
 			this.BackColor = System.Drawing.Color.White;
+			this.Controls.Add(this.groupBox1);
 			this.Controls.Add(this.m_btnEditorOpen);
-			this.Controls.Add(this.panel1);
 			this.Controls.Add(this.m_btnRefresh);
 			this.Controls.Add(this.userTabPage1);
 			this.Name = "LocalAccountControl";
 			this.Size = new System.Drawing.Size(600, 500);
 			((System.ComponentModel.ISupportInitialize)(this.m_dgvAccounts)).EndInit();
 			this.panel1.ResumeLayout(false);
+			this.groupBox1.ResumeLayout(false);
 			this.ResumeLayout(false);
 
 		}
@@ -152,5 +168,6 @@
 		private System.Windows.Forms.DataGridViewTextBoxColumn Column2;
 		private System.Windows.Forms.DataGridViewTextBoxColumn Column3;
 		private System.Windows.Forms.DataGridViewTextBoxColumn Column4;
+		private System.Windows.Forms.GroupBox groupBox1;
 	}
 }

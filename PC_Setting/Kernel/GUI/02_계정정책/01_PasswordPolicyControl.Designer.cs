@@ -45,7 +45,7 @@ namespace PC_Setting
 			// 
 			// m_gbSetting1
 			// 
-			this.m_gbSetting1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(240)))));
+			this.m_gbSetting1.BackColor = System.Drawing.Color.White;
 			this.m_gbSetting1.Controls.Add(this.label1);
 			this.m_gbSetting1.Controls.Add(this.m_radioComplexityNotuse);
 			this.m_gbSetting1.Controls.Add(this.m_radioComplexity);
@@ -147,7 +147,7 @@ namespace PC_Setting
 			// userTabPage2
 			// 
 			this.userTabPage2._subTitle = "보안 설정";
-			this.userTabPage2.BackColor = System.Drawing.Color.WhiteSmoke;
+			this.userTabPage2.BackColor = System.Drawing.Color.White;
 			this.userTabPage2.Location = new System.Drawing.Point(0, 0);
 			this.userTabPage2.Name = "userTabPage2";
 			this.userTabPage2.Size = new System.Drawing.Size(592, 500);

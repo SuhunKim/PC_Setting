@@ -13,10 +13,10 @@ namespace PC_Setting
 		#endregion
 
 		#region class properties
-		public MainForm MainForm 
+		public MainForm MainForm
 		{
 			get { return m_mainControl; }
-			set { m_mainControl = value; } 
+			set { m_mainControl = value; }
 		}
 		public NetbiosPolicyManager Manager
 		{
@@ -47,32 +47,7 @@ namespace PC_Setting
 		#endregion
 
 		#region class private
-
-		#endregion
-
-		#region class public
-
-		#endregion
-
-		#region event method
-		/// <summary>
-		/// 
-		/// </summary>
-		public void OnMenuSelected()
-		{
-			RefreshAllAdapters();
-		}
-		/// <summary>
-		/// 
-		/// </summary>
-		private void OnRefreshClick(object sender, EventArgs e)
-		{
-			RefreshAllAdapters();
-		}
-		#endregion
-
-
-
+		
 		/// <summary>
 		/// 
 		/// </summary>
@@ -131,27 +106,27 @@ namespace PC_Setting
 				MessageBox.Show($"목록 갱신 중 오류: {ex.Message}");
 			}
 		}
+		#endregion
 
+		#region class public
+
+		#endregion
+
+		#region class event 
 		/// <summary>
 		/// 
 		/// </summary>
-		private void LstAdapters_SelectedIndexChanged(object sender, EventArgs e)
+		public void OnMenuSelected()
 		{
-			if (lstAdapters.SelectedItem is clNetbiosPolicy selectedAdapter)
-			{
-				switch (selectedAdapter.NetbiosOptions)
-				{
-					case 0: rbDefault.Checked = true; break;
-					case 1: rbEnable.Checked = true; break;
-					case 2: rbDisable.Checked = true; break;
-					default: rbDefault.Checked = true; break; // 예외 처리
-				}
-			}
+			RefreshAllAdapters();
 		}
-
 		/// <summary>
 		/// 
 		/// </summary>
+		private void OnRefreshClick(object sender, EventArgs e)
+		{
+			RefreshAllAdapters();
+		}
 		private void OnApplyClick(object sender, EventArgs e)
 		{
 			if (lstAdapters.SelectedItem is clNetbiosPolicy selectedAdapter)
@@ -187,6 +162,24 @@ namespace PC_Setting
 				MessageBox.Show("적용할 어댑터를 먼저 선택해 주세요.", "알림", MessageBoxButtons.OK, MessageBoxIcon.Warning);
 			}
 		}
+		private void OnSelectedIndexChanged(object sender, EventArgs e)
+		{
+			if (lstAdapters.SelectedItem is clNetbiosPolicy selectedAdapter)
+			{
+				switch (selectedAdapter.NetbiosOptions)
+				{
+					case 0: rbDefault.Checked = true; break;
+					case 1: rbEnable.Checked = true; break;
+					case 2: rbDisable.Checked = true; break;
+					default: rbDefault.Checked = true; break; // 예외 처리
+				}
+			}
+		}
+		#endregion
+
+
+
+
 
 
 

@@ -35,10 +35,6 @@ namespace PC_Setting
 		#endregion
 
 		#region class private
-		private void OnRefreshClick(object sender, EventArgs e)
-		{
-			RefreshData();
-		}
 
 		private void RefreshData()
 		{
@@ -68,27 +64,6 @@ namespace PC_Setting
 				MessageBox.Show($"데이터 갱신 중 오류: {ex.Message}");
 			}
 		}
-
-		private void OnEditOpenClick(object sender, EventArgs e)
-		{
-			var result = MessageBox.Show("이벤트 뷰어 창을 여시겠습니까?\n\n" +
-																				 "[Windows 로그] -> [보안] 우클릭 -> [속성]에서 설정을 변경할 수 있습니다.",
-																				 "설정 변경 안내", MessageBoxButtons.YesNo, MessageBoxIcon.Information);
-
-			if (result == DialogResult.Yes)
-			{
-				try
-				{
-					// 이벤트 뷰어(eventvwr.msc) 다이렉트 실행
-					Process.Start("mmc.exe", "eventvwr.msc");
-				}
-				catch (Exception ex)
-				{
-					MessageBox.Show($"이벤트 뷰어를 열 수 없습니다: {ex.Message}");
-				}
-			}
-		}
-
 		#endregion
 
 		#region class public
@@ -119,6 +94,32 @@ namespace PC_Setting
 
 		#endregion
 
+		#region class event
+		private void OnRefreshClick(object sender, EventArgs e)
+		{
+			RefreshData();
+		}
+		private void OnEditOpenClick(object sender, EventArgs e)
+		{
+			var result = MessageBox.Show("이벤트 뷰어 창을 여시겠습니까?\n\n" +
+																				 "[Windows 로그] -> [보안] 우클릭 -> [속성]에서 설정을 변경할 수 있습니다.",
+																				 "설정 변경 안내", MessageBoxButtons.YesNo, MessageBoxIcon.Information);
+
+			if (result == DialogResult.Yes)
+			{
+				try
+				{
+					// 이벤트 뷰어(eventvwr.msc) 다이렉트 실행
+					Process.Start("mmc.exe", "eventvwr.msc");
+				}
+				catch (Exception ex)
+				{
+					MessageBox.Show($"이벤트 뷰어를 열 수 없습니다: {ex.Message}");
+				}
+			}
+		}
+
+		#endregion
 
 
 

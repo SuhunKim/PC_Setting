@@ -62,7 +62,7 @@
 			this.lstAdapters.Name = "lstAdapters";
 			this.lstAdapters.Size = new System.Drawing.Size(162, 72);
 			this.lstAdapters.TabIndex = 22;
-			this.lstAdapters.SelectedIndexChanged += new System.EventHandler(this.LstAdapters_SelectedIndexChanged);
+			this.lstAdapters.SelectedIndexChanged += new System.EventHandler(this.OnSelectedIndexChanged);
 			// 
 			// m_gbSetting1
 			// 

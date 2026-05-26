@@ -39,7 +39,6 @@ namespace PC_Setting
 			this.m_lbEPS = new System.Windows.Forms.Label();
 			this.label11 = new System.Windows.Forms.Label();
 			this.m_lbV3 = new System.Windows.Forms.Label();
-			this.button1 = new System.Windows.Forms.Button();
 			this.button2 = new System.Windows.Forms.Button();
 			this.m_tbOS = new System.Windows.Forms.TextBox();
 			this.m_tbMacAddr = new System.Windows.Forms.TextBox();
@@ -48,6 +47,7 @@ namespace PC_Setting
 			this.m_lbfDeskVersion = new System.Windows.Forms.Label();
 			this.button3 = new System.Windows.Forms.Button();
 			this.userTabPage2 = new PC_Setting.UserTabPage();
+			this.button1 = new System.Windows.Forms.Button();
 			this.tableLayoutPanel1.SuspendLayout();
 			this.panel1.SuspendLayout();
 			this.SuspendLayout();
@@ -152,18 +152,9 @@ namespace PC_Setting
 			this.m_lbV3.TabIndex = 15;
 			this.m_lbV3.Text = "label1";
 			// 
-			// button1
-			// 
-			this.button1.Location = new System.Drawing.Point(488, 35);
-			this.button1.Name = "button1";
-			this.button1.Size = new System.Drawing.Size(100, 25);
-			this.button1.TabIndex = 16;
-			this.button1.Text = "Refresh";
-			this.button1.UseVisualStyleBackColor = true;
-			this.button1.Click += new System.EventHandler(this.OnRefreshClick);
-			// 
 			// button2
 			// 
+			this.button2.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Bold);
 			this.button2.Location = new System.Drawing.Point(488, 109);
 			this.button2.Name = "button2";
 			this.button2.Size = new System.Drawing.Size(100, 25);
@@ -225,7 +216,7 @@ namespace PC_Setting
 			this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
 			this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 300F));
 			this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
-			this.tableLayoutPanel1.Size = new System.Drawing.Size(440, 388);
+			this.tableLayoutPanel1.Size = new System.Drawing.Size(440, 277);
 			this.tableLayoutPanel1.TabIndex = 19;
 			// 
 			// panel1
@@ -250,6 +241,7 @@ namespace PC_Setting
 			// 
 			// button3
 			// 
+			this.button3.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Bold);
 			this.button3.Location = new System.Drawing.Point(488, 78);
 			this.button3.Name = "button3";
 			this.button3.Size = new System.Drawing.Size(100, 25);
@@ -267,14 +259,26 @@ namespace PC_Setting
 			this.userTabPage2.Size = new System.Drawing.Size(600, 500);
 			this.userTabPage2.TabIndex = 14;
 			// 
+			// button1
+			// 
+			this.button1.BackColor = System.Drawing.Color.White;
+			this.button1.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.button1.Location = new System.Drawing.Point(488, 35);
+			this.button1.Name = "button1";
+			this.button1.Size = new System.Drawing.Size(100, 30);
+			this.button1.TabIndex = 20;
+			this.button1.Text = "Refresh";
+			this.button1.UseVisualStyleBackColor = false;
+			this.button1.Click += new System.EventHandler(this.OnRefreshClick);
+			// 
 			// UserInforControl
 			// 
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
 			this.BackColor = System.Drawing.Color.White;
+			this.Controls.Add(this.button1);
 			this.Controls.Add(this.tableLayoutPanel1);
 			this.Controls.Add(this.button3);
 			this.Controls.Add(this.button2);
-			this.Controls.Add(this.button1);
 			this.Controls.Add(this.userTabPage2);
 			this.Name = "UserInforControl";
 			this.Size = new System.Drawing.Size(600, 500);
@@ -299,7 +303,6 @@ namespace PC_Setting
 		private System.Windows.Forms.Label m_lbEPS;
 		private System.Windows.Forms.Label label11;
 		private System.Windows.Forms.Label m_lbV3;
-		private System.Windows.Forms.Button button1;
 		private System.Windows.Forms.Button button2;
 		private System.Windows.Forms.TextBox m_tbOS;
 		private System.Windows.Forms.TextBox m_tbMacAddr;
@@ -307,5 +310,6 @@ namespace PC_Setting
 		private System.Windows.Forms.Button button3;
 		private System.Windows.Forms.Label m_lbfDeskVersion;
 		private System.Windows.Forms.Panel panel1;
+		private System.Windows.Forms.Button button1;
 	}
 }

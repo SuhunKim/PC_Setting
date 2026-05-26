@@ -48,7 +48,6 @@ namespace PC_Setting
 		{
 			InitializeComponent();
 		}
-
 		public bool Initialize()
 		{
 			try
@@ -79,26 +78,24 @@ namespace PC_Setting
 		}
 		private bool IsSecurityPolicyEditorRunning()
 		{
-			Process[] list =
-					Process.GetProcessesByName("mmc");
+			Process[] list = Process.GetProcessesByName("mmc");
 
-			foreach (Process p in list)
+			try
 			{
-				try
+				foreach (Process p in list)
 				{
-					string title =
-							p.MainWindowTitle.ToLower();
+					string title = p.MainWindowTitle.ToLower();
 
-					if (title.Contains("로컬 보안 정책") ||
-							title.Contains("local security policy"))
+					if (title.Contains("로컬 보안 정책") || title.Contains("local security policy"))
 					{
 						return true;
 					}
 				}
-				catch
-				{
+			}
+			catch
+			{
+				return false;
 
-				}
 			}
 
 			return false;
@@ -128,9 +125,6 @@ namespace PC_Setting
 				{
 					CrossThread.RadioButtonCrossThread(m_radioComplexityNotuse, true);
 				}
-				//CrossThread.LabelCrossThread(m_lbMaxPasswordAge,		model.MaxPasswordAge.ToString());
-				//CrossThread.LabelCrossThread(m_lbMinPasswordAge,		model.MinPasswordAge.ToString());
-				//CrossThread.LabelCrossThread(m_lbHistory, model.PasswordHistoryCount.ToString());
 
 			}
 			catch (Exception ex)
@@ -144,7 +138,7 @@ namespace PC_Setting
 		}
 		#endregion
 
-		#region event
+		#region class event
 		/// <summary>
 		/// 
 		/// </summary>
@@ -157,11 +151,11 @@ namespace PC_Setting
 
 			try
 			{
-				clPasswordPolicy newclModel =new clPasswordPolicy();
-				newclModel.MinPasswordLength =Convert.ToInt32(m_numericPasswordLen.Value);
-				newclModel.PasswordComplexityEnabled =m_radioComplexity.Checked;
-				
-				CompareResult compare =PasswordPolicyManager.ComparePolicy(PasswordPolicyManager.GetPasswordPolicy(), newclModel);
+				clPasswordPolicy newclModel = new clPasswordPolicy();
+				newclModel.MinPasswordLength = Convert.ToInt32(m_numericPasswordLen.Value);
+				newclModel.PasswordComplexityEnabled = m_radioComplexity.Checked;
+
+				CompareResult compare = PasswordPolicyManager.ComparePolicy(PasswordPolicyManager.GetPasswordPolicy(), newclModel);
 
 				if (!compare.IsChanged)
 				{

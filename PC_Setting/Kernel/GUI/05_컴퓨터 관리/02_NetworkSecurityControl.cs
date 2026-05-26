@@ -18,12 +18,12 @@ namespace PC_Setting
 			get { return m_mainControl; }
 			set { m_mainControl = value; }
 		}
-		public NetworkSecurityManager Manager 
+		public NetworkSecurityManager Manager
 		{
-			get 
-			{ 
-				return MainForm.NetworkSecurityManager; 
-			} 
+			get
+			{
+				return MainForm.NetworkSecurityManager;
+			}
 		}
 		#endregion
 
@@ -39,7 +39,7 @@ namespace PC_Setting
 			{
 				bool bSuccess = true;
 
-				bSuccess &= Initialize_DataGridView();	
+				bSuccess &= Initialize_DataGridView();
 
 				return bSuccess;
 			}
@@ -79,8 +79,6 @@ namespace PC_Setting
 		#endregion
 
 		#region class private
-		private void OnRefreshClick(object sender, EventArgs e) { RefreshData(); }
-
 		private void RefreshData()
 		{
 			try
@@ -132,10 +130,14 @@ namespace PC_Setting
 
 		#endregion
 
-		#region event method
+		#region class event 
+		private void OnRefreshClick(object sender, EventArgs e) 
+		{
+			RefreshData();
+		}
 		public void OnMenuSelected()
-		{ 
-			RefreshData(); 
+		{
+			RefreshData();
 		}
 		private void OnEditOpenClick(object sender, EventArgs e)
 		{

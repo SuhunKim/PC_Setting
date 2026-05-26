@@ -19,7 +19,7 @@ namespace PC_Setting
 		private int m_iCurrentMenu;
 
 		/// <summary>
-		/// 
+		/// Manager member
 		/// </summary>
 		private InfoManager m_infoManager;
 		private PasswordPolicyManager m_PasswordPolicyManager;
@@ -34,10 +34,6 @@ namespace PC_Setting
 		/// 
 		/// </summary>
 		private ControlPresenter m_controlPresenter;
-		/// <summary>
-		/// HashMenu
-		/// </summary>
-		private Dictionary<int, Control> m_MenuCache = new Dictionary<int, Control>();
 		/// <summary>
 		/// Hash CueeentMenu <Main,Sub>
 		/// </summary>
@@ -93,9 +89,6 @@ namespace PC_Setting
 		{
 			get { return m_NetbiosPolicyManager; }
 		}
-
-
-
 
 		/// <summary>
 		/// GUI
@@ -189,7 +182,9 @@ namespace PC_Setting
 
 			UIMenuChanged(m_iCurrentMenu);
 		}
-
+		/// <summary>
+		/// 
+		/// </summary>
 		private void Initialize_Form()
 		{
 			//this.Text = "PC Security EventLogPolicyManager";
@@ -209,7 +204,6 @@ namespace PC_Setting
 			//shTheme.BuildSidebar();
 			//shTheme.BuildContentArea();
 		}
-
 		/// <summary>
 		/// 
 		/// </summary>
@@ -346,11 +340,44 @@ namespace PC_Setting
 
 			}
 		}
-
 		#endregion
 
 		#region class private
+		private UserControl GetPagetoTag(int iTag)
+		{
+			try
+			{
+				switch (iTag)
+				{
+					case (int)eMainMenu.Basic: return BasicControl;
 
+					case (int)eMainMenu.Information: return UserInforControl;
+
+					case (int)eMainMenu.Policy_Password: return PasswordPolicyControl;
+
+					case (int)eMainMenu.Policy_EventAudit: return EventAuditControl;
+
+					case (int)eMainMenu.Policy_PrivilegeRight: return PrivilegeRightsControl;
+
+					case (int)eMainMenu.Policy_UserAccount: return LocalAccountControl;
+
+					case (int)eMainMenu.Computer_EventLogPolicy: return EventLogPolicyControl;
+
+					case (int)eMainMenu.Computer_NetworkSecurity: return NetworkSecurityControl;
+
+					case (int)eMainMenu.Computer_NetBIOS: return NetBIOSsettingControl;
+
+
+
+					default:
+						return null;
+				}
+			}
+			catch (Exception)
+			{
+				return null;
+			}
+		}
 		#endregion
 
 		#region class public
@@ -432,48 +459,13 @@ namespace PC_Setting
 				MessageBox.Show(ex.Message);
 			}
 		}
-		private UserControl GetPagetoTag(int iTag)
-		{
-			try
-			{
-				switch (iTag)
-				{
-					case (int)eMainMenu.Basic: return BasicControl;
-
-					case (int)eMainMenu.Information: return UserInforControl;
-
-					case (int)eMainMenu.Policy_Password: return PasswordPolicyControl;
-
-					case (int)eMainMenu.Policy_EventAudit: return EventAuditControl;
-
-					case (int)eMainMenu.Policy_PrivilegeRight: return PrivilegeRightsControl;
-
-					case (int)eMainMenu.Policy_UserAccount: return LocalAccountControl;
-
-					case (int)eMainMenu.Computer_EventLogPolicy: return EventLogPolicyControl;
-
-					case (int)eMainMenu.Computer_NetworkSecurity: return NetworkSecurityControl;
-
-					case (int)eMainMenu.Computer_NetBIOS: return NetBIOSsettingControl;
-
-
-
-					default:
-						return null;
-				}
-			}
-			catch (Exception)
-			{
-				return null;
-			}
-		}
 		#endregion
 
 		#region class utility
 		/// <summary>
 		/// 
 		/// </summary>
-		private void lbl_title_MouseDown(object sender, MouseEventArgs e)
+		private void OntTitleMouseDown(object sender, MouseEventArgs e)
 		{
 			if (e.Button == MouseButtons.Left)
 			{
@@ -484,14 +476,14 @@ namespace PC_Setting
 		/// <summary>
 		/// 
 		/// </summary>
-		private void lbl_title_MouseUp(object sender, MouseEventArgs e)
+		private void OnTitleMouseUp(object sender, MouseEventArgs e)
 		{
 			mouseDown = false;
 		}
 		/// <summary>
 		/// 
 		/// </summary>
-		private void lbl_title_MouseMove(object sender, MouseEventArgs e)
+		private void OnTitleMouseMove(object sender, MouseEventArgs e)
 		{
 			if (mouseDown)
 			{

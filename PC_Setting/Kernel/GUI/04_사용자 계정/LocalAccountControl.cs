@@ -164,7 +164,7 @@ namespace PC_Setting
 		}
 		#endregion
 
-		#region event
+		#region class event
 
 		private void OnRefreshClick(object sender, EventArgs e)
 		{

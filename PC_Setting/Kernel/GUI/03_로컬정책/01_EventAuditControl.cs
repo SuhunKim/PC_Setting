@@ -204,12 +204,11 @@ namespace PC_Setting
 						value = model.AuditItems[key];
 					}
 
-					//row.EnableCheckBox.Checked = (value != 0);
 					row.SuccessCheckBox.Checked = (value == 1 || value == 3);
 
 					row.FailureCheckBox.Checked = (value == 2 || value == 3);
 				}
-				
+
 			}
 			catch (Exception ex)
 			{
