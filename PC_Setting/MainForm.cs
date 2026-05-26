@@ -167,7 +167,7 @@ namespace PC_Setting
 			InitializeComponent();
 
 			Initialize_Form();
-			m_MenuCache = new Dictionary<int, Control>();
+			//m_MenuCache = new Dictionary<int, Control>();
 			m_iCurrentMenu = 0;
 
 			m_lastMenuHistory[0] = 0;
