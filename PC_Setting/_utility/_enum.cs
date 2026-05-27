@@ -37,8 +37,8 @@
 		AuditAccountLogon,           //계정_로그온_이벤트_감사,
 		AuditPrivilegeUse,           //권한_사용_감사,
 		AuditDSAccess,               //디렉터리_서비스_엑세스_감사,
-		AuditSystemEvents,           //로그온_이벤트_감사,
-		AuditLogonEvents,            //시스템_이벤트_감사,
+		AuditLogonEvents,           //로그온_이벤트_감사,
+		AuditSystemEvents,            //시스템_이벤트_감사,
 		AuditPolicyChange,           //정책_변경_감사,
 		AuditProcessTracking,        //프로세스_추적_감사,
 	}

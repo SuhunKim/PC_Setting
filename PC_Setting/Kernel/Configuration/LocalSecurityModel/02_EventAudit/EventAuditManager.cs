@@ -4,7 +4,6 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text;
-using System.Windows.Forms;
 
 namespace PC_Setting
 {
@@ -148,42 +147,6 @@ namespace PC_Setting
 			}
 
 			return list;
-		}   /// <summary>
-				/// 
-				/// </summary>
-		private string GetAuditPolName(eEventAudit type)
-		{
-			switch (type)
-			{
-				case eEventAudit.AuditObjectAccess:
-					return "Object Access";
-
-				case eEventAudit.AuditAccountManage:
-					return "Account Management";
-
-				case eEventAudit.AuditAccountLogon:
-					return "Account Logon";
-
-				case eEventAudit.AuditPrivilegeUse:
-					return "Privilege Use";
-
-				case eEventAudit.AuditDSAccess:
-					return "DS Access";
-
-				case eEventAudit.AuditSystemEvents:
-					return "System";
-
-				case eEventAudit.AuditLogonEvents:
-					return "Logon/Logoff";
-
-				case eEventAudit.AuditPolicyChange:
-					return "Policy Change";
-
-				case eEventAudit.AuditProcessTracking:
-					return "Detailed Tracking";
-			}
-
-			return string.Empty;
 		}
 		/// <summary>
 		/// 
@@ -192,14 +155,17 @@ namespace PC_Setting
 		{
 			switch (type)
 			{
-				case eEventAudit.AuditObjectAccess: return "개체 액세스";
 				case eEventAudit.AuditAccountManage: return "계정 관리";
 				case eEventAudit.AuditAccountLogon: return "계정 로그온";
-				case eEventAudit.AuditPrivilegeUse: return "권한 사용";
-				case eEventAudit.AuditDSAccess: return "DS 액세스";
-				case eEventAudit.AuditSystemEvents: return "시스템";
 				case eEventAudit.AuditLogonEvents: return "로그온";
 				case eEventAudit.AuditPolicyChange: return "정책 변경";
+				case eEventAudit.AuditSystemEvents: return "시스템 이벤트";
+
+
+				//N/A
+				case eEventAudit.AuditObjectAccess: return "개체 액세스";
+				case eEventAudit.AuditPrivilegeUse: return "권한 사용";
+				case eEventAudit.AuditDSAccess: return "DS 액세스";
 				case eEventAudit.AuditProcessTracking: return "세부 추적";
 			}
 
@@ -209,17 +175,58 @@ namespace PC_Setting
 		{
 			switch (type)
 			{
-				case eEventAudit.AuditObjectAccess: return "{69174300-0328-11D0-A547-00A0C9223196}";
-				case eEventAudit.AuditAccountManage: return "{69174305-0328-11D0-A547-00A0C9223196}";
-				case eEventAudit.AuditAccountLogon: return "{69174302-0328-11D0-A547-00A0C9223196}";
-				case eEventAudit.AuditPrivilegeUse: return "{69174303-0328-11D0-A547-00A0C9223196}";
-				case eEventAudit.AuditDSAccess: return "{69174304-0328-11D0-A547-00A0C9223196}";
-				case eEventAudit.AuditSystemEvents: return "{69174306-0328-11D0-A547-00A0C9223196}";
-				case eEventAudit.AuditLogonEvents: return "{69174301-0328-11D0-A547-00A0C9223196}";
-				case eEventAudit.AuditPolicyChange: return "{69174307-0328-11D0-A547-00A0C9223196}";
-				case eEventAudit.AuditProcessTracking: return "{69174308-0328-11D0-A547-00A0C9223196}";
+				case eEventAudit.AuditObjectAccess:
+					return "{6997984A-797A-11D9-BED3-505054503030}";
+
+				case eEventAudit.AuditAccountManage:
+					return "{6997984E-797A-11D9-BED3-505054503030}";
+
+				case eEventAudit.AuditAccountLogon:
+					return "{69979850-797A-11D9-BED3-505054503030}";
+
+				case eEventAudit.AuditPrivilegeUse:
+					return "{6997984B-797A-11D9-BED3-505054503030}";
+
+				case eEventAudit.AuditDSAccess:
+					return "{6997984F-797A-11D9-BED3-505054503030}";
+
+				case eEventAudit.AuditSystemEvents:
+					return "{0CCE9214-69AE-11D9-BED3-505054503030}";
+				//return "{69979848-797A-11D9-BED3-505054503030}";
+
+				case eEventAudit.AuditLogonEvents:
+					return "{69979849-797A-11D9-BED3-505054503030}";
+
+				case eEventAudit.AuditPolicyChange:
+					return "{6997984D-797A-11D9-BED3-505054503030}";
+
+				case eEventAudit.AuditProcessTracking:
+					return "{6997984C-797A-11D9-BED3-505054503030}";
 			}
+
 			return string.Empty;
+		}
+		private void ApplySystemAudit(string success, string failure)
+		{
+			ProcessStartInfo psi =new ProcessStartInfo();
+
+			psi.FileName = "auditpol.exe";
+
+			psi.Arguments ="/set /category:\"시스템\" " +"/success:" + success +" /failure:" + failure;
+			//psi.Arguments = "/set /category:\"" + guid + "\" /success:" + success + " /failure:" + failure;
+
+			psi.Verb = "runas";
+			psi.UseShellExecute = true;
+			psi.CreateNoWindow = true;
+			psi.WindowStyle =
+					ProcessWindowStyle.Hidden;
+
+			using (Process proc = Process.Start(psi))
+			{
+				proc.WaitForExit();
+
+				System.Diagnostics.Debug.WriteLine("System ExitCode = " + proc.ExitCode);
+			}
 		}
 		#endregion
 
@@ -227,110 +234,6 @@ namespace PC_Setting
 		/// <summary>
 		/// 
 		/// </summary>
-		public bool SetAuditPolicy(clEventAudit model, List<eEventAudit> enabledList)
-		{
-			bool result = true;
-
-			try
-			{
-				// 1. secpol.msc가 실제로 읽어오는 로컬 GPO 템플릿 경로 찾기
-				string sysDir = Environment.GetFolderPath(Environment.SpecialFolder.System);
-				string gpoDir = Path.Combine(sysDir, @"GroupPolicy\Machine\Microsoft\Windows NT\SecEdit");
-				string gpoPath = Path.Combine(gpoDir, "GptTmpl.inf");
-
-
-				if (!Directory.Exists(gpoDir))
-				{
-					Directory.CreateDirectory(gpoDir);
-				}
-
-
-				List<string> lines = new List<string>();
-				if (File.Exists(gpoPath))
-				{
-					lines = File.ReadAllLines(gpoPath, Encoding.Unicode).ToList();
-				}
-				else
-				{
-					lines.Add("[Unicode]");
-					lines.Add("Unicode=yes");
-					lines.Add("[Version]");
-					lines.Add("signature=\"$CHICAGO$\"");
-					lines.Add("Revision=1");
-				}
-
-				List<string> newLines = new List<string>();
-				bool inAuditSection = false;
-
-				foreach (string line in lines)
-				{
-					string trimLine = line.Trim();
-					if (trimLine.StartsWith("["))
-					{
-						if (trimLine.Equals("[Event Audit]", StringComparison.OrdinalIgnoreCase))
-						{
-							inAuditSection = true;
-							continue; 
-						}
-						else
-						{
-							inAuditSection = false;
-						}
-					}
-
-					if (!inAuditSection)
-					{
-						newLines.Add(line);
-					}
-				}
-
-
-				newLines.Add("[Event Audit]");
-				foreach (eEventAudit ekey in enabledList)
-				{
-					if (!model.AuditItems.ContainsKey(ekey)) continue;
-
-					int value = model.AuditItems[ekey];
-					newLines.Add(string.Format("{0}={1}", ekey.ToString(), value));
-				}
-
-
-				File.WriteAllLines(gpoPath, newLines, Encoding.Unicode);
-
-
-				ProcessStartInfo psi = new ProcessStartInfo();
-				psi.FileName = "secedit.exe";
-
-				psi.Arguments = string.Format("/configure /cfg \"{0}\" /db \"{1}\\security\\database\\secedit.sdb\" /areas SECURITYPOLICY", gpoPath, Environment.GetEnvironmentVariable("WinDir"));
-				psi.Verb = "runas";
-				psi.UseShellExecute = true;
-				psi.CreateNoWindow = true;
-				psi.WindowStyle = ProcessWindowStyle.Hidden;
-
-				using (Process proc = Process.Start(psi))
-				{
-					proc.WaitForExit();
-
-					if (proc.ExitCode != 0 && proc.ExitCode != 1)
-					{
-						System.Diagnostics.Debug.WriteLine("secedit Failed, ExitCode: " + proc.ExitCode);
-						result = false;
-					}
-				}
-			}
-			catch (Exception ex)
-			{
-				System.Diagnostics.Debug.WriteLine(ex.Message);
-				result = false;
-			}
-
-			return result;
-		}
-
-		/// <summary>
-		/// 
-		/// </summary>
-
 		public clEventAudit GetAuditPolicy()
 		{
 			clEventAudit model = new clEventAudit();
@@ -389,11 +292,17 @@ namespace PC_Setting
 						{
 							string krName = GetAuditKRName(type);
 
+							//if (line.Contains("시스템") || line.Contains("System"))
+							//{
+
+							//	break;
+							//}
+
 							if (line.Contains(krName))
 							{
 								int val = 0;
-								if (line.Contains("성공")) val |= 1;
-								if (line.Contains("실패")) val |= 2;
+								if (line.Contains("성공")) val |= 2;
+								if (line.Contains("실패")) val |= 1;
 
 								model.AuditItems[type] = val;
 
@@ -412,8 +321,166 @@ namespace PC_Setting
 			return model;
 		}
 
+		/// <summary>
+		/// 
+		/// </summary>
+		//public bool SetAuditPolicy(clEventAudit model, List<eEventAudit> enabledList)
+		//{
+		//	string arguments = "/set /category:\"{69979849-797A-11D9-BED3-505054503030}\" /success:enable /failure:enable";
 
+		//	ProcessStartInfo psi = new ProcessStartInfo
+		//	{
+		//		FileName = "auditpol.exe",
+		//		Arguments = arguments,
+		//		Verb = "runas", // UAC 관리자 권한 상승 요청
+		//		UseShellExecute = true, // Verb="runas"를 사용하기 위해 필수
+		//		WindowStyle = ProcessWindowStyle.Hidden // 콘솔 창 숨김
+		//	};
+		//	try
+		//	{
+		//		Console.WriteLine("보안 정책 수정을 시도합니다...");
 
+		//		using (Process process = Process.Start(psi))
+		//		{
+		//			process.WaitForExit(); // 명령어 실행이 끝날 때까지 대기
+
+		//			// ExitCode가 0이면 성공
+		//			if (process.ExitCode == 0)
+		//			{
+		//				Console.WriteLine("성공: '계정 로그온 이벤트 감사' 정책이 수정되었습니다.");
+		//			}
+		//			else
+		//			{
+		//				Console.WriteLine($"실패: 정책을 수정하지 못했습니다. (종료 코드: {process.ExitCode})");
+		//				Console.WriteLine("프로그램이 관리자 권한으로 실행되었는지 확인하세요.");
+		//			}
+		//		}
+		//	}
+		//	catch (System.ComponentModel.Win32Exception)
+		//	{
+		//		// 사용자가 UAC 권한 상승 프롬프트에서 '아니요'를 누른 경우
+		//		Console.WriteLine("작업 취소: 관리자 권한이 필요합니다.");
+		//	}
+		//	catch (Exception ex)
+		//	{
+		//		Console.WriteLine($"오류 발생: {ex.Message}");
+		//	}
+
+		//	Console.ReadLine();
+
+		//	return true;
+		//}
+		public bool SetAuditPolicy(clEventAudit model, List<eEventAudit> enabledList)
+		{
+			bool result = true;
+
+			try
+			{
+				foreach (eEventAudit type in enabledList)
+					//foreach (eEventAudit type in Enum.GetValues(typeof(eEventAudit)))
+				{
+					int value;
+					if (!model.AuditItems.ContainsKey(type))
+					{
+
+						value = 0;
+						continue;
+					}
+					else
+					{
+						value = model.AuditItems[type];
+					}
+
+					string success = "disable";
+					string failure = "disable";
+
+					switch (value)
+					{
+						case 1:
+							success = "enable"; 
+							break;
+
+						case 2:
+							failure = "enable";
+							break;
+
+						case 3:
+							success = "enable";
+							failure = "enable";
+							break;
+					}
+
+					if (type == eEventAudit.AuditSystemEvents)
+					{
+						ApplySystemAudit(success, failure);
+					}
+					else
+					{
+						string guid = GetAuditGuid(type);
+
+						ProcessStartInfo psi =new ProcessStartInfo();
+
+						psi.FileName = "auditpol.exe";
+
+						psi.Arguments ="/set /category:\"" + guid +"\" /success:" + success +" /failure:" + failure;
+
+						psi.Verb = "runas";
+						psi.UseShellExecute = true;
+						psi.CreateNoWindow = true;
+						psi.WindowStyle = ProcessWindowStyle.Hidden;
+
+						using (Process proc = Process.Start(psi))
+						{
+							proc.WaitForExit();
+						}
+					}
+					
+					//	string guid = GetAuditGuid(type);
+
+					//if (string.IsNullOrEmpty(guid))
+					//	continue;
+
+					//string arguments = "/set /category:\"" + guid + "\" /success:" + success + " /failure:" + failure;
+
+					//ProcessStartInfo psi =
+					//	new ProcessStartInfo
+					//	{
+					//		FileName = "auditpol.exe",
+					//		Arguments = arguments,
+					//		Verb = "runas",
+					//		UseShellExecute = true,
+					//		CreateNoWindow = true,
+					//		WindowStyle = ProcessWindowStyle.Hidden
+					//	};
+
+					//using (Process process =Process.Start(psi))
+					//{
+					//	process.WaitForExit();
+
+					//	if (process.ExitCode != 0 )
+					//	{
+					//		result = false;
+
+					//		System.Diagnostics.Debug.WriteLine("Audit Fail : " + type.ToString() + " ExitCode=" + process.ExitCode);
+					//	}
+					//	if (process.ExitCode == 0)
+					//	{
+					//		result = true;
+
+					//		System.Diagnostics.Debug.WriteLine("Audit Success : " + type.ToString() + " ExitCode=" + process.ExitCode);
+					//	}
+					//}
+				}
+			}
+			catch (Exception ex)
+			{
+				result = false;
+
+				System.Diagnostics.Debug.WriteLine("SetAuditPolicy Error : " + ex.Message);
+			}
+
+			return result;
+		}
 		#endregion
 	}
 }

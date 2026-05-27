@@ -277,11 +277,11 @@ namespace PC_Setting
 					}
 					else if (success)
 					{
-						value = 1;
+						value = 2;
 					}
 					else if (failure)
 					{
-						value = 2;
+						value = 1;
 					}
 
 					Applymodel.AuditItems[key] = value;
