@@ -30,10 +30,11 @@ namespace PC_Setting
 		private void InitializeComponent()
 		{
 			this.userTabPage = new PC_Setting.UserTabPage();
-			this.progressBarSecurity = new System.Windows.Forms.ProgressBar();
 			this.lblPercentage = new System.Windows.Forms.Label();
 			this.lblScoreDetail = new System.Windows.Forms.Label();
 			this.button2 = new System.Windows.Forms.Button();
+			this.dgvSecurityDetails = new System.Windows.Forms.DataGridView();
+			((System.ComponentModel.ISupportInitialize)(this.dgvSecurityDetails)).BeginInit();
 			this.SuspendLayout();
 			// 
 			// userTabPage
@@ -44,29 +45,22 @@ namespace PC_Setting
 			this.userTabPage.Name = "userTabPage";
 			this.userTabPage.Size = new System.Drawing.Size(600, 500);
 			this.userTabPage.TabIndex = 15;
-			// 
-			// progressBarSecurity
-			// 
-			this.progressBarSecurity.Location = new System.Drawing.Point(16, 44);
-			this.progressBarSecurity.Name = "progressBarSecurity";
-			this.progressBarSecurity.Size = new System.Drawing.Size(226, 28);
-			this.progressBarSecurity.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
-			this.progressBarSecurity.TabIndex = 16;
+			this.userTabPage.Visible = false;
 			// 
 			// lblPercentage
 			// 
-			this.lblPercentage.AutoSize = true;
-			this.lblPercentage.Font = new System.Drawing.Font("맑은 고딕", 18F, System.Drawing.FontStyle.Bold);
-			this.lblPercentage.Location = new System.Drawing.Point(258, 44);
+			this.lblPercentage.Font = new System.Drawing.Font("맑은 고딕", 14F, System.Drawing.FontStyle.Bold);
+			this.lblPercentage.Location = new System.Drawing.Point(73, 72);
 			this.lblPercentage.Name = "lblPercentage";
-			this.lblPercentage.Size = new System.Drawing.Size(141, 32);
+			this.lblPercentage.Size = new System.Drawing.Size(53, 32);
 			this.lblPercentage.TabIndex = 17;
-			this.lblPercentage.Text = "Percentage";
+			this.lblPercentage.Text = "0%";
+			this.lblPercentage.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 			// 
 			// lblScoreDetail
 			// 
 			this.lblScoreDetail.AutoSize = true;
-			this.lblScoreDetail.Location = new System.Drawing.Point(405, 60);
+			this.lblScoreDetail.Location = new System.Drawing.Point(181, 46);
 			this.lblScoreDetail.Name = "lblScoreDetail";
 			this.lblScoreDetail.Size = new System.Drawing.Size(38, 12);
 			this.lblScoreDetail.TabIndex = 18;
@@ -84,17 +78,28 @@ namespace PC_Setting
 			this.button2.UseVisualStyleBackColor = false;
 			this.button2.Click += new System.EventHandler(this.OnRefreshClick);
 			// 
+			// dgvSecurityDetails
+			// 
+			this.dgvSecurityDetails.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+			this.dgvSecurityDetails.Location = new System.Drawing.Point(16, 170);
+			this.dgvSecurityDetails.Name = "dgvSecurityDetails";
+			this.dgvSecurityDetails.RowTemplate.Height = 23;
+			this.dgvSecurityDetails.Size = new System.Drawing.Size(565, 316);
+			this.dgvSecurityDetails.TabIndex = 20;
+			this.dgvSecurityDetails.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.OnDGVCellFormatting);
+			// 
 			// BasicControl
 			// 
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
 			this.BackColor = System.Drawing.Color.White;
+			this.Controls.Add(this.dgvSecurityDetails);
 			this.Controls.Add(this.button2);
 			this.Controls.Add(this.lblScoreDetail);
 			this.Controls.Add(this.lblPercentage);
-			this.Controls.Add(this.progressBarSecurity);
 			this.Controls.Add(this.userTabPage);
 			this.Name = "BasicControl";
 			this.Size = new System.Drawing.Size(600, 500);
+			((System.ComponentModel.ISupportInitialize)(this.dgvSecurityDetails)).EndInit();
 			this.ResumeLayout(false);
 			this.PerformLayout();
 
@@ -103,9 +108,9 @@ namespace PC_Setting
 		#endregion
 
 		private UserTabPage userTabPage;
-		private System.Windows.Forms.ProgressBar progressBarSecurity;
 		private System.Windows.Forms.Label lblPercentage;
 		private System.Windows.Forms.Label lblScoreDetail;
 		private System.Windows.Forms.Button button2;
+		private System.Windows.Forms.DataGridView dgvSecurityDetails;
 	}
 }
