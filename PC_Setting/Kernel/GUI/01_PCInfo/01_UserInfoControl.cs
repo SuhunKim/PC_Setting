@@ -8,9 +8,11 @@ using System.Windows.Forms;
 
 namespace PC_Setting
 {
-	public partial class UserInforControl : UserControl, IMenuPage
+	public partial class UserInfoControl : UserControlBase /* UserControl, IMenuPage*/
 	{
 		#region class member
+		public override string MenuId => "UserInfo";
+
 		private DateTime m_lastUpdateCheckTime;
 
 		/// <summary>
@@ -49,7 +51,7 @@ namespace PC_Setting
 		#endregion
 
 		#region class initialize
-		public UserInforControl()
+		public UserInfoControl()
 		{
 			InitializeComponent();
 		}

@@ -77,7 +77,7 @@ namespace PC_Setting
 
 					model.PolicyMap[eEventLogPolicy.SecurityLogRetention] = new EventLogPolicyItem
 					{
-						//DisplayName = "보안 로그 최대 크기 도달 시 (SecurityLogRetention)",
+						DisplayName = "보안 로그 최대 크기 도달 시 ", //(SecurityLogRetention)",
 						CurrentValue = currentModeText,
 						StandardValue = "로그 보관. 이벤트를 덮어쓰지 않음(A)",
 						IsSecure = isSecure

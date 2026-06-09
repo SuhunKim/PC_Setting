@@ -31,7 +31,7 @@ namespace PC_Setting
 
 	public class EventLogPolicyItem
 	{
-		//public string DisplayName { get; set; }
+		public string DisplayName { get; set; }
 		public string CurrentValue { get; set; }
 		public string StandardValue { get; set; }
 		public bool IsSecure { get; set; }

@@ -240,7 +240,7 @@ namespace PC_Setting
 			// 더블클릭 시 관리자에게 안내 후 보안 정책 창 열기
 			var result = MessageBox.Show("설정을 변경하기 위해 로컬 보안 정책 창을 여시겠습니까?\n\n" +
 																	 "[보안 설정] -> [로컬 정책] -> [사용자 권한 할당] 메뉴에서 수정하세요.\n" +
-																	 "수정 후 다시 [Refresh] 버튼을 눌러주세요.",
+																	 "수정 후 다시 [ExcuteRefresh] 버튼을 눌러주세요.",
 																	 "설정 변경 안내", MessageBoxButtons.YesNo, MessageBoxIcon.Information);
 
 			if (result == DialogResult.Yes)

@@ -1,7 +1,7 @@
 ﻿
 namespace PC_Setting
 {
-	partial class UserInforControl
+	partial class UserInfoControl
 	{
 		/// <summary> 
 		/// 필수 디자이너 변수입니다.
@@ -267,11 +267,11 @@ namespace PC_Setting
 			this.button1.Name = "button1";
 			this.button1.Size = new System.Drawing.Size(100, 30);
 			this.button1.TabIndex = 20;
-			this.button1.Text = "Refresh";
+			this.button1.Text = "ExcuteRefresh";
 			this.button1.UseVisualStyleBackColor = false;
 			this.button1.Click += new System.EventHandler(this.OnRefreshClick);
 			// 
-			// UserInforControl
+			// UserInfoControl
 			// 
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
 			this.BackColor = System.Drawing.Color.White;
@@ -280,7 +280,7 @@ namespace PC_Setting
 			this.Controls.Add(this.button3);
 			this.Controls.Add(this.button2);
 			this.Controls.Add(this.userTabPage2);
-			this.Name = "UserInforControl";
+			this.Name = "UserInfoControl";
 			this.Size = new System.Drawing.Size(600, 500);
 			this.tableLayoutPanel1.ResumeLayout(false);
 			this.tableLayoutPanel1.PerformLayout();

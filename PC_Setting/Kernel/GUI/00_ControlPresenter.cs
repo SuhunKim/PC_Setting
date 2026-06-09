@@ -9,7 +9,7 @@ public	class ControlPresenter
 
 		private BasicControl m_controlBasic;
 
-		private UserInforControl m_controlUserInfo;
+		private UserInfoControl m_controlUserInfo;
 		private PasswordPolicyControl m_controlPasswordPolicy;
 		private EventAuditControl m_controlEventAudit;
 
@@ -37,7 +37,7 @@ public	class ControlPresenter
 		/// <summary>
 		/// PC Info
 		/// </summary>
-		public UserInforControl UserInforControl
+		public UserInfoControl UserInforControl
 		{
 			get
 			{
@@ -139,7 +139,7 @@ public	class ControlPresenter
 
 
 				// 00 PC Info
-				m_controlUserInfo = new UserInforControl();
+				m_controlUserInfo = new UserInfoControl();
 				m_controlUserInfo.MainForm = m_mainform;
 				bInitial &= m_controlUserInfo.Initialize();
 

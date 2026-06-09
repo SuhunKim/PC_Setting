@@ -7,6 +7,8 @@ namespace PC_Setting
 {
 	public partial class MainForm : Form
 	{
+
+
 		#region class member
 		/// <summary>
 		/// Mouse Move
@@ -18,6 +20,8 @@ namespace PC_Setting
 		/// </summary>
 		private int m_iCurrentMenu;
 
+		private Button _currentActiveMenu = null;
+		
 		/// <summary>
 		/// Manager member
 		/// </summary>
@@ -40,8 +44,6 @@ namespace PC_Setting
 		private Dictionary<int, int> m_lastMenuHistory = new Dictionary<int, int>();
 
 
-		//260518 shkim Test UI
-		//private shTheme shTheme;
 		#endregion
 
 		#region class properties
@@ -100,7 +102,7 @@ namespace PC_Setting
 				return m_controlPresenter.BasicControl;
 			}
 		}
-		public UserInforControl UserInforControl
+		public UserInfoControl UserInforControl
 		{
 			get
 			{
@@ -166,7 +168,7 @@ namespace PC_Setting
 		{
 			InitializeComponent();
 
-			Initialize_Form();
+			Initialize_MenuUI();
 			//m_MenuCache = new Dictionary<int, Control>();
 			m_iCurrentMenu = 0;
 
@@ -182,28 +184,22 @@ namespace PC_Setting
 
 			UIMenuChanged(m_iCurrentMenu);
 		}
+
+		private void Initialize_MenuUI()
+		{
+			panel2.BackColor = ColorRGB.C_BG_SIDEBAR;
+
+			BindMenuButton(btnMenuDashboard, "Dashboard");
+			BindMenuButton(btnMenuPrivilege, "Privilege");
+			BindMenuButton(btnMenuLocalAccount, "LocalAccount");
+			BindMenuButton(btnMenuEventLog, "EventLog");
+
+			HideAllSubMenus();
+		}
+
 		/// <summary>
 		/// 
 		/// </summary>
-		private void Initialize_Form()
-		{
-			//this.Text = "PC Security EventLogPolicyManager";
-			//this.BackColor = shTheme.C_BG_DEEP;
-			//this.ForeColor = shTheme.C_TEXT_DIM/*C_TEXT_PRI*/;
-			//this.FormBorderStyle = FormBorderStyle.None;
-			// 커스텀 타이틀바
-			//this.StartPosition = FormStartPosition.CenterScreen;
-			//this.Size = new Size(880, 620);
-			//this.Font = new Font("맑은 고딕", 9F, FontStyle.Regular);
-			//this.DoubleBuffered = true;
-
-
-			//shTheme = new shTheme(this);
-
-			//shTheme.BuildTitleBar();
-			//shTheme.BuildSidebar();
-			//shTheme.BuildContentArea();
-		}
 		/// <summary>
 		/// 
 		/// </summary>
@@ -378,10 +374,90 @@ namespace PC_Setting
 				return null;
 			}
 		}
+		private void BindMenuButton(Button btn, string menuId)
+		{
+			if (btn == null) return;
+
+			btn.Tag = menuId; // ID 저장
+			btn.FlatStyle = FlatStyle.Flat;
+			btn.FlatAppearance.BorderSize = 0;
+			btn.BackColor = ColorRGB.C_BG_SIDEBAR;
+			btn.TextAlign = ContentAlignment.MiddleLeft;
+			btn.Padding = new Padding(30, 0, 0, 0); // 서브메뉴 들여쓰기
+
+			// Config에서 권한 확인
+			MenuConfig cfg = ActiveMenuManager.Instance.GetConfig(menuId);
+
+			if (!cfg.Enable)
+			{
+				// 메뉴 비활성화 (클릭 불가, 흐린 색상)
+				btn.ForeColor = ColorRGB.C_TEXT_DISABLED;
+				btn.Enabled = false;
+			}
+			else
+			{
+				// 메뉴 활성화 (클릭 가능, Hover 이벤트 추가)
+				btn.ForeColor = ColorRGB.C_TEXT_PRI;
+				btn.Cursor = Cursors.Hand;
+				btn.MouseEnter += (s, e) => { if (s != _currentActiveMenu) ((Button)s).BackColor = ColorRGB.C_BG_HOVER; };
+				btn.MouseLeave += (s, e) => { if (s != _currentActiveMenu) ((Button)s).BackColor = ColorRGB.C_BG_SIDEBAR; };
+				btn.Click += MenuButton_Click;
+			}
+		}
+		private void HideAllSubMenus()
+		{
+			// 디자이너에 생성된 서브메뉴 패널들을 모두 숨깁니다.
+			// pnlSubAccount.Visible = false;
+			// pnlSubComputer.Visible = false;
+			// pnlSubPolicy.Visible = false;
+		}
+
+		// 카테고리 버튼 클릭 이벤트 (예: '컴퓨터 관리' 클릭)
+		private void btnCategoryComputer_Click(object sender, EventArgs e)
+		{
+			// ToggleSubMenu(pnlSubComputer);
+		}
+
+		// 실제 서브 메뉴 클릭 시
+		private void MenuButton_Click(object sender, EventArgs e)
+		{
+			Button clickedBtn = sender as Button;
+			if (clickedBtn == null) return;
+
+			// 이전 활성화 메뉴 색상 복구
+			if (_currentActiveMenu != null)
+			{
+				_currentActiveMenu.BackColor = ColorRGB.C_BG_SIDEBAR;
+			}
+
+			// 현재 메뉴 강조 (연한 배경색으로 표시 요청하신 부분)
+			_currentActiveMenu = clickedBtn;
+			_currentActiveMenu.BackColor =ColorRGB.C_BG_ACTIVE;
+
+			string menuId = clickedBtn.Tag.ToString();
+			LoadPage(menuId);
+		}
+
+		private void LoadPage(string menuId)
+		{
+			// menuId에 맞춰서 panel3에 컨트롤 로드 (기존 대리님 코드 유지)
+			// if (menuId == "LocalAccount") { ... }
+		}
 		#endregion
 
 		#region class public
-
+		public void ToggleSubMenu(Panel subMenuPanel)
+		{
+			if (subMenuPanel.Visible == false)
+			{
+				HideAllSubMenus();
+				subMenuPanel.Visible = true;
+			}
+			else
+			{
+				subMenuPanel.Visible = false;
+			}
+		}
 		#endregion
 
 		#region  class event

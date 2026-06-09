@@ -76,7 +76,7 @@
 			this.m_btnRefresh.Name = "m_btnRefresh";
 			this.m_btnRefresh.Size = new System.Drawing.Size(100, 30);
 			this.m_btnRefresh.TabIndex = 26;
-			this.m_btnRefresh.Text = "Refresh";
+			this.m_btnRefresh.Text = "ExcuteRefresh";
 			this.m_btnRefresh.UseVisualStyleBackColor = false;
 			this.m_btnRefresh.Click += new System.EventHandler(this.OnRefreshClick);
 			// 

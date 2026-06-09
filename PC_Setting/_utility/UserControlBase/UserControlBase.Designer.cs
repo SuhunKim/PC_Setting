@@ -1,6 +1,6 @@
 ﻿namespace PC_Setting
 {
-	partial class PwPolicyControlEX
+	partial class UserControlBase
 	{
 		/// <summary> 
 		/// 필수 디자이너 변수입니다.

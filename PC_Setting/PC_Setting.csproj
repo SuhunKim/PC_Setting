@@ -72,6 +72,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Kernel\Configuration\ActiveMenuManager\ActiveMenuManager.cs" />
     <Compile Include="Kernel\Configuration\ComputerManagement\01_EventViewer\clEventLogPolicy.cs" />
     <Compile Include="Kernel\Configuration\ComputerManagement\01_EventViewer\EventLogPolicyManager.cs" />
     <Compile Include="Kernel\Configuration\ComputerManagement\02_NetworkSecurity\clNetworkSecurity.cs" />
@@ -151,23 +152,12 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="_utility\Component\GroupBox\GroupBoxCheck.cs">
+    <Compile Include="_utility\ColorRGB.cs" />
+    <Compile Include="_utility\Component\CircularProgressBar.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="_utility\Component\GroupBox\GroupBoxCheck.Designer.cs">
-      <DependentUpon>GroupBoxCheck.cs</DependentUpon>
-    </Compile>
-    <Compile Include="_utility\Component\GroupBox\GroupBoxRadio.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="_utility\Component\GroupBox\GroupBoxRadio.Designer.cs">
-      <DependentUpon>GroupBoxRadio.cs</DependentUpon>
-    </Compile>
-    <Compile Include="_utility\Component\GroupBox\GroupBoxValue.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="_utility\Component\GroupBox\GroupBoxValue.Designer.cs">
-      <DependentUpon>GroupBoxValue.cs</DependentUpon>
+    <Compile Include="_utility\Component\CircularProgressBar.Designer.cs">
+      <DependentUpon>CircularProgressBar.cs</DependentUpon>
     </Compile>
     <Compile Include="_utility\Component\MainMenuControl.cs">
       <SubType>UserControl</SubType>
@@ -182,6 +172,12 @@
       <DependentUpon>UserTabPage.cs</DependentUpon>
     </Compile>
     <Compile Include="_utility\CrossThread.cs" />
+    <Compile Include="_utility\UserControlBase\UserControlBase.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="_utility\UserControlBase\UserControlBase.Designer.cs">
+      <DependentUpon>UserControlBase.cs</DependentUpon>
+    </Compile>
     <Compile Include="_utility\_enum.cs" />
     <EmbeddedResource Include="Kernel\GUI\00_Basic\01_Basic.resx">
       <DependentUpon>01_Basic.cs</DependentUpon>
@@ -223,15 +219,6 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
-    <EmbeddedResource Include="_utility\Component\GroupBox\GroupBoxCheck.resx">
-      <DependentUpon>GroupBoxCheck.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="_utility\Component\GroupBox\GroupBoxRadio.resx">
-      <DependentUpon>GroupBoxRadio.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="_utility\Component\GroupBox\GroupBoxValue.resx">
-      <DependentUpon>GroupBoxValue.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="_utility\Component\MainMenuControl.resx">
       <DependentUpon>MainMenuControl.cs</DependentUpon>
     </EmbeddedResource>
@@ -257,9 +244,7 @@
     <None Include="Image\Maximum.png" />
     <None Include="Image\close.png" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="_utility\Component\Theme\" />
-  </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
     <Content Include="PC-Setting.ico" />
   </ItemGroup>

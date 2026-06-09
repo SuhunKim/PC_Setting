@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<PCSettingConfig>
+  <Menu ID="Dashboard" Score="false" Enable="true" Refresh="true" Edit="false" />
+  <Menu ID="Privilege" Score="true" Enable="true" Refresh="true" Edit="true" />
+  <Menu ID="LocalAccount" Score="true" Enable="true" Refresh="true" Edit="false" />
+  <Menu ID="EventLog" Score="true" Enable="false" Refresh="false" Edit="false" />
+</PCSettingConfig>
