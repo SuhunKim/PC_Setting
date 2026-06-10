@@ -39,14 +39,14 @@ namespace PC_Setting
 			this.m_MenuComputerMgr = new System.Windows.Forms.Button();
 			this.m_SubMenuInfo = new System.Windows.Forms.Button();
 			this.m_SubMenuPassword = new System.Windows.Forms.Button();
+			this.btnMenuEventLog = new System.Windows.Forms.Button();
+			this.btnMenuLocalAccount = new System.Windows.Forms.Button();
+			this.btnMenuPrivilege = new System.Windows.Forms.Button();
+			this.btnMenuDashboard = new System.Windows.Forms.Button();
 			this.m_MenuMain = new System.Windows.Forms.Button();
 			this.m_MenuInfo = new System.Windows.Forms.Button();
 			this.m_MenuPolicy = new System.Windows.Forms.Button();
 			this.panel3 = new System.Windows.Forms.Panel();
-			this.btnMenuDashboard = new System.Windows.Forms.Button();
-			this.btnMenuPrivilege = new System.Windows.Forms.Button();
-			this.btnMenuLocalAccount = new System.Windows.Forms.Button();
-			this.btnMenuEventLog = new System.Windows.Forms.Button();
 			this.panel2.SuspendLayout();
 			this.SuspendLayout();
 			// 
@@ -237,6 +237,78 @@ namespace PC_Setting
 			this.m_SubMenuPassword.UseVisualStyleBackColor = false;
 			this.m_SubMenuPassword.Click += new System.EventHandler(this.OnMainMenuClicked);
 			// 
+			// btnMenuEventLog
+			// 
+			this.btnMenuEventLog.BackColor = System.Drawing.Color.Gainsboro;
+			this.btnMenuEventLog.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
+			this.btnMenuEventLog.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.btnMenuEventLog.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.btnMenuEventLog.Location = new System.Drawing.Point(9, 480);
+			this.btnMenuEventLog.Margin = new System.Windows.Forms.Padding(0);
+			this.btnMenuEventLog.Name = "btnMenuEventLog";
+			this.btnMenuEventLog.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+			this.btnMenuEventLog.Size = new System.Drawing.Size(172, 28);
+			this.btnMenuEventLog.TabIndex = 0;
+			this.btnMenuEventLog.Tag = "40";
+			this.btnMenuEventLog.Text = "EventLog";
+			this.btnMenuEventLog.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.btnMenuEventLog.UseVisualStyleBackColor = false;
+			this.btnMenuEventLog.Click += new System.EventHandler(this.OnMainMenuClicked);
+			// 
+			// btnMenuLocalAccount
+			// 
+			this.btnMenuLocalAccount.BackColor = System.Drawing.Color.Gainsboro;
+			this.btnMenuLocalAccount.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
+			this.btnMenuLocalAccount.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.btnMenuLocalAccount.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.btnMenuLocalAccount.Location = new System.Drawing.Point(9, 452);
+			this.btnMenuLocalAccount.Margin = new System.Windows.Forms.Padding(0);
+			this.btnMenuLocalAccount.Name = "btnMenuLocalAccount";
+			this.btnMenuLocalAccount.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+			this.btnMenuLocalAccount.Size = new System.Drawing.Size(172, 28);
+			this.btnMenuLocalAccount.TabIndex = 0;
+			this.btnMenuLocalAccount.Tag = "22";
+			this.btnMenuLocalAccount.Text = "LocalAccount";
+			this.btnMenuLocalAccount.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.btnMenuLocalAccount.UseVisualStyleBackColor = false;
+			this.btnMenuLocalAccount.Click += new System.EventHandler(this.OnMainMenuClicked);
+			// 
+			// btnMenuPrivilege
+			// 
+			this.btnMenuPrivilege.BackColor = System.Drawing.Color.Gainsboro;
+			this.btnMenuPrivilege.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
+			this.btnMenuPrivilege.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.btnMenuPrivilege.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.btnMenuPrivilege.Location = new System.Drawing.Point(9, 424);
+			this.btnMenuPrivilege.Margin = new System.Windows.Forms.Padding(0);
+			this.btnMenuPrivilege.Name = "btnMenuPrivilege";
+			this.btnMenuPrivilege.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+			this.btnMenuPrivilege.Size = new System.Drawing.Size(172, 28);
+			this.btnMenuPrivilege.TabIndex = 20;
+			this.btnMenuPrivilege.Tag = "10";
+			this.btnMenuPrivilege.Text = "Privilege";
+			this.btnMenuPrivilege.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.btnMenuPrivilege.UseVisualStyleBackColor = false;
+			this.btnMenuPrivilege.Click += new System.EventHandler(this.OnMainMenuClicked);
+			// 
+			// btnMenuDashboard
+			// 
+			this.btnMenuDashboard.BackColor = System.Drawing.Color.Gainsboro;
+			this.btnMenuDashboard.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
+			this.btnMenuDashboard.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.btnMenuDashboard.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.btnMenuDashboard.Location = new System.Drawing.Point(9, 396);
+			this.btnMenuDashboard.Margin = new System.Windows.Forms.Padding(0);
+			this.btnMenuDashboard.Name = "btnMenuDashboard";
+			this.btnMenuDashboard.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+			this.btnMenuDashboard.Size = new System.Drawing.Size(172, 28);
+			this.btnMenuDashboard.TabIndex = 0;
+			this.btnMenuDashboard.Tag = "0";
+			this.btnMenuDashboard.Text = "Dashboard";
+			this.btnMenuDashboard.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.btnMenuDashboard.UseVisualStyleBackColor = false;
+			this.btnMenuDashboard.Click += new System.EventHandler(this.OnMainMenuClicked);
+			// 
 			// m_MenuMain
 			// 
 			this.m_MenuMain.BackColor = System.Drawing.Color.Gainsboro;
@@ -299,78 +371,6 @@ namespace PC_Setting
 			this.panel3.Name = "panel3";
 			this.panel3.Size = new System.Drawing.Size(600, 525);
 			this.panel3.TabIndex = 7;
-			// 
-			// btnMenuDashboard
-			// 
-			this.btnMenuDashboard.BackColor = System.Drawing.Color.Gainsboro;
-			this.btnMenuDashboard.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
-			this.btnMenuDashboard.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.btnMenuDashboard.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.btnMenuDashboard.Location = new System.Drawing.Point(9, 396);
-			this.btnMenuDashboard.Margin = new System.Windows.Forms.Padding(0);
-			this.btnMenuDashboard.Name = "btnMenuDashboard";
-			this.btnMenuDashboard.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-			this.btnMenuDashboard.Size = new System.Drawing.Size(172, 28);
-			this.btnMenuDashboard.TabIndex = 0;
-			this.btnMenuDashboard.Tag = "Dashboard";
-			this.btnMenuDashboard.Text = "Dashboard";
-			this.btnMenuDashboard.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			this.btnMenuDashboard.UseVisualStyleBackColor = false;
-			this.btnMenuDashboard.Click += new System.EventHandler(this.OnMainMenuClicked);
-			// 
-			// btnMenuPrivilege
-			// 
-			this.btnMenuPrivilege.BackColor = System.Drawing.Color.Gainsboro;
-			this.btnMenuPrivilege.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
-			this.btnMenuPrivilege.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.btnMenuPrivilege.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.btnMenuPrivilege.Location = new System.Drawing.Point(9, 424);
-			this.btnMenuPrivilege.Margin = new System.Windows.Forms.Padding(0);
-			this.btnMenuPrivilege.Name = "btnMenuPrivilege";
-			this.btnMenuPrivilege.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-			this.btnMenuPrivilege.Size = new System.Drawing.Size(172, 28);
-			this.btnMenuPrivilege.TabIndex = 0;
-			this.btnMenuPrivilege.Tag = "Privilege";
-			this.btnMenuPrivilege.Text = "Privilege";
-			this.btnMenuPrivilege.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			this.btnMenuPrivilege.UseVisualStyleBackColor = false;
-			this.btnMenuPrivilege.Click += new System.EventHandler(this.OnMainMenuClicked);
-			// 
-			// btnMenuLocalAccount
-			// 
-			this.btnMenuLocalAccount.BackColor = System.Drawing.Color.Gainsboro;
-			this.btnMenuLocalAccount.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
-			this.btnMenuLocalAccount.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.btnMenuLocalAccount.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.btnMenuLocalAccount.Location = new System.Drawing.Point(9, 452);
-			this.btnMenuLocalAccount.Margin = new System.Windows.Forms.Padding(0);
-			this.btnMenuLocalAccount.Name = "btnMenuLocalAccount";
-			this.btnMenuLocalAccount.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-			this.btnMenuLocalAccount.Size = new System.Drawing.Size(172, 28);
-			this.btnMenuLocalAccount.TabIndex = 0;
-			this.btnMenuLocalAccount.Tag = "LocalAccount";
-			this.btnMenuLocalAccount.Text = "LocalAccount";
-			this.btnMenuLocalAccount.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			this.btnMenuLocalAccount.UseVisualStyleBackColor = false;
-			this.btnMenuLocalAccount.Click += new System.EventHandler(this.OnMainMenuClicked);
-			// 
-			// btnMenuEventLog
-			// 
-			this.btnMenuEventLog.BackColor = System.Drawing.Color.Gainsboro;
-			this.btnMenuEventLog.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
-			this.btnMenuEventLog.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.btnMenuEventLog.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.btnMenuEventLog.Location = new System.Drawing.Point(9, 480);
-			this.btnMenuEventLog.Margin = new System.Windows.Forms.Padding(0);
-			this.btnMenuEventLog.Name = "btnMenuEventLog";
-			this.btnMenuEventLog.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-			this.btnMenuEventLog.Size = new System.Drawing.Size(172, 28);
-			this.btnMenuEventLog.TabIndex = 0;
-			this.btnMenuEventLog.Tag = "EventLog";
-			this.btnMenuEventLog.Text = "EventLog";
-			this.btnMenuEventLog.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			this.btnMenuEventLog.UseVisualStyleBackColor = false;
-			this.btnMenuEventLog.Click += new System.EventHandler(this.OnMainMenuClicked);
 			// 
 			// MainForm
 			// 

@@ -144,6 +144,12 @@
     <Compile Include="Kernel\GUI\05_컴퓨터 관리\02_NetworkSecurityControl.Designer.cs">
       <DependentUpon>02_NetworkSecurityControl.cs</DependentUpon>
     </Compile>
+    <Compile Include="Kernel\GUI\99_Setting\SettingsControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Kernel\GUI\99_Setting\SettingsControl.Designer.cs">
+      <DependentUpon>SettingsControl.cs</DependentUpon>
+    </Compile>
     <Compile Include="MainForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -205,6 +211,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Kernel\GUI\05_컴퓨터 관리\03_NetBIOSsettingControl.resx">
       <DependentUpon>03_NetBIOSsettingControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Kernel\GUI\99_Setting\SettingsControl.resx">
+      <DependentUpon>SettingsControl.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="MainForm.resx">
       <DependentUpon>MainForm.cs</DependentUpon>

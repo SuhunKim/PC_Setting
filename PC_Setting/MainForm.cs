@@ -38,9 +38,7 @@ namespace PC_Setting
 		/// 
 		/// </summary>
 		private ControlPresenter m_controlPresenter;
-		/// <summary>
-		/// Hash CueeentMenu <Main,Sub>
-		/// </summary>
+
 		private Dictionary<int, int> m_lastMenuHistory = new Dictionary<int, int>();
 
 
@@ -378,7 +376,7 @@ namespace PC_Setting
 		{
 			if (btn == null) return;
 
-			btn.Tag = menuId; // ID 저장
+			btn.Tag = btn.Tag;	//menuId; // ID 저장
 			btn.FlatStyle = FlatStyle.Flat;
 			btn.FlatAppearance.BorderSize = 0;
 			btn.BackColor = ColorRGB.C_BG_SIDEBAR;
