@@ -61,7 +61,7 @@ namespace PC_Setting
 			this.Controls.Add(this.m_lbSubTitle);
 			this.Controls.Add(this.pictureBox1);
 			this.Name = "UserTabPage";
-			this.Size = new System.Drawing.Size(597, 500);
+			this.Size = new System.Drawing.Size(700, 600);
 			((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
 			this.ResumeLayout(false);
 			this.PerformLayout();

@@ -8,8 +8,6 @@ namespace PC_Setting
 	public partial class UserControlBase : UserControl, IMenuPage
 	{
 		#region class Constants
-
-
 		#endregion
 
 		#region class member	
@@ -25,12 +23,12 @@ namespace PC_Setting
 			set { m_mainControl = value; }
 		}
 		public virtual string PageTitle { get; }
+		public virtual string PageSubTitle => "SECURITY CONFIGURATION";
 		public virtual void RefreshData()
 		{
 
 		}
 
-		// ─── 대리님 메뉴 클릭 메커니즘과 외부 RefreshData 연결 (브릿지) ───
 		public void OnMenuSelected()
 		{
 			RefreshData(); // MainForm이 OnMenuSelected를 때리면 자동으로 데이터 갱신
@@ -84,7 +82,9 @@ namespace PC_Setting
 		protected DataGridView CreateStyledGrid()
 		{
 			DataGridView grid = new DataGridView { Dock = DockStyle.Fill, BackgroundColor = ColorRGB.C_BG_PANEL, BorderStyle = BorderStyle.None, GridColor = ColorRGB.C_BORDER, RowHeadersVisible = false, AllowUserToAddRows = false, EnableHeadersVisualStyles = false, SelectionMode = DataGridViewSelectionMode.FullRowSelect, MultiSelect = false };
+			
 			grid.ColumnHeadersDefaultCellStyle = new DataGridViewCellStyle { BackColor = ColorRGB.C_BG_DEEP, ForeColor = ColorRGB.C_TEXT_SEC, Font = new Font("맑은 고딕", 9, FontStyle.Bold), Alignment = DataGridViewContentAlignment.MiddleLeft };
+			
 			grid.DefaultCellStyle = new DataGridViewCellStyle { BackColor = ColorRGB.C_BG_PANEL, ForeColor = ColorRGB.C_TEXT_PRI, Font = new Font("맑은 고딕", 9), SelectionBackColor = ColorRGB.C_BG_HOVER, SelectionForeColor = ColorRGB.C_TEXT_PRI, WrapMode = DataGridViewTriState.True };
 
 			grid.CellFormatting += (s, e) =>

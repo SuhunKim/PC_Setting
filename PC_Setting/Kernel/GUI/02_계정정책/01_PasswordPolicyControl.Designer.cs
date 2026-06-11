@@ -148,9 +148,10 @@ namespace PC_Setting
 			// 
 			this.userTabPage2._subTitle = "보안 설정";
 			this.userTabPage2.BackColor = System.Drawing.Color.White;
+			this.userTabPage2.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.userTabPage2.Location = new System.Drawing.Point(0, 0);
 			this.userTabPage2.Name = "userTabPage2";
-			this.userTabPage2.Size = new System.Drawing.Size(592, 500);
+			this.userTabPage2.Size = new System.Drawing.Size(700, 600);
 			this.userTabPage2.TabIndex = 15;
 			// 
 			// button3
@@ -173,7 +174,7 @@ namespace PC_Setting
 			this.Controls.Add(this.m_gbSetting1);
 			this.Controls.Add(this.userTabPage2);
 			this.Name = "PasswordPolicyControl";
-			this.Size = new System.Drawing.Size(592, 500);
+			this.Size = new System.Drawing.Size(700, 600);
 			this.m_gbSetting1.ResumeLayout(false);
 			this.m_gbSetting1.PerformLayout();
 			((System.ComponentModel.ISupportInitialize)(this.m_numericPasswordLen)).EndInit();

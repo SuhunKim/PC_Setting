@@ -7,24 +7,24 @@
 	{
 		Basic = 0,
 
-		PCInfo = 10,
-		Information = 11,
+		PCInfo = 10,        //PC Info
+		Information = 11, 
 
-		Policy = 20,
-		Policy_Password = 21,
+		Policy = 20,					//계정 정책
+		Policy_Password = 21,		
 		Policy_EventAudit = 22,
 		Policy_PrivilegeRight = 23,
 		Policy_UserAccount = 24,
 
-		Local = 30,
+		Local = 30,						//로컬 정책
 		Local_EventAudit = 31,
 
-		Computer = 40,
+		Computer = 40,				//컴퓨터 관리 
 		Computer_EventLogPolicy = 41,
 		Computer_NetworkSecurity = 42,
 		Computer_NetBIOS= 43,
 
-		Setting = 90,
+		Setting = 90,				//환경 설정 
 
 	}
 	/// <summary>

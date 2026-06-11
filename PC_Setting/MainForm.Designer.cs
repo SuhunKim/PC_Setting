@@ -1,17 +1,9 @@
-﻿
-namespace PC_Setting
+﻿namespace PC_Setting
 {
 	partial class MainForm
 	{
-		/// <summary>
-		/// 필수 디자이너 변수입니다.
-		/// </summary>
 		private System.ComponentModel.IContainer components = null;
 
-		/// <summary>
-		/// 사용 중인 모든 리소스를 정리합니다.
-		/// </summary>
-		/// <param name="disposing">관리되는 리소스를 삭제해야 하면 true이고, 그렇지 않으면 false입니다.</param>
 		protected override void Dispose(bool disposing)
 		{
 			if (disposing && (components != null))
@@ -23,360 +15,303 @@ namespace PC_Setting
 
 		#region Windows Form 디자이너에서 생성한 코드
 
-		/// <summary>
-		/// 디자이너 지원에 필요한 메서드입니다. 
-		/// 이 메서드의 내용을 코드 편집기로 수정하지 마세요.
-		/// </summary>
 		private void InitializeComponent()
 		{
 			this.panel2 = new System.Windows.Forms.Panel();
+			this.btnMenuSettings = new System.Windows.Forms.Button();
+			this.pnlSubComputer = new System.Windows.Forms.Panel();
 			this.button1 = new System.Windows.Forms.Button();
 			this.button3 = new System.Windows.Forms.Button();
 			this.button2 = new System.Windows.Forms.Button();
-			this.m_SubMenuAccount = new System.Windows.Forms.Button();
+			this.m_MenuComputerMgr = new System.Windows.Forms.Button();
+			this.pnlSubPolicy = new System.Windows.Forms.Panel();
 			this.m_SubMenuPrivilege = new System.Windows.Forms.Button();
 			this.m_SubMenuAudit = new System.Windows.Forms.Button();
-			this.m_MenuComputerMgr = new System.Windows.Forms.Button();
-			this.m_SubMenuInfo = new System.Windows.Forms.Button();
-			this.m_SubMenuPassword = new System.Windows.Forms.Button();
-			this.btnMenuEventLog = new System.Windows.Forms.Button();
+			this.btnCatLocalPolicy = new System.Windows.Forms.Button();
+			this.pnlSubAccount = new System.Windows.Forms.Panel();
 			this.btnMenuLocalAccount = new System.Windows.Forms.Button();
-			this.btnMenuPrivilege = new System.Windows.Forms.Button();
-			this.btnMenuDashboard = new System.Windows.Forms.Button();
-			this.m_MenuMain = new System.Windows.Forms.Button();
-			this.m_MenuInfo = new System.Windows.Forms.Button();
+			this.m_SubMenuPassword = new System.Windows.Forms.Button();
 			this.m_MenuPolicy = new System.Windows.Forms.Button();
+			this.m_MenuInfo = new System.Windows.Forms.Button();
+			this.btnMenuDashboard = new System.Windows.Forms.Button();
 			this.panel3 = new System.Windows.Forms.Panel();
 			this.panel2.SuspendLayout();
+			this.pnlSubComputer.SuspendLayout();
+			this.pnlSubPolicy.SuspendLayout();
+			this.pnlSubAccount.SuspendLayout();
 			this.SuspendLayout();
 			// 
 			// panel2
 			// 
-			this.panel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(200)))));
-			this.panel2.Controls.Add(this.button1);
-			this.panel2.Controls.Add(this.button3);
-			this.panel2.Controls.Add(this.button2);
-			this.panel2.Controls.Add(this.m_SubMenuAccount);
-			this.panel2.Controls.Add(this.m_SubMenuPrivilege);
-			this.panel2.Controls.Add(this.m_SubMenuAudit);
+			this.panel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(17)))), ((int)(((byte)(23)))));
+			this.panel2.Controls.Add(this.btnMenuSettings);
+			this.panel2.Controls.Add(this.pnlSubComputer);
 			this.panel2.Controls.Add(this.m_MenuComputerMgr);
-			this.panel2.Controls.Add(this.m_SubMenuInfo);
-			this.panel2.Controls.Add(this.m_SubMenuPassword);
-			this.panel2.Controls.Add(this.btnMenuEventLog);
-			this.panel2.Controls.Add(this.btnMenuLocalAccount);
-			this.panel2.Controls.Add(this.btnMenuPrivilege);
-			this.panel2.Controls.Add(this.btnMenuDashboard);
-			this.panel2.Controls.Add(this.m_MenuMain);
-			this.panel2.Controls.Add(this.m_MenuInfo);
+			this.panel2.Controls.Add(this.pnlSubPolicy);
+			this.panel2.Controls.Add(this.btnCatLocalPolicy);
+			this.panel2.Controls.Add(this.pnlSubAccount);
 			this.panel2.Controls.Add(this.m_MenuPolicy);
+			this.panel2.Controls.Add(this.m_MenuInfo);
+			this.panel2.Controls.Add(this.btnMenuDashboard);
 			this.panel2.Dock = System.Windows.Forms.DockStyle.Left;
 			this.panel2.Location = new System.Drawing.Point(0, 0);
 			this.panel2.Name = "panel2";
-			this.panel2.Size = new System.Drawing.Size(200, 525);
+			this.panel2.Size = new System.Drawing.Size(220, 600);
 			this.panel2.TabIndex = 6;
+			// 
+			// btnMenuSettings
+			// 
+			this.btnMenuSettings.Dock = System.Windows.Forms.DockStyle.Top;
+			this.btnMenuSettings.FlatAppearance.BorderSize = 0;
+			this.btnMenuSettings.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.btnMenuSettings.ForeColor = System.Drawing.Color.White;
+			this.btnMenuSettings.Location = new System.Drawing.Point(0, 555);
+			this.btnMenuSettings.Name = "btnMenuSettings";
+			this.btnMenuSettings.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
+			this.btnMenuSettings.Size = new System.Drawing.Size(220, 45);
+			this.btnMenuSettings.TabIndex = 99;
+			this.btnMenuSettings.Tag = "99";
+			this.btnMenuSettings.Text = "환경 설정";
+			this.btnMenuSettings.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.btnMenuSettings.UseVisualStyleBackColor = true;
+			// 
+			// pnlSubComputer
+			// 
+			this.pnlSubComputer.Controls.Add(this.button1);
+			this.pnlSubComputer.Controls.Add(this.button3);
+			this.pnlSubComputer.Controls.Add(this.button2);
+			this.pnlSubComputer.Dock = System.Windows.Forms.DockStyle.Top;
+			this.pnlSubComputer.Location = new System.Drawing.Point(0, 420);
+			this.pnlSubComputer.Name = "pnlSubComputer";
+			this.pnlSubComputer.Size = new System.Drawing.Size(220, 135);
+			this.pnlSubComputer.TabIndex = 31;
 			// 
 			// button1
 			// 
-			this.button1.BackColor = System.Drawing.Color.Gainsboro;
-			this.button1.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
+			this.button1.Dock = System.Windows.Forms.DockStyle.Top;
+			this.button1.FlatAppearance.BorderSize = 0;
 			this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.button1.Font = new System.Drawing.Font("나눔고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.button1.Location = new System.Drawing.Point(9, 355);
-			this.button1.Margin = new System.Windows.Forms.Padding(0);
+			this.button1.ForeColor = System.Drawing.Color.White;
+			this.button1.Location = new System.Drawing.Point(0, 90);
 			this.button1.Name = "button1";
-			this.button1.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
-			this.button1.Size = new System.Drawing.Size(172, 28);
-			this.button1.TabIndex = 0;
-			this.button1.Tag = "43";
-			this.button1.Text = "NetBIOS over TCP/IP";
+			this.button1.Padding = new System.Windows.Forms.Padding(35, 0, 0, 0);
+			this.button1.Size = new System.Drawing.Size(220, 45);
+			this.button1.TabIndex = 32;
+			this.button1.Tag = "32";
+			this.button1.Text = "NetBIOS 설정";
 			this.button1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			this.button1.UseVisualStyleBackColor = false;
-			this.button1.Click += new System.EventHandler(this.OnMainMenuClicked);
+			this.button1.UseVisualStyleBackColor = true;
 			// 
 			// button3
 			// 
-			this.button3.BackColor = System.Drawing.Color.Gainsboro;
-			this.button3.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
+			this.button3.Dock = System.Windows.Forms.DockStyle.Top;
+			this.button3.FlatAppearance.BorderSize = 0;
 			this.button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.button3.Font = new System.Drawing.Font("나눔고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.button3.Location = new System.Drawing.Point(9, 328);
-			this.button3.Margin = new System.Windows.Forms.Padding(0);
+			this.button3.ForeColor = System.Drawing.Color.White;
+			this.button3.Location = new System.Drawing.Point(0, 45);
 			this.button3.Name = "button3";
-			this.button3.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
-			this.button3.Size = new System.Drawing.Size(172, 28);
-			this.button3.TabIndex = 0;
-			this.button3.Tag = "42";
-			this.button3.Text = "Network Security";
+			this.button3.Padding = new System.Windows.Forms.Padding(35, 0, 0, 0);
+			this.button3.Size = new System.Drawing.Size(220, 45);
+			this.button3.TabIndex = 31;
+			this.button3.Tag = "31";
+			this.button3.Text = "네트워크 보안";
 			this.button3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			this.button3.UseVisualStyleBackColor = false;
-			this.button3.Click += new System.EventHandler(this.OnMainMenuClicked);
+			this.button3.UseVisualStyleBackColor = true;
 			// 
 			// button2
 			// 
-			this.button2.BackColor = System.Drawing.Color.Gainsboro;
-			this.button2.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
+			this.button2.Dock = System.Windows.Forms.DockStyle.Top;
+			this.button2.FlatAppearance.BorderSize = 0;
 			this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.button2.Font = new System.Drawing.Font("나눔고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.button2.Location = new System.Drawing.Point(9, 301);
-			this.button2.Margin = new System.Windows.Forms.Padding(0);
+			this.button2.ForeColor = System.Drawing.Color.White;
+			this.button2.Location = new System.Drawing.Point(0, 0);
 			this.button2.Name = "button2";
-			this.button2.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
-			this.button2.Size = new System.Drawing.Size(172, 28);
-			this.button2.TabIndex = 0;
-			this.button2.Tag = "41";
-			this.button2.Text = "이벤트 뷰어 - 보안";
+			this.button2.Padding = new System.Windows.Forms.Padding(35, 0, 0, 0);
+			this.button2.Size = new System.Drawing.Size(220, 45);
+			this.button2.TabIndex = 30;
+			this.button2.Tag = "30";
+			this.button2.Text = "이벤트 로그 정책";
 			this.button2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			this.button2.UseVisualStyleBackColor = false;
-			this.button2.Click += new System.EventHandler(this.OnMainMenuClicked);
-			// 
-			// m_SubMenuAccount
-			// 
-			this.m_SubMenuAccount.BackColor = System.Drawing.Color.Gainsboro;
-			this.m_SubMenuAccount.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
-			this.m_SubMenuAccount.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.m_SubMenuAccount.Font = new System.Drawing.Font("나눔고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.m_SubMenuAccount.Location = new System.Drawing.Point(9, 228);
-			this.m_SubMenuAccount.Margin = new System.Windows.Forms.Padding(0);
-			this.m_SubMenuAccount.Name = "m_SubMenuAccount";
-			this.m_SubMenuAccount.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
-			this.m_SubMenuAccount.Size = new System.Drawing.Size(172, 28);
-			this.m_SubMenuAccount.TabIndex = 0;
-			this.m_SubMenuAccount.Tag = "24";
-			this.m_SubMenuAccount.Text = "사용자 계정 이름";
-			this.m_SubMenuAccount.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			this.m_SubMenuAccount.UseVisualStyleBackColor = false;
-			this.m_SubMenuAccount.Click += new System.EventHandler(this.OnMainMenuClicked);
-			// 
-			// m_SubMenuPrivilege
-			// 
-			this.m_SubMenuPrivilege.BackColor = System.Drawing.Color.Gainsboro;
-			this.m_SubMenuPrivilege.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
-			this.m_SubMenuPrivilege.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.m_SubMenuPrivilege.Font = new System.Drawing.Font("나눔고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.m_SubMenuPrivilege.Location = new System.Drawing.Point(9, 201);
-			this.m_SubMenuPrivilege.Margin = new System.Windows.Forms.Padding(0);
-			this.m_SubMenuPrivilege.Name = "m_SubMenuPrivilege";
-			this.m_SubMenuPrivilege.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
-			this.m_SubMenuPrivilege.Size = new System.Drawing.Size(172, 28);
-			this.m_SubMenuPrivilege.TabIndex = 0;
-			this.m_SubMenuPrivilege.Tag = "23";
-			this.m_SubMenuPrivilege.Text = "사용자 권한 할당";
-			this.m_SubMenuPrivilege.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			this.m_SubMenuPrivilege.UseVisualStyleBackColor = false;
-			this.m_SubMenuPrivilege.Click += new System.EventHandler(this.OnMainMenuClicked);
-			// 
-			// m_SubMenuAudit
-			// 
-			this.m_SubMenuAudit.BackColor = System.Drawing.Color.Gainsboro;
-			this.m_SubMenuAudit.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
-			this.m_SubMenuAudit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.m_SubMenuAudit.Font = new System.Drawing.Font("나눔고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.m_SubMenuAudit.Location = new System.Drawing.Point(9, 174);
-			this.m_SubMenuAudit.Margin = new System.Windows.Forms.Padding(0);
-			this.m_SubMenuAudit.Name = "m_SubMenuAudit";
-			this.m_SubMenuAudit.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
-			this.m_SubMenuAudit.Size = new System.Drawing.Size(172, 28);
-			this.m_SubMenuAudit.TabIndex = 0;
-			this.m_SubMenuAudit.Tag = "22";
-			this.m_SubMenuAudit.Text = "감사 정책";
-			this.m_SubMenuAudit.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			this.m_SubMenuAudit.UseVisualStyleBackColor = false;
-			this.m_SubMenuAudit.Click += new System.EventHandler(this.OnMainMenuClicked);
+			this.button2.UseVisualStyleBackColor = true;
 			// 
 			// m_MenuComputerMgr
 			// 
-			this.m_MenuComputerMgr.BackColor = System.Drawing.Color.Gainsboro;
-			this.m_MenuComputerMgr.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
+			this.m_MenuComputerMgr.Dock = System.Windows.Forms.DockStyle.Top;
+			this.m_MenuComputerMgr.FlatAppearance.BorderSize = 0;
 			this.m_MenuComputerMgr.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.m_MenuComputerMgr.Font = new System.Drawing.Font("나눔고딕", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.m_MenuComputerMgr.Location = new System.Drawing.Point(9, 274);
-			this.m_MenuComputerMgr.Margin = new System.Windows.Forms.Padding(0);
+			this.m_MenuComputerMgr.Font = new System.Drawing.Font("맑은 고딕", 10F, System.Drawing.FontStyle.Bold);
+			this.m_MenuComputerMgr.ForeColor = System.Drawing.Color.White;
+			this.m_MenuComputerMgr.Location = new System.Drawing.Point(0, 370);
 			this.m_MenuComputerMgr.Name = "m_MenuComputerMgr";
-			this.m_MenuComputerMgr.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-			this.m_MenuComputerMgr.Size = new System.Drawing.Size(172, 28);
-			this.m_MenuComputerMgr.TabIndex = 0;
-			this.m_MenuComputerMgr.Tag = "40";
-			this.m_MenuComputerMgr.Text = "컴퓨터 관리";
+			this.m_MenuComputerMgr.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
+			this.m_MenuComputerMgr.Size = new System.Drawing.Size(220, 50);
+			this.m_MenuComputerMgr.TabIndex = 30;
+			this.m_MenuComputerMgr.Text = "컴퓨터 관리 ▾";
 			this.m_MenuComputerMgr.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			this.m_MenuComputerMgr.UseVisualStyleBackColor = false;
-			this.m_MenuComputerMgr.Click += new System.EventHandler(this.OnMainMenuClicked);
+			this.m_MenuComputerMgr.UseVisualStyleBackColor = true;
 			// 
-			// m_SubMenuInfo
+			// pnlSubPolicy
 			// 
-			this.m_SubMenuInfo.BackColor = System.Drawing.Color.Gainsboro;
-			this.m_SubMenuInfo.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
-			this.m_SubMenuInfo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.m_SubMenuInfo.Font = new System.Drawing.Font("나눔고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.m_SubMenuInfo.Location = new System.Drawing.Point(9, 77);
-			this.m_SubMenuInfo.Margin = new System.Windows.Forms.Padding(0);
-			this.m_SubMenuInfo.Name = "m_SubMenuInfo";
-			this.m_SubMenuInfo.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
-			this.m_SubMenuInfo.Size = new System.Drawing.Size(172, 28);
-			this.m_SubMenuInfo.TabIndex = 0;
-			this.m_SubMenuInfo.Tag = "11";
-			this.m_SubMenuInfo.Text = "Information";
-			this.m_SubMenuInfo.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			this.m_SubMenuInfo.UseVisualStyleBackColor = false;
-			this.m_SubMenuInfo.Click += new System.EventHandler(this.OnMainMenuClicked);
+			this.pnlSubPolicy.Controls.Add(this.m_SubMenuPrivilege);
+			this.pnlSubPolicy.Controls.Add(this.m_SubMenuAudit);
+			this.pnlSubPolicy.Dock = System.Windows.Forms.DockStyle.Top;
+			this.pnlSubPolicy.Location = new System.Drawing.Point(0, 280);
+			this.pnlSubPolicy.Name = "pnlSubPolicy";
+			this.pnlSubPolicy.Size = new System.Drawing.Size(220, 90);
+			this.pnlSubPolicy.TabIndex = 21;
 			// 
-			// m_SubMenuPassword
+			// m_SubMenuPrivilege
 			// 
-			this.m_SubMenuPassword.BackColor = System.Drawing.Color.Gainsboro;
-			this.m_SubMenuPassword.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
-			this.m_SubMenuPassword.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.m_SubMenuPassword.Font = new System.Drawing.Font("나눔고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.m_SubMenuPassword.Location = new System.Drawing.Point(9, 147);
-			this.m_SubMenuPassword.Margin = new System.Windows.Forms.Padding(0);
-			this.m_SubMenuPassword.Name = "m_SubMenuPassword";
-			this.m_SubMenuPassword.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
-			this.m_SubMenuPassword.Size = new System.Drawing.Size(172, 28);
-			this.m_SubMenuPassword.TabIndex = 0;
-			this.m_SubMenuPassword.Tag = "21";
-			this.m_SubMenuPassword.Text = "암호 정책";
-			this.m_SubMenuPassword.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			this.m_SubMenuPassword.UseVisualStyleBackColor = false;
-			this.m_SubMenuPassword.Click += new System.EventHandler(this.OnMainMenuClicked);
+			this.m_SubMenuPrivilege.Dock = System.Windows.Forms.DockStyle.Top;
+			this.m_SubMenuPrivilege.FlatAppearance.BorderSize = 0;
+			this.m_SubMenuPrivilege.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.m_SubMenuPrivilege.ForeColor = System.Drawing.Color.White;
+			this.m_SubMenuPrivilege.Location = new System.Drawing.Point(0, 45);
+			this.m_SubMenuPrivilege.Name = "m_SubMenuPrivilege";
+			this.m_SubMenuPrivilege.Padding = new System.Windows.Forms.Padding(35, 0, 0, 0);
+			this.m_SubMenuPrivilege.Size = new System.Drawing.Size(220, 45);
+			this.m_SubMenuPrivilege.TabIndex = 22;
+			this.m_SubMenuPrivilege.Tag = "22";
+			this.m_SubMenuPrivilege.Text = "사용자 권한 할당";
+			this.m_SubMenuPrivilege.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.m_SubMenuPrivilege.UseVisualStyleBackColor = true;
 			// 
-			// btnMenuEventLog
+			// m_SubMenuAudit
 			// 
-			this.btnMenuEventLog.BackColor = System.Drawing.Color.Gainsboro;
-			this.btnMenuEventLog.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
-			this.btnMenuEventLog.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.btnMenuEventLog.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.btnMenuEventLog.Location = new System.Drawing.Point(9, 480);
-			this.btnMenuEventLog.Margin = new System.Windows.Forms.Padding(0);
-			this.btnMenuEventLog.Name = "btnMenuEventLog";
-			this.btnMenuEventLog.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-			this.btnMenuEventLog.Size = new System.Drawing.Size(172, 28);
-			this.btnMenuEventLog.TabIndex = 0;
-			this.btnMenuEventLog.Tag = "40";
-			this.btnMenuEventLog.Text = "EventLog";
-			this.btnMenuEventLog.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			this.btnMenuEventLog.UseVisualStyleBackColor = false;
-			this.btnMenuEventLog.Click += new System.EventHandler(this.OnMainMenuClicked);
+			this.m_SubMenuAudit.Dock = System.Windows.Forms.DockStyle.Top;
+			this.m_SubMenuAudit.FlatAppearance.BorderSize = 0;
+			this.m_SubMenuAudit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.m_SubMenuAudit.ForeColor = System.Drawing.Color.White;
+			this.m_SubMenuAudit.Location = new System.Drawing.Point(0, 0);
+			this.m_SubMenuAudit.Name = "m_SubMenuAudit";
+			this.m_SubMenuAudit.Padding = new System.Windows.Forms.Padding(35, 0, 0, 0);
+			this.m_SubMenuAudit.Size = new System.Drawing.Size(220, 45);
+			this.m_SubMenuAudit.TabIndex = 21;
+			this.m_SubMenuAudit.Tag = "21";
+			this.m_SubMenuAudit.Text = "감사 정책";
+			this.m_SubMenuAudit.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.m_SubMenuAudit.UseVisualStyleBackColor = true;
+			// 
+			// btnCatLocalPolicy
+			// 
+			this.btnCatLocalPolicy.Dock = System.Windows.Forms.DockStyle.Top;
+			this.btnCatLocalPolicy.FlatAppearance.BorderSize = 0;
+			this.btnCatLocalPolicy.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.btnCatLocalPolicy.Font = new System.Drawing.Font("맑은 고딕", 10F, System.Drawing.FontStyle.Bold);
+			this.btnCatLocalPolicy.ForeColor = System.Drawing.Color.White;
+			this.btnCatLocalPolicy.Location = new System.Drawing.Point(0, 230);
+			this.btnCatLocalPolicy.Name = "btnCatLocalPolicy";
+			this.btnCatLocalPolicy.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
+			this.btnCatLocalPolicy.Size = new System.Drawing.Size(220, 50);
+			this.btnCatLocalPolicy.TabIndex = 20;
+			this.btnCatLocalPolicy.Text = "로컬 정책 ▾";
+			this.btnCatLocalPolicy.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.btnCatLocalPolicy.UseVisualStyleBackColor = true;
+			// 
+			// pnlSubAccount
+			// 
+			this.pnlSubAccount.Controls.Add(this.btnMenuLocalAccount);
+			this.pnlSubAccount.Controls.Add(this.m_SubMenuPassword);
+			this.pnlSubAccount.Dock = System.Windows.Forms.DockStyle.Top;
+			this.pnlSubAccount.Location = new System.Drawing.Point(0, 140);
+			this.pnlSubAccount.Name = "pnlSubAccount";
+			this.pnlSubAccount.Size = new System.Drawing.Size(220, 90);
+			this.pnlSubAccount.TabIndex = 11;
 			// 
 			// btnMenuLocalAccount
 			// 
-			this.btnMenuLocalAccount.BackColor = System.Drawing.Color.Gainsboro;
-			this.btnMenuLocalAccount.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
+			this.btnMenuLocalAccount.Dock = System.Windows.Forms.DockStyle.Top;
+			this.btnMenuLocalAccount.FlatAppearance.BorderSize = 0;
 			this.btnMenuLocalAccount.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.btnMenuLocalAccount.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.btnMenuLocalAccount.Location = new System.Drawing.Point(9, 452);
-			this.btnMenuLocalAccount.Margin = new System.Windows.Forms.Padding(0);
+			this.btnMenuLocalAccount.ForeColor = System.Drawing.Color.White;
+			this.btnMenuLocalAccount.Location = new System.Drawing.Point(0, 45);
 			this.btnMenuLocalAccount.Name = "btnMenuLocalAccount";
-			this.btnMenuLocalAccount.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-			this.btnMenuLocalAccount.Size = new System.Drawing.Size(172, 28);
-			this.btnMenuLocalAccount.TabIndex = 0;
-			this.btnMenuLocalAccount.Tag = "22";
-			this.btnMenuLocalAccount.Text = "LocalAccount";
+			this.btnMenuLocalAccount.Padding = new System.Windows.Forms.Padding(35, 0, 0, 0);
+			this.btnMenuLocalAccount.Size = new System.Drawing.Size(220, 45);
+			this.btnMenuLocalAccount.TabIndex = 23;
+			this.btnMenuLocalAccount.Tag = "23";
+			this.btnMenuLocalAccount.Text = "로컬 계정";
 			this.btnMenuLocalAccount.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			this.btnMenuLocalAccount.UseVisualStyleBackColor = false;
-			this.btnMenuLocalAccount.Click += new System.EventHandler(this.OnMainMenuClicked);
+			this.btnMenuLocalAccount.UseVisualStyleBackColor = true;
 			// 
-			// btnMenuPrivilege
+			// m_SubMenuPassword
 			// 
-			this.btnMenuPrivilege.BackColor = System.Drawing.Color.Gainsboro;
-			this.btnMenuPrivilege.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
-			this.btnMenuPrivilege.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.btnMenuPrivilege.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.btnMenuPrivilege.Location = new System.Drawing.Point(9, 424);
-			this.btnMenuPrivilege.Margin = new System.Windows.Forms.Padding(0);
-			this.btnMenuPrivilege.Name = "btnMenuPrivilege";
-			this.btnMenuPrivilege.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-			this.btnMenuPrivilege.Size = new System.Drawing.Size(172, 28);
-			this.btnMenuPrivilege.TabIndex = 20;
-			this.btnMenuPrivilege.Tag = "10";
-			this.btnMenuPrivilege.Text = "Privilege";
-			this.btnMenuPrivilege.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			this.btnMenuPrivilege.UseVisualStyleBackColor = false;
-			this.btnMenuPrivilege.Click += new System.EventHandler(this.OnMainMenuClicked);
-			// 
-			// btnMenuDashboard
-			// 
-			this.btnMenuDashboard.BackColor = System.Drawing.Color.Gainsboro;
-			this.btnMenuDashboard.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
-			this.btnMenuDashboard.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.btnMenuDashboard.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.btnMenuDashboard.Location = new System.Drawing.Point(9, 396);
-			this.btnMenuDashboard.Margin = new System.Windows.Forms.Padding(0);
-			this.btnMenuDashboard.Name = "btnMenuDashboard";
-			this.btnMenuDashboard.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-			this.btnMenuDashboard.Size = new System.Drawing.Size(172, 28);
-			this.btnMenuDashboard.TabIndex = 0;
-			this.btnMenuDashboard.Tag = "0";
-			this.btnMenuDashboard.Text = "Dashboard";
-			this.btnMenuDashboard.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			this.btnMenuDashboard.UseVisualStyleBackColor = false;
-			this.btnMenuDashboard.Click += new System.EventHandler(this.OnMainMenuClicked);
-			// 
-			// m_MenuMain
-			// 
-			this.m_MenuMain.BackColor = System.Drawing.Color.Gainsboro;
-			this.m_MenuMain.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
-			this.m_MenuMain.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.m_MenuMain.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.m_MenuMain.Location = new System.Drawing.Point(9, 12);
-			this.m_MenuMain.Margin = new System.Windows.Forms.Padding(0);
-			this.m_MenuMain.Name = "m_MenuMain";
-			this.m_MenuMain.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-			this.m_MenuMain.Size = new System.Drawing.Size(172, 28);
-			this.m_MenuMain.TabIndex = 0;
-			this.m_MenuMain.Tag = "0";
-			this.m_MenuMain.Text = "Main";
-			this.m_MenuMain.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			this.m_MenuMain.UseVisualStyleBackColor = false;
-			this.m_MenuMain.Click += new System.EventHandler(this.OnMainMenuClicked);
-			// 
-			// m_MenuInfo
-			// 
-			this.m_MenuInfo.BackColor = System.Drawing.Color.Gainsboro;
-			this.m_MenuInfo.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
-			this.m_MenuInfo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.m_MenuInfo.Font = new System.Drawing.Font("나눔고딕", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.m_MenuInfo.Location = new System.Drawing.Point(9, 50);
-			this.m_MenuInfo.Margin = new System.Windows.Forms.Padding(0);
-			this.m_MenuInfo.Name = "m_MenuInfo";
-			this.m_MenuInfo.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-			this.m_MenuInfo.Size = new System.Drawing.Size(172, 28);
-			this.m_MenuInfo.TabIndex = 0;
-			this.m_MenuInfo.Tag = "10";
-			this.m_MenuInfo.Text = "PC 정보";
-			this.m_MenuInfo.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			this.m_MenuInfo.UseVisualStyleBackColor = false;
-			this.m_MenuInfo.Click += new System.EventHandler(this.OnMainMenuClicked);
+			this.m_SubMenuPassword.Dock = System.Windows.Forms.DockStyle.Top;
+			this.m_SubMenuPassword.FlatAppearance.BorderSize = 0;
+			this.m_SubMenuPassword.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.m_SubMenuPassword.ForeColor = System.Drawing.Color.White;
+			this.m_SubMenuPassword.Location = new System.Drawing.Point(0, 0);
+			this.m_SubMenuPassword.Name = "m_SubMenuPassword";
+			this.m_SubMenuPassword.Padding = new System.Windows.Forms.Padding(35, 0, 0, 0);
+			this.m_SubMenuPassword.Size = new System.Drawing.Size(220, 45);
+			this.m_SubMenuPassword.TabIndex = 20;
+			this.m_SubMenuPassword.Tag = "20";
+			this.m_SubMenuPassword.Text = "암호 정책";
+			this.m_SubMenuPassword.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.m_SubMenuPassword.UseVisualStyleBackColor = true;
 			// 
 			// m_MenuPolicy
 			// 
-			this.m_MenuPolicy.BackColor = System.Drawing.Color.Gainsboro;
-			this.m_MenuPolicy.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
+			this.m_MenuPolicy.Dock = System.Windows.Forms.DockStyle.Top;
+			this.m_MenuPolicy.FlatAppearance.BorderSize = 0;
 			this.m_MenuPolicy.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.m_MenuPolicy.Font = new System.Drawing.Font("나눔고딕", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.m_MenuPolicy.Location = new System.Drawing.Point(9, 120);
-			this.m_MenuPolicy.Margin = new System.Windows.Forms.Padding(0);
+			this.m_MenuPolicy.Font = new System.Drawing.Font("맑은 고딕", 10F, System.Drawing.FontStyle.Bold);
+			this.m_MenuPolicy.ForeColor = System.Drawing.Color.White;
+			this.m_MenuPolicy.Location = new System.Drawing.Point(0, 90);
 			this.m_MenuPolicy.Name = "m_MenuPolicy";
-			this.m_MenuPolicy.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-			this.m_MenuPolicy.Size = new System.Drawing.Size(172, 28);
-			this.m_MenuPolicy.TabIndex = 0;
-			this.m_MenuPolicy.Tag = "20";
-			this.m_MenuPolicy.Text = "계정 정책";
+			this.m_MenuPolicy.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
+			this.m_MenuPolicy.Size = new System.Drawing.Size(220, 50);
+			this.m_MenuPolicy.TabIndex = 10;
+			this.m_MenuPolicy.Text = "계정 정책 ▾";
 			this.m_MenuPolicy.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			this.m_MenuPolicy.UseVisualStyleBackColor = false;
-			this.m_MenuPolicy.Click += new System.EventHandler(this.OnMainMenuClicked);
+			this.m_MenuPolicy.UseVisualStyleBackColor = true;
+			// 
+			// m_MenuInfo
+			// 
+			this.m_MenuInfo.Dock = System.Windows.Forms.DockStyle.Top;
+			this.m_MenuInfo.FlatAppearance.BorderSize = 0;
+			this.m_MenuInfo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.m_MenuInfo.ForeColor = System.Drawing.Color.White;
+			this.m_MenuInfo.Location = new System.Drawing.Point(0, 45);
+			this.m_MenuInfo.Name = "m_MenuInfo";
+			this.m_MenuInfo.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
+			this.m_MenuInfo.Size = new System.Drawing.Size(220, 45);
+			this.m_MenuInfo.TabIndex = 10;
+			this.m_MenuInfo.Tag = "10";
+			this.m_MenuInfo.Text = "PC 정보";
+			this.m_MenuInfo.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.m_MenuInfo.UseVisualStyleBackColor = true;
+			// 
+			// btnMenuDashboard
+			// 
+			this.btnMenuDashboard.Dock = System.Windows.Forms.DockStyle.Top;
+			this.btnMenuDashboard.FlatAppearance.BorderSize = 0;
+			this.btnMenuDashboard.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.btnMenuDashboard.ForeColor = System.Drawing.Color.White;
+			this.btnMenuDashboard.Location = new System.Drawing.Point(0, 0);
+			this.btnMenuDashboard.Name = "btnMenuDashboard";
+			this.btnMenuDashboard.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
+			this.btnMenuDashboard.Size = new System.Drawing.Size(220, 45);
+			this.btnMenuDashboard.TabIndex = 0;
+			this.btnMenuDashboard.Tag = "0";
+			this.btnMenuDashboard.Text = "대시보드";
+			this.btnMenuDashboard.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.btnMenuDashboard.UseVisualStyleBackColor = true;
 			// 
 			// panel3
 			// 
 			this.panel3.BackColor = System.Drawing.Color.Transparent;
-			this.panel3.Dock = System.Windows.Forms.DockStyle.Left;
-			this.panel3.Location = new System.Drawing.Point(200, 0);
+			this.panel3.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.panel3.Location = new System.Drawing.Point(220, 0);
 			this.panel3.Name = "panel3";
-			this.panel3.Size = new System.Drawing.Size(600, 525);
+			this.panel3.Size = new System.Drawing.Size(700, 600);
 			this.panel3.TabIndex = 7;
 			// 
 			// MainForm
 			// 
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-			this.BackColor = System.Drawing.Color.White;
-			this.ClientSize = new System.Drawing.Size(800, 525);
+			this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(27)))), ((int)(((byte)(34)))));
+			this.ClientSize = new System.Drawing.Size(920, 600);
 			this.Controls.Add(this.panel3);
 			this.Controls.Add(this.panel2);
 			this.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
@@ -386,6 +321,9 @@ namespace PC_Setting
 			this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
 			this.Text = "PC SETTINGS";
 			this.panel2.ResumeLayout(false);
+			this.pnlSubComputer.ResumeLayout(false);
+			this.pnlSubPolicy.ResumeLayout(false);
+			this.pnlSubAccount.ResumeLayout(false);
 			this.ResumeLayout(false);
 
 		}
@@ -401,14 +339,13 @@ namespace PC_Setting
 		private System.Windows.Forms.Button m_MenuPolicy;
 		private System.Windows.Forms.Button m_MenuInfo;
 		private System.Windows.Forms.Panel panel3;
-		private System.Windows.Forms.Button m_SubMenuInfo;
-		private System.Windows.Forms.Button m_MenuMain;
-		private System.Windows.Forms.Button m_SubMenuAccount;
-		private System.Windows.Forms.Button button1;
-		private System.Windows.Forms.Button btnMenuEventLog;
 		private System.Windows.Forms.Button btnMenuLocalAccount;
-		private System.Windows.Forms.Button btnMenuPrivilege;
 		private System.Windows.Forms.Button btnMenuDashboard;
+		private System.Windows.Forms.Panel pnlSubPolicy;
+		private System.Windows.Forms.Panel pnlSubComputer;
+		private System.Windows.Forms.Panel pnlSubAccount;
+		private System.Windows.Forms.Button button1;
+		private System.Windows.Forms.Button btnCatLocalPolicy;
+		private System.Windows.Forms.Button btnMenuSettings;
 	}
 }
-

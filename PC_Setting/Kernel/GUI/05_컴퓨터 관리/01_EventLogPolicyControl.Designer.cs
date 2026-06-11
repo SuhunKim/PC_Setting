@@ -241,7 +241,7 @@
 			this.userTabPage1.BackColor = System.Drawing.Color.White;
 			this.userTabPage1.Location = new System.Drawing.Point(2, 0);
 			this.userTabPage1.Name = "userTabPage1";
-			this.userTabPage1.Size = new System.Drawing.Size(597, 500);
+			this.userTabPage1.Size = new System.Drawing.Size(700, 600);
 			this.userTabPage1.TabIndex = 17;
 			// 
 			// label1
@@ -265,7 +265,7 @@
 			this.Controls.Add(this.label1);
 			this.Controls.Add(this.userTabPage1);
 			this.Name = "EventLogPolicyControl";
-			this.Size = new System.Drawing.Size(600, 500);
+			this.Size = new System.Drawing.Size(700, 600);
 			this.m_gbSetting1.ResumeLayout(false);
 			this.m_gbSetting1.PerformLayout();
 			this.groupBox1.ResumeLayout(false);

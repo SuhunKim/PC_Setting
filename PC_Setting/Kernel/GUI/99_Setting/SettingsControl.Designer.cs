@@ -50,7 +50,7 @@
 			this.pnlGridContainer.Location = new System.Drawing.Point(0, 0);
 			this.pnlGridContainer.Name = "pnlGridContainer";
 			this.pnlGridContainer.Padding = new System.Windows.Forms.Padding(15);
-			this.pnlGridContainer.Size = new System.Drawing.Size(600, 500);
+			this.pnlGridContainer.Size = new System.Drawing.Size(700, 600);
 			this.pnlGridContainer.TabIndex = 0;
 			// 
 			// dgvMenuSettings
@@ -95,7 +95,7 @@
 			this.dgvMenuSettings.RowHeadersVisible = false;
 			this.dgvMenuSettings.RowTemplate.Height = 32;
 			this.dgvMenuSettings.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-			this.dgvMenuSettings.Size = new System.Drawing.Size(570, 470);
+			this.dgvMenuSettings.Size = new System.Drawing.Size(670, 570);
 			this.dgvMenuSettings.TabIndex = 0;
 			// 
 			// colMenuId
@@ -103,7 +103,6 @@
 			this.colMenuId.HeaderText = "메뉴 ID";
 			this.colMenuId.Name = "colMenuId";
 			this.colMenuId.ReadOnly = true;
-			this.colMenuId.Width = 120;
 			// 
 			// colMenuName
 			// 
@@ -116,22 +115,22 @@
 			// 
 			this.colUseScore.HeaderText = "점수 반영";
 			this.colUseScore.Name = "colUseScore";
-			this.colUseScore.Width = 90;
+			this.colUseScore.Width = 80;
 			// 
 			// colEnable
 			// 
-			this.colEnable.HeaderText = "메뉴 활성화";
+			this.colEnable.HeaderText = "활성화";
 			this.colEnable.Name = "colEnable";
 			// 
 			// colAllowRefresh
 			// 
-			this.colAllowRefresh.HeaderText = "Refresh 사용";
+			this.colAllowRefresh.HeaderText = "Refresh";
 			this.colAllowRefresh.Name = "colAllowRefresh";
-			this.colAllowRefresh.Width = 110;
+			this.colAllowRefresh.Width = 70;
 			// 
 			// colAllowEdit
 			// 
-			this.colAllowEdit.HeaderText = "Edit(편집) 사용";
+			this.colAllowEdit.HeaderText = "Edit";
 			this.colAllowEdit.Name = "colAllowEdit";
 			this.colAllowEdit.Width = 110;
 			// 
@@ -142,7 +141,7 @@
 			this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(27)))), ((int)(((byte)(34)))));
 			this.Controls.Add(this.pnlGridContainer);
 			this.Name = "SettingsControl";
-			this.Size = new System.Drawing.Size(600, 500);
+			this.Size = new System.Drawing.Size(700, 600);
 			this.pnlGridContainer.ResumeLayout(false);
 			((System.ComponentModel.ISupportInitialize)(this.dgvMenuSettings)).EndInit();
 			this.ResumeLayout(false);

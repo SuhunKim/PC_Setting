@@ -52,7 +52,21 @@ namespace PC_Setting
 
 			this.ResumeLayout(false);
 		}
+		public bool Initialize()
+		{
+			try
+			{
+				bool bSuccess = true;
 
+
+				return bSuccess;
+			}
+			catch (Exception)
+			{
+
+				return false;
+			}
+		}
 		#endregion
 
 		#region class private
@@ -147,6 +161,8 @@ namespace PC_Setting
 				row.Cells["colAllowEdit"].Value = cfg.AllowEdit;
 			}
 		}
+
+
 
 		#endregion
 

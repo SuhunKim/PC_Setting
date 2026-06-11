@@ -21,6 +21,9 @@ public	class ControlPresenter
 
 		private NetworkSecurityControl m_NetworkSecurityControl;
 		private NetBIOSsettingControl m_NetBIOSsettingControl;
+
+		private SettingsControl m_settingsControl;
+
 		#endregion
 
 		#region class properties
@@ -100,6 +103,14 @@ public	class ControlPresenter
 				return m_NetBIOSsettingControl;
 			}
 		}
+		public SettingsControl SettingsControl
+		{
+			get
+			{
+				return m_settingsControl;
+			}
+		}
+
 		#endregion
 
 		#region class initialize
@@ -175,6 +186,10 @@ public	class ControlPresenter
 				m_NetBIOSsettingControl = new NetBIOSsettingControl();
 				m_NetBIOSsettingControl.MainForm = m_mainform;
 				bInitial &= m_NetBIOSsettingControl.Initialize();
+
+				m_settingsControl = new SettingsControl();
+				m_settingsControl.MainForm = m_mainform;
+				bInitial &= m_settingsControl.Initialize();
 
 				return bSuccess;
 			}

@@ -31,6 +31,7 @@
 			this.userTabPage1 = new PC_Setting.UserTabPage();
 			this.lstAdapters = new System.Windows.Forms.ListBox();
 			this.m_gbSetting1 = new System.Windows.Forms.GroupBox();
+			this.m_lbGlobalStatus = new System.Windows.Forms.Label();
 			this.rbDisable = new System.Windows.Forms.RadioButton();
 			this.rbEnable = new System.Windows.Forms.RadioButton();
 			this.rbDefault = new System.Windows.Forms.RadioButton();
@@ -41,7 +42,6 @@
 			this.label4 = new System.Windows.Forms.Label();
 			this.m_btnEditorOpen = new System.Windows.Forms.Button();
 			this.m_btnRefresh = new System.Windows.Forms.Button();
-			this.m_lbGlobalStatus = new System.Windows.Forms.Label();
 			this.m_gbSetting1.SuspendLayout();
 			this.SuspendLayout();
 			// 
@@ -51,7 +51,7 @@
 			this.userTabPage1.BackColor = System.Drawing.Color.White;
 			this.userTabPage1.Location = new System.Drawing.Point(2, 0);
 			this.userTabPage1.Name = "userTabPage1";
-			this.userTabPage1.Size = new System.Drawing.Size(597, 500);
+			this.userTabPage1.Size = new System.Drawing.Size(700, 600);
 			this.userTabPage1.TabIndex = 21;
 			// 
 			// lstAdapters
@@ -84,6 +84,15 @@
 			this.m_gbSetting1.TabIndex = 23;
 			this.m_gbSetting1.TabStop = false;
 			this.m_gbSetting1.Text = "NetBIOS 설정";
+			// 
+			// m_lbGlobalStatus
+			// 
+			this.m_lbGlobalStatus.AutoSize = true;
+			this.m_lbGlobalStatus.Location = new System.Drawing.Point(517, 197);
+			this.m_lbGlobalStatus.Name = "m_lbGlobalStatus";
+			this.m_lbGlobalStatus.Size = new System.Drawing.Size(35, 17);
+			this.m_lbGlobalStatus.TabIndex = 30;
+			this.m_lbGlobalStatus.Text = "FAIL";
 			// 
 			// rbDisable
 			// 
@@ -187,15 +196,6 @@
 			this.m_btnRefresh.UseVisualStyleBackColor = false;
 			this.m_btnRefresh.Click += new System.EventHandler(this.OnRefreshClick);
 			// 
-			// m_lbGlobalStatus
-			// 
-			this.m_lbGlobalStatus.AutoSize = true;
-			this.m_lbGlobalStatus.Location = new System.Drawing.Point(517, 197);
-			this.m_lbGlobalStatus.Name = "m_lbGlobalStatus";
-			this.m_lbGlobalStatus.Size = new System.Drawing.Size(35, 17);
-			this.m_lbGlobalStatus.TabIndex = 30;
-			this.m_lbGlobalStatus.Text = "FAIL";
-			// 
 			// NetBIOSsettingControl
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
@@ -206,7 +206,7 @@
 			this.Controls.Add(this.m_gbSetting1);
 			this.Controls.Add(this.userTabPage1);
 			this.Name = "NetBIOSsettingControl";
-			this.Size = new System.Drawing.Size(600, 500);
+			this.Size = new System.Drawing.Size(700, 600);
 			this.m_gbSetting1.ResumeLayout(false);
 			this.m_gbSetting1.PerformLayout();
 			this.ResumeLayout(false);

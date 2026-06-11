@@ -70,7 +70,7 @@ namespace PC_Setting
 			this.userTabPage1.BackColor = System.Drawing.Color.White;
 			this.userTabPage1.Location = new System.Drawing.Point(0, 0);
 			this.userTabPage1.Name = "userTabPage1";
-			this.userTabPage1.Size = new System.Drawing.Size(592, 462);
+			this.userTabPage1.Size = new System.Drawing.Size(700, 600);
 			this.userTabPage1.TabIndex = 1;
 			// 
 			// groupBox1
@@ -452,7 +452,7 @@ namespace PC_Setting
 			this.Controls.Add(this.groupBox1);
 			this.Controls.Add(this.userTabPage1);
 			this.Name = "EventAuditControl";
-			this.Size = new System.Drawing.Size(600, 500);
+			this.Size = new System.Drawing.Size(700, 600);
 			this.groupBox1.ResumeLayout(false);
 			this.groupBox1.PerformLayout();
 			this.ResumeLayout(false);

@@ -254,9 +254,10 @@ namespace PC_Setting
 			// 
 			this.userTabPage2._subTitle = "PC 정보";
 			this.userTabPage2.BackColor = System.Drawing.Color.White;
+			this.userTabPage2.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.userTabPage2.Location = new System.Drawing.Point(0, 0);
 			this.userTabPage2.Name = "userTabPage2";
-			this.userTabPage2.Size = new System.Drawing.Size(600, 500);
+			this.userTabPage2.Size = new System.Drawing.Size(700, 600);
 			this.userTabPage2.TabIndex = 14;
 			// 
 			// button1
@@ -281,7 +282,7 @@ namespace PC_Setting
 			this.Controls.Add(this.button2);
 			this.Controls.Add(this.userTabPage2);
 			this.Name = "UserInfoControl";
-			this.Size = new System.Drawing.Size(600, 500);
+			this.Size = new System.Drawing.Size(700, 600);
 			this.tableLayoutPanel1.ResumeLayout(false);
 			this.tableLayoutPanel1.PerformLayout();
 			this.panel1.ResumeLayout(false);

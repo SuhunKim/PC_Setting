@@ -7,8 +7,6 @@ namespace PC_Setting
 {
 	public partial class MainForm : Form
 	{
-
-
 		#region class member
 		/// <summary>
 		/// Mouse Move
@@ -16,12 +14,17 @@ namespace PC_Setting
 		private bool mouseDown;
 		private Point lastLocation;
 		/// <summary>
-		/// 
+		/// Menu Animation 
 		/// </summary>
-		private int m_iCurrentMenu;
+		private Timer m_timerMenu = new Timer();
+		private Panel m_pnlTargetExpand = null;
+		private Panel m_pnlTargetCollapse = null;
 
+		private int m_iCurrentMenu;
+		private List<Panel> m_listSubPanels = new List<Panel>();
 		private Button _currentActiveMenu = null;
-		
+		private Dictionary<int, int> m_lastMenuHistory = new Dictionary<int, int>();  //카테고리별 메뉴 히스토리 기억
+
 		/// <summary>
 		/// Manager member
 		/// </summary>
@@ -38,9 +41,6 @@ namespace PC_Setting
 		/// 
 		/// </summary>
 		private ControlPresenter m_controlPresenter;
-
-		private Dictionary<int, int> m_lastMenuHistory = new Dictionary<int, int>();
-
 
 		#endregion
 
@@ -156,6 +156,13 @@ namespace PC_Setting
 				return m_controlPresenter.NetBIOSsettingControl;
 			}
 		}
+		public SettingsControl SettingsControl
+		{
+			get
+			{
+				return m_controlPresenter.SettingsControl;
+			}
+		}
 		#endregion
 
 		#region class initialize
@@ -166,8 +173,15 @@ namespace PC_Setting
 		{
 			InitializeComponent();
 
+			//Menu Animation Timer 
+			m_timerMenu.Interval = 10;
+			m_timerMenu.Tick += TimerMenu_Tick;
+
+
+
+			//Menu Init
 			Initialize_MenuUI();
-			//m_MenuCache = new Dictionary<int, Control>();
+
 			m_iCurrentMenu = 0;
 
 			m_lastMenuHistory[0] = 0;
@@ -178,6 +192,8 @@ namespace PC_Setting
 
 			m_lastMenuHistory[90] = 91;
 
+			
+			//Default
 			Initialize();
 
 			UIMenuChanged(m_iCurrentMenu);
@@ -186,14 +202,49 @@ namespace PC_Setting
 		private void Initialize_MenuUI()
 		{
 			panel2.BackColor = ColorRGB.C_BG_SIDEBAR;
+			m_listSubPanels.Clear();
 
+
+			SetupAccordionPanel(pnlSubAccount);
+			SetupAccordionPanel(pnlSubPolicy);
+			SetupAccordionPanel(pnlSubComputer);
+
+			// 1.  서브 패널 등
+			m_listSubPanels.Clear();
+			m_listSubPanels.Add(pnlSubAccount);
+			m_listSubPanels.Add(pnlSubPolicy);
+			m_listSubPanels.Add(pnlSubComputer);
+
+			// 2. 카테고리
+			BindCategoryButton(m_MenuPolicy, pnlSubAccount);       // 계정 정책
+			BindCategoryButton(btnCatLocalPolicy, pnlSubPolicy);   // 로컬 정책 (디자이너에 추가함)
+			BindCategoryButton(m_MenuComputerMgr, pnlSubComputer); // 컴퓨터 관리
+
+
+			// 3. 서브/메인 메뉴 버튼 연동
 			BindMenuButton(btnMenuDashboard, "Dashboard");
-			BindMenuButton(btnMenuPrivilege, "Privilege");
-			BindMenuButton(btnMenuLocalAccount, "LocalAccount");
-			BindMenuButton(btnMenuEventLog, "EventLog");
+			BindMenuButton(m_MenuInfo, "Information");
 
+			// pnlSubAccount 내부
+			BindMenuButton(m_SubMenuPassword, "Policy_Password");
+			BindMenuButton(btnMenuLocalAccount, "Policy_UserAccount");
+
+			// pnlSubPolicy 내부
+			BindMenuButton(m_SubMenuAudit, "Policy_EventAudit");
+			BindMenuButton(m_SubMenuPrivilege, "Policy_PrivilegeRight");
+
+			// pnlSubComputer 내부
+			BindMenuButton(button2, "Computer_EventLogPolicy");
+			BindMenuButton(button3, "Computer_NetworkSecurity");
+			BindMenuButton(button1, "Computer_NetBIOS");
+
+			// 환경 설정
+			BindMenuButton(btnMenuSettings, "Setting");
+
+			// 초기 상태: 서브메뉴 패널 모두 숨김
 			HideAllSubMenus();
 		}
+
 
 		/// <summary>
 		/// 
@@ -213,8 +264,6 @@ namespace PC_Setting
 				//Control Init
 				bSuccess = Initialize_Control();
 
-				//Menu
-				Initialize_Menu();
 			}
 			catch (Exception)
 			{
@@ -283,55 +332,12 @@ namespace PC_Setting
 				m_controlPresenter = new ControlPresenter(this);
 				bSuccess &= m_controlPresenter.Initialize();
 
-
-
-
 				return bSuccess;
 			}
 			catch (Exception)
 			{
 
 				return false;
-			}
-		}
-		/// <summary>
-		/// 
-		/// </summary>
-		private void Initialize_Menu()
-		{
-			try
-			{
-				int iIndex = 0;
-
-				//Dictionary<eMainMenu, List<string>> hashMainToSubMenu = new Dictionary<eMainMenu, List<string>>();
-
-				//foreach (Control control in m_listFormControl)
-				//{
-				//	Menu_Sub menu_Sub = new Menu_Sub();
-				//	menu_Sub.Initialize("SubIcon.arrow_down.png");
-				//	menu_Sub._SubMenu_Index = iIndex;
-				//	menu_Sub._SubMenu_IsSelected = false;
-				//	menu_Sub._SubMenu_TitleText = control.Text;
-				//	menu_Sub.SubMenuClicked += OnSubMenuClicked;
-
-				//	eMainMenu eMain = GetMainMenuEnum(iIndex);
-
-				//	if (!hashMainToSubMenu.ContainsKey(eMain))
-				//	{
-				//		hashMainToSubMenu.Add(eMain, new List<Menu_Sub>());
-				//	}
-
-				//	hashMainToSubMenu[eMain].Add(menu_Sub);
-				//	m_listMenuSub.Add(menu_Sub);
-
-				//	iIndex++;
-				//}
-
-				//Initialize_SubMenuDetail(hashMainToSubMenu);
-			}
-			catch (System.Exception ex)
-			{
-
 			}
 		}
 		#endregion
@@ -361,7 +367,7 @@ namespace PC_Setting
 
 					case (int)eMainMenu.Computer_NetBIOS: return NetBIOSsettingControl;
 
-
+					case (int)eMainMenu.Setting: return SettingsControl;
 
 					default:
 						return null;
@@ -372,131 +378,38 @@ namespace PC_Setting
 				return null;
 			}
 		}
-		private void BindMenuButton(Button btn, string menuId)
+		private Button CreateMenuButton(string title, string configId, int tagValue, bool isSubMenu)
 		{
-			if (btn == null) return;
-
-			btn.Tag = btn.Tag;	//menuId; // ID 저장
-			btn.FlatStyle = FlatStyle.Flat;
+			Button btn = new Button
+			{
+				Text = title,
+				Tag = tagValue,
+				Dock = DockStyle.Top,
+				Height = 45,
+				FlatStyle = FlatStyle.Flat,
+				BackColor = ColorRGB.C_BG_SIDEBAR,
+				Font = new Font("맑은 고딕", 9, FontStyle.Regular),
+				TextAlign = ContentAlignment.MiddleLeft,
+				Padding = new Padding(isSubMenu ? 35 : 15, 0, 0, 0)
+			};
 			btn.FlatAppearance.BorderSize = 0;
-			btn.BackColor = ColorRGB.C_BG_SIDEBAR;
-			btn.TextAlign = ContentAlignment.MiddleLeft;
-			btn.Padding = new Padding(30, 0, 0, 0); // 서브메뉴 들여쓰기
 
-			// Config에서 권한 확인
-			MenuConfig cfg = ActiveMenuManager.Instance.GetConfig(menuId);
-
+			MenuConfig cfg = ActiveMenuManager.Instance.GetConfig(configId);
 			if (!cfg.Enable)
 			{
-				// 메뉴 비활성화 (클릭 불가, 흐린 색상)
 				btn.ForeColor = ColorRGB.C_TEXT_DISABLED;
 				btn.Enabled = false;
 			}
 			else
 			{
-				// 메뉴 활성화 (클릭 가능, Hover 이벤트 추가)
 				btn.ForeColor = ColorRGB.C_TEXT_PRI;
 				btn.Cursor = Cursors.Hand;
-				btn.MouseEnter += (s, e) => { if (s != _currentActiveMenu) ((Button)s).BackColor = ColorRGB.C_BG_HOVER; };
-				btn.MouseLeave += (s, e) => { if (s != _currentActiveMenu) ((Button)s).BackColor = ColorRGB.C_BG_SIDEBAR; };
-				btn.Click += MenuButton_Click;
+				btn.MouseEnter += (s, e) => { if (s != _currentActiveMenu) btn.BackColor = ColorRGB.C_BG_HOVER; };
+				btn.MouseLeave += (s, e) => { if (s != _currentActiveMenu) btn.BackColor = ColorRGB.C_BG_SIDEBAR; };
+
+				btn.Click += OnMainMenuClicked;
 			}
-		}
-		private void HideAllSubMenus()
-		{
-			// 디자이너에 생성된 서브메뉴 패널들을 모두 숨깁니다.
-			// pnlSubAccount.Visible = false;
-			// pnlSubComputer.Visible = false;
-			// pnlSubPolicy.Visible = false;
-		}
-
-		// 카테고리 버튼 클릭 이벤트 (예: '컴퓨터 관리' 클릭)
-		private void btnCategoryComputer_Click(object sender, EventArgs e)
-		{
-			// ToggleSubMenu(pnlSubComputer);
-		}
-
-		// 실제 서브 메뉴 클릭 시
-		private void MenuButton_Click(object sender, EventArgs e)
-		{
-			Button clickedBtn = sender as Button;
-			if (clickedBtn == null) return;
-
-			// 이전 활성화 메뉴 색상 복구
-			if (_currentActiveMenu != null)
-			{
-				_currentActiveMenu.BackColor = ColorRGB.C_BG_SIDEBAR;
-			}
-
-			// 현재 메뉴 강조 (연한 배경색으로 표시 요청하신 부분)
-			_currentActiveMenu = clickedBtn;
-			_currentActiveMenu.BackColor =ColorRGB.C_BG_ACTIVE;
-
-			string menuId = clickedBtn.Tag.ToString();
-			LoadPage(menuId);
-		}
-
-		private void LoadPage(string menuId)
-		{
-			// menuId에 맞춰서 panel3에 컨트롤 로드 (기존 대리님 코드 유지)
-			// if (menuId == "LocalAccount") { ... }
-		}
-		#endregion
-
-		#region class public
-		public void ToggleSubMenu(Panel subMenuPanel)
-		{
-			if (subMenuPanel.Visible == false)
-			{
-				HideAllSubMenus();
-				subMenuPanel.Visible = true;
-			}
-			else
-			{
-				subMenuPanel.Visible = false;
-			}
-		}
-		#endregion
-
-		#region  class event
-		/// <summary>
-		/// 
-		/// </summary>
-		private void OnMainMenuClicked(object sender, EventArgs e)
-		{
-			Button button = (Button)sender;
-
-			if (button.Tag == null)
-				return;
-
-			int iTag = Convert.ToInt32(button.Tag);
-			int iCategory = (iTag / 10) * 10;
-			int iSubMenu = iTag % 10;
-
-			if (iSubMenu == 0)
-			{
-				if (m_lastMenuHistory.ContainsKey(iCategory))
-				{
-					iTag = m_lastMenuHistory[iCategory]; //히스토리로 지정
-				}
-				else
-				{
-					iTag = iCategory + 1; //첫번쨰 서브메뉴
-				}
-			}
-			else
-			{
-				m_lastMenuHistory[iCategory] = iTag;
-			}
-
-
-
-			if (m_iCurrentMenu == iTag)
-			{
-				return;
-			}
-
-			UIMenuChanged(iTag);
+			return btn;
 		}
 		/// <summary>
 		/// 
@@ -532,6 +445,184 @@ namespace PC_Setting
 			{
 				MessageBox.Show(ex.Message);
 			}
+		}
+		private void BindCategoryButton(Button btn, Panel targetSubPanel)
+		{
+			if (btn == null || targetSubPanel == null) return;
+
+			// 기본 디자인 세팅
+			btn.FlatStyle = FlatStyle.Flat;
+			btn.FlatAppearance.BorderSize = 0;
+			btn.BackColor = ColorRGB.C_BG_SIDEBAR;
+			btn.ForeColor = ColorRGB.C_TEXT_PRI;
+			btn.Cursor = Cursors.Hand;
+
+			btn.Click += (s, e) => ToggleSubMenu(targetSubPanel);
+		}
+		private void BindMenuButton(Button btn, string configId)
+		{
+			if (btn == null) return;
+
+			btn.FlatStyle = FlatStyle.Flat;
+			btn.FlatAppearance.BorderSize = 0;
+			btn.BackColor = ColorRGB.C_BG_SIDEBAR;
+
+			// ConfigManager(ActiveMenuManager)에서 권한 확인
+			MenuConfig cfg = ActiveMenuManager.Instance.GetConfig(configId);
+
+			if (!cfg.Enable)
+			{
+				// XML 설정에서 메뉴가 차단됨 (회색 처리, 클릭 이벤트 연결 안 함)
+				btn.ForeColor = ColorRGB.C_TEXT_DISABLED;
+				btn.Enabled = false;
+			}
+			else
+			{
+				// 정상 활성화 메뉴
+				btn.ForeColor = ColorRGB.C_TEXT_PRI;
+				btn.Cursor = Cursors.Hand;
+
+				// 마우스 올렸을 때 다크 테마 Hover 효과
+				btn.MouseEnter += (s, e) => { if (s != _currentActiveMenu) btn.BackColor = ColorRGB.C_BG_HOVER; };
+				btn.MouseLeave += (s, e) => { if (s != _currentActiveMenu) btn.BackColor = ColorRGB.C_BG_SIDEBAR; };
+
+				// 💡 대리님의 기존 화면 전환 로직에 클릭 이벤트 매핑!
+				btn.Click += OnMainMenuClicked;
+			}
+		}
+		#endregion
+
+		#region class public
+		/// <summary>
+		/// 
+		/// </summary>
+		public void ToggleSubMenu(Panel subMenuPanel)
+		{
+			if (subMenuPanel == null) return;
+			if (m_timerMenu.Enabled) return; //꼬임 방지
+
+			if (subMenuPanel.Height > 0)
+			{
+				m_pnlTargetCollapse = subMenuPanel;
+				m_pnlTargetExpand = null;
+			}
+			else
+			{
+				m_pnlTargetExpand = subMenuPanel;
+				m_pnlTargetCollapse = null;
+
+				foreach (var pnl in m_listSubPanels)
+				{
+					if (pnl != subMenuPanel && pnl.Height > 0)
+					{
+						m_pnlTargetCollapse = pnl;
+						break;
+					}
+				}
+			}
+			m_timerMenu.Start();
+
+			//if (subMenuPanel == null) return;
+			//bool isCurrentlyVisible = subMenuPanel.Visible;
+
+			//HideAllSubMenus();
+
+			//subMenuPanel.Visible = !isCurrentlyVisible;
+		}
+		/// <summary>
+		/// 
+		/// </summary>
+		private void TimerMenu_Tick(object sender, EventArgs e)
+		{
+			int step = 20; // 애니메이션 속도 조절
+			bool isDone = true;
+
+			// 열려있는 패널 접기
+			if (m_pnlTargetCollapse != null)
+			{
+				m_pnlTargetCollapse.Height -= step;
+				if (m_pnlTargetCollapse.Height <= 0)
+				{
+					m_pnlTargetCollapse.Height = 0;
+				}
+				else { isDone = false; }
+			}
+
+			// 누른 패널 펼치기
+			if (m_pnlTargetExpand != null)
+			{
+				int maxHeight = Convert.ToInt32(m_pnlTargetExpand.Tag); 
+				m_pnlTargetExpand.Height += step;
+				if (m_pnlTargetExpand.Height >= maxHeight)
+				{
+					m_pnlTargetExpand.Height = maxHeight;
+				}
+				else { isDone = false; }
+			}
+
+			// 둘 다 목표치에 도달했다면 타이머 정지 (챡!)
+			if (isDone)
+			{
+				m_timerMenu.Stop();
+				m_pnlTargetCollapse = null;
+				m_pnlTargetExpand = null;
+			}
+		}
+		private void HideAllSubMenus()
+		{
+			foreach (var pnl in m_listSubPanels)
+			{
+				if (pnl != null) pnl.Visible = false;
+			}
+		}
+		#endregion
+
+		#region  class event
+		/// <summary>
+		/// 
+		/// </summary>
+		private void OnMainMenuClicked(object sender, EventArgs e)
+		{
+			Button button = (Button)sender;
+
+			if (button.Tag == null)
+				return;
+
+			if (_currentActiveMenu != null && _currentActiveMenu != button)
+			{
+				_currentActiveMenu.BackColor = ColorRGB.C_BG_SIDEBAR;
+			}
+			_currentActiveMenu = button;
+			_currentActiveMenu.BackColor = ColorRGB.C_BG_ACTIVE;
+
+			int iTag = Convert.ToInt32(button.Tag);
+			int iCategory = (iTag / 10) * 10;
+			int iSubMenu = iTag % 10;
+
+			if (iSubMenu == 0)
+			{
+				if (m_lastMenuHistory.ContainsKey(iCategory))
+				{
+					iTag = m_lastMenuHistory[iCategory]; //히스토리로 지정
+				}
+				else
+				{
+					iTag = iCategory + 1; //첫번쨰 서브메뉴
+				}
+			}
+			else
+			{
+				m_lastMenuHistory[iCategory] = iTag;
+			}
+
+
+
+			if (m_iCurrentMenu == iTag)
+			{
+				return;
+			}
+
+			UIMenuChanged(iTag);
 		}
 		#endregion
 
@@ -588,6 +679,17 @@ namespace PC_Setting
 		private void UICloseMouseClick(object sender, MouseEventArgs e)
 		{
 			this.Close();
+		}
+		/// <summary>
+		/// 
+		/// </summary>
+		private void SetupAccordionPanel(Panel pnl)
+		{
+			if (pnl == null) return;
+			pnl.Tag = pnl.Height; // 펼쳐졌을 때의 목표 높이를 Tag에 저장! (예: 90, 135 등)
+			pnl.Height = 0;       // 높이를 0으로 만들어 접어둠
+			pnl.Visible = true;   // Visible은 true로 둬야 애니메이션이 보입니다.
+			m_listSubPanels.Add(pnl);
 		}
 		#endregion
 
