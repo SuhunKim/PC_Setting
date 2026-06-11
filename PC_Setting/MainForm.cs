@@ -205,15 +205,10 @@ namespace PC_Setting
 			m_listSubPanels.Clear();
 
 
+			// 1.  서브 패널 등
 			SetupAccordionPanel(pnlSubAccount);
 			SetupAccordionPanel(pnlSubPolicy);
 			SetupAccordionPanel(pnlSubComputer);
-
-			// 1.  서브 패널 등
-			m_listSubPanels.Clear();
-			m_listSubPanels.Add(pnlSubAccount);
-			m_listSubPanels.Add(pnlSubPolicy);
-			m_listSubPanels.Add(pnlSubComputer);
 
 			// 2. 카테고리
 			BindCategoryButton(m_MenuPolicy, pnlSubAccount);       // 계정 정책
@@ -378,39 +373,6 @@ namespace PC_Setting
 				return null;
 			}
 		}
-		private Button CreateMenuButton(string title, string configId, int tagValue, bool isSubMenu)
-		{
-			Button btn = new Button
-			{
-				Text = title,
-				Tag = tagValue,
-				Dock = DockStyle.Top,
-				Height = 45,
-				FlatStyle = FlatStyle.Flat,
-				BackColor = ColorRGB.C_BG_SIDEBAR,
-				Font = new Font("맑은 고딕", 9, FontStyle.Regular),
-				TextAlign = ContentAlignment.MiddleLeft,
-				Padding = new Padding(isSubMenu ? 35 : 15, 0, 0, 0)
-			};
-			btn.FlatAppearance.BorderSize = 0;
-
-			MenuConfig cfg = ActiveMenuManager.Instance.GetConfig(configId);
-			if (!cfg.Enable)
-			{
-				btn.ForeColor = ColorRGB.C_TEXT_DISABLED;
-				btn.Enabled = false;
-			}
-			else
-			{
-				btn.ForeColor = ColorRGB.C_TEXT_PRI;
-				btn.Cursor = Cursors.Hand;
-				btn.MouseEnter += (s, e) => { if (s != _currentActiveMenu) btn.BackColor = ColorRGB.C_BG_HOVER; };
-				btn.MouseLeave += (s, e) => { if (s != _currentActiveMenu) btn.BackColor = ColorRGB.C_BG_SIDEBAR; };
-
-				btn.Click += OnMainMenuClicked;
-			}
-			return btn;
-		}
 		/// <summary>
 		/// 
 		/// </summary>
@@ -560,7 +522,6 @@ namespace PC_Setting
 				else { isDone = false; }
 			}
 
-			// 둘 다 목표치에 도달했다면 타이머 정지 (챡!)
 			if (isDone)
 			{
 				m_timerMenu.Stop();
@@ -572,7 +533,7 @@ namespace PC_Setting
 		{
 			foreach (var pnl in m_listSubPanels)
 			{
-				if (pnl != null) pnl.Visible = false;
+				if (pnl != null) pnl.Height = 0;
 			}
 		}
 		#endregion

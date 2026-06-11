@@ -14,7 +14,7 @@ namespace PC_Setting
 	public partial class BasicControl : UserControlBase//  UserControl, IMenuPage
 	{
 		#region class member
-		public override string MenuId => "LocalAccount";
+		public override string MenuId => "Dashboard";
 		/// <summary>
 		/// 
 		/// </summary>
@@ -170,7 +170,6 @@ namespace PC_Setting
 			m_secureItems = 0;
 			if (m_dtSecurityStatus != null) m_dtSecurityStatus.Clear();
 
-			// (기존의 각 Manager try-catch 수집 코드 생략. 이전처럼 1~5번 넣으시면 됩니다!)
 			try
 			{
 				if (PrivilegeRightsManager != null)
@@ -181,13 +180,11 @@ namespace PC_Setting
 				}
 			}
 			catch { }
-			// ... (로컬 계정, 네트워크 보안 등 기존 try-catch 수집 로직 복붙 유지) ...
 
 			try
 			{
 				int percentage = m_totalItems == 0 ? 0 : (int)Math.Round((double)m_secureItems / m_totalItems * 100);
 
-				// 💡 컴포넌트의 Value와 ProgressColor 프로퍼티만 바꿔주면 스스로 알아서 애니메이션 & 텍스트를 그립니다!
 				m_circularChart.Value = percentage;
 				m_circularChart.ProgressColor = percentage == 100 ? ColorRGB.C_GREEN : (percentage >= 70 ? Color.FromArgb(210, 153, 34) : ColorRGB.C_RED);
 
@@ -195,6 +192,7 @@ namespace PC_Setting
 			}
 			catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"[UI Update Error] {ex.Message}"); }
 		}
+
 		public override void RefreshData()
 		{
 			ExcuteRefresh();
@@ -222,19 +220,18 @@ namespace PC_Setting
 			if (dgvSecurityDetails.Columns[e.ColumnIndex].Name == "Status" && e.Value != null)
 			{
 				string status = e.Value.ToString();
-				if (status == "안전")
+				if (status == "PASS")
 				{
-					e.CellStyle.ForeColor = Color.Green;
+					e.CellStyle.ForeColor = ColorRGB.C_GREEN;
 					e.CellStyle.Font = new Font(dgvSecurityDetails.Font, FontStyle.Bold);
 				}
-				else if (status == "취약")
+				else if (status == "FAIL")
 				{
-					e.CellStyle.ForeColor = Color.Red;
+					e.CellStyle.ForeColor = ColorRGB.C_RED;
 					e.CellStyle.Font = new Font(dgvSecurityDetails.Font, FontStyle.Bold);
 				}
 			}
 		}
-
 		#endregion
 	}
 }
