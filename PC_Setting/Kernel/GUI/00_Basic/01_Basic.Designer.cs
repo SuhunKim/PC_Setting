@@ -21,6 +21,7 @@ namespace PC_Setting
 			System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
 			System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
 			this.pnlHeader = new System.Windows.Forms.Panel();
+			this.button1 = new System.Windows.Forms.Button();
 			this.btnRefresh = new System.Windows.Forms.Button();
 			this.lblHeaderSub = new System.Windows.Forms.Label();
 			this.lblHeaderTitle = new System.Windows.Forms.Label();
@@ -40,7 +41,8 @@ namespace PC_Setting
 			// 
 			// pnlHeader
 			// 
-			this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(17)))), ((int)(((byte)(23)))));
+			this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
+			this.pnlHeader.Controls.Add(this.button1);
 			this.pnlHeader.Controls.Add(this.btnRefresh);
 			this.pnlHeader.Controls.Add(this.lblHeaderSub);
 			this.pnlHeader.Controls.Add(this.lblHeaderTitle);
@@ -49,6 +51,22 @@ namespace PC_Setting
 			this.pnlHeader.Name = "pnlHeader";
 			this.pnlHeader.Size = new System.Drawing.Size(700, 60);
 			this.pnlHeader.TabIndex = 0;
+			// 
+			// button1
+			// 
+			this.button1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+			this.button1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(38)))), ((int)(((byte)(45)))));
+			this.button1.BackgroundImage = global::PC_Setting.Properties.Resources.Refresh32;
+			this.button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+			this.button1.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(54)))), ((int)(((byte)(61)))));
+			this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.button1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.button1.Location = new System.Drawing.Point(442, 15);
+			this.button1.Name = "button1";
+			this.button1.Size = new System.Drawing.Size(32, 32);
+			this.button1.TabIndex = 2;
+			this.button1.UseVisualStyleBackColor = false;
+			this.button1.Click += new System.EventHandler(this.OnRefreshClick);
 			// 
 			// btnRefresh
 			// 
@@ -89,7 +107,7 @@ namespace PC_Setting
 			// 
 			// pnlTopCard
 			// 
-			this.pnlTopCard.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(35)))), ((int)(((byte)(48)))));
+			this.pnlTopCard.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
 			this.pnlTopCard.Controls.Add(this.m_circularChart);
 			this.pnlTopCard.Controls.Add(this.lblScoreDetail);
 			this.pnlTopCard.Dock = System.Windows.Forms.DockStyle.Top;
@@ -102,7 +120,7 @@ namespace PC_Setting
 			// m_circularChart
 			// 
 			this.m_circularChart.BackColor = System.Drawing.Color.Transparent;
-			this.m_circularChart.BaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(17)))), ((int)(((byte)(23)))));
+			this.m_circularChart.BaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
 			this.m_circularChart.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
 			this.m_circularChart.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
 			this.m_circularChart.Location = new System.Drawing.Point(19, 22);
@@ -126,7 +144,7 @@ namespace PC_Setting
 			// 
 			// pnlGridContainer
 			// 
-			this.pnlGridContainer.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(27)))), ((int)(((byte)(34)))));
+			this.pnlGridContainer.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
 			this.pnlGridContainer.Controls.Add(this.dgvSecurityDetails);
 			this.pnlGridContainer.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.pnlGridContainer.Location = new System.Drawing.Point(0, 220);
@@ -140,14 +158,14 @@ namespace PC_Setting
 			this.dgvSecurityDetails.AllowUserToAddRows = false;
 			this.dgvSecurityDetails.AllowUserToDeleteRows = false;
 			this.dgvSecurityDetails.AllowUserToResizeRows = false;
-			this.dgvSecurityDetails.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(27)))), ((int)(((byte)(34)))));
+			this.dgvSecurityDetails.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
 			this.dgvSecurityDetails.BorderStyle = System.Windows.Forms.BorderStyle.None;
 			this.dgvSecurityDetails.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.Single;
 			dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-			dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(17)))), ((int)(((byte)(23)))));
+			dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(30)))), ((int)(((byte)(30)))));
 			dataGridViewCellStyle1.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Bold);
 			dataGridViewCellStyle1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
-			dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(17)))), ((int)(((byte)(23)))));
+			dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(30)))), ((int)(((byte)(30)))));
 			dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
 			dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
 			this.dgvSecurityDetails.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
@@ -158,10 +176,10 @@ namespace PC_Setting
             this.ColCategory,
             this.ColPolicyName});
 			dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-			dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(27)))), ((int)(((byte)(34)))));
+			dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(38)))), ((int)(((byte)(35)))));
 			dataGridViewCellStyle2.Font = new System.Drawing.Font("맑은 고딕", 9F);
 			dataGridViewCellStyle2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
-			dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(38)))), ((int)(((byte)(45)))));
+			dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(44)))), ((int)(((byte)(50)))), ((int)(((byte)(45)))));
 			dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
 			dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
 			this.dgvSecurityDetails.DefaultCellStyle = dataGridViewCellStyle2;
@@ -240,5 +258,6 @@ namespace PC_Setting
 		private System.Windows.Forms.DataGridViewTextBoxColumn ColCategory;
 		private System.Windows.Forms.DataGridViewTextBoxColumn ColPolicyName;
 		private CircularProgressBar m_circularChart;
+		private System.Windows.Forms.Button button1;
 	}
 }

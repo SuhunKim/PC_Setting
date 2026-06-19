@@ -1,12 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
 using System.Drawing;
-using System.Drawing.Drawing2D;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace PC_Setting
@@ -58,7 +52,7 @@ namespace PC_Setting
 		/// <summary>
 		/// 
 		/// </summary>
-		public PasswordPolicyManager SystemAccessManager
+		public PasswordPolicyManager PasswordPolicyManager
 		{
 			get
 			{
@@ -146,6 +140,12 @@ namespace PC_Setting
 
 
 		}
+		protected override void Initialize_Color()
+		{
+			base.Initialize_Color(); // 부모의 기본 배경색 적용
+
+			m_circularChart.ProgressColor = ColorRGB.C_PROGRESS_GOOD;
+		}
 		#endregion
 
 		#region class private
@@ -170,6 +170,49 @@ namespace PC_Setting
 			m_secureItems = 0;
 			if (m_dtSecurityStatus != null) m_dtSecurityStatus.Clear();
 
+			// 1. 암호 정책
+			try
+			{
+				if (PasswordPolicyManager != null)
+				{
+					clPasswordPolicy data = PasswordPolicyManager.GetPasswordPolicy();  //GetCurrentStatus();
+					if (!(data is null))	//.PasswordComplexityEnabled != null ||data.MinPasswordLength >=0 )
+					{
+						//AddRow(data.PasswordComplexityEnabled.Value.IsSecure, "암호 정책", kvp.Value.DisplayName ?? kvp.Key.ToString());
+						//AddRow(data.MinPasswordLength, "암호 정책", kvp.Value.DisplayName ?? kvp.Key.ToString());
+
+
+						
+					}
+				}
+			}
+			catch { }
+
+			// 2. 로컬 계정 보안
+			try
+			{
+				if (LocalAccountManager != null)
+				{
+					var data = LocalAccountManager.GetCurrentStatus();
+					if (data?.PolicyMap != null) foreach (var kvp in data.PolicyMap)
+							AddRow(kvp.Value.IsSecure, "로컬 계정 보안", kvp.Value.DisplayName ?? kvp.Key.ToString());
+				}
+			}
+			catch { }
+
+			// 3. 감사 정책
+			try
+			{
+				if (EventAuditManager != null)
+				{
+					var data = EventAuditManager.GetAuditPolicy();	//GetCurrentAuditPolicy();
+					//if (data?.AuditMap != null) foreach (var kvp in data.AuditMap)
+					//		AddRow(kvp.Value.IsSecure, "감사 정책", kvp.Value.DisplayName ?? kvp.Key.ToString());
+				}
+			}
+			catch { }
+
+			// 4. 사용자 권한 할당
 			try
 			{
 				if (PrivilegeRightsManager != null)
@@ -181,16 +224,64 @@ namespace PC_Setting
 			}
 			catch { }
 
+			// 5. 이벤트 로그 정책
+			try
+			{
+				if (EventLogPolicyManager != null)
+				{
+					var data = EventLogPolicyManager.GetCurrentStatus();
+					if (data?.PolicyMap != null) foreach (var kvp in data.PolicyMap)
+							AddRow(kvp.Value.IsSecure, "이벤트 로그 정책", kvp.Value.DisplayName ?? kvp.Key.ToString());
+				}
+			}
+			catch { }
+
+			// 6. 네트워크 보안
+			try
+			{
+				if (NetworkSecurityManager != null)
+				{
+					var data = NetworkSecurityManager.GetCurrentStatus();
+					if (data?.PolicyMap != null) foreach (var kvp in data.PolicyMap)
+							AddRow(kvp.Value.IsSecure, "네트워크 보안", kvp.Value.DisplayName ?? kvp.Key.ToString());
+				}
+			}
+			catch { }
+
+			// 7. NetBIOS 설정
+			try
+			{
+				if (NetbiosPolicyManager != null)
+				{
+					var data = NetbiosPolicyManager.GetAdapters();
+					if (data != null) foreach (var item in data)
+							AddRow(item.NetbiosOptions == 2, "NetBIOS 설정", item.Description ?? item.Index.ToString());
+				}
+			}
+			catch { }
+
+			// 차트 및 UI 텍스트 갱신
 			try
 			{
 				int percentage = m_totalItems == 0 ? 0 : (int)Math.Round((double)m_secureItems / m_totalItems * 100);
 
-				m_circularChart.Value = percentage;
-				m_circularChart.ProgressColor = percentage == 100 ? ColorRGB.C_GREEN : (percentage >= 70 ? Color.FromArgb(210, 153, 34) : ColorRGB.C_RED);
+				if (m_circularChart != null)
+				{
+					m_circularChart.Value = percentage;
+					m_circularChart.ProgressColor = percentage == 100 ? ColorRGB.C_GREEN : (percentage >= 70 ? ColorRGB.C_YELLOW : ColorRGB.C_RED);
+				}
 
-				lblScoreDetail.Text = $"총 {m_totalItems}개 점검 항목 중\n[정상 운영: {m_secureItems}개]   [보안 취약: {m_totalItems - m_secureItems}개]";
+				if (lblScoreDetail != null)
+				{
+					lblScoreDetail.Text = string.Format("총 {0}개 점검 항목 중\n[정상 운영: {1}개]   [보안 취약: {2}개]", m_totalItems, m_secureItems, m_totalItems - m_secureItems);
+				}
 			}
-			catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"[UI Update Error] {ex.Message}"); }
+			catch (Exception ex)
+			{
+				System.Diagnostics.Debug.WriteLine(string.Format("\"[UI Update Error] {0}", ex.Message));
+
+			}
+
 		}
 
 		public override void RefreshData()

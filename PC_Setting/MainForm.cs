@@ -177,11 +177,6 @@ namespace PC_Setting
 			m_timerMenu.Interval = 10;
 			m_timerMenu.Tick += TimerMenu_Tick;
 
-
-
-			//Menu Init
-			Initialize_MenuUI();
-
 			m_iCurrentMenu = 0;
 
 			m_lastMenuHistory[0] = 0;
@@ -212,29 +207,29 @@ namespace PC_Setting
 
 			// 2. 카테고리
 			BindCategoryButton(m_MenuPolicy, pnlSubAccount);       // 계정 정책
-			BindCategoryButton(btnCatLocalPolicy, pnlSubPolicy);   // 로컬 정책 (디자이너에 추가함)
+			BindCategoryButton(m_MenuLocalPolicy, pnlSubPolicy);   // 로컬 정책 (디자이너에 추가함)
 			BindCategoryButton(m_MenuComputerMgr, pnlSubComputer); // 컴퓨터 관리
 
 
 			// 3. 서브/메인 메뉴 버튼 연동
-			BindMenuButton(btnMenuDashboard, "Dashboard");
+			BindMenuButton(m_MenuDashboard, "Dashboard");
 			BindMenuButton(m_MenuInfo, "Information");
 
 			// pnlSubAccount 내부
 			BindMenuButton(m_SubMenuPassword, "Policy_Password");
-			BindMenuButton(btnMenuLocalAccount, "Policy_UserAccount");
+			BindMenuButton(m_SubMenuLocalAccount, "Policy_UserAccount");
 
 			// pnlSubPolicy 내부
 			BindMenuButton(m_SubMenuAudit, "Policy_EventAudit");
 			BindMenuButton(m_SubMenuPrivilege, "Policy_PrivilegeRight");
 
 			// pnlSubComputer 내부
-			BindMenuButton(button2, "Computer_EventLogPolicy");
-			BindMenuButton(button3, "Computer_NetworkSecurity");
-			BindMenuButton(button1, "Computer_NetBIOS");
+			BindMenuButton(m_SubMenuEventLog, "Computer_EventLogPolicy");
+			BindMenuButton(m_SubMenuNetwork, "Computer_NetworkSecurity");
+			BindMenuButton(m_SubMenuNetBIOS, "Computer_NetBIOS");
 
 			// 환경 설정
-			BindMenuButton(btnMenuSettings, "Setting");
+			BindMenuButton(m_MenuSettings, "Setting");
 
 			// 초기 상태: 서브메뉴 패널 모두 숨김
 			HideAllSubMenus();
@@ -259,6 +254,10 @@ namespace PC_Setting
 				//Control Init
 				bSuccess = Initialize_Control();
 
+				//Menu Init
+				Initialize_MenuUI();
+
+				Initialize_Color();
 			}
 			catch (Exception)
 			{
@@ -266,6 +265,8 @@ namespace PC_Setting
 				throw;
 			}
 		}
+
+
 		/// <summary>
 		/// 
 		/// </summary>
@@ -334,6 +335,41 @@ namespace PC_Setting
 
 				return false;
 			}
+		}
+		/// <summary>
+		/// 
+		/// </summary>
+		private void Initialize_Color()
+		{
+			this.BackColor = ColorRGB.C_BG_SIDEBAR;
+			panel2.BackColor = ColorRGB.C_BG_SIDEBAR;
+			panel3.BackColor = ColorRGB.C_BG_SIDEBAR;
+
+			//Panel
+			pnlSubComputer.BackColor = ColorRGB.C_BG_SIDEBAR;
+			pnlSubAccount.BackColor = ColorRGB.C_BG_SIDEBAR;
+			pnlSubPolicy.BackColor = ColorRGB.C_BG_SIDEBAR;
+
+			//Menu
+			m_MenuDashboard.BackColor = ColorRGB.C_BG_SIDEBAR;
+			m_MenuInfo.BackColor = ColorRGB.C_BG_SIDEBAR;
+			m_MenuPolicy.BackColor = ColorRGB.C_BG_SIDEBAR;
+			m_MenuComputerMgr.BackColor = ColorRGB.C_BG_SIDEBAR;
+			m_MenuLocalPolicy.BackColor = ColorRGB.C_BG_SIDEBAR;
+			m_MenuSettings.BackColor = ColorRGB.C_BG_SIDEBAR;
+
+			//SubMenu
+			m_SubMenuPassword.BackColor = ColorRGB.C_BG_SIDEBAR;
+			m_SubMenuLocalAccount.BackColor = ColorRGB.C_BG_SIDEBAR;
+
+			m_SubMenuAudit.BackColor = ColorRGB.C_BG_SIDEBAR;
+			m_SubMenuPrivilege.BackColor = ColorRGB.C_BG_SIDEBAR;
+
+			m_SubMenuEventLog.BackColor = ColorRGB.C_BG_SIDEBAR;
+			m_SubMenuNetwork.BackColor = ColorRGB.C_BG_SIDEBAR;
+			m_SubMenuNetBIOS.BackColor = ColorRGB.C_BG_SIDEBAR;
+
+
 		}
 		#endregion
 
@@ -444,12 +480,10 @@ namespace PC_Setting
 				btn.ForeColor = ColorRGB.C_TEXT_PRI;
 				btn.Cursor = Cursors.Hand;
 
-				// 마우스 올렸을 때 다크 테마 Hover 효과
+				// 마우스 Hover
 				btn.MouseEnter += (s, e) => { if (s != _currentActiveMenu) btn.BackColor = ColorRGB.C_BG_HOVER; };
 				btn.MouseLeave += (s, e) => { if (s != _currentActiveMenu) btn.BackColor = ColorRGB.C_BG_SIDEBAR; };
 
-				// 💡 대리님의 기존 화면 전환 로직에 클릭 이벤트 매핑!
-				btn.Click += OnMainMenuClicked;
 			}
 		}
 		#endregion
