@@ -131,8 +131,21 @@ namespace PC_Setting
 			// 4. 계정 정책 > 로컬 계정
 			Menus.Add("UserAccount", new MenuConfig { MenuId = "UserAccount", UseScore = true, Enable = true, AllowRefresh = true, AllowEdit = true });
 
+
+			//// 5. 로컬 정책 > 감사 정책
+			//Menus.Add("EventAudit", new MenuConfig { MenuId = "EventAudit", UseScore = true, Enable = true, AllowRefresh = true, AllowEdit = true });
 			// 5. 로컬 정책 > 감사 정책
-			Menus.Add("EventAudit", new MenuConfig { MenuId = "EventAudit", UseScore = true, Enable = true, AllowRefresh = true, AllowEdit = true });
+			var auditCfg = new MenuConfig { MenuId = "EventAudit", UseScore = true, Enable = true, AllowRefresh = true, AllowEdit = true };
+			// 감사 정책 9개 항목에 대한 검사 활성화 여부 기본값 (true) 세팅
+			string[] auditKeys = { "AuditObjectAccess", "AuditAccountManage", "AuditAccountLogon", "AuditPrivilegeUse", "AuditDSAccess", "AuditLogonEvents", "AuditSystemEvents", "AuditPolicyChange", "AuditProcessTracking" };
+			foreach (string key in auditKeys)
+			{
+				auditCfg.Options.Add(key, true);
+			}
+			Menus.Add("EventAudit", auditCfg);
+
+
+
 
 			// 6. 로컬 정책 > 사용자 권한 할당
 			Menus.Add("PrivilegeRight", new MenuConfig { MenuId = "PrivilegeRight", UseScore = true, Enable = true, AllowRefresh = true, AllowEdit = true });
