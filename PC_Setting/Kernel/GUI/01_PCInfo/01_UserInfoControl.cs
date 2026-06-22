@@ -168,7 +168,7 @@ namespace PC_Setting
 			catch (Exception) { }
 		}
 
-		protected override void OnRefreshClicked(object sender, EventArgs e)
+		protected override void OnRefreshClick(object sender, EventArgs e)
 		{
 			RefreshPCinfo();
 		}

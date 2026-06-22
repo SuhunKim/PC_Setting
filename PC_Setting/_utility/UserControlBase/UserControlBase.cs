@@ -14,8 +14,8 @@ namespace PC_Setting
 		private MainForm m_mainControl;
 		public virtual string MenuId => "Default";
 
-		protected virtual void OnRefreshClicked(object sender, EventArgs e) { RefreshData(); }
-		protected virtual void OnApplyClicked(object sender, EventArgs e) { }
+		protected virtual void OnRefreshClick(object sender, EventArgs e) { RefreshData(); }
+		protected virtual void OnApplyClick(object sender, EventArgs e) { }
 
 		#endregion
 
@@ -66,7 +66,7 @@ namespace PC_Setting
 			}
 
 			// 헤더 자동 생성 및 최상단 배치
-			//Panel autoHeader = CreatePageHeader(PageTitle, PageSubTitle, allowRefresh, allowEdit, OnRefreshClicked, OnApplyClicked);
+			//Panel autoHeader = CreatePageHeader(PageTitle, PageSubTitle, allowRefresh, allowEdit, OnRefreshClick, OnApplyClick);
 			//this.Controls.Add(autoHeader);
 			//autoHeader.BringToFront();
 		}

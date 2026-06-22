@@ -132,12 +132,12 @@ namespace PC_Setting
 		#endregion
 
 		#region class event
-		protected override void OnRefreshClicked(object sender, EventArgs e)
+		protected override void OnRefreshClick(object sender, EventArgs e)
 		{
 			RefreshData();
 		}
 
-		protected override void OnApplyClicked(object sender, EventArgs e)
+		protected override void OnApplyClick(object sender, EventArgs e)
 		{
 			OnSaveClick();
 		}

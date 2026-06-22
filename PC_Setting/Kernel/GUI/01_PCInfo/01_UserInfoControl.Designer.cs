@@ -337,7 +337,7 @@
 			this.button1.Size = new System.Drawing.Size(32, 32);
 			this.button1.TabIndex = 4;
 			this.button1.UseVisualStyleBackColor = false;
-			this.button1.Click += new System.EventHandler(this.OnRefreshClicked);
+			this.button1.Click += new System.EventHandler(this.OnRefreshClick);
 			// 
 			// label1
 			// 
@@ -350,7 +350,7 @@
 			this.label1.TabIndex = 5;
 			this.label1.Text = "Refresh";
 			this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-			this.label1.Click += new System.EventHandler(this.OnRefreshClicked);
+			this.label1.Click += new System.EventHandler(this.OnRefreshClick);
 			// 
 			// panel1
 			// 

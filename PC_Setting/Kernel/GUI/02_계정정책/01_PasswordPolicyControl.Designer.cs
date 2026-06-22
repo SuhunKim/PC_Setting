@@ -121,7 +121,7 @@ namespace PC_Setting
 			this.button1.Size = new System.Drawing.Size(32, 32);
 			this.button1.TabIndex = 6;
 			this.button1.UseVisualStyleBackColor = false;
-			this.button1.Click += new System.EventHandler(this.OnRefreshClicked);
+			this.button1.Click += new System.EventHandler(this.OnRefreshClick);
 			// 
 			// pnlHistory
 			// 
@@ -414,7 +414,7 @@ namespace PC_Setting
 			this.button2.Size = new System.Drawing.Size(32, 32);
 			this.button2.TabIndex = 8;
 			this.button2.UseVisualStyleBackColor = false;
-			this.button2.Click += new System.EventHandler(this.OnApplyClicked);
+			this.button2.Click += new System.EventHandler(this.OnApplyClick);
 			// 
 			// label2
 			// 
@@ -427,7 +427,7 @@ namespace PC_Setting
 			this.label2.TabIndex = 9;
 			this.label2.Text = "Apply";
 			this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-			this.label2.Click += new System.EventHandler(this.OnApplyClicked);
+			this.label2.Click += new System.EventHandler(this.OnApplyClick);
 			// 
 			// PasswordPolicyControl
 			// 
