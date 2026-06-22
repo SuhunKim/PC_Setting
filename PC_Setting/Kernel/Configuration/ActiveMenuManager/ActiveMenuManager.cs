@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Xml.Linq;
+using static unvell.Common.Win32Lib.Win32;
 
 namespace PC_Setting
 {
@@ -12,6 +13,12 @@ namespace PC_Setting
 		public bool Enable { get; set; }
 		public bool AllowRefresh { get; set; }
 		public bool AllowEdit { get; set; }
+		
+		/// <summary>
+		/// 하위 세부 옵션 (암호 정책 등 사용)
+		/// </summary>
+		public Dictionary<string, bool> Options { get; set; } = new Dictionary<string, bool>();
+
 	}
 	public class ActiveMenuManager
 	{
@@ -33,6 +40,7 @@ namespace PC_Setting
 			if (!File.Exists(ConfigPath))
 			{
 				CreateDefaultConfig(); // 파일이 없으면 기본값 생성
+				return;
 			}
 
 			try
@@ -48,7 +56,15 @@ namespace PC_Setting
 						AllowRefresh = bool.Parse(element.Attribute("Refresh")?.Value ?? "True"),
 						AllowEdit = bool.Parse(element.Attribute("Edit")?.Value ?? "True")
 					};
+					// 하위 Option 노드 파싱
+					foreach (var opt in element.Elements("Option"))
+					{
+						string key = opt.Attribute("Key")?.Value;
+						if (!string.IsNullOrEmpty(key))
+							cfg.Options[key] = bool.Parse(opt.Attribute("Value")?.Value ?? "True");
+					}
 					Menus[cfg.MenuId] = cfg;
+
 				}
 			}
 			catch (Exception ex)
@@ -68,23 +84,70 @@ namespace PC_Setting
 			XDocument doc = new XDocument(new XElement("PCSettingConfig"));
 			foreach (var cfg in Menus.Values)
 			{
-				doc.Root.Add(new XElement("Menu",
-						new XAttribute("ID", cfg.MenuId),
-						new XAttribute("Score", cfg.UseScore),
-						new XAttribute("Enable", cfg.Enable),
-						new XAttribute("Refresh", cfg.AllowRefresh),
-						new XAttribute("Edit", cfg.AllowEdit)));
+				var menuNode = new XElement("Menu",
+					new XAttribute("ID", cfg.MenuId),
+					new XAttribute("Score", cfg.UseScore),
+					new XAttribute("Enable", cfg.Enable),
+					new XAttribute("Refresh", cfg.AllowRefresh),
+					new XAttribute("Edit", cfg.AllowEdit));
+
+				// 세부 옵션 XML 노드 추가
+				foreach (var opt in cfg.Options)
+				{
+					menuNode.Add(new XElement("Option", new XAttribute("Key", opt.Key), new XAttribute("Value", opt.Value)));
+				}
+				doc.Root.Add(menuNode);
 			}
 			doc.Save(ConfigPath);
 		}
 
+		//private void CreateDefaultConfig()
+		//{
+		//	// 초기 기본 세팅 (나중에 '설정' 화면에서 이 값을 바꿀 수 있습니다)
+		//	Menus["Dashboard"] = new MenuConfig { MenuId = "Dashboard", UseScore = false, Enable = true, AllowRefresh = true, AllowEdit = false };
+		//	Menus["Privilege"] = new MenuConfig { MenuId = "Privilege", UseScore = true, Enable = true, AllowRefresh = true, AllowEdit = true };
+		//	Menus["LocalAccount"] = new MenuConfig { MenuId = "LocalAccount", UseScore = true, Enable = true, AllowRefresh = true, AllowEdit = false }; // 예시: Edit 막음
+		//	Menus["EventLog"] = new MenuConfig { MenuId = "EventLog", UseScore = true, Enable = false, AllowRefresh = false, AllowEdit = false }; // 예시: 메뉴 아예 비활성화
+
+		//	SaveConfig();
+		//}
 		private void CreateDefaultConfig()
 		{
-			// 초기 기본 세팅 (나중에 '설정' 화면에서 이 값을 바꿀 수 있습니다)
-			Menus["Dashboard"] = new MenuConfig { MenuId = "Dashboard", UseScore = false, Enable = true, AllowRefresh = true, AllowEdit = false };
-			Menus["Privilege"] = new MenuConfig { MenuId = "Privilege", UseScore = true, Enable = true, AllowRefresh = true, AllowEdit = true };
-			Menus["LocalAccount"] = new MenuConfig { MenuId = "LocalAccount", UseScore = true, Enable = true, AllowRefresh = true, AllowEdit = false }; // 예시: Edit 막음
-			Menus["EventLog"] = new MenuConfig { MenuId = "EventLog", UseScore = true, Enable = false, AllowRefresh = false, AllowEdit = false }; // 예시: 메뉴 아예 비활성화
+			Menus.Clear();
+
+			// 1. 대시보드
+			Menus.Add("Dashboard", new MenuConfig { MenuId = "Dashboard", UseScore = false, Enable = true, AllowRefresh = true, AllowEdit = false });
+
+			Menus.Add("Information", new MenuConfig { MenuId = "Information", UseScore = false, Enable = true, AllowRefresh = true, AllowEdit = false });
+
+			var pwdCfg = new MenuConfig { MenuId = "PasswordPolicy", UseScore = true, Enable = true, AllowRefresh = true, AllowEdit = true };
+			pwdCfg.Options.Add("MinLen", true);
+			pwdCfg.Options.Add("Complexity", true);
+			pwdCfg.Options.Add("MaxAge", true);
+			pwdCfg.Options.Add("MinAge", true);
+			pwdCfg.Options.Add("History", true);
+			Menus.Add("PasswordPolicy", pwdCfg);
+
+			// 4. 계정 정책 > 로컬 계정
+			Menus.Add("UserAccount", new MenuConfig { MenuId = "UserAccount", UseScore = true, Enable = true, AllowRefresh = true, AllowEdit = true });
+
+			// 5. 로컬 정책 > 감사 정책
+			Menus.Add("EventAudit", new MenuConfig { MenuId = "EventAudit", UseScore = true, Enable = true, AllowRefresh = true, AllowEdit = true });
+
+			// 6. 로컬 정책 > 사용자 권한 할당
+			Menus.Add("PrivilegeRight", new MenuConfig { MenuId = "PrivilegeRight", UseScore = true, Enable = true, AllowRefresh = true, AllowEdit = true });
+
+			// 7. 컴퓨터 관리 > 이벤트 로그 정책
+			Menus.Add("EventLogPolicy", new MenuConfig { MenuId = "EventLogPolicy", UseScore = true, Enable = true, AllowRefresh = true, AllowEdit = true });
+
+			// 8. 컴퓨터 관리 > 네트워크 보안
+			Menus.Add("NetworkSecurity", new MenuConfig { MenuId = "NetworkSecurity", UseScore = true, Enable = true, AllowRefresh = true, AllowEdit = true });
+
+			// 9. 컴퓨터 관리 > NetBIOS 설정
+			Menus.Add("NetBIOS", new MenuConfig { MenuId = "NetBIOS", UseScore = true, Enable = true, AllowRefresh = true, AllowEdit = true });
+
+			// 10. 환경 설정
+			Menus.Add("Setting", new MenuConfig { MenuId = "Setting", UseScore = false, Enable = true, AllowRefresh = false, AllowEdit = true });
 
 			SaveConfig();
 		}

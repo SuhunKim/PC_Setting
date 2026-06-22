@@ -44,7 +44,7 @@
 			// 
 			// pnlGridContainer
 			// 
-			this.pnlGridContainer.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(27)))), ((int)(((byte)(34)))));
+			this.pnlGridContainer.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
 			this.pnlGridContainer.Controls.Add(this.dgvMenuSettings);
 			this.pnlGridContainer.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.pnlGridContainer.Location = new System.Drawing.Point(0, 0);
@@ -58,7 +58,7 @@
 			this.dgvMenuSettings.AllowUserToAddRows = false;
 			this.dgvMenuSettings.AllowUserToDeleteRows = false;
 			this.dgvMenuSettings.AllowUserToResizeRows = false;
-			this.dgvMenuSettings.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(27)))), ((int)(((byte)(34)))));
+			this.dgvMenuSettings.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(30)))), ((int)(((byte)(30)))));
 			this.dgvMenuSettings.BorderStyle = System.Windows.Forms.BorderStyle.None;
 			this.dgvMenuSettings.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.Single;
 			dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;

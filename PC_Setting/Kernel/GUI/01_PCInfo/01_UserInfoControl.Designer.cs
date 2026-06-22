@@ -1,17 +1,9 @@
-﻿
-namespace PC_Setting
+﻿namespace PC_Setting
 {
 	partial class UserInfoControl
 	{
-		/// <summary> 
-		/// 필수 디자이너 변수입니다.
-		/// </summary>
 		private System.ComponentModel.IContainer components = null;
 
-		/// <summary> 
-		/// 사용 중인 모든 리소스를 정리합니다.
-		/// </summary>
-		/// <param name="disposing">관리되는 리소스를 삭제해야 하면 true이고, 그렇지 않으면 false입니다.</param>
 		protected override void Dispose(bool disposing)
 		{
 			if (disposing && (components != null))
@@ -23,294 +15,401 @@ namespace PC_Setting
 
 		#region 구성 요소 디자이너에서 생성한 코드
 
-		/// <summary> 
-		/// 디자이너 지원에 필요한 메서드입니다. 
-		/// 이 메서드의 내용을 코드 편집기로 수정하지 마세요.
-		/// </summary>
 		private void InitializeComponent()
 		{
-			this.label1 = new System.Windows.Forms.Label();
-			this.label2 = new System.Windows.Forms.Label();
-			this.label3 = new System.Windows.Forms.Label();
-			this.label4 = new System.Windows.Forms.Label();
-			this.label5 = new System.Windows.Forms.Label();
-			this.m_lbUpdate = new System.Windows.Forms.Label();
-			this.m_lbfDesk = new System.Windows.Forms.Label();
-			this.m_lbEPS = new System.Windows.Forms.Label();
-			this.label11 = new System.Windows.Forms.Label();
-			this.m_lbV3 = new System.Windows.Forms.Label();
-			this.button2 = new System.Windows.Forms.Button();
-			this.m_tbOS = new System.Windows.Forms.TextBox();
-			this.m_tbMacAddr = new System.Windows.Forms.TextBox();
-			this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
-			this.panel1 = new System.Windows.Forms.Panel();
-			this.m_lbfDeskVersion = new System.Windows.Forms.Label();
-			this.button3 = new System.Windows.Forms.Button();
-			this.userTabPage2 = new PC_Setting.UserTabPage();
+			this.tlpMain = new System.Windows.Forms.TableLayoutPanel();
+			this.pnlSecurity = new System.Windows.Forms.Panel();
+			this.lblV3Status = new System.Windows.Forms.Label();
+			this.lblTitleV3 = new System.Windows.Forms.Label();
+			this.lblEPSStatus = new System.Windows.Forms.Label();
+			this.lblTitleEPS = new System.Windows.Forms.Label();
+			this.lblFDeskVer = new System.Windows.Forms.Label();
+			this.lblFDeskStatus = new System.Windows.Forms.Label();
+			this.lblTitleFDesk = new System.Windows.Forms.Label();
+			this.lblTitleSecurity = new System.Windows.Forms.Label();
+			this.pnlNetwork = new System.Windows.Forms.Panel();
+			this.m_txtMacAddr = new System.Windows.Forms.TextBox();
+			this.lblTitleNetwork = new System.Windows.Forms.Label();
+			this.pnlOS = new System.Windows.Forms.Panel();
+			this.lblOSVersion = new System.Windows.Forms.Label();
+			this.m_btnCheckSN = new System.Windows.Forms.Button();
+			this.lblTitleOS = new System.Windows.Forms.Label();
+			this.pnlUpdate = new System.Windows.Forms.Panel();
+			this.lblUpdateStatus = new System.Windows.Forms.Label();
+			this.m_btnCheckUpdate = new System.Windows.Forms.Button();
+			this.lblTitleUpdate = new System.Windows.Forms.Label();
 			this.button1 = new System.Windows.Forms.Button();
-			this.tableLayoutPanel1.SuspendLayout();
+			this.label1 = new System.Windows.Forms.Label();
+			this.panel1 = new System.Windows.Forms.Panel();
+			this.tlpMain.SuspendLayout();
+			this.pnlSecurity.SuspendLayout();
+			this.pnlNetwork.SuspendLayout();
+			this.pnlOS.SuspendLayout();
+			this.pnlUpdate.SuspendLayout();
 			this.panel1.SuspendLayout();
 			this.SuspendLayout();
 			// 
-			// label1
+			// tlpMain
 			// 
-			this.label1.AutoSize = true;
-			this.label1.BackColor = System.Drawing.Color.White;
-			this.label1.Location = new System.Drawing.Point(3, 0);
-			this.label1.Name = "label1";
-			this.label1.Size = new System.Drawing.Size(69, 12);
-			this.label1.TabIndex = 15;
-			this.label1.Text = "OS Version";
+			this.tlpMain.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(30)))), ((int)(((byte)(30)))));
+			this.tlpMain.ColumnCount = 2;
+			this.tlpMain.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+			this.tlpMain.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+			this.tlpMain.Controls.Add(this.pnlSecurity, 0, 2);
+			this.tlpMain.Controls.Add(this.pnlNetwork, 1, 2);
+			this.tlpMain.Controls.Add(this.pnlOS, 0, 1);
+			this.tlpMain.Controls.Add(this.pnlUpdate, 1, 1);
+			this.tlpMain.Controls.Add(this.panel1, 1, 0);
+			this.tlpMain.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.tlpMain.Location = new System.Drawing.Point(0, 0);
+			this.tlpMain.Name = "tlpMain";
+			this.tlpMain.Padding = new System.Windows.Forms.Padding(15);
+			this.tlpMain.RowCount = 4;
+			this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
+			this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 45F));
+			this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 55F));
+			this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+			this.tlpMain.Size = new System.Drawing.Size(700, 540);
+			this.tlpMain.TabIndex = 0;
 			// 
-			// label2
+			// pnlSecurity
 			// 
-			this.label2.AutoSize = true;
-			this.label2.BackColor = System.Drawing.Color.White;
-			this.label2.Location = new System.Drawing.Point(3, 150);
-			this.label2.Name = "label2";
-			this.label2.Size = new System.Drawing.Size(45, 12);
-			this.label2.TabIndex = 15;
-			this.label2.Text = "MAC : ";
+			this.pnlSecurity.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlSecurity.Controls.Add(this.lblV3Status);
+			this.pnlSecurity.Controls.Add(this.lblTitleV3);
+			this.pnlSecurity.Controls.Add(this.lblEPSStatus);
+			this.pnlSecurity.Controls.Add(this.lblTitleEPS);
+			this.pnlSecurity.Controls.Add(this.lblFDeskVer);
+			this.pnlSecurity.Controls.Add(this.lblFDeskStatus);
+			this.pnlSecurity.Controls.Add(this.lblTitleFDesk);
+			this.pnlSecurity.Controls.Add(this.lblTitleSecurity);
+			this.pnlSecurity.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.pnlSecurity.Location = new System.Drawing.Point(23, 264);
+			this.pnlSecurity.Margin = new System.Windows.Forms.Padding(8);
+			this.pnlSecurity.Name = "pnlSecurity";
+			this.pnlSecurity.Size = new System.Drawing.Size(319, 232);
+			this.pnlSecurity.TabIndex = 2;
 			// 
-			// label3
+			// lblV3Status
 			// 
-			this.label3.AutoSize = true;
-			this.label3.BackColor = System.Drawing.Color.White;
-			this.label3.Location = new System.Drawing.Point(3, 30);
-			this.label3.Name = "label3";
-			this.label3.Size = new System.Drawing.Size(99, 12);
-			this.label3.TabIndex = 15;
-			this.label3.Text = "Windows Update";
+			this.lblV3Status.AutoSize = true;
+			this.lblV3Status.Font = new System.Drawing.Font("맑은 고딕", 10F, System.Drawing.FontStyle.Bold);
+			this.lblV3Status.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.lblV3Status.Location = new System.Drawing.Point(100, 160);
+			this.lblV3Status.Name = "lblV3Status";
+			this.lblV3Status.Size = new System.Drawing.Size(51, 19);
+			this.lblV3Status.TabIndex = 8;
+			this.lblV3Status.Text = "미설치";
 			// 
-			// label4
+			// lblTitleV3
 			// 
-			this.label4.AutoSize = true;
-			this.label4.BackColor = System.Drawing.Color.White;
-			this.label4.Location = new System.Drawing.Point(3, 60);
-			this.label4.Name = "label4";
-			this.label4.Size = new System.Drawing.Size(75, 12);
-			this.label4.TabIndex = 15;
-			this.label4.Text = "Install_fDesk";
+			this.lblTitleV3.AutoSize = true;
+			this.lblTitleV3.Font = new System.Drawing.Font("맑은 고딕", 10F);
+			this.lblTitleV3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
+			this.lblTitleV3.Location = new System.Drawing.Point(20, 160);
+			this.lblTitleV3.Name = "lblTitleV3";
+			this.lblTitleV3.Size = new System.Drawing.Size(26, 19);
+			this.lblTitleV3.TabIndex = 7;
+			this.lblTitleV3.Text = "V3";
 			// 
-			// label5
+			// lblEPSStatus
 			// 
-			this.label5.AutoSize = true;
-			this.label5.BackColor = System.Drawing.Color.White;
-			this.label5.Location = new System.Drawing.Point(3, 90);
-			this.label5.Name = "label5";
-			this.label5.Size = new System.Drawing.Size(68, 12);
-			this.label5.TabIndex = 15;
-			this.label5.Text = "Install_EPS";
+			this.lblEPSStatus.AutoSize = true;
+			this.lblEPSStatus.Font = new System.Drawing.Font("맑은 고딕", 10F, System.Drawing.FontStyle.Bold);
+			this.lblEPSStatus.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.lblEPSStatus.Location = new System.Drawing.Point(100, 115);
+			this.lblEPSStatus.Name = "lblEPSStatus";
+			this.lblEPSStatus.Size = new System.Drawing.Size(51, 19);
+			this.lblEPSStatus.TabIndex = 6;
+			this.lblEPSStatus.Text = "미설치";
 			// 
-			// m_lbUpdate
+			// lblTitleEPS
 			// 
-			this.m_lbUpdate.AutoSize = true;
-			this.m_lbUpdate.BackColor = System.Drawing.Color.White;
-			this.m_lbUpdate.Location = new System.Drawing.Point(125, 30);
-			this.m_lbUpdate.Name = "m_lbUpdate";
-			this.m_lbUpdate.Size = new System.Drawing.Size(38, 12);
-			this.m_lbUpdate.TabIndex = 15;
-			this.m_lbUpdate.Text = "label1";
+			this.lblTitleEPS.AutoSize = true;
+			this.lblTitleEPS.Font = new System.Drawing.Font("맑은 고딕", 10F);
+			this.lblTitleEPS.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
+			this.lblTitleEPS.Location = new System.Drawing.Point(20, 115);
+			this.lblTitleEPS.Name = "lblTitleEPS";
+			this.lblTitleEPS.Size = new System.Drawing.Size(32, 19);
+			this.lblTitleEPS.TabIndex = 5;
+			this.lblTitleEPS.Text = "EPS";
 			// 
-			// m_lbfDesk
+			// lblFDeskVer
 			// 
-			this.m_lbfDesk.AutoSize = true;
-			this.m_lbfDesk.BackColor = System.Drawing.Color.White;
-			this.m_lbfDesk.Location = new System.Drawing.Point(3, 0);
-			this.m_lbfDesk.Name = "m_lbfDesk";
-			this.m_lbfDesk.Size = new System.Drawing.Size(38, 12);
-			this.m_lbfDesk.TabIndex = 15;
-			this.m_lbfDesk.Text = "label1";
+			this.lblFDeskVer.AutoSize = true;
+			this.lblFDeskVer.Font = new System.Drawing.Font("맑은 고딕", 10F);
+			this.lblFDeskVer.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
+			this.lblFDeskVer.Location = new System.Drawing.Point(170, 70);
+			this.lblFDeskVer.Name = "lblFDeskVer";
+			this.lblFDeskVer.Size = new System.Drawing.Size(43, 19);
+			this.lblFDeskVer.TabIndex = 4;
+			this.lblFDeskVer.Text = "(v0.0)";
 			// 
-			// m_lbEPS
+			// lblFDeskStatus
 			// 
-			this.m_lbEPS.AutoSize = true;
-			this.m_lbEPS.BackColor = System.Drawing.Color.White;
-			this.m_lbEPS.Location = new System.Drawing.Point(125, 90);
-			this.m_lbEPS.Name = "m_lbEPS";
-			this.m_lbEPS.Size = new System.Drawing.Size(38, 12);
-			this.m_lbEPS.TabIndex = 15;
-			this.m_lbEPS.Text = "label1";
+			this.lblFDeskStatus.AutoSize = true;
+			this.lblFDeskStatus.Font = new System.Drawing.Font("맑은 고딕", 10F, System.Drawing.FontStyle.Bold);
+			this.lblFDeskStatus.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.lblFDeskStatus.Location = new System.Drawing.Point(100, 70);
+			this.lblFDeskStatus.Name = "lblFDeskStatus";
+			this.lblFDeskStatus.Size = new System.Drawing.Size(51, 19);
+			this.lblFDeskStatus.TabIndex = 3;
+			this.lblFDeskStatus.Text = "미설치";
 			// 
-			// label11
+			// lblTitleFDesk
 			// 
-			this.label11.AutoSize = true;
-			this.label11.BackColor = System.Drawing.Color.White;
-			this.label11.Location = new System.Drawing.Point(3, 120);
-			this.label11.Name = "label11";
-			this.label11.Size = new System.Drawing.Size(58, 12);
-			this.label11.TabIndex = 15;
-			this.label11.Text = "Install_V3";
+			this.lblTitleFDesk.AutoSize = true;
+			this.lblTitleFDesk.Font = new System.Drawing.Font("맑은 고딕", 10F);
+			this.lblTitleFDesk.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
+			this.lblTitleFDesk.Location = new System.Drawing.Point(20, 70);
+			this.lblTitleFDesk.Name = "lblTitleFDesk";
+			this.lblTitleFDesk.Size = new System.Drawing.Size(43, 19);
+			this.lblTitleFDesk.TabIndex = 2;
+			this.lblTitleFDesk.Text = "fDesk";
 			// 
-			// m_lbV3
+			// lblTitleSecurity
 			// 
-			this.m_lbV3.AutoSize = true;
-			this.m_lbV3.BackColor = System.Drawing.Color.White;
-			this.m_lbV3.Location = new System.Drawing.Point(125, 120);
-			this.m_lbV3.Name = "m_lbV3";
-			this.m_lbV3.Size = new System.Drawing.Size(38, 12);
-			this.m_lbV3.TabIndex = 15;
-			this.m_lbV3.Text = "label1";
+			this.lblTitleSecurity.AutoSize = true;
+			this.lblTitleSecurity.Font = new System.Drawing.Font("맑은 고딕", 11F, System.Drawing.FontStyle.Bold);
+			this.lblTitleSecurity.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
+			this.lblTitleSecurity.Location = new System.Drawing.Point(15, 15);
+			this.lblTitleSecurity.Name = "lblTitleSecurity";
+			this.lblTitleSecurity.Size = new System.Drawing.Size(164, 20);
+			this.lblTitleSecurity.TabIndex = 1;
+			this.lblTitleSecurity.Text = "보안 프로그램 (SW/CI)";
 			// 
-			// button2
+			// pnlNetwork
 			// 
-			this.button2.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Bold);
-			this.button2.Location = new System.Drawing.Point(488, 109);
-			this.button2.Name = "button2";
-			this.button2.Size = new System.Drawing.Size(100, 25);
-			this.button2.TabIndex = 16;
-			this.button2.Text = "Check Update";
-			this.button2.UseVisualStyleBackColor = true;
-			this.button2.Click += new System.EventHandler(this.OnCheckUpdateClick);
+			this.pnlNetwork.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlNetwork.Controls.Add(this.m_txtMacAddr);
+			this.pnlNetwork.Controls.Add(this.lblTitleNetwork);
+			this.pnlNetwork.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.pnlNetwork.Location = new System.Drawing.Point(358, 264);
+			this.pnlNetwork.Margin = new System.Windows.Forms.Padding(8);
+			this.pnlNetwork.Name = "pnlNetwork";
+			this.pnlNetwork.Size = new System.Drawing.Size(319, 232);
+			this.pnlNetwork.TabIndex = 3;
 			// 
-			// m_tbOS
+			// m_txtMacAddr
 			// 
-			this.m_tbOS.BackColor = System.Drawing.Color.White;
-			this.m_tbOS.BorderStyle = System.Windows.Forms.BorderStyle.None;
-			this.m_tbOS.Cursor = System.Windows.Forms.Cursors.Arrow;
-			this.m_tbOS.Location = new System.Drawing.Point(125, 3);
-			this.m_tbOS.Name = "m_tbOS";
-			this.m_tbOS.ReadOnly = true;
-			this.m_tbOS.Size = new System.Drawing.Size(150, 14);
-			this.m_tbOS.TabIndex = 17;
-			this.m_tbOS.Text = "PC Version";
+			this.m_txtMacAddr.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+			this.m_txtMacAddr.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(12)))), ((int)(((byte)(12)))));
+			this.m_txtMacAddr.BorderStyle = System.Windows.Forms.BorderStyle.None;
+			this.m_txtMacAddr.Font = new System.Drawing.Font("Consolas", 10F);
+			this.m_txtMacAddr.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.m_txtMacAddr.Location = new System.Drawing.Point(20, 50);
+			this.m_txtMacAddr.Multiline = true;
+			this.m_txtMacAddr.Name = "m_txtMacAddr";
+			this.m_txtMacAddr.ReadOnly = true;
+			this.m_txtMacAddr.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+			this.m_txtMacAddr.Size = new System.Drawing.Size(279, 166);
+			this.m_txtMacAddr.TabIndex = 2;
+			this.m_txtMacAddr.Text = "Loading MAC Address...";
 			// 
-			// m_tbMacAddr
+			// lblTitleNetwork
 			// 
-			this.m_tbMacAddr.BackColor = System.Drawing.Color.White;
-			this.m_tbMacAddr.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-			this.m_tbMacAddr.Cursor = System.Windows.Forms.Cursors.Arrow;
-			this.m_tbMacAddr.Location = new System.Drawing.Point(125, 153);
-			this.m_tbMacAddr.Multiline = true;
-			this.m_tbMacAddr.Name = "m_tbMacAddr";
-			this.m_tbMacAddr.ReadOnly = true;
-			this.m_tbMacAddr.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-			this.m_tbMacAddr.Size = new System.Drawing.Size(312, 94);
-			this.m_tbMacAddr.TabIndex = 18;
-			this.m_tbMacAddr.Text = "MAC Address";
+			this.lblTitleNetwork.AutoSize = true;
+			this.lblTitleNetwork.Font = new System.Drawing.Font("맑은 고딕", 11F, System.Drawing.FontStyle.Bold);
+			this.lblTitleNetwork.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
+			this.lblTitleNetwork.Location = new System.Drawing.Point(15, 15);
+			this.lblTitleNetwork.Name = "lblTitleNetwork";
+			this.lblTitleNetwork.Size = new System.Drawing.Size(119, 20);
+			this.lblTitleNetwork.TabIndex = 1;
+			this.lblTitleNetwork.Text = "네트워크 (MAC)";
 			// 
-			// tableLayoutPanel1
+			// pnlOS
 			// 
-			this.tableLayoutPanel1.ColumnCount = 2;
-			this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 122F));
-			this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-			this.tableLayoutPanel1.Controls.Add(this.panel1, 1, 2);
-			this.tableLayoutPanel1.Controls.Add(this.label1, 0, 0);
-			this.tableLayoutPanel1.Controls.Add(this.m_tbMacAddr, 1, 5);
-			this.tableLayoutPanel1.Controls.Add(this.m_tbOS, 1, 0);
-			this.tableLayoutPanel1.Controls.Add(this.label3, 0, 1);
-			this.tableLayoutPanel1.Controls.Add(this.m_lbUpdate, 1, 1);
-			this.tableLayoutPanel1.Controls.Add(this.m_lbV3, 1, 4);
-			this.tableLayoutPanel1.Controls.Add(this.label4, 0, 2);
-			this.tableLayoutPanel1.Controls.Add(this.m_lbEPS, 1, 3);
-			this.tableLayoutPanel1.Controls.Add(this.label2, 0, 5);
-			this.tableLayoutPanel1.Controls.Add(this.label11, 0, 4);
-			this.tableLayoutPanel1.Controls.Add(this.label5, 0, 3);
-			this.tableLayoutPanel1.Location = new System.Drawing.Point(14, 79);
-			this.tableLayoutPanel1.Name = "tableLayoutPanel1";
-			this.tableLayoutPanel1.RowCount = 6;
-			this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
-			this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
-			this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
-			this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
-			this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
-			this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 300F));
-			this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
-			this.tableLayoutPanel1.Size = new System.Drawing.Size(440, 277);
-			this.tableLayoutPanel1.TabIndex = 19;
+			this.pnlOS.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlOS.Controls.Add(this.lblOSVersion);
+			this.pnlOS.Controls.Add(this.m_btnCheckSN);
+			this.pnlOS.Controls.Add(this.lblTitleOS);
+			this.pnlOS.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.pnlOS.Location = new System.Drawing.Point(23, 61);
+			this.pnlOS.Margin = new System.Windows.Forms.Padding(8);
+			this.pnlOS.Name = "pnlOS";
+			this.pnlOS.Size = new System.Drawing.Size(319, 187);
+			this.pnlOS.TabIndex = 0;
 			// 
-			// panel1
+			// lblOSVersion
 			// 
-			this.panel1.Controls.Add(this.m_lbfDeskVersion);
-			this.panel1.Controls.Add(this.m_lbfDesk);
-			this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.panel1.Location = new System.Drawing.Point(125, 63);
-			this.panel1.Name = "panel1";
-			this.panel1.Size = new System.Drawing.Size(312, 24);
-			this.panel1.TabIndex = 20;
+			this.lblOSVersion.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+			this.lblOSVersion.Font = new System.Drawing.Font("맑은 고딕", 10F);
+			this.lblOSVersion.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.lblOSVersion.Location = new System.Drawing.Point(20, 60);
+			this.lblOSVersion.Name = "lblOSVersion";
+			this.lblOSVersion.Size = new System.Drawing.Size(279, 61);
+			this.lblOSVersion.TabIndex = 2;
+			this.lblOSVersion.Text = "Loading OS Version...";
 			// 
-			// m_lbfDeskVersion
+			// m_btnCheckSN
 			// 
-			this.m_lbfDeskVersion.AutoSize = true;
-			this.m_lbfDeskVersion.BackColor = System.Drawing.Color.White;
-			this.m_lbfDeskVersion.Location = new System.Drawing.Point(166, 0);
-			this.m_lbfDeskVersion.Name = "m_lbfDeskVersion";
-			this.m_lbfDeskVersion.Size = new System.Drawing.Size(38, 12);
-			this.m_lbfDeskVersion.TabIndex = 15;
-			this.m_lbfDeskVersion.Text = "label1";
+			this.m_btnCheckSN.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+			this.m_btnCheckSN.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(50)))), ((int)(((byte)(50)))));
+			this.m_btnCheckSN.FlatAppearance.BorderSize = 0;
+			this.m_btnCheckSN.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.m_btnCheckSN.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.m_btnCheckSN.Location = new System.Drawing.Point(199, 137);
+			this.m_btnCheckSN.Name = "m_btnCheckSN";
+			this.m_btnCheckSN.Size = new System.Drawing.Size(100, 30);
+			this.m_btnCheckSN.TabIndex = 1;
+			this.m_btnCheckSN.Text = "정품 인증 확인";
+			this.m_btnCheckSN.UseVisualStyleBackColor = false;
+			this.m_btnCheckSN.Click += new System.EventHandler(this.OnCheckWindowSN);
 			// 
-			// button3
+			// lblTitleOS
 			// 
-			this.button3.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Bold);
-			this.button3.Location = new System.Drawing.Point(488, 78);
-			this.button3.Name = "button3";
-			this.button3.Size = new System.Drawing.Size(100, 25);
-			this.button3.TabIndex = 16;
-			this.button3.Text = "정품 인증";
-			this.button3.UseVisualStyleBackColor = true;
-			this.button3.Click += new System.EventHandler(this.OnCheckWindowSN);
+			this.lblTitleOS.AutoSize = true;
+			this.lblTitleOS.Font = new System.Drawing.Font("맑은 고딕", 11F, System.Drawing.FontStyle.Bold);
+			this.lblTitleOS.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
+			this.lblTitleOS.Location = new System.Drawing.Point(15, 15);
+			this.lblTitleOS.Name = "lblTitleOS";
+			this.lblTitleOS.Size = new System.Drawing.Size(104, 20);
+			this.lblTitleOS.TabIndex = 0;
+			this.lblTitleOS.Text = "운영체제 (OS)";
 			// 
-			// userTabPage2
+			// pnlUpdate
 			// 
-			this.userTabPage2._subTitle = "PC 정보";
-			this.userTabPage2.BackColor = System.Drawing.Color.White;
-			this.userTabPage2.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.userTabPage2.Location = new System.Drawing.Point(0, 0);
-			this.userTabPage2.Name = "userTabPage2";
-			this.userTabPage2.Size = new System.Drawing.Size(700, 600);
-			this.userTabPage2.TabIndex = 14;
+			this.pnlUpdate.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlUpdate.Controls.Add(this.lblUpdateStatus);
+			this.pnlUpdate.Controls.Add(this.m_btnCheckUpdate);
+			this.pnlUpdate.Controls.Add(this.lblTitleUpdate);
+			this.pnlUpdate.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.pnlUpdate.Location = new System.Drawing.Point(358, 61);
+			this.pnlUpdate.Margin = new System.Windows.Forms.Padding(8);
+			this.pnlUpdate.Name = "pnlUpdate";
+			this.pnlUpdate.Size = new System.Drawing.Size(319, 187);
+			this.pnlUpdate.TabIndex = 1;
+			// 
+			// lblUpdateStatus
+			// 
+			this.lblUpdateStatus.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+			this.lblUpdateStatus.Font = new System.Drawing.Font("맑은 고딕", 10F);
+			this.lblUpdateStatus.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.lblUpdateStatus.Location = new System.Drawing.Point(20, 60);
+			this.lblUpdateStatus.Name = "lblUpdateStatus";
+			this.lblUpdateStatus.Size = new System.Drawing.Size(279, 61);
+			this.lblUpdateStatus.TabIndex = 3;
+			this.lblUpdateStatus.Text = "업데이트 확인 필요";
+			// 
+			// m_btnCheckUpdate
+			// 
+			this.m_btnCheckUpdate.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+			this.m_btnCheckUpdate.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(50)))), ((int)(((byte)(50)))));
+			this.m_btnCheckUpdate.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(54)))), ((int)(((byte)(61)))));
+			this.m_btnCheckUpdate.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.m_btnCheckUpdate.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.m_btnCheckUpdate.Location = new System.Drawing.Point(199, 137);
+			this.m_btnCheckUpdate.Name = "m_btnCheckUpdate";
+			this.m_btnCheckUpdate.Size = new System.Drawing.Size(100, 30);
+			this.m_btnCheckUpdate.TabIndex = 2;
+			this.m_btnCheckUpdate.Text = "업데이트 확인";
+			this.m_btnCheckUpdate.UseVisualStyleBackColor = false;
+			this.m_btnCheckUpdate.Click += new System.EventHandler(this.OnCheckUpdateClick);
+			// 
+			// lblTitleUpdate
+			// 
+			this.lblTitleUpdate.AutoSize = true;
+			this.lblTitleUpdate.Font = new System.Drawing.Font("맑은 고딕", 11F, System.Drawing.FontStyle.Bold);
+			this.lblTitleUpdate.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
+			this.lblTitleUpdate.Location = new System.Drawing.Point(15, 15);
+			this.lblTitleUpdate.Name = "lblTitleUpdate";
+			this.lblTitleUpdate.Size = new System.Drawing.Size(130, 20);
+			this.lblTitleUpdate.TabIndex = 1;
+			this.lblTitleUpdate.Text = "Windows Update";
 			// 
 			// button1
 			// 
-			this.button1.BackColor = System.Drawing.Color.White;
-			this.button1.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.button1.Location = new System.Drawing.Point(488, 35);
+			this.button1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.button1.BackgroundImage = global::PC_Setting.Properties.Resources.Refresh32;
+			this.button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+			this.button1.Dock = System.Windows.Forms.DockStyle.Left;
+			this.button1.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(54)))), ((int)(((byte)(61)))));
+			this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.button1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.button1.Location = new System.Drawing.Point(0, 0);
 			this.button1.Name = "button1";
-			this.button1.Size = new System.Drawing.Size(100, 30);
-			this.button1.TabIndex = 20;
-			this.button1.Text = "ExcuteRefresh";
+			this.button1.Size = new System.Drawing.Size(32, 32);
+			this.button1.TabIndex = 4;
 			this.button1.UseVisualStyleBackColor = false;
-			this.button1.Click += new System.EventHandler(this.OnRefreshClick);
+			this.button1.Click += new System.EventHandler(this.OnRefreshClicked);
+			// 
+			// label1
+			// 
+			this.label1.Dock = System.Windows.Forms.DockStyle.Right;
+			this.label1.Font = new System.Drawing.Font("맑은 고딕", 10F, System.Drawing.FontStyle.Bold);
+			this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.label1.Location = new System.Drawing.Point(31, 0);
+			this.label1.Name = "label1";
+			this.label1.Size = new System.Drawing.Size(69, 32);
+			this.label1.TabIndex = 5;
+			this.label1.Text = "Refresh";
+			this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+			this.label1.Click += new System.EventHandler(this.OnRefreshClicked);
+			// 
+			// panel1
+			// 
+			this.panel1.Controls.Add(this.button1);
+			this.panel1.Controls.Add(this.label1);
+			this.panel1.Dock = System.Windows.Forms.DockStyle.Right;
+			this.panel1.Location = new System.Drawing.Point(582, 18);
+			this.panel1.Name = "panel1";
+			this.panel1.Size = new System.Drawing.Size(100, 32);
+			this.panel1.TabIndex = 6;
 			// 
 			// UserInfoControl
 			// 
-			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-			this.BackColor = System.Drawing.Color.White;
-			this.Controls.Add(this.button1);
-			this.Controls.Add(this.tableLayoutPanel1);
-			this.Controls.Add(this.button3);
-			this.Controls.Add(this.button2);
-			this.Controls.Add(this.userTabPage2);
+			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
+			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+			this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
+			this.Controls.Add(this.tlpMain);
+			this.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
 			this.Name = "UserInfoControl";
-			this.Size = new System.Drawing.Size(700, 600);
-			this.tableLayoutPanel1.ResumeLayout(false);
-			this.tableLayoutPanel1.PerformLayout();
+			this.Size = new System.Drawing.Size(700, 540);
+			this.tlpMain.ResumeLayout(false);
+			this.pnlSecurity.ResumeLayout(false);
+			this.pnlSecurity.PerformLayout();
+			this.pnlNetwork.ResumeLayout(false);
+			this.pnlNetwork.PerformLayout();
+			this.pnlOS.ResumeLayout(false);
+			this.pnlOS.PerformLayout();
+			this.pnlUpdate.ResumeLayout(false);
+			this.pnlUpdate.PerformLayout();
 			this.panel1.ResumeLayout(false);
-			this.panel1.PerformLayout();
 			this.ResumeLayout(false);
 
 		}
 
 		#endregion
 
-		private UserTabPage userTabPage2;
-		private System.Windows.Forms.Label label1;
-		private System.Windows.Forms.Label label2;
-		private System.Windows.Forms.Label label3;
-		private System.Windows.Forms.Label label4;
-		private System.Windows.Forms.Label label5;
-		private System.Windows.Forms.Label m_lbUpdate;
-		private System.Windows.Forms.Label m_lbfDesk;
-		private System.Windows.Forms.Label m_lbEPS;
-		private System.Windows.Forms.Label label11;
-		private System.Windows.Forms.Label m_lbV3;
-		private System.Windows.Forms.Button button2;
-		private System.Windows.Forms.TextBox m_tbOS;
-		private System.Windows.Forms.TextBox m_tbMacAddr;
-		private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
-		private System.Windows.Forms.Button button3;
-		private System.Windows.Forms.Label m_lbfDeskVersion;
-		private System.Windows.Forms.Panel panel1;
+		private System.Windows.Forms.TableLayoutPanel tlpMain;
+		private System.Windows.Forms.Panel pnlOS;
+		private System.Windows.Forms.Panel pnlUpdate;
+		private System.Windows.Forms.Panel pnlSecurity;
+		private System.Windows.Forms.Panel pnlNetwork;
+		private System.Windows.Forms.Label lblTitleOS;
+		private System.Windows.Forms.Label lblTitleUpdate;
+		private System.Windows.Forms.Label lblTitleSecurity;
+		private System.Windows.Forms.Label lblTitleNetwork;
+		private System.Windows.Forms.Button m_btnCheckSN;
+		private System.Windows.Forms.Button m_btnCheckUpdate;
+		private System.Windows.Forms.Label lblOSVersion;
+		private System.Windows.Forms.Label lblUpdateStatus;
+		private System.Windows.Forms.Label lblTitleFDesk;
+		private System.Windows.Forms.Label lblFDeskStatus;
+		private System.Windows.Forms.Label lblFDeskVer;
+		private System.Windows.Forms.Label lblV3Status;
+		private System.Windows.Forms.Label lblTitleV3;
+		private System.Windows.Forms.Label lblEPSStatus;
+		private System.Windows.Forms.Label lblTitleEPS;
+		private System.Windows.Forms.TextBox m_txtMacAddr;
 		private System.Windows.Forms.Button button1;
+		private System.Windows.Forms.Panel panel1;
+		private System.Windows.Forms.Label label1;
 	}
 }

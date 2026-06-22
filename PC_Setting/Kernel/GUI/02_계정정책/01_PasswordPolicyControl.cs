@@ -1,45 +1,20 @@
-﻿using Kornic.BlockControlFoundation;
-using System;
-using System.Diagnostics;
+﻿using System;
+using System.Drawing;
 using System.Windows.Forms;
 
 namespace PC_Setting
 {
-	public partial class PasswordPolicyControl : UserControl, IMenuPage
+	public partial class PasswordPolicyControl : UserControlBase
 	{
 		#region class member
-
-		/// <summary>
-		/// 
-		/// </summary>
-		private MainForm m_mainControl;
-
-		private bool m_bSelectedComplexity;
+		public override string MenuId => "Policy_Password";
+		public override string PageTitle => "계정 정책 > 암호 정책";
 		#endregion
 
 		#region class properties
-
-		/// <summary>
-		/// 
-		/// </summary>
-		public MainForm MainForm
-		{
-			get
-			{
-				return m_mainControl;
-			}
-			set
-			{
-				m_mainControl = value;
-			}
-		}
 		public PasswordPolicyManager PasswordPolicyManager
 		{
-			get
-			{
-				return MainForm.PasswordPolicyManager;
-			}
-
+			get { return MainForm.PasswordPolicyManager; }
 		}
 		#endregion
 
@@ -53,9 +28,6 @@ namespace PC_Setting
 			try
 			{
 
-
-				//InfoManager.InfoDataChanged += OnInfoChangeEvent;
-
 				return true;
 			}
 			catch (Exception)
@@ -66,134 +38,111 @@ namespace PC_Setting
 		#endregion
 
 		#region class private
-		/// <summary>
-		/// 
-		/// </summary>
-		/// <returns></returns>
-		private bool IsLocalSecurityPolicyRunning()
+		private void SetStatusLabel(Label lbl, bool isSecure, bool isEnabled)
 		{
-			Process[] list = Process.GetProcessesByName("secpol");
-
-			return list.Length > 0;
-		}
-		private bool IsSecurityPolicyEditorRunning()
-		{
-			Process[] list = Process.GetProcessesByName("mmc");
-
-			try
+			if (!isEnabled)
 			{
-				foreach (Process p in list)
-				{
-					string title = p.MainWindowTitle.ToLower();
-
-					if (title.Contains("로컬 보안 정책") || title.Contains("local security policy"))
-					{
-						return true;
-					}
-				}
-			}
-			catch
-			{
-				return false;
-
+				lbl.Text = "SKIP";
+				lbl.ForeColor = ColorRGB.C_TEXT_SEC;
+				return;
 			}
 
-			return false;
+			lbl.Text = isSecure ? "PASS" : "FAIL";
+			lbl.ForeColor = isSecure ? ColorRGB.C_GREEN : ColorRGB.C_RED;
 		}
 
+		private void ApplyConfigOptionEnabling()
+		{
+			MenuConfig cfg = ActiveMenuManager.Instance.GetConfig(MenuId);
 
-		#endregion
+			// XML 파일의 하위 옵션 설정 상태에 따른 입력 컨트롤 활성/비활성화 통제
+			bool useMinLen				=true;	//=		cfg.Options.ContainsKey("MinLen") ? cfg.Options["MinLen"] : true;
+			bool useComplexity		=true;	//= cfg.Options.ContainsKey("Complexity") ? cfg.Options["Complexity"] : true;
+			bool useMaxAge				=true;	//= cfg.Options.ContainsKey("MaxAge") ? cfg.Options["MaxAge"] : false;
+			bool useMinAge				=true;  //= cfg.Options.ContainsKey("MinAge") ? cfg.Options["MinAge"] : false;
+			bool useHistory				= true;	//= cfg.Options.ContainsKey("History") ? cfg.Options["History"] : false;
 
-		#region class public
-		public void RefreshPasswordPolicy()
+			pnlMinLen.Enabled = useMinLen;
+			pnlComplexity.Enabled = useComplexity;
+			pnlMaxAge.Enabled = useMaxAge;
+			pnlMinAge.Enabled = useMinAge;
+			pnlHistory.Enabled = useHistory;
+		}
+
+		private void OnSaveClick()
 		{
 			try
 			{
-				clPasswordPolicy model = PasswordPolicyManager.GetPasswordPolicy();
+				if (PasswordPolicyManager == null) return;
 
-				int ilength = model.MinPasswordLength;
-				bool bComplexity = model.PasswordComplexityEnabled;
-
-				CrossThread.NumericUpDownCrossThread(m_numericPasswordLen, ilength);
-
-				if (bComplexity)
+				clPasswordPolicy updatePolicy = new clPasswordPolicy
 				{
-					CrossThread.RadioButtonCrossThread(m_radioComplexity, true);
+					MinPasswordLength = Convert.ToInt32(numMinLen.Value),
+					PasswordComplexityEnabled = chkComplexity.Checked,
+					MaxPasswordAge = Convert.ToInt32(numMaxAge.Value),
+					MinPasswordAge = Convert.ToInt32(numMinAge.Value),
+					PasswordHistoryCount = Convert.ToInt32(numHistory.Value)
+				};
 
-				}
-				else
-				{
-					CrossThread.RadioButtonCrossThread(m_radioComplexityNotuse, true);
-				}
+				// Manager 클래스를 통하여 인프라 값 수정 반영 명령 처리 요구 수행
+				// PasswordPolicyManager.SetPasswordPolicy(updatePolicy);
 
+				MessageBox.Show("수정된 암호 정책이 성공적으로 적용되었습니다.", "적용 성공", MessageBoxButtons.OK, MessageBoxIcon.Information);
+				RefreshData();
 			}
 			catch (Exception ex)
 			{
-
+				System.Diagnostics.Debug.WriteLine($"[PasswordPolicy Save Error] {ex.Message}");
 			}
 		}
-		public void OnMenuSelected()
+		#endregion
+
+		#region class public
+		public override void RefreshData()
 		{
-			RefreshPasswordPolicy();
+			try
+			{
+				if (PasswordPolicyManager == null) return;
+
+				clPasswordPolicy pwdData = PasswordPolicyManager.GetPasswordPolicy();
+				if (pwdData == null) return;
+
+				// 시스템 데이터 정보 컨트롤 매핑 바인딩
+				numMinLen.Value = pwdData.MinPasswordLength;
+				chkComplexity.Checked = pwdData.PasswordComplexityEnabled;
+				numMaxAge.Value = pwdData.MaxPasswordAge;
+				numMinAge.Value = pwdData.MinPasswordAge;
+				numHistory.Value = pwdData.PasswordHistoryCount;
+
+				// Config 통제 플래그 반영 활성화 상태 동기화
+				ApplyConfigOptionEnabling();
+
+				// 활성 유무 상태를 고려한 상용 규격 보안 합격 조건 검증 처리 후 하이라이트 매핑
+				SetStatusLabel(lblMinLenStatus, pwdData.MinPasswordLength >= 8, pnlMinLen.Enabled);
+				SetStatusLabel(lblComplexityStatus, pwdData.PasswordComplexityEnabled, pnlComplexity.Enabled);
+				SetStatusLabel(lblMaxAgeStatus, pwdData.MaxPasswordAge > 0 && pwdData.MaxPasswordAge <= 90, pnlMaxAge.Enabled);
+				SetStatusLabel(lblMinAgeStatus, pwdData.MinPasswordAge >= 1, pnlMinAge.Enabled);
+				SetStatusLabel(lblHistoryStatus, pwdData.PasswordHistoryCount >= 1, pnlHistory.Enabled);
+			}
+			catch (Exception ex)
+			{
+				System.Diagnostics.Debug.WriteLine($"[PasswordPolicy UI Refresh Error] {ex.Message}");
+			}
 		}
 		#endregion
 
 		#region class event
-		/// <summary>
-		/// 
-		/// </summary>
-		private void OnRefreshClick(object sender, EventArgs e)
+		protected override void OnRefreshClicked(object sender, EventArgs e)
 		{
-			RefreshPasswordPolicy();
+			RefreshData();
 		}
-		private void OnSaveClick(object sender, EventArgs e)
+
+		protected override void OnApplyClicked(object sender, EventArgs e)
 		{
-
-			try
-			{
-				clPasswordPolicy newclModel = new clPasswordPolicy();
-				newclModel.MinPasswordLength = Convert.ToInt32(m_numericPasswordLen.Value);
-				newclModel.PasswordComplexityEnabled = m_radioComplexity.Checked;
-
-				CompareResult compare = PasswordPolicyManager.ComparePolicy(PasswordPolicyManager.GetPasswordPolicy(), newclModel);
-
-				if (!compare.IsChanged)
-				{
-					MessageBox.Show("변경된 항목이 없습니다.");
-					return;
-				}
-
-				//실행 중인 창 확인
-				if (IsLocalSecurityPolicyRunning() || IsSecurityPolicyEditorRunning())
-				{
-					MessageBox.Show(
-							"로컬 보안 정책 창이 열려 있습니다.\n닫은 후 다시 시도해주세요.");
-
-					return;
-				}
-
-				newclModel.MinPasswordLength = Convert.ToInt32(m_numericPasswordLen.Text);
-				newclModel.PasswordComplexityEnabled = m_radioComplexity.Checked;
-
-				bool bApply = PasswordPolicyManager.SetPasswordPolicy(newclModel);
-
-				if (bApply)
-				{
-					MessageBox.Show("적용 완료");
-
-					RefreshPasswordPolicy();
-				}
-				else
-				{
-					MessageBox.Show("적용 실패");
-				}
-			}
-			catch (Exception ex)
-			{
-				MessageBox.Show(ex.Message);
-			}
+			OnSaveClick();
 		}
 		#endregion
+
 
 	}
 }

@@ -14,11 +14,19 @@ namespace PC_Setting
 		private readonly Dictionary<string, string> m_menuNameMapper = new Dictionary<string, string>
 		{
 			{ "Dashboard",    "메인 대시보드" },
-			{ "Privilege",    "사용자 권한 할당 감사" },
-			{ "LocalAccount", "로컬 계정 보안 감사" },
-			{ "EventLog",     "이벤트 로그 정책 감사" },
+
+			{ "Information", "PC 정보" },
+			{ "PasswordPolicy", "암호 정책 설정" },
+			{ "UserAccount", "로컬 계정" },
+			{ "EventAudit", "보안 정책" },
+			{ "PrivilegeRight",    "사용자 권한 할당 감사" },
+			
+			{ "EventLog",     "이벤트 로그 정책" },
+			{ "EventLogPolicy", "이벤트 로그" },
+
 			{ "NetworkSecurity", "네트워크 보안 감사" },
 			{ "NetBIOS",      "NetBIOS 설정 제어" }
+
 		};
 
 		#endregion
@@ -114,7 +122,7 @@ namespace PC_Setting
 
 				manager.SaveConfig();
 
-				MessageBox.Show("시스템 마스터 구성 설정이 성공적으로 저장되었습니다.\n변경사항은 메뉴를 이동하거나 프로그램을 재가동할 때 반영됩니다.",
+				MessageBox.Show("설정이 성공적으로 저장되었습니다.\n변경사항은 메뉴를 이동하거나 재시작할 때 반영됩니다.",
 					"저장 성공", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
 				if (MainForm != null)
@@ -124,7 +132,7 @@ namespace PC_Setting
 			}
 			catch (Exception ex)
 			{
-				MessageBox.Show($"설정 저장 중 치명적 결함 발생:\n{ex.Message}", "오류", MessageBoxButtons.OK, MessageBoxIcon.Error);
+				MessageBox.Show($"설정 저장 중 Error 발생:\n{ex.Message}", "오류", MessageBoxButtons.OK, MessageBoxIcon.Error);
 			}
 		}
 
