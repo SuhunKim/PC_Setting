@@ -178,11 +178,11 @@ namespace PC_Setting
 					clPasswordPolicy data = PasswordPolicyManager.GetPasswordPolicy();  //GetCurrentStatus();
 					if (!(data is null))	//.PasswordComplexityEnabled != null ||data.MinPasswordLength >=0 )
 					{
-						//AddRow(data.PasswordComplexityEnabled.Value.IsSecure, "암호 정책", kvp.Value.DisplayName ?? kvp.Key.ToString());
-						//AddRow(data.MinPasswordLength, "암호 정책", kvp.Value.DisplayName ?? kvp.Key.ToString());
+						AddRow(data.PasswordComplexityEnabled, "암호 정책", "암호는 복잡성을 만족해야 함");
+						AddRow(data.MinPasswordLength==8, "암호 정책", "최소 암호 길이"); //kvp.Value.DisplayName ?? kvp.Key.ToString());
 
 
-						
+
 					}
 				}
 			}
@@ -205,9 +205,25 @@ namespace PC_Setting
 			{
 				if (EventAuditManager != null)
 				{
-					var data = EventAuditManager.GetAuditPolicy();	//GetCurrentAuditPolicy();
+					var data = EventAuditManager.GetAuditPolicy();  //GetCurrentAuditPolicy();
+					if (!(data is null))
+					{
+						AddRow(data.AuditItems[eEventAudit.AuditAccountManage]==3, "감사 정책", "계정 관리");
+						AddRow(data.AuditItems[eEventAudit.AuditAccountLogon]==3, "감사 정책", "계정 로그온");
+						AddRow(data.AuditItems[eEventAudit.AuditLogonEvents]==3, "감사 정책", "로그온");
+						AddRow(data.AuditItems[eEventAudit.AuditPolicyChange]==2, "감사 정책", "정책 변경");
+						AddRow(data.AuditItems[eEventAudit.AuditSystemEvents]==2, "감사 정책", "시스템 이벤트");
+
+
+						//				case eEventAudit.AuditAccountManage:		return "계정 관리";
+						//case eEventAudit.AuditAccountLogon:							return "계정 로그온";
+						//case eEventAudit.AuditLogonEvents:							return "로그온";
+						//case eEventAudit.AuditPolicyChange:							return "정책 변경";
+						//case eEventAudit.AuditSystemEvents:							return "시스템 이벤트";
+
+					}
 					//if (data?.AuditMap != null) foreach (var kvp in data.AuditMap)
-					//		AddRow(kvp.Value.IsSecure, "감사 정책", kvp.Value.DisplayName ?? kvp.Key.ToString());
+					//	AddRow(kvp.Value.IsSecure, "감사 정책", kvp.Value.DisplayName ?? kvp.Key.ToString());
 				}
 			}
 			catch { }
