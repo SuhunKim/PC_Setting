@@ -211,26 +211,6 @@ namespace PC_Setting
 
 		protected override void OnApplyClick(object sender, EventArgs e)
 		{
-			try
-			{
-				if (IsSecurityPolicyEditorRunning())
-				{
-					MessageBox.Show("로컬 보안 정책 창을 닫은 후 다시 시도해주세요.", "적용 불가", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-					return;
-				}
-
-				clEventAudit Applymodel = new clEventAudit();
-				List<eEventAudit> enabledList = new List<eEventAudit>();
-
-				MenuConfig cfg = ActiveMenuManager.Instance.GetConfig(MenuId);
-
-				foreach (KeyValuePair<eEventAudit, AuditRow> pair in m_AuditRows)
-				{
-					eEventAudit key = pair.Key;
-					AuditRow row = pair.Value;
-
-					bool isEnabled = row.EnableCheckBox != null && row.EnableCheckBox.Checked;
-					cfg.Options[key.ToString()] = isEnabled;
 
 					if (!isEnabled) continue;
 
