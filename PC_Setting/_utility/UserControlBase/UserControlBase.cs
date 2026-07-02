@@ -140,49 +140,49 @@ namespace PC_Setting
 			return header;
 		}
 
-		//protected DataGridView CreateStyledGrid()
-		//{
-		//	DataGridView grid = new DataGridView
-		//	{
-		//		Dock = DockStyle.Fill,
-		//		BackgroundColor = ColorRGB.C_BG_PANEL,
-		//		BorderStyle = BorderStyle.None,
-		//		GridColor = ColorRGB.C_BORDER,
-		//		RowHeadersVisible = false,
-		//		AllowUserToAddRows = false,
-		//		EnableHeadersVisualStyles = false,
-		//		SelectionMode = DataGridViewSelectionMode.FullRowSelect,
-		//		MultiSelect = false
-		//	};
+		protected DataGridView CreateStyledGrid()
+		{
+			DataGridView grid = new DataGridView
+			{
+				Dock = DockStyle.Fill,
+				BackgroundColor = ColorRGB.C_BG_PANEL,
+				BorderStyle = BorderStyle.None,
+				GridColor = ColorRGB.C_BORDER,
+				RowHeadersVisible = false,
+				AllowUserToAddRows = false,
+				EnableHeadersVisualStyles = false,
+				SelectionMode = DataGridViewSelectionMode.FullRowSelect,
+				MultiSelect = false
+			};
 
-		//	grid.ColumnHeadersDefaultCellStyle = new DataGridViewCellStyle
-		//	{
-		//		BackColor = ColorRGB.C_BG_DEEP,
-		//		ForeColor = ColorRGB.C_TEXT_SEC,
-		//		Font = new Font("맑은 고딕", 9, FontStyle.Bold),
-		//		Alignment = DataGridViewContentAlignment.MiddleLeft
-		//	};
+			grid.ColumnHeadersDefaultCellStyle = new DataGridViewCellStyle
+			{
+				BackColor = ColorRGB.C_BG_DEEP,
+				ForeColor = ColorRGB.C_TEXT_SEC,
+				Font = new Font("맑은 고딕", 9, FontStyle.Bold),
+				Alignment = DataGridViewContentAlignment.MiddleLeft
+			};
 
-		//	grid.DefaultCellStyle = new DataGridViewCellStyle
-		//	{
-		//		BackColor = ColorRGB.C_BG_PANEL,
-		//		ForeColor = ColorRGB.C_TEXT_PRI,
-		//		Font = new Font("맑은 고딕", 9),
-		//		SelectionBackColor = ColorRGB.C_BG_HOVER,
-		//		SelectionForeColor = ColorRGB.C_TEXT_PRI,
-		//		WrapMode = DataGridViewTriState.True
-		//	};
+			grid.DefaultCellStyle = new DataGridViewCellStyle
+			{
+				BackColor = ColorRGB.C_BG_PANEL,
+				ForeColor = ColorRGB.C_TEXT_PRI,
+				Font = new Font("맑은 고딕", 9),
+				SelectionBackColor = ColorRGB.C_BG_HOVER,
+				SelectionForeColor = ColorRGB.C_TEXT_PRI,
+				WrapMode = DataGridViewTriState.True
+			};
 
-		//	grid.CellFormatting += (s, e) =>
-		//	{
-		//		if (e.Value is string val)
-		//		{
-		//			if (val == "PASS") { e.CellStyle.ForeColor = ColorRGB.C_GREEN; e.CellStyle.BackColor = Color.FromArgb(15, 63, 185, 80); }
-		//			else if (val == "FAIL") { e.CellStyle.ForeColor = ColorRGB.C_RED; e.CellStyle.BackColor = Color.FromArgb(15, 248, 81, 73); }
-		//		}
-		//	};
-		//	return grid;
-		//}
+			grid.CellFormatting += (s, e) =>
+			{
+				if (e.Value is string val)
+				{
+					if (val == "PASS") { e.CellStyle.ForeColor = ColorRGB.C_GREEN; e.CellStyle.BackColor = Color.FromArgb(15, 63, 185, 80); }
+					else if (val == "FAIL") { e.CellStyle.ForeColor = ColorRGB.C_RED; e.CellStyle.BackColor = Color.FromArgb(15, 248, 81, 73); }
+				}
+			};
+			return grid;
+		}
 		#endregion
 
 		#region class public

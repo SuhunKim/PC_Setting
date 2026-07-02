@@ -38,9 +38,9 @@
 			this.lblUpdateStatus = new System.Windows.Forms.Label();
 			this.m_btnCheckUpdate = new System.Windows.Forms.Button();
 			this.lblTitleUpdate = new System.Windows.Forms.Label();
+			this.panel1 = new System.Windows.Forms.Panel();
 			this.button1 = new System.Windows.Forms.Button();
 			this.label1 = new System.Windows.Forms.Label();
-			this.panel1 = new System.Windows.Forms.Panel();
 			this.tlpMain.SuspendLayout();
 			this.pnlSecurity.SuspendLayout();
 			this.pnlNetwork.SuspendLayout();
@@ -51,7 +51,7 @@
 			// 
 			// tlpMain
 			// 
-			this.tlpMain.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(30)))), ((int)(((byte)(30)))));
+			this.tlpMain.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
 			this.tlpMain.ColumnCount = 2;
 			this.tlpMain.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
 			this.tlpMain.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
@@ -323,6 +323,16 @@
 			this.lblTitleUpdate.TabIndex = 1;
 			this.lblTitleUpdate.Text = "Windows Update";
 			// 
+			// panel1
+			// 
+			this.panel1.Controls.Add(this.button1);
+			this.panel1.Controls.Add(this.label1);
+			this.panel1.Dock = System.Windows.Forms.DockStyle.Right;
+			this.panel1.Location = new System.Drawing.Point(582, 18);
+			this.panel1.Name = "panel1";
+			this.panel1.Size = new System.Drawing.Size(100, 32);
+			this.panel1.TabIndex = 6;
+			// 
 			// button1
 			// 
 			this.button1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
@@ -351,16 +361,6 @@
 			this.label1.Text = "Refresh";
 			this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 			this.label1.Click += new System.EventHandler(this.OnRefreshClick);
-			// 
-			// panel1
-			// 
-			this.panel1.Controls.Add(this.button1);
-			this.panel1.Controls.Add(this.label1);
-			this.panel1.Dock = System.Windows.Forms.DockStyle.Right;
-			this.panel1.Location = new System.Drawing.Point(582, 18);
-			this.panel1.Name = "panel1";
-			this.panel1.Size = new System.Drawing.Size(100, 32);
-			this.panel1.TabIndex = 6;
 			// 
 			// UserInfoControl
 			// 

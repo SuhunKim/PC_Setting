@@ -29,469 +29,815 @@ namespace PC_Setting
 		/// </summary>
 		private void InitializeComponent()
 		{
-			this.userTabPage1 = new PC_Setting.UserTabPage();
-			this.groupBox1 = new System.Windows.Forms.GroupBox();
+			this.tlpMain = new System.Windows.Forms.TableLayoutPanel();
+			this.panel1 = new System.Windows.Forms.Panel();
 			this.label2 = new System.Windows.Forms.Label();
-			this.m_cbProcessTrackingFailure = new System.Windows.Forms.CheckBox();
-			this.m_cbProcessTrackingSuccess = new System.Windows.Forms.CheckBox();
-			this.m_cbPolicyChangeFailure = new System.Windows.Forms.CheckBox();
-			this.m_cbPolicyChangeSuccess = new System.Windows.Forms.CheckBox();
-			this.m_cbSystemEventFailure = new System.Windows.Forms.CheckBox();
-			this.m_cbSystemEventSuccess = new System.Windows.Forms.CheckBox();
-			this.m_cbLogonFailure = new System.Windows.Forms.CheckBox();
-			this.m_cbLogonSuccess = new System.Windows.Forms.CheckBox();
-			this.m_cbDSAccessFailure = new System.Windows.Forms.CheckBox();
-			this.m_cbDSAccessSuccess = new System.Windows.Forms.CheckBox();
-			this.m_cbProcessTrackingEnable = new System.Windows.Forms.CheckBox();
-			this.m_cbPrivilegeUseFailure = new System.Windows.Forms.CheckBox();
-			this.m_cbPolicyChangeEnable = new System.Windows.Forms.CheckBox();
-			this.m_cbPrivilegeUseSuccess = new System.Windows.Forms.CheckBox();
-			this.m_cbSystemEventEnable = new System.Windows.Forms.CheckBox();
-			this.m_cbAccountLogonFailure = new System.Windows.Forms.CheckBox();
-			this.m_cbLogonEnable = new System.Windows.Forms.CheckBox();
-			this.m_cbAccountLogonSuccess = new System.Windows.Forms.CheckBox();
-			this.m_cbDSAccessEnable = new System.Windows.Forms.CheckBox();
-			this.m_cbMgrFailure = new System.Windows.Forms.CheckBox();
-			this.m_cbPrivilegeUseEnable = new System.Windows.Forms.CheckBox();
-			this.m_cbMgrSuccess = new System.Windows.Forms.CheckBox();
-			this.m_cbAccountLogonEnable = new System.Windows.Forms.CheckBox();
-			this.m_cbAccessFailure = new System.Windows.Forms.CheckBox();
-			this.m_cbMgrEnable = new System.Windows.Forms.CheckBox();
-			this.m_cbAccessSuccess = new System.Windows.Forms.CheckBox();
+			this.button2 = new System.Windows.Forms.Button();
+			this.label1 = new System.Windows.Forms.Label();
+			this.button1 = new System.Windows.Forms.Button();
+			this.pnlObjectAccess = new System.Windows.Forms.Panel();
+			this.lblTitleObjectAccess = new System.Windows.Forms.Label();
 			this.m_cbAccessEnable = new System.Windows.Forms.CheckBox();
-			this.button3 = new System.Windows.Forms.Button();
-			this.button4 = new System.Windows.Forms.Button();
-			this.groupBox1.SuspendLayout();
+			this.m_cbAccessSuccess = new System.Windows.Forms.CheckBox();
+			this.m_cbAccessFailure = new System.Windows.Forms.CheckBox();
+			this.pnlAccountManage = new System.Windows.Forms.Panel();
+			this.lblTitleAccountManage = new System.Windows.Forms.Label();
+			this.m_cbMgrEnable = new System.Windows.Forms.CheckBox();
+			this.m_cbMgrSuccess = new System.Windows.Forms.CheckBox();
+			this.m_cbMgrFailure = new System.Windows.Forms.CheckBox();
+			this.pnlAccountLogon = new System.Windows.Forms.Panel();
+			this.lblTitleAccountLogon = new System.Windows.Forms.Label();
+			this.m_cbAccountLogonEnable = new System.Windows.Forms.CheckBox();
+			this.m_cbAccountLogonSuccess = new System.Windows.Forms.CheckBox();
+			this.m_cbAccountLogonFailure = new System.Windows.Forms.CheckBox();
+			this.pnlPrivilegeUse = new System.Windows.Forms.Panel();
+			this.lblTitlePrivilegeUse = new System.Windows.Forms.Label();
+			this.m_cbPrivilegeUseEnable = new System.Windows.Forms.CheckBox();
+			this.m_cbPrivilegeUseSuccess = new System.Windows.Forms.CheckBox();
+			this.m_cbPrivilegeUseFailure = new System.Windows.Forms.CheckBox();
+			this.pnlDSAccess = new System.Windows.Forms.Panel();
+			this.lblTitleDSAccess = new System.Windows.Forms.Label();
+			this.m_cbDSAccessEnable = new System.Windows.Forms.CheckBox();
+			this.m_cbDSAccessSuccess = new System.Windows.Forms.CheckBox();
+			this.m_cbDSAccessFailure = new System.Windows.Forms.CheckBox();
+			this.pnlLogonEvents = new System.Windows.Forms.Panel();
+			this.lblTitleLogonEvents = new System.Windows.Forms.Label();
+			this.m_cbLogonEnable = new System.Windows.Forms.CheckBox();
+			this.m_cbLogonSuccess = new System.Windows.Forms.CheckBox();
+			this.m_cbLogonFailure = new System.Windows.Forms.CheckBox();
+			this.pnlSystemEvents = new System.Windows.Forms.Panel();
+			this.lblTitleSystemEvents = new System.Windows.Forms.Label();
+			this.m_cbSystemEventEnable = new System.Windows.Forms.CheckBox();
+			this.m_cbSystemEventSuccess = new System.Windows.Forms.CheckBox();
+			this.m_cbSystemEventFailure = new System.Windows.Forms.CheckBox();
+			this.pnlPolicyChange = new System.Windows.Forms.Panel();
+			this.lblTitlePolicyChange = new System.Windows.Forms.Label();
+			this.m_cbPolicyChangeEnable = new System.Windows.Forms.CheckBox();
+			this.m_cbPolicyChangeSuccess = new System.Windows.Forms.CheckBox();
+			this.m_cbPolicyChangeFailure = new System.Windows.Forms.CheckBox();
+			this.pnlProcessTracking = new System.Windows.Forms.Panel();
+			this.lblTitleProcessTracking = new System.Windows.Forms.Label();
+			this.m_cbProcessTrackingEnable = new System.Windows.Forms.CheckBox();
+			this.m_cbProcessTrackingSuccess = new System.Windows.Forms.CheckBox();
+			this.m_cbProcessTrackingFailure = new System.Windows.Forms.CheckBox();
+			this.tlpMain.SuspendLayout();
+			this.panel1.SuspendLayout();
+			this.pnlObjectAccess.SuspendLayout();
+			this.pnlAccountManage.SuspendLayout();
+			this.pnlAccountLogon.SuspendLayout();
+			this.pnlPrivilegeUse.SuspendLayout();
+			this.pnlDSAccess.SuspendLayout();
+			this.pnlLogonEvents.SuspendLayout();
+			this.pnlSystemEvents.SuspendLayout();
+			this.pnlPolicyChange.SuspendLayout();
+			this.pnlProcessTracking.SuspendLayout();
 			this.SuspendLayout();
 			// 
-			// userTabPage1
+			// tlpMain
 			// 
-			this.userTabPage1._subTitle = "설정";
-			this.userTabPage1.BackColor = System.Drawing.Color.White;
-			this.userTabPage1.Location = new System.Drawing.Point(0, 0);
-			this.userTabPage1.Name = "userTabPage1";
-			this.userTabPage1.Size = new System.Drawing.Size(700, 600);
-			this.userTabPage1.TabIndex = 1;
+			this.tlpMain.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
+			this.tlpMain.ColumnCount = 1;
+			this.tlpMain.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+			this.tlpMain.Controls.Add(this.panel1, 0, 0);
+			this.tlpMain.Controls.Add(this.pnlObjectAccess, 0, 1);
+			this.tlpMain.Controls.Add(this.pnlAccountManage, 0, 2);
+			this.tlpMain.Controls.Add(this.pnlAccountLogon, 0, 3);
+			this.tlpMain.Controls.Add(this.pnlPrivilegeUse, 0, 4);
+			this.tlpMain.Controls.Add(this.pnlDSAccess, 0, 5);
+			this.tlpMain.Controls.Add(this.pnlLogonEvents, 0, 6);
+			this.tlpMain.Controls.Add(this.pnlSystemEvents, 0, 7);
+			this.tlpMain.Controls.Add(this.pnlPolicyChange, 0, 8);
+			this.tlpMain.Controls.Add(this.pnlProcessTracking, 0, 9);
+			this.tlpMain.Location = new System.Drawing.Point(3, 0);
+			this.tlpMain.Name = "tlpMain";
+			this.tlpMain.Padding = new System.Windows.Forms.Padding(15, 70, 15, 15);
+			this.tlpMain.RowCount = 11;
+			this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
+			this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
+			this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
+			this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
+			this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
+			this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
+			this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
+			this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
+			this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
+			this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
+			this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+			this.tlpMain.Size = new System.Drawing.Size(600, 497);
+			this.tlpMain.TabIndex = 0;
 			// 
-			// groupBox1
+			// panel1
 			// 
-			this.groupBox1.BackColor = System.Drawing.Color.White;
-			this.groupBox1.Controls.Add(this.label2);
-			this.groupBox1.Controls.Add(this.m_cbProcessTrackingFailure);
-			this.groupBox1.Controls.Add(this.m_cbProcessTrackingSuccess);
-			this.groupBox1.Controls.Add(this.m_cbPolicyChangeFailure);
-			this.groupBox1.Controls.Add(this.m_cbPolicyChangeSuccess);
-			this.groupBox1.Controls.Add(this.m_cbSystemEventFailure);
-			this.groupBox1.Controls.Add(this.m_cbSystemEventSuccess);
-			this.groupBox1.Controls.Add(this.m_cbLogonFailure);
-			this.groupBox1.Controls.Add(this.m_cbLogonSuccess);
-			this.groupBox1.Controls.Add(this.m_cbDSAccessFailure);
-			this.groupBox1.Controls.Add(this.m_cbDSAccessSuccess);
-			this.groupBox1.Controls.Add(this.m_cbProcessTrackingEnable);
-			this.groupBox1.Controls.Add(this.m_cbPrivilegeUseFailure);
-			this.groupBox1.Controls.Add(this.m_cbPolicyChangeEnable);
-			this.groupBox1.Controls.Add(this.m_cbPrivilegeUseSuccess);
-			this.groupBox1.Controls.Add(this.m_cbSystemEventEnable);
-			this.groupBox1.Controls.Add(this.m_cbAccountLogonFailure);
-			this.groupBox1.Controls.Add(this.m_cbLogonEnable);
-			this.groupBox1.Controls.Add(this.m_cbAccountLogonSuccess);
-			this.groupBox1.Controls.Add(this.m_cbDSAccessEnable);
-			this.groupBox1.Controls.Add(this.m_cbMgrFailure);
-			this.groupBox1.Controls.Add(this.m_cbPrivilegeUseEnable);
-			this.groupBox1.Controls.Add(this.m_cbMgrSuccess);
-			this.groupBox1.Controls.Add(this.m_cbAccountLogonEnable);
-			this.groupBox1.Controls.Add(this.m_cbAccessFailure);
-			this.groupBox1.Controls.Add(this.m_cbMgrEnable);
-			this.groupBox1.Controls.Add(this.m_cbAccessSuccess);
-			this.groupBox1.Controls.Add(this.m_cbAccessEnable);
-			this.groupBox1.Font = new System.Drawing.Font("나눔고딕", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.groupBox1.Location = new System.Drawing.Point(10, 99);
-			this.groupBox1.Name = "groupBox1";
-			this.groupBox1.Size = new System.Drawing.Size(580, 303);
-			this.groupBox1.TabIndex = 15;
-			this.groupBox1.TabStop = false;
-			this.groupBox1.Text = "감사 정책";
+			this.panel1.Controls.Add(this.label2);
+			this.panel1.Controls.Add(this.button2);
+			this.panel1.Controls.Add(this.label1);
+			this.panel1.Controls.Add(this.button1);
+			this.panel1.Dock = System.Windows.Forms.DockStyle.Right;
+			this.panel1.Location = new System.Drawing.Point(382, 73);
+			this.panel1.Name = "panel1";
+			this.panel1.Size = new System.Drawing.Size(200, 33);
+			this.panel1.TabIndex = 9;
 			// 
 			// label2
 			// 
-			this.label2.AutoSize = true;
-			this.label2.Location = new System.Drawing.Point(229, 18);
+			this.label2.Dock = System.Windows.Forms.DockStyle.Left;
+			this.label2.Font = new System.Drawing.Font("맑은 고딕", 10F, System.Drawing.FontStyle.Bold);
+			this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.label2.Location = new System.Drawing.Point(133, 0);
 			this.label2.Name = "label2";
-			this.label2.Size = new System.Drawing.Size(59, 15);
-			this.label2.TabIndex = 1;
-			this.label2.Text = "보안 설정";
+			this.label2.Size = new System.Drawing.Size(69, 33);
+			this.label2.TabIndex = 9;
+			this.label2.Text = "Apply";
+			this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+			this.label2.Click += new System.EventHandler(this.OnApplyClick);
 			// 
-			// m_cbProcessTrackingFailure
+			// button2
 			// 
-			this.m_cbProcessTrackingFailure.Location = new System.Drawing.Point(400, 255);
-			this.m_cbProcessTrackingFailure.Name = "m_cbProcessTrackingFailure";
-			this.m_cbProcessTrackingFailure.Size = new System.Drawing.Size(70, 19);
-			this.m_cbProcessTrackingFailure.TabIndex = 0;
-			this.m_cbProcessTrackingFailure.Tag = "Audit_09";
-			this.m_cbProcessTrackingFailure.Text = "실패";
-			this.m_cbProcessTrackingFailure.UseVisualStyleBackColor = true;
+			this.button2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.button2.BackgroundImage = global::PC_Setting.Properties.Resources.Apply32;
+			this.button2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+			this.button2.Dock = System.Windows.Forms.DockStyle.Left;
+			this.button2.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(54)))), ((int)(((byte)(61)))));
+			this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.button2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.button2.Location = new System.Drawing.Point(101, 0);
+			this.button2.Name = "button2";
+			this.button2.Size = new System.Drawing.Size(32, 33);
+			this.button2.TabIndex = 8;
+			this.button2.UseVisualStyleBackColor = false;
+			this.button2.Click += new System.EventHandler(this.OnApplyClick);
 			// 
-			// m_cbProcessTrackingSuccess
+			// label1
 			// 
-			this.m_cbProcessTrackingSuccess.Location = new System.Drawing.Point(324, 255);
-			this.m_cbProcessTrackingSuccess.Name = "m_cbProcessTrackingSuccess";
-			this.m_cbProcessTrackingSuccess.Size = new System.Drawing.Size(70, 19);
-			this.m_cbProcessTrackingSuccess.TabIndex = 0;
-			this.m_cbProcessTrackingSuccess.Tag = "Audit_09";
-			this.m_cbProcessTrackingSuccess.Text = "성공";
-			this.m_cbProcessTrackingSuccess.UseVisualStyleBackColor = true;
+			this.label1.Dock = System.Windows.Forms.DockStyle.Left;
+			this.label1.Font = new System.Drawing.Font("맑은 고딕", 10F, System.Drawing.FontStyle.Bold);
+			this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.label1.Location = new System.Drawing.Point(32, 0);
+			this.label1.Name = "label1";
+			this.label1.Size = new System.Drawing.Size(69, 33);
+			this.label1.TabIndex = 7;
+			this.label1.Text = "Refresh";
+			this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+			this.label1.Click += new System.EventHandler(this.OnRefreshClick);
 			// 
-			// m_cbPolicyChangeFailure
+			// button1
 			// 
-			this.m_cbPolicyChangeFailure.Location = new System.Drawing.Point(400, 230);
-			this.m_cbPolicyChangeFailure.Name = "m_cbPolicyChangeFailure";
-			this.m_cbPolicyChangeFailure.Size = new System.Drawing.Size(70, 19);
-			this.m_cbPolicyChangeFailure.TabIndex = 0;
-			this.m_cbPolicyChangeFailure.Tag = "Audit_08";
-			this.m_cbPolicyChangeFailure.Text = "실패";
-			this.m_cbPolicyChangeFailure.UseVisualStyleBackColor = true;
+			this.button1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.button1.BackgroundImage = global::PC_Setting.Properties.Resources.Refresh32;
+			this.button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+			this.button1.Dock = System.Windows.Forms.DockStyle.Left;
+			this.button1.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(54)))), ((int)(((byte)(61)))));
+			this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.button1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.button1.Location = new System.Drawing.Point(0, 0);
+			this.button1.Name = "button1";
+			this.button1.Size = new System.Drawing.Size(32, 33);
+			this.button1.TabIndex = 6;
+			this.button1.UseVisualStyleBackColor = false;
+			this.button1.Click += new System.EventHandler(this.OnRefreshClick);
 			// 
-			// m_cbPolicyChangeSuccess
+			// pnlObjectAccess
 			// 
-			this.m_cbPolicyChangeSuccess.Location = new System.Drawing.Point(324, 230);
-			this.m_cbPolicyChangeSuccess.Name = "m_cbPolicyChangeSuccess";
-			this.m_cbPolicyChangeSuccess.Size = new System.Drawing.Size(70, 19);
-			this.m_cbPolicyChangeSuccess.TabIndex = 0;
-			this.m_cbPolicyChangeSuccess.Tag = "Audit_08";
-			this.m_cbPolicyChangeSuccess.Text = "성공";
-			this.m_cbPolicyChangeSuccess.UseVisualStyleBackColor = true;
+			this.pnlObjectAccess.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlObjectAccess.Controls.Add(this.lblTitleObjectAccess);
+			this.pnlObjectAccess.Controls.Add(this.m_cbAccessEnable);
+			this.pnlObjectAccess.Controls.Add(this.m_cbAccessSuccess);
+			this.pnlObjectAccess.Controls.Add(this.m_cbAccessFailure);
+			this.pnlObjectAccess.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.pnlObjectAccess.Location = new System.Drawing.Point(18, 112);
+			this.pnlObjectAccess.Margin = new System.Windows.Forms.Padding(3, 3, 3, 5);
+			this.pnlObjectAccess.Name = "pnlObjectAccess";
+			this.pnlObjectAccess.Size = new System.Drawing.Size(564, 31);
+			this.pnlObjectAccess.TabIndex = 0;
 			// 
-			// m_cbSystemEventFailure
+			// lblTitleObjectAccess
 			// 
-			this.m_cbSystemEventFailure.Location = new System.Drawing.Point(400, 205);
-			this.m_cbSystemEventFailure.Name = "m_cbSystemEventFailure";
-			this.m_cbSystemEventFailure.Size = new System.Drawing.Size(70, 19);
-			this.m_cbSystemEventFailure.TabIndex = 0;
-			this.m_cbSystemEventFailure.Tag = "Audit_07";
-			this.m_cbSystemEventFailure.Text = "실패";
-			this.m_cbSystemEventFailure.UseVisualStyleBackColor = true;
-			// 
-			// m_cbSystemEventSuccess
-			// 
-			this.m_cbSystemEventSuccess.Location = new System.Drawing.Point(324, 205);
-			this.m_cbSystemEventSuccess.Name = "m_cbSystemEventSuccess";
-			this.m_cbSystemEventSuccess.Size = new System.Drawing.Size(70, 19);
-			this.m_cbSystemEventSuccess.TabIndex = 0;
-			this.m_cbSystemEventSuccess.Tag = "Audit_07";
-			this.m_cbSystemEventSuccess.Text = "성공";
-			this.m_cbSystemEventSuccess.UseVisualStyleBackColor = true;
-			// 
-			// m_cbLogonFailure
-			// 
-			this.m_cbLogonFailure.Location = new System.Drawing.Point(400, 180);
-			this.m_cbLogonFailure.Name = "m_cbLogonFailure";
-			this.m_cbLogonFailure.Size = new System.Drawing.Size(70, 19);
-			this.m_cbLogonFailure.TabIndex = 0;
-			this.m_cbLogonFailure.Tag = "Audit_06";
-			this.m_cbLogonFailure.Text = "실패";
-			this.m_cbLogonFailure.UseVisualStyleBackColor = true;
-			// 
-			// m_cbLogonSuccess
-			// 
-			this.m_cbLogonSuccess.Location = new System.Drawing.Point(324, 180);
-			this.m_cbLogonSuccess.Name = "m_cbLogonSuccess";
-			this.m_cbLogonSuccess.Size = new System.Drawing.Size(70, 19);
-			this.m_cbLogonSuccess.TabIndex = 0;
-			this.m_cbLogonSuccess.Tag = "Audit_06";
-			this.m_cbLogonSuccess.Text = "성공";
-			this.m_cbLogonSuccess.UseVisualStyleBackColor = true;
-			// 
-			// m_cbDSAccessFailure
-			// 
-			this.m_cbDSAccessFailure.Location = new System.Drawing.Point(400, 155);
-			this.m_cbDSAccessFailure.Name = "m_cbDSAccessFailure";
-			this.m_cbDSAccessFailure.Size = new System.Drawing.Size(70, 19);
-			this.m_cbDSAccessFailure.TabIndex = 0;
-			this.m_cbDSAccessFailure.Tag = "Audit_05";
-			this.m_cbDSAccessFailure.Text = "실패";
-			this.m_cbDSAccessFailure.UseVisualStyleBackColor = true;
-			// 
-			// m_cbDSAccessSuccess
-			// 
-			this.m_cbDSAccessSuccess.Location = new System.Drawing.Point(324, 155);
-			this.m_cbDSAccessSuccess.Name = "m_cbDSAccessSuccess";
-			this.m_cbDSAccessSuccess.Size = new System.Drawing.Size(70, 19);
-			this.m_cbDSAccessSuccess.TabIndex = 0;
-			this.m_cbDSAccessSuccess.Tag = "Audit_05";
-			this.m_cbDSAccessSuccess.Text = "성공";
-			this.m_cbDSAccessSuccess.UseVisualStyleBackColor = true;
-			// 
-			// m_cbProcessTrackingEnable
-			// 
-			this.m_cbProcessTrackingEnable.Font = new System.Drawing.Font("나눔고딕", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.m_cbProcessTrackingEnable.Location = new System.Drawing.Point(16, 255);
-			this.m_cbProcessTrackingEnable.Name = "m_cbProcessTrackingEnable";
-			this.m_cbProcessTrackingEnable.Size = new System.Drawing.Size(210, 20);
-			this.m_cbProcessTrackingEnable.TabIndex = 0;
-			this.m_cbProcessTrackingEnable.Tag = "Audit_09";
-			this.m_cbProcessTrackingEnable.Text = "프로세스 추적 감사";
-			this.m_cbProcessTrackingEnable.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-			this.m_cbProcessTrackingEnable.UseVisualStyleBackColor = true;
-			// 
-			// m_cbPrivilegeUseFailure
-			// 
-			this.m_cbPrivilegeUseFailure.Location = new System.Drawing.Point(400, 130);
-			this.m_cbPrivilegeUseFailure.Name = "m_cbPrivilegeUseFailure";
-			this.m_cbPrivilegeUseFailure.Size = new System.Drawing.Size(70, 19);
-			this.m_cbPrivilegeUseFailure.TabIndex = 0;
-			this.m_cbPrivilegeUseFailure.Tag = "Audit_04";
-			this.m_cbPrivilegeUseFailure.Text = "실패";
-			this.m_cbPrivilegeUseFailure.UseVisualStyleBackColor = true;
-			// 
-			// m_cbPolicyChangeEnable
-			// 
-			this.m_cbPolicyChangeEnable.Checked = true;
-			this.m_cbPolicyChangeEnable.CheckState = System.Windows.Forms.CheckState.Checked;
-			this.m_cbPolicyChangeEnable.Font = new System.Drawing.Font("나눔고딕", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.m_cbPolicyChangeEnable.Location = new System.Drawing.Point(16, 230);
-			this.m_cbPolicyChangeEnable.Name = "m_cbPolicyChangeEnable";
-			this.m_cbPolicyChangeEnable.Size = new System.Drawing.Size(210, 20);
-			this.m_cbPolicyChangeEnable.TabIndex = 0;
-			this.m_cbPolicyChangeEnable.Tag = "Audit_08";
-			this.m_cbPolicyChangeEnable.Text = "정책 변경 감사";
-			this.m_cbPolicyChangeEnable.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-			this.m_cbPolicyChangeEnable.UseVisualStyleBackColor = true;
-			// 
-			// m_cbPrivilegeUseSuccess
-			// 
-			this.m_cbPrivilegeUseSuccess.Location = new System.Drawing.Point(324, 130);
-			this.m_cbPrivilegeUseSuccess.Name = "m_cbPrivilegeUseSuccess";
-			this.m_cbPrivilegeUseSuccess.Size = new System.Drawing.Size(70, 19);
-			this.m_cbPrivilegeUseSuccess.TabIndex = 0;
-			this.m_cbPrivilegeUseSuccess.Tag = "Audit_04";
-			this.m_cbPrivilegeUseSuccess.Text = "성공";
-			this.m_cbPrivilegeUseSuccess.UseVisualStyleBackColor = true;
-			// 
-			// m_cbSystemEventEnable
-			// 
-			this.m_cbSystemEventEnable.Checked = true;
-			this.m_cbSystemEventEnable.CheckState = System.Windows.Forms.CheckState.Checked;
-			this.m_cbSystemEventEnable.Font = new System.Drawing.Font("나눔고딕", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.m_cbSystemEventEnable.Location = new System.Drawing.Point(16, 205);
-			this.m_cbSystemEventEnable.Name = "m_cbSystemEventEnable";
-			this.m_cbSystemEventEnable.Size = new System.Drawing.Size(210, 20);
-			this.m_cbSystemEventEnable.TabIndex = 0;
-			this.m_cbSystemEventEnable.Tag = "Audit_07";
-			this.m_cbSystemEventEnable.Text = "시스템 이벤트 감사";
-			this.m_cbSystemEventEnable.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-			this.m_cbSystemEventEnable.UseVisualStyleBackColor = true;
-			// 
-			// m_cbAccountLogonFailure
-			// 
-			this.m_cbAccountLogonFailure.Location = new System.Drawing.Point(400, 105);
-			this.m_cbAccountLogonFailure.Name = "m_cbAccountLogonFailure";
-			this.m_cbAccountLogonFailure.Size = new System.Drawing.Size(70, 19);
-			this.m_cbAccountLogonFailure.TabIndex = 0;
-			this.m_cbAccountLogonFailure.Tag = "Audit_03";
-			this.m_cbAccountLogonFailure.Text = "실패";
-			this.m_cbAccountLogonFailure.UseVisualStyleBackColor = true;
-			// 
-			// m_cbLogonEnable
-			// 
-			this.m_cbLogonEnable.Checked = true;
-			this.m_cbLogonEnable.CheckState = System.Windows.Forms.CheckState.Checked;
-			this.m_cbLogonEnable.Font = new System.Drawing.Font("나눔고딕", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.m_cbLogonEnable.Location = new System.Drawing.Point(16, 180);
-			this.m_cbLogonEnable.Name = "m_cbLogonEnable";
-			this.m_cbLogonEnable.Size = new System.Drawing.Size(210, 20);
-			this.m_cbLogonEnable.TabIndex = 0;
-			this.m_cbLogonEnable.Tag = "Audit_06";
-			this.m_cbLogonEnable.Text = "로그온 이벤트 감사";
-			this.m_cbLogonEnable.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-			this.m_cbLogonEnable.UseVisualStyleBackColor = true;
-			// 
-			// m_cbAccountLogonSuccess
-			// 
-			this.m_cbAccountLogonSuccess.Location = new System.Drawing.Point(324, 105);
-			this.m_cbAccountLogonSuccess.Name = "m_cbAccountLogonSuccess";
-			this.m_cbAccountLogonSuccess.Size = new System.Drawing.Size(70, 19);
-			this.m_cbAccountLogonSuccess.TabIndex = 0;
-			this.m_cbAccountLogonSuccess.Tag = "Audit_03";
-			this.m_cbAccountLogonSuccess.Text = "성공";
-			this.m_cbAccountLogonSuccess.UseVisualStyleBackColor = true;
-			// 
-			// m_cbDSAccessEnable
-			// 
-			this.m_cbDSAccessEnable.Font = new System.Drawing.Font("나눔고딕", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.m_cbDSAccessEnable.Location = new System.Drawing.Point(16, 155);
-			this.m_cbDSAccessEnable.Name = "m_cbDSAccessEnable";
-			this.m_cbDSAccessEnable.Size = new System.Drawing.Size(210, 20);
-			this.m_cbDSAccessEnable.TabIndex = 0;
-			this.m_cbDSAccessEnable.Tag = "Audit_05";
-			this.m_cbDSAccessEnable.Text = "디렉터리 서비스 엑세스 감사";
-			this.m_cbDSAccessEnable.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-			this.m_cbDSAccessEnable.UseVisualStyleBackColor = true;
-			// 
-			// m_cbMgrFailure
-			// 
-			this.m_cbMgrFailure.Location = new System.Drawing.Point(400, 80);
-			this.m_cbMgrFailure.Name = "m_cbMgrFailure";
-			this.m_cbMgrFailure.Size = new System.Drawing.Size(70, 19);
-			this.m_cbMgrFailure.TabIndex = 0;
-			this.m_cbMgrFailure.Tag = "Audit_02";
-			this.m_cbMgrFailure.Text = "실패";
-			this.m_cbMgrFailure.UseVisualStyleBackColor = true;
-			// 
-			// m_cbPrivilegeUseEnable
-			// 
-			this.m_cbPrivilegeUseEnable.Font = new System.Drawing.Font("나눔고딕", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.m_cbPrivilegeUseEnable.Location = new System.Drawing.Point(16, 130);
-			this.m_cbPrivilegeUseEnable.Name = "m_cbPrivilegeUseEnable";
-			this.m_cbPrivilegeUseEnable.Size = new System.Drawing.Size(210, 20);
-			this.m_cbPrivilegeUseEnable.TabIndex = 0;
-			this.m_cbPrivilegeUseEnable.Tag = "Audit_04";
-			this.m_cbPrivilegeUseEnable.Text = "권한 사용 감사";
-			this.m_cbPrivilegeUseEnable.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-			this.m_cbPrivilegeUseEnable.UseVisualStyleBackColor = true;
-			// 
-			// m_cbMgrSuccess
-			// 
-			this.m_cbMgrSuccess.Location = new System.Drawing.Point(324, 80);
-			this.m_cbMgrSuccess.Name = "m_cbMgrSuccess";
-			this.m_cbMgrSuccess.Size = new System.Drawing.Size(70, 19);
-			this.m_cbMgrSuccess.TabIndex = 0;
-			this.m_cbMgrSuccess.Tag = "Audit_02";
-			this.m_cbMgrSuccess.Text = "성공";
-			this.m_cbMgrSuccess.UseVisualStyleBackColor = true;
-			// 
-			// m_cbAccountLogonEnable
-			// 
-			this.m_cbAccountLogonEnable.Checked = true;
-			this.m_cbAccountLogonEnable.CheckState = System.Windows.Forms.CheckState.Checked;
-			this.m_cbAccountLogonEnable.Font = new System.Drawing.Font("나눔고딕", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.m_cbAccountLogonEnable.Location = new System.Drawing.Point(16, 105);
-			this.m_cbAccountLogonEnable.Name = "m_cbAccountLogonEnable";
-			this.m_cbAccountLogonEnable.Size = new System.Drawing.Size(210, 20);
-			this.m_cbAccountLogonEnable.TabIndex = 0;
-			this.m_cbAccountLogonEnable.Tag = "Audit_03";
-			this.m_cbAccountLogonEnable.Text = "계정 로그온 이벤트 감사";
-			this.m_cbAccountLogonEnable.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-			this.m_cbAccountLogonEnable.UseVisualStyleBackColor = true;
-			// 
-			// m_cbAccessFailure
-			// 
-			this.m_cbAccessFailure.Location = new System.Drawing.Point(400, 55);
-			this.m_cbAccessFailure.Name = "m_cbAccessFailure";
-			this.m_cbAccessFailure.Size = new System.Drawing.Size(70, 19);
-			this.m_cbAccessFailure.TabIndex = 0;
-			this.m_cbAccessFailure.Tag = "Audit_01";
-			this.m_cbAccessFailure.Text = "실패";
-			this.m_cbAccessFailure.UseVisualStyleBackColor = true;
-			// 
-			// m_cbMgrEnable
-			// 
-			this.m_cbMgrEnable.Checked = true;
-			this.m_cbMgrEnable.CheckState = System.Windows.Forms.CheckState.Checked;
-			this.m_cbMgrEnable.Font = new System.Drawing.Font("나눔고딕", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.m_cbMgrEnable.Location = new System.Drawing.Point(16, 80);
-			this.m_cbMgrEnable.Name = "m_cbMgrEnable";
-			this.m_cbMgrEnable.Size = new System.Drawing.Size(210, 20);
-			this.m_cbMgrEnable.TabIndex = 0;
-			this.m_cbMgrEnable.Tag = "Audit_02";
-			this.m_cbMgrEnable.Text = "계정 관리 감사";
-			this.m_cbMgrEnable.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-			this.m_cbMgrEnable.UseVisualStyleBackColor = true;
-			// 
-			// m_cbAccessSuccess
-			// 
-			this.m_cbAccessSuccess.Location = new System.Drawing.Point(324, 55);
-			this.m_cbAccessSuccess.Name = "m_cbAccessSuccess";
-			this.m_cbAccessSuccess.Size = new System.Drawing.Size(70, 19);
-			this.m_cbAccessSuccess.TabIndex = 0;
-			this.m_cbAccessSuccess.Tag = "Audit_01";
-			this.m_cbAccessSuccess.Text = "성공";
-			this.m_cbAccessSuccess.UseVisualStyleBackColor = true;
+			this.lblTitleObjectAccess.Dock = System.Windows.Forms.DockStyle.Left;
+			this.lblTitleObjectAccess.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.lblTitleObjectAccess.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
+			this.lblTitleObjectAccess.Location = new System.Drawing.Point(75, 0);
+			this.lblTitleObjectAccess.Name = "lblTitleObjectAccess";
+			this.lblTitleObjectAccess.Size = new System.Drawing.Size(200, 31);
+			this.lblTitleObjectAccess.TabIndex = 0;
+			this.lblTitleObjectAccess.Text = "개체 액세스 감사";
+			this.lblTitleObjectAccess.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 			// 
 			// m_cbAccessEnable
 			// 
-			this.m_cbAccessEnable.Font = new System.Drawing.Font("나눔고딕", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.m_cbAccessEnable.Location = new System.Drawing.Point(16, 55);
+			this.m_cbAccessEnable.Dock = System.Windows.Forms.DockStyle.Left;
+			this.m_cbAccessEnable.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.m_cbAccessEnable.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.m_cbAccessEnable.Location = new System.Drawing.Point(0, 0);
 			this.m_cbAccessEnable.Name = "m_cbAccessEnable";
-			this.m_cbAccessEnable.Size = new System.Drawing.Size(210, 20);
-			this.m_cbAccessEnable.TabIndex = 0;
-			this.m_cbAccessEnable.Tag = "Audit_01";
-			this.m_cbAccessEnable.Text = "개체 엑세스 감사";
-			this.m_cbAccessEnable.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+			this.m_cbAccessEnable.Size = new System.Drawing.Size(75, 31);
+			this.m_cbAccessEnable.TabIndex = 1;
+			this.m_cbAccessEnable.Text = "사용";
 			this.m_cbAccessEnable.UseVisualStyleBackColor = true;
 			// 
-			// button3
+			// m_cbAccessSuccess
 			// 
-			this.button3.BackColor = System.Drawing.Color.White;
-			this.button3.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.button3.Location = new System.Drawing.Point(374, 35);
-			this.button3.Name = "button3";
-			this.button3.Size = new System.Drawing.Size(100, 30);
-			this.button3.TabIndex = 20;
-			this.button3.Text = "ExcuteRefresh";
-			this.button3.UseVisualStyleBackColor = false;
-			this.button3.Click += new System.EventHandler(this.OnRefreshClick);
+			this.m_cbAccessSuccess.AutoSize = true;
+			this.m_cbAccessSuccess.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.m_cbAccessSuccess.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.m_cbAccessSuccess.Location = new System.Drawing.Point(418, 8);
+			this.m_cbAccessSuccess.Name = "m_cbAccessSuccess";
+			this.m_cbAccessSuccess.Size = new System.Drawing.Size(50, 19);
+			this.m_cbAccessSuccess.TabIndex = 2;
+			this.m_cbAccessSuccess.Text = "성공";
+			this.m_cbAccessSuccess.UseVisualStyleBackColor = true;
 			// 
-			// button4
+			// m_cbAccessFailure
 			// 
-			this.button4.BackColor = System.Drawing.Color.White;
-			this.button4.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.button4.Location = new System.Drawing.Point(480, 35);
-			this.button4.Name = "button4";
-			this.button4.Size = new System.Drawing.Size(100, 30);
-			this.button4.TabIndex = 21;
-			this.button4.Text = "Apply";
-			this.button4.UseVisualStyleBackColor = false;
-			this.button4.Click += new System.EventHandler(this.OnApplyClick);
+			this.m_cbAccessFailure.AutoSize = true;
+			this.m_cbAccessFailure.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.m_cbAccessFailure.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.m_cbAccessFailure.Location = new System.Drawing.Point(498, 8);
+			this.m_cbAccessFailure.Name = "m_cbAccessFailure";
+			this.m_cbAccessFailure.Size = new System.Drawing.Size(50, 19);
+			this.m_cbAccessFailure.TabIndex = 3;
+			this.m_cbAccessFailure.Text = "실패";
+			this.m_cbAccessFailure.UseVisualStyleBackColor = true;
+			// 
+			// pnlAccountManage
+			// 
+			this.pnlAccountManage.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlAccountManage.Controls.Add(this.lblTitleAccountManage);
+			this.pnlAccountManage.Controls.Add(this.m_cbMgrEnable);
+			this.pnlAccountManage.Controls.Add(this.m_cbMgrSuccess);
+			this.pnlAccountManage.Controls.Add(this.m_cbMgrFailure);
+			this.pnlAccountManage.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.pnlAccountManage.Location = new System.Drawing.Point(18, 151);
+			this.pnlAccountManage.Margin = new System.Windows.Forms.Padding(3, 3, 3, 5);
+			this.pnlAccountManage.Name = "pnlAccountManage";
+			this.pnlAccountManage.Size = new System.Drawing.Size(564, 31);
+			this.pnlAccountManage.TabIndex = 1;
+			// 
+			// lblTitleAccountManage
+			// 
+			this.lblTitleAccountManage.Dock = System.Windows.Forms.DockStyle.Left;
+			this.lblTitleAccountManage.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.lblTitleAccountManage.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
+			this.lblTitleAccountManage.Location = new System.Drawing.Point(75, 0);
+			this.lblTitleAccountManage.Name = "lblTitleAccountManage";
+			this.lblTitleAccountManage.Size = new System.Drawing.Size(200, 31);
+			this.lblTitleAccountManage.TabIndex = 0;
+			this.lblTitleAccountManage.Text = "계정 관리 감사";
+			this.lblTitleAccountManage.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			// 
+			// m_cbMgrEnable
+			// 
+			this.m_cbMgrEnable.Dock = System.Windows.Forms.DockStyle.Left;
+			this.m_cbMgrEnable.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.m_cbMgrEnable.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.m_cbMgrEnable.Location = new System.Drawing.Point(0, 0);
+			this.m_cbMgrEnable.Name = "m_cbMgrEnable";
+			this.m_cbMgrEnable.Size = new System.Drawing.Size(75, 31);
+			this.m_cbMgrEnable.TabIndex = 1;
+			this.m_cbMgrEnable.Text = "사용";
+			this.m_cbMgrEnable.UseVisualStyleBackColor = true;
+			// 
+			// m_cbMgrSuccess
+			// 
+			this.m_cbMgrSuccess.AutoSize = true;
+			this.m_cbMgrSuccess.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.m_cbMgrSuccess.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.m_cbMgrSuccess.Location = new System.Drawing.Point(418, 8);
+			this.m_cbMgrSuccess.Name = "m_cbMgrSuccess";
+			this.m_cbMgrSuccess.Size = new System.Drawing.Size(50, 19);
+			this.m_cbMgrSuccess.TabIndex = 2;
+			this.m_cbMgrSuccess.Text = "성공";
+			this.m_cbMgrSuccess.UseVisualStyleBackColor = true;
+			// 
+			// m_cbMgrFailure
+			// 
+			this.m_cbMgrFailure.AutoSize = true;
+			this.m_cbMgrFailure.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.m_cbMgrFailure.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.m_cbMgrFailure.Location = new System.Drawing.Point(498, 8);
+			this.m_cbMgrFailure.Name = "m_cbMgrFailure";
+			this.m_cbMgrFailure.Size = new System.Drawing.Size(50, 19);
+			this.m_cbMgrFailure.TabIndex = 3;
+			this.m_cbMgrFailure.Text = "실패";
+			this.m_cbMgrFailure.UseVisualStyleBackColor = true;
+			// 
+			// pnlAccountLogon
+			// 
+			this.pnlAccountLogon.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlAccountLogon.Controls.Add(this.lblTitleAccountLogon);
+			this.pnlAccountLogon.Controls.Add(this.m_cbAccountLogonEnable);
+			this.pnlAccountLogon.Controls.Add(this.m_cbAccountLogonSuccess);
+			this.pnlAccountLogon.Controls.Add(this.m_cbAccountLogonFailure);
+			this.pnlAccountLogon.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.pnlAccountLogon.Location = new System.Drawing.Point(18, 190);
+			this.pnlAccountLogon.Margin = new System.Windows.Forms.Padding(3, 3, 3, 5);
+			this.pnlAccountLogon.Name = "pnlAccountLogon";
+			this.pnlAccountLogon.Size = new System.Drawing.Size(564, 31);
+			this.pnlAccountLogon.TabIndex = 2;
+			// 
+			// lblTitleAccountLogon
+			// 
+			this.lblTitleAccountLogon.Dock = System.Windows.Forms.DockStyle.Left;
+			this.lblTitleAccountLogon.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.lblTitleAccountLogon.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
+			this.lblTitleAccountLogon.Location = new System.Drawing.Point(75, 0);
+			this.lblTitleAccountLogon.Name = "lblTitleAccountLogon";
+			this.lblTitleAccountLogon.Size = new System.Drawing.Size(200, 31);
+			this.lblTitleAccountLogon.TabIndex = 0;
+			this.lblTitleAccountLogon.Text = "계정 로그온 이벤트 감사";
+			this.lblTitleAccountLogon.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			// 
+			// m_cbAccountLogonEnable
+			// 
+			this.m_cbAccountLogonEnable.Dock = System.Windows.Forms.DockStyle.Left;
+			this.m_cbAccountLogonEnable.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.m_cbAccountLogonEnable.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.m_cbAccountLogonEnable.Location = new System.Drawing.Point(0, 0);
+			this.m_cbAccountLogonEnable.Name = "m_cbAccountLogonEnable";
+			this.m_cbAccountLogonEnable.Size = new System.Drawing.Size(75, 31);
+			this.m_cbAccountLogonEnable.TabIndex = 1;
+			this.m_cbAccountLogonEnable.Text = "사용";
+			this.m_cbAccountLogonEnable.UseVisualStyleBackColor = true;
+			// 
+			// m_cbAccountLogonSuccess
+			// 
+			this.m_cbAccountLogonSuccess.AutoSize = true;
+			this.m_cbAccountLogonSuccess.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.m_cbAccountLogonSuccess.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.m_cbAccountLogonSuccess.Location = new System.Drawing.Point(418, 8);
+			this.m_cbAccountLogonSuccess.Name = "m_cbAccountLogonSuccess";
+			this.m_cbAccountLogonSuccess.Size = new System.Drawing.Size(50, 19);
+			this.m_cbAccountLogonSuccess.TabIndex = 2;
+			this.m_cbAccountLogonSuccess.Text = "성공";
+			this.m_cbAccountLogonSuccess.UseVisualStyleBackColor = true;
+			// 
+			// m_cbAccountLogonFailure
+			// 
+			this.m_cbAccountLogonFailure.AutoSize = true;
+			this.m_cbAccountLogonFailure.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.m_cbAccountLogonFailure.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.m_cbAccountLogonFailure.Location = new System.Drawing.Point(498, 8);
+			this.m_cbAccountLogonFailure.Name = "m_cbAccountLogonFailure";
+			this.m_cbAccountLogonFailure.Size = new System.Drawing.Size(50, 19);
+			this.m_cbAccountLogonFailure.TabIndex = 3;
+			this.m_cbAccountLogonFailure.Text = "실패";
+			this.m_cbAccountLogonFailure.UseVisualStyleBackColor = true;
+			// 
+			// pnlPrivilegeUse
+			// 
+			this.pnlPrivilegeUse.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlPrivilegeUse.Controls.Add(this.lblTitlePrivilegeUse);
+			this.pnlPrivilegeUse.Controls.Add(this.m_cbPrivilegeUseEnable);
+			this.pnlPrivilegeUse.Controls.Add(this.m_cbPrivilegeUseSuccess);
+			this.pnlPrivilegeUse.Controls.Add(this.m_cbPrivilegeUseFailure);
+			this.pnlPrivilegeUse.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.pnlPrivilegeUse.Location = new System.Drawing.Point(18, 229);
+			this.pnlPrivilegeUse.Margin = new System.Windows.Forms.Padding(3, 3, 3, 5);
+			this.pnlPrivilegeUse.Name = "pnlPrivilegeUse";
+			this.pnlPrivilegeUse.Size = new System.Drawing.Size(564, 31);
+			this.pnlPrivilegeUse.TabIndex = 3;
+			// 
+			// lblTitlePrivilegeUse
+			// 
+			this.lblTitlePrivilegeUse.Dock = System.Windows.Forms.DockStyle.Left;
+			this.lblTitlePrivilegeUse.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.lblTitlePrivilegeUse.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
+			this.lblTitlePrivilegeUse.Location = new System.Drawing.Point(75, 0);
+			this.lblTitlePrivilegeUse.Name = "lblTitlePrivilegeUse";
+			this.lblTitlePrivilegeUse.Size = new System.Drawing.Size(200, 31);
+			this.lblTitlePrivilegeUse.TabIndex = 0;
+			this.lblTitlePrivilegeUse.Text = "권한 사용 감사";
+			this.lblTitlePrivilegeUse.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			// 
+			// m_cbPrivilegeUseEnable
+			// 
+			this.m_cbPrivilegeUseEnable.Dock = System.Windows.Forms.DockStyle.Left;
+			this.m_cbPrivilegeUseEnable.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.m_cbPrivilegeUseEnable.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.m_cbPrivilegeUseEnable.Location = new System.Drawing.Point(0, 0);
+			this.m_cbPrivilegeUseEnable.Name = "m_cbPrivilegeUseEnable";
+			this.m_cbPrivilegeUseEnable.Size = new System.Drawing.Size(75, 31);
+			this.m_cbPrivilegeUseEnable.TabIndex = 1;
+			this.m_cbPrivilegeUseEnable.Text = "사용";
+			this.m_cbPrivilegeUseEnable.UseVisualStyleBackColor = true;
+			// 
+			// m_cbPrivilegeUseSuccess
+			// 
+			this.m_cbPrivilegeUseSuccess.AutoSize = true;
+			this.m_cbPrivilegeUseSuccess.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.m_cbPrivilegeUseSuccess.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.m_cbPrivilegeUseSuccess.Location = new System.Drawing.Point(418, 8);
+			this.m_cbPrivilegeUseSuccess.Name = "m_cbPrivilegeUseSuccess";
+			this.m_cbPrivilegeUseSuccess.Size = new System.Drawing.Size(50, 19);
+			this.m_cbPrivilegeUseSuccess.TabIndex = 2;
+			this.m_cbPrivilegeUseSuccess.Text = "성공";
+			this.m_cbPrivilegeUseSuccess.UseVisualStyleBackColor = true;
+			// 
+			// m_cbPrivilegeUseFailure
+			// 
+			this.m_cbPrivilegeUseFailure.AutoSize = true;
+			this.m_cbPrivilegeUseFailure.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.m_cbPrivilegeUseFailure.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.m_cbPrivilegeUseFailure.Location = new System.Drawing.Point(498, 8);
+			this.m_cbPrivilegeUseFailure.Name = "m_cbPrivilegeUseFailure";
+			this.m_cbPrivilegeUseFailure.Size = new System.Drawing.Size(50, 19);
+			this.m_cbPrivilegeUseFailure.TabIndex = 3;
+			this.m_cbPrivilegeUseFailure.Text = "실패";
+			this.m_cbPrivilegeUseFailure.UseVisualStyleBackColor = true;
+			// 
+			// pnlDSAccess
+			// 
+			this.pnlDSAccess.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlDSAccess.Controls.Add(this.lblTitleDSAccess);
+			this.pnlDSAccess.Controls.Add(this.m_cbDSAccessEnable);
+			this.pnlDSAccess.Controls.Add(this.m_cbDSAccessSuccess);
+			this.pnlDSAccess.Controls.Add(this.m_cbDSAccessFailure);
+			this.pnlDSAccess.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.pnlDSAccess.Location = new System.Drawing.Point(18, 268);
+			this.pnlDSAccess.Margin = new System.Windows.Forms.Padding(3, 3, 3, 5);
+			this.pnlDSAccess.Name = "pnlDSAccess";
+			this.pnlDSAccess.Size = new System.Drawing.Size(564, 31);
+			this.pnlDSAccess.TabIndex = 4;
+			// 
+			// lblTitleDSAccess
+			// 
+			this.lblTitleDSAccess.Dock = System.Windows.Forms.DockStyle.Left;
+			this.lblTitleDSAccess.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.lblTitleDSAccess.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
+			this.lblTitleDSAccess.Location = new System.Drawing.Point(75, 0);
+			this.lblTitleDSAccess.Name = "lblTitleDSAccess";
+			this.lblTitleDSAccess.Size = new System.Drawing.Size(200, 31);
+			this.lblTitleDSAccess.TabIndex = 0;
+			this.lblTitleDSAccess.Text = "디렉터리 서비스 액세스 감사";
+			this.lblTitleDSAccess.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			// 
+			// m_cbDSAccessEnable
+			// 
+			this.m_cbDSAccessEnable.Dock = System.Windows.Forms.DockStyle.Left;
+			this.m_cbDSAccessEnable.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.m_cbDSAccessEnable.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.m_cbDSAccessEnable.Location = new System.Drawing.Point(0, 0);
+			this.m_cbDSAccessEnable.Name = "m_cbDSAccessEnable";
+			this.m_cbDSAccessEnable.Size = new System.Drawing.Size(75, 31);
+			this.m_cbDSAccessEnable.TabIndex = 1;
+			this.m_cbDSAccessEnable.Text = "사용";
+			this.m_cbDSAccessEnable.UseVisualStyleBackColor = true;
+			// 
+			// m_cbDSAccessSuccess
+			// 
+			this.m_cbDSAccessSuccess.AutoSize = true;
+			this.m_cbDSAccessSuccess.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.m_cbDSAccessSuccess.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.m_cbDSAccessSuccess.Location = new System.Drawing.Point(418, 8);
+			this.m_cbDSAccessSuccess.Name = "m_cbDSAccessSuccess";
+			this.m_cbDSAccessSuccess.Size = new System.Drawing.Size(50, 19);
+			this.m_cbDSAccessSuccess.TabIndex = 2;
+			this.m_cbDSAccessSuccess.Text = "성공";
+			this.m_cbDSAccessSuccess.UseVisualStyleBackColor = true;
+			// 
+			// m_cbDSAccessFailure
+			// 
+			this.m_cbDSAccessFailure.AutoSize = true;
+			this.m_cbDSAccessFailure.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.m_cbDSAccessFailure.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.m_cbDSAccessFailure.Location = new System.Drawing.Point(498, 8);
+			this.m_cbDSAccessFailure.Name = "m_cbDSAccessFailure";
+			this.m_cbDSAccessFailure.Size = new System.Drawing.Size(50, 19);
+			this.m_cbDSAccessFailure.TabIndex = 3;
+			this.m_cbDSAccessFailure.Text = "실패";
+			this.m_cbDSAccessFailure.UseVisualStyleBackColor = true;
+			// 
+			// pnlLogonEvents
+			// 
+			this.pnlLogonEvents.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlLogonEvents.Controls.Add(this.lblTitleLogonEvents);
+			this.pnlLogonEvents.Controls.Add(this.m_cbLogonEnable);
+			this.pnlLogonEvents.Controls.Add(this.m_cbLogonSuccess);
+			this.pnlLogonEvents.Controls.Add(this.m_cbLogonFailure);
+			this.pnlLogonEvents.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.pnlLogonEvents.Location = new System.Drawing.Point(18, 307);
+			this.pnlLogonEvents.Margin = new System.Windows.Forms.Padding(3, 3, 3, 5);
+			this.pnlLogonEvents.Name = "pnlLogonEvents";
+			this.pnlLogonEvents.Size = new System.Drawing.Size(564, 31);
+			this.pnlLogonEvents.TabIndex = 5;
+			// 
+			// lblTitleLogonEvents
+			// 
+			this.lblTitleLogonEvents.Dock = System.Windows.Forms.DockStyle.Left;
+			this.lblTitleLogonEvents.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.lblTitleLogonEvents.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
+			this.lblTitleLogonEvents.Location = new System.Drawing.Point(75, 0);
+			this.lblTitleLogonEvents.Name = "lblTitleLogonEvents";
+			this.lblTitleLogonEvents.Size = new System.Drawing.Size(200, 31);
+			this.lblTitleLogonEvents.TabIndex = 0;
+			this.lblTitleLogonEvents.Text = "로그온 이벤트 감사";
+			this.lblTitleLogonEvents.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			// 
+			// m_cbLogonEnable
+			// 
+			this.m_cbLogonEnable.Dock = System.Windows.Forms.DockStyle.Left;
+			this.m_cbLogonEnable.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.m_cbLogonEnable.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.m_cbLogonEnable.Location = new System.Drawing.Point(0, 0);
+			this.m_cbLogonEnable.Name = "m_cbLogonEnable";
+			this.m_cbLogonEnable.Size = new System.Drawing.Size(75, 31);
+			this.m_cbLogonEnable.TabIndex = 1;
+			this.m_cbLogonEnable.Text = "사용";
+			this.m_cbLogonEnable.UseVisualStyleBackColor = true;
+			// 
+			// m_cbLogonSuccess
+			// 
+			this.m_cbLogonSuccess.AutoSize = true;
+			this.m_cbLogonSuccess.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.m_cbLogonSuccess.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.m_cbLogonSuccess.Location = new System.Drawing.Point(418, 8);
+			this.m_cbLogonSuccess.Name = "m_cbLogonSuccess";
+			this.m_cbLogonSuccess.Size = new System.Drawing.Size(50, 19);
+			this.m_cbLogonSuccess.TabIndex = 2;
+			this.m_cbLogonSuccess.Text = "성공";
+			this.m_cbLogonSuccess.UseVisualStyleBackColor = true;
+			// 
+			// m_cbLogonFailure
+			// 
+			this.m_cbLogonFailure.AutoSize = true;
+			this.m_cbLogonFailure.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.m_cbLogonFailure.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.m_cbLogonFailure.Location = new System.Drawing.Point(498, 8);
+			this.m_cbLogonFailure.Name = "m_cbLogonFailure";
+			this.m_cbLogonFailure.Size = new System.Drawing.Size(50, 19);
+			this.m_cbLogonFailure.TabIndex = 3;
+			this.m_cbLogonFailure.Text = "실패";
+			this.m_cbLogonFailure.UseVisualStyleBackColor = true;
+			// 
+			// pnlSystemEvents
+			// 
+			this.pnlSystemEvents.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlSystemEvents.Controls.Add(this.lblTitleSystemEvents);
+			this.pnlSystemEvents.Controls.Add(this.m_cbSystemEventEnable);
+			this.pnlSystemEvents.Controls.Add(this.m_cbSystemEventSuccess);
+			this.pnlSystemEvents.Controls.Add(this.m_cbSystemEventFailure);
+			this.pnlSystemEvents.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.pnlSystemEvents.Location = new System.Drawing.Point(18, 346);
+			this.pnlSystemEvents.Margin = new System.Windows.Forms.Padding(3, 3, 3, 5);
+			this.pnlSystemEvents.Name = "pnlSystemEvents";
+			this.pnlSystemEvents.Size = new System.Drawing.Size(564, 31);
+			this.pnlSystemEvents.TabIndex = 6;
+			// 
+			// lblTitleSystemEvents
+			// 
+			this.lblTitleSystemEvents.Dock = System.Windows.Forms.DockStyle.Left;
+			this.lblTitleSystemEvents.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.lblTitleSystemEvents.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
+			this.lblTitleSystemEvents.Location = new System.Drawing.Point(75, 0);
+			this.lblTitleSystemEvents.Name = "lblTitleSystemEvents";
+			this.lblTitleSystemEvents.Size = new System.Drawing.Size(200, 31);
+			this.lblTitleSystemEvents.TabIndex = 0;
+			this.lblTitleSystemEvents.Text = "시스템 이벤트 감사";
+			this.lblTitleSystemEvents.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			// 
+			// m_cbSystemEventEnable
+			// 
+			this.m_cbSystemEventEnable.Dock = System.Windows.Forms.DockStyle.Left;
+			this.m_cbSystemEventEnable.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.m_cbSystemEventEnable.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.m_cbSystemEventEnable.Location = new System.Drawing.Point(0, 0);
+			this.m_cbSystemEventEnable.Name = "m_cbSystemEventEnable";
+			this.m_cbSystemEventEnable.Size = new System.Drawing.Size(75, 31);
+			this.m_cbSystemEventEnable.TabIndex = 1;
+			this.m_cbSystemEventEnable.Text = "사용";
+			this.m_cbSystemEventEnable.UseVisualStyleBackColor = true;
+			// 
+			// m_cbSystemEventSuccess
+			// 
+			this.m_cbSystemEventSuccess.AutoSize = true;
+			this.m_cbSystemEventSuccess.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.m_cbSystemEventSuccess.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.m_cbSystemEventSuccess.Location = new System.Drawing.Point(418, 8);
+			this.m_cbSystemEventSuccess.Name = "m_cbSystemEventSuccess";
+			this.m_cbSystemEventSuccess.Size = new System.Drawing.Size(50, 19);
+			this.m_cbSystemEventSuccess.TabIndex = 2;
+			this.m_cbSystemEventSuccess.Text = "성공";
+			this.m_cbSystemEventSuccess.UseVisualStyleBackColor = true;
+			// 
+			// m_cbSystemEventFailure
+			// 
+			this.m_cbSystemEventFailure.AutoSize = true;
+			this.m_cbSystemEventFailure.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.m_cbSystemEventFailure.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.m_cbSystemEventFailure.Location = new System.Drawing.Point(498, 8);
+			this.m_cbSystemEventFailure.Name = "m_cbSystemEventFailure";
+			this.m_cbSystemEventFailure.Size = new System.Drawing.Size(50, 19);
+			this.m_cbSystemEventFailure.TabIndex = 3;
+			this.m_cbSystemEventFailure.Text = "실패";
+			this.m_cbSystemEventFailure.UseVisualStyleBackColor = true;
+			// 
+			// pnlPolicyChange
+			// 
+			this.pnlPolicyChange.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlPolicyChange.Controls.Add(this.lblTitlePolicyChange);
+			this.pnlPolicyChange.Controls.Add(this.m_cbPolicyChangeEnable);
+			this.pnlPolicyChange.Controls.Add(this.m_cbPolicyChangeSuccess);
+			this.pnlPolicyChange.Controls.Add(this.m_cbPolicyChangeFailure);
+			this.pnlPolicyChange.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.pnlPolicyChange.Location = new System.Drawing.Point(18, 385);
+			this.pnlPolicyChange.Margin = new System.Windows.Forms.Padding(3, 3, 3, 5);
+			this.pnlPolicyChange.Name = "pnlPolicyChange";
+			this.pnlPolicyChange.Size = new System.Drawing.Size(564, 31);
+			this.pnlPolicyChange.TabIndex = 7;
+			// 
+			// lblTitlePolicyChange
+			// 
+			this.lblTitlePolicyChange.Dock = System.Windows.Forms.DockStyle.Left;
+			this.lblTitlePolicyChange.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.lblTitlePolicyChange.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
+			this.lblTitlePolicyChange.Location = new System.Drawing.Point(75, 0);
+			this.lblTitlePolicyChange.Name = "lblTitlePolicyChange";
+			this.lblTitlePolicyChange.Size = new System.Drawing.Size(200, 31);
+			this.lblTitlePolicyChange.TabIndex = 0;
+			this.lblTitlePolicyChange.Text = "정책 변경 감사";
+			this.lblTitlePolicyChange.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			// 
+			// m_cbPolicyChangeEnable
+			// 
+			this.m_cbPolicyChangeEnable.Dock = System.Windows.Forms.DockStyle.Left;
+			this.m_cbPolicyChangeEnable.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.m_cbPolicyChangeEnable.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.m_cbPolicyChangeEnable.Location = new System.Drawing.Point(0, 0);
+			this.m_cbPolicyChangeEnable.Name = "m_cbPolicyChangeEnable";
+			this.m_cbPolicyChangeEnable.Size = new System.Drawing.Size(75, 31);
+			this.m_cbPolicyChangeEnable.TabIndex = 1;
+			this.m_cbPolicyChangeEnable.Text = "사용";
+			this.m_cbPolicyChangeEnable.UseVisualStyleBackColor = true;
+			// 
+			// m_cbPolicyChangeSuccess
+			// 
+			this.m_cbPolicyChangeSuccess.AutoSize = true;
+			this.m_cbPolicyChangeSuccess.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.m_cbPolicyChangeSuccess.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.m_cbPolicyChangeSuccess.Location = new System.Drawing.Point(418, 10);
+			this.m_cbPolicyChangeSuccess.Name = "m_cbPolicyChangeSuccess";
+			this.m_cbPolicyChangeSuccess.Size = new System.Drawing.Size(50, 19);
+			this.m_cbPolicyChangeSuccess.TabIndex = 2;
+			this.m_cbPolicyChangeSuccess.Text = "성공";
+			this.m_cbPolicyChangeSuccess.UseVisualStyleBackColor = true;
+			// 
+			// m_cbPolicyChangeFailure
+			// 
+			this.m_cbPolicyChangeFailure.AutoSize = true;
+			this.m_cbPolicyChangeFailure.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.m_cbPolicyChangeFailure.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.m_cbPolicyChangeFailure.Location = new System.Drawing.Point(498, 10);
+			this.m_cbPolicyChangeFailure.Name = "m_cbPolicyChangeFailure";
+			this.m_cbPolicyChangeFailure.Size = new System.Drawing.Size(50, 19);
+			this.m_cbPolicyChangeFailure.TabIndex = 3;
+			this.m_cbPolicyChangeFailure.Text = "실패";
+			this.m_cbPolicyChangeFailure.UseVisualStyleBackColor = true;
+			// 
+			// pnlProcessTracking
+			// 
+			this.pnlProcessTracking.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlProcessTracking.Controls.Add(this.lblTitleProcessTracking);
+			this.pnlProcessTracking.Controls.Add(this.m_cbProcessTrackingEnable);
+			this.pnlProcessTracking.Controls.Add(this.m_cbProcessTrackingSuccess);
+			this.pnlProcessTracking.Controls.Add(this.m_cbProcessTrackingFailure);
+			this.pnlProcessTracking.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.pnlProcessTracking.Location = new System.Drawing.Point(18, 424);
+			this.pnlProcessTracking.Margin = new System.Windows.Forms.Padding(3, 3, 3, 5);
+			this.pnlProcessTracking.Name = "pnlProcessTracking";
+			this.pnlProcessTracking.Size = new System.Drawing.Size(564, 31);
+			this.pnlProcessTracking.TabIndex = 8;
+			// 
+			// lblTitleProcessTracking
+			// 
+			this.lblTitleProcessTracking.Dock = System.Windows.Forms.DockStyle.Left;
+			this.lblTitleProcessTracking.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.lblTitleProcessTracking.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
+			this.lblTitleProcessTracking.Location = new System.Drawing.Point(75, 0);
+			this.lblTitleProcessTracking.Name = "lblTitleProcessTracking";
+			this.lblTitleProcessTracking.Size = new System.Drawing.Size(200, 31);
+			this.lblTitleProcessTracking.TabIndex = 0;
+			this.lblTitleProcessTracking.Text = "프로세스 추적 감사";
+			this.lblTitleProcessTracking.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			// 
+			// m_cbProcessTrackingEnable
+			// 
+			this.m_cbProcessTrackingEnable.Dock = System.Windows.Forms.DockStyle.Left;
+			this.m_cbProcessTrackingEnable.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.m_cbProcessTrackingEnable.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.m_cbProcessTrackingEnable.Location = new System.Drawing.Point(0, 0);
+			this.m_cbProcessTrackingEnable.Name = "m_cbProcessTrackingEnable";
+			this.m_cbProcessTrackingEnable.Size = new System.Drawing.Size(75, 31);
+			this.m_cbProcessTrackingEnable.TabIndex = 1;
+			this.m_cbProcessTrackingEnable.Text = "사용";
+			this.m_cbProcessTrackingEnable.UseVisualStyleBackColor = true;
+			// 
+			// m_cbProcessTrackingSuccess
+			// 
+			this.m_cbProcessTrackingSuccess.AutoSize = true;
+			this.m_cbProcessTrackingSuccess.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.m_cbProcessTrackingSuccess.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.m_cbProcessTrackingSuccess.Location = new System.Drawing.Point(418, 10);
+			this.m_cbProcessTrackingSuccess.Name = "m_cbProcessTrackingSuccess";
+			this.m_cbProcessTrackingSuccess.Size = new System.Drawing.Size(50, 19);
+			this.m_cbProcessTrackingSuccess.TabIndex = 2;
+			this.m_cbProcessTrackingSuccess.Text = "성공";
+			this.m_cbProcessTrackingSuccess.UseVisualStyleBackColor = true;
+			// 
+			// m_cbProcessTrackingFailure
+			// 
+			this.m_cbProcessTrackingFailure.AutoSize = true;
+			this.m_cbProcessTrackingFailure.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+			this.m_cbProcessTrackingFailure.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.m_cbProcessTrackingFailure.Location = new System.Drawing.Point(498, 10);
+			this.m_cbProcessTrackingFailure.Name = "m_cbProcessTrackingFailure";
+			this.m_cbProcessTrackingFailure.Size = new System.Drawing.Size(50, 19);
+			this.m_cbProcessTrackingFailure.TabIndex = 3;
+			this.m_cbProcessTrackingFailure.Text = "실패";
+			this.m_cbProcessTrackingFailure.UseVisualStyleBackColor = true;
 			// 
 			// EventAuditControl
 			// 
-			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-			this.BackColor = System.Drawing.Color.White;
-			this.Controls.Add(this.button4);
-			this.Controls.Add(this.button3);
-			this.Controls.Add(this.groupBox1);
-			this.Controls.Add(this.userTabPage1);
+			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
+			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+			this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(27)))), ((int)(((byte)(34)))));
+			this.Controls.Add(this.tlpMain);
 			this.Name = "EventAuditControl";
-			this.Size = new System.Drawing.Size(700, 600);
-			this.groupBox1.ResumeLayout(false);
-			this.groupBox1.PerformLayout();
+			this.Size = new System.Drawing.Size(600, 500);
+			this.tlpMain.ResumeLayout(false);
+			this.panel1.ResumeLayout(false);
+			this.pnlObjectAccess.ResumeLayout(false);
+			this.pnlObjectAccess.PerformLayout();
+			this.pnlAccountManage.ResumeLayout(false);
+			this.pnlAccountManage.PerformLayout();
+			this.pnlAccountLogon.ResumeLayout(false);
+			this.pnlAccountLogon.PerformLayout();
+			this.pnlPrivilegeUse.ResumeLayout(false);
+			this.pnlPrivilegeUse.PerformLayout();
+			this.pnlDSAccess.ResumeLayout(false);
+			this.pnlDSAccess.PerformLayout();
+			this.pnlLogonEvents.ResumeLayout(false);
+			this.pnlLogonEvents.PerformLayout();
+			this.pnlSystemEvents.ResumeLayout(false);
+			this.pnlSystemEvents.PerformLayout();
+			this.pnlPolicyChange.ResumeLayout(false);
+			this.pnlPolicyChange.PerformLayout();
+			this.pnlProcessTracking.ResumeLayout(false);
+			this.pnlProcessTracking.PerformLayout();
 			this.ResumeLayout(false);
 
 		}
 
 		#endregion
 
-		private UserTabPage userTabPage1;
-		private System.Windows.Forms.GroupBox groupBox1;
-		private System.Windows.Forms.Label label2;
-		private System.Windows.Forms.CheckBox m_cbProcessTrackingFailure;
-		private System.Windows.Forms.CheckBox m_cbProcessTrackingSuccess;
-		private System.Windows.Forms.CheckBox m_cbPolicyChangeFailure;
-		private System.Windows.Forms.CheckBox m_cbPolicyChangeSuccess;
-		private System.Windows.Forms.CheckBox m_cbSystemEventFailure;
-		private System.Windows.Forms.CheckBox m_cbSystemEventSuccess;
-		private System.Windows.Forms.CheckBox m_cbLogonFailure;
-		private System.Windows.Forms.CheckBox m_cbLogonSuccess;
-		private System.Windows.Forms.CheckBox m_cbDSAccessFailure;
-		private System.Windows.Forms.CheckBox m_cbDSAccessSuccess;
-		private System.Windows.Forms.CheckBox m_cbProcessTrackingEnable;
-		private System.Windows.Forms.CheckBox m_cbPrivilegeUseFailure;
-		private System.Windows.Forms.CheckBox m_cbPolicyChangeEnable;
-		private System.Windows.Forms.CheckBox m_cbPrivilegeUseSuccess;
-		private System.Windows.Forms.CheckBox m_cbSystemEventEnable;
-		private System.Windows.Forms.CheckBox m_cbAccountLogonFailure;
-		private System.Windows.Forms.CheckBox m_cbLogonEnable;
-		private System.Windows.Forms.CheckBox m_cbAccountLogonSuccess;
-		private System.Windows.Forms.CheckBox m_cbDSAccessEnable;
-		private System.Windows.Forms.CheckBox m_cbMgrFailure;
-		private System.Windows.Forms.CheckBox m_cbPrivilegeUseEnable;
-		private System.Windows.Forms.CheckBox m_cbMgrSuccess;
-		private System.Windows.Forms.CheckBox m_cbAccountLogonEnable;
-		private System.Windows.Forms.CheckBox m_cbAccessFailure;
-		private System.Windows.Forms.CheckBox m_cbMgrEnable;
-		private System.Windows.Forms.CheckBox m_cbAccessSuccess;
+		private System.Windows.Forms.TableLayoutPanel tlpMain;
+		private System.Windows.Forms.Panel pnlObjectAccess;
+		private System.Windows.Forms.Label lblTitleObjectAccess;
 		private System.Windows.Forms.CheckBox m_cbAccessEnable;
-		private System.Windows.Forms.Button button3;
-		private System.Windows.Forms.Button button4;
+		private System.Windows.Forms.CheckBox m_cbAccessSuccess;
+		private System.Windows.Forms.CheckBox m_cbAccessFailure;
+		private System.Windows.Forms.Panel pnlAccountManage;
+		private System.Windows.Forms.Label lblTitleAccountManage;
+		private System.Windows.Forms.CheckBox m_cbMgrEnable;
+		private System.Windows.Forms.CheckBox m_cbMgrSuccess;
+		private System.Windows.Forms.CheckBox m_cbMgrFailure;
+		private System.Windows.Forms.Panel pnlAccountLogon;
+		private System.Windows.Forms.Label lblTitleAccountLogon;
+		private System.Windows.Forms.CheckBox m_cbAccountLogonEnable;
+		private System.Windows.Forms.CheckBox m_cbAccountLogonSuccess;
+		private System.Windows.Forms.CheckBox m_cbAccountLogonFailure;
+		private System.Windows.Forms.Panel pnlPrivilegeUse;
+		private System.Windows.Forms.Label lblTitlePrivilegeUse;
+		private System.Windows.Forms.CheckBox m_cbPrivilegeUseEnable;
+		private System.Windows.Forms.CheckBox m_cbPrivilegeUseSuccess;
+		private System.Windows.Forms.CheckBox m_cbPrivilegeUseFailure;
+		private System.Windows.Forms.Panel pnlDSAccess;
+		private System.Windows.Forms.Label lblTitleDSAccess;
+		private System.Windows.Forms.CheckBox m_cbDSAccessEnable;
+		private System.Windows.Forms.CheckBox m_cbDSAccessSuccess;
+		private System.Windows.Forms.CheckBox m_cbDSAccessFailure;
+		private System.Windows.Forms.Panel pnlLogonEvents;
+		private System.Windows.Forms.Label lblTitleLogonEvents;
+		private System.Windows.Forms.CheckBox m_cbLogonEnable;
+		private System.Windows.Forms.CheckBox m_cbLogonSuccess;
+		private System.Windows.Forms.CheckBox m_cbLogonFailure;
+		private System.Windows.Forms.Panel pnlSystemEvents;
+		private System.Windows.Forms.Label lblTitleSystemEvents;
+		private System.Windows.Forms.CheckBox m_cbSystemEventEnable;
+		private System.Windows.Forms.CheckBox m_cbSystemEventSuccess;
+		private System.Windows.Forms.CheckBox m_cbSystemEventFailure;
+		private System.Windows.Forms.Panel pnlPolicyChange;
+		private System.Windows.Forms.Label lblTitlePolicyChange;
+		private System.Windows.Forms.CheckBox m_cbPolicyChangeEnable;
+		private System.Windows.Forms.CheckBox m_cbPolicyChangeSuccess;
+		private System.Windows.Forms.CheckBox m_cbPolicyChangeFailure;
+		private System.Windows.Forms.Panel pnlProcessTracking;
+		private System.Windows.Forms.Label lblTitleProcessTracking;
+		private System.Windows.Forms.CheckBox m_cbProcessTrackingEnable;
+		private System.Windows.Forms.CheckBox m_cbProcessTrackingSuccess;
+		private System.Windows.Forms.CheckBox m_cbProcessTrackingFailure;
+		private System.Windows.Forms.Panel panel1;
+		private System.Windows.Forms.Label label2;
+		private System.Windows.Forms.Button button2;
+		private System.Windows.Forms.Label label1;
+		private System.Windows.Forms.Button button1;
 	}
 }

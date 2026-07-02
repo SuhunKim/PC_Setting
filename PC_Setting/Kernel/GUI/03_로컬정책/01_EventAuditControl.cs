@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Drawing;
 using System.Windows.Forms;
 
 namespace PC_Setting
@@ -54,17 +53,7 @@ namespace PC_Setting
 		{
 			m_AuditRows = new Dictionary<eEventAudit, AuditRow>();
 
-			//AddAuditRow(eEventAudit.AuditObjectAccess, m_cbAccessEnable, m_cbAccessFailure, m_cbAccessSuccess);
-			//AddAuditRow(eEventAudit.AuditAccountManage, m_cbMgrEnable, m_cbMgrFailure, m_cbMgrSuccess);
-			//AddAuditRow(eEventAudit.AuditAccountLogon, m_cbAccountLogonEnable, m_cbAccountLogonFailure, m_cbAccountLogonSuccess);
-			//AddAuditRow(eEventAudit.AuditPrivilegeUse, m_cbPrivilegeUseEnable, m_cbPrivilegeUseFailure, m_cbPrivilegeUseSuccess);
-			//AddAuditRow(eEventAudit.AuditDSAccess, m_cbDSAccessEnable, m_cbDSAccessFailure, m_cbDSAccessSuccess);
-			//AddAuditRow(eEventAudit.AuditSystemEvents, m_cbSystemEventEnable, m_cbSystemEventFailure, m_cbSystemEventSuccess);
-			//AddAuditRow(eEventAudit.AuditLogonEvents, m_cbLogonEnable, m_cbLogonFailure, m_cbLogonSuccess);
-			//AddAuditRow(eEventAudit.AuditPolicyChange, m_cbPolicyChangeEnable, m_cbPolicyChangeFailure, m_cbPolicyChangeSuccess);
-			//AddAuditRow(eEventAudit.AuditProcessTracking, m_cbProcessTrackingEnable, m_cbProcessTrackingFailure, m_cbProcessTrackingSuccess);
-
-			//// 디자이너에 생성된 기존 컨트롤 매핑 (원본 유지)
+			// 디자이너에 배치된 수동 컨트롤들 매핑 (원본 소스 복구)
 			AddAuditRow(eEventAudit.AuditObjectAccess, m_cbAccessEnable, m_cbAccessSuccess, m_cbAccessFailure);
 			AddAuditRow(eEventAudit.AuditAccountManage, m_cbMgrEnable, m_cbMgrSuccess, m_cbMgrFailure);
 			AddAuditRow(eEventAudit.AuditAccountLogon, m_cbAccountLogonEnable, m_cbAccountLogonSuccess, m_cbAccountLogonFailure);
@@ -88,7 +77,7 @@ namespace PC_Setting
 
 			m_AuditRows.Add(eKey, row);
 
-			// 검사 항목 활성화(Enable) 체크박스를 조작할 때, 우측의 성공/실패 체크박스 잠금 상태 연동
+			// 사용/미사용 체크박스 변경 시 성공/실패 체크박스 잠금 상태 동기화 이벤트
 			if (cbEnable != null)
 			{
 				cbEnable.CheckedChanged += (s, e) =>
@@ -153,6 +142,7 @@ namespace PC_Setting
 				var row = kvp.Value;
 				if (row.EnableCheckBox != null)
 				{
+					// XML 설정에 따라 왼쪽 검사 항목 체크박스 상태 활성화
 					row.EnableCheckBox.Checked = useOption;
 				}
 			}
@@ -171,7 +161,7 @@ namespace PC_Setting
 
 				m_OriginPolicy = model;
 
-				// 1. Config에 저장된 사용 여부 갱신
+				// 1. Config에 저장된 좌측 사용 여부(Enable) 갱신
 				ApplyConfigOptionEnabling();
 
 				// 2. 시스템에 적용된 성공/실패 여부 갱신
@@ -204,53 +194,78 @@ namespace PC_Setting
 		#endregion
 
 		#region event
+		// 부모 클래스의 상단 헤더 버튼 이벤트와 연결 (OnRefreshClick -> OnRefreshClicked로 재정의)
 		protected override void OnRefreshClick(object sender, EventArgs e)
 		{
 			RefreshData();
 		}
 
+		// 부모 클래스의 상단 헤더 버튼 이벤트와 연결 (OnApplyClick -> OnApplyClicked로 재정의)
 		protected override void OnApplyClick(object sender, EventArgs e)
 		{
-
-					if (!isEnabled) continue;
-
-					enabledList.Add(key);
-
-					bool success = row.SuccessCheckBox != null && row.SuccessCheckBox.Checked;
-					bool failure = row.FailureCheckBox != null && row.FailureCheckBox.Checked;
-
-					int value = 0;
-					if (success && failure) value = 3;
-					else if (success) value = 2; 
-					else if (failure) value = 1; 
-
-					Applymodel.AuditItems[key] = value;
-				}
-
-				ActiveMenuManager.Instance.SaveConfig();
-
-				if (!IsChanged(Applymodel))
-				{
-					MessageBox.Show("감사 정책(Config) 설정이 저장되었습니다.\n(시스템 로컬 보안 정책은 변경된 항목이 없습니다.)", "저장 완료", MessageBoxButtons.OK, MessageBoxIcon.Information);
-					RefreshData();
-					return;
-				}
-
-				bool result = EventAuditManager.SetAuditPolicy(Applymodel, enabledList);
-
-				if (!result)
-				{
-					MessageBox.Show("적용 실패\n관리자 권한 또는 정책 충돌을 확인하세요.", "오류", MessageBoxButtons.OK, MessageBoxIcon.Error);
-					return;
-				}
-
-				MessageBox.Show("시스템 감사 정책 및 설정이 모두 적용되었습니다.", "성공", MessageBoxButtons.OK, MessageBoxIcon.Information);
-				RefreshData();
-			}
-			catch (Exception ex)
 			{
-				MessageBox.Show(ex.Message, "오류", MessageBoxButtons.OK, MessageBoxIcon.Error);
+				try
+				{
+					if (IsSecurityPolicyEditorRunning())
+					{
+						MessageBox.Show("로컬 보안 정책 창을 닫은 후 다시 시도해주세요.", "적용 불가", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+						return;
+					}
+
+					clEventAudit Applymodel = new clEventAudit();
+					List<eEventAudit> enabledList = new List<eEventAudit>();
+
+					MenuConfig cfg = ActiveMenuManager.Instance.GetConfig(MenuId);
+
+					foreach (KeyValuePair<eEventAudit, AuditRow> pair in m_AuditRows)
+					{
+						eEventAudit key = pair.Key;
+						AuditRow row = pair.Value;
+
+						bool isEnabled = row.EnableCheckBox != null && row.EnableCheckBox.Checked;
+						cfg.Options[key.ToString()] = isEnabled;
+
+						if (!isEnabled) continue;
+
+						enabledList.Add(key);
+
+						bool success = row.SuccessCheckBox != null && row.SuccessCheckBox.Checked;
+						bool failure = row.FailureCheckBox != null && row.FailureCheckBox.Checked;
+
+						int value = 0;
+						if (success && failure) value = 3;
+						else if (success) value = 2;
+						else if (failure) value = 1;
+
+						Applymodel.AuditItems[key] = value;
+					}
+
+					ActiveMenuManager.Instance.SaveConfig();
+
+					if (!IsChanged(Applymodel))
+					{
+						MessageBox.Show("감사 정책(Config) 설정이 저장되었습니다.\n(시스템 로컬 보안 정책은 변경된 항목이 없습니다.)", "저장 완료", MessageBoxButtons.OK, MessageBoxIcon.Information);
+						RefreshData();
+						return;
+					}
+
+					bool result = EventAuditManager.SetAuditPolicy(Applymodel, enabledList);
+
+					if (!result)
+					{
+						MessageBox.Show("적용 실패\n관리자 권한 또는 정책 충돌을 확인하세요.", "오류", MessageBoxButtons.OK, MessageBoxIcon.Error);
+						return;
+					}
+
+					MessageBox.Show("시스템 감사 정책 및 설정이 모두 적용되었습니다.", "성공", MessageBoxButtons.OK, MessageBoxIcon.Information);
+					RefreshData();
+				}
+				catch (Exception ex)
+				{
+					MessageBox.Show(ex.Message, "오류", MessageBoxButtons.OK, MessageBoxIcon.Error);
+				}
 			}
+
 		}
 		#endregion
 	}
