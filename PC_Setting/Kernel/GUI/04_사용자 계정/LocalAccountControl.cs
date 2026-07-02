@@ -5,7 +5,7 @@ using System.Windows.Forms;
 
 namespace PC_Setting
 {
-	public partial class LocalAccountControl : UserControl, IMenuPage
+	public partial class LocalAccountControl : UserControlBase
 	{
 		#region class constant	
 		public const string DEF_COL_NAME = "항목";
@@ -17,6 +17,11 @@ namespace PC_Setting
 
 		#region class member
 		private MainForm m_mainControl;
+		public override string MenuId => "Policy_UserAccount";
+		public override string PageTitle => "계정 정책 > 로컬 계정 보안";
+
+		private DataGridView m_dgvAccounts;
+
 		#endregion
 
 		#region class properties
@@ -36,6 +41,22 @@ namespace PC_Setting
 		public LocalAccountControl()
 		{
 			InitializeComponent();
+			BuildGridLayout();
+		}
+
+		private void BuildGridLayout()
+		{
+			m_dgvAccounts = CreateStyledGrid();
+
+			m_dgvAccounts.Columns.Add(new DataGridViewTextBoxColumn { Name = "ColName", HeaderText = "항목", Width = 150 });
+			m_dgvAccounts.Columns.Add(new DataGridViewTextBoxColumn { Name = "ColCurrent", HeaderText = "현재 설정", AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill, FillWeight = 50 });
+			m_dgvAccounts.Columns.Add(new DataGridViewTextBoxColumn { Name = "ColStandard", HeaderText = "권장 기준", AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill, FillWeight = 50 });
+			m_dgvAccounts.Columns.Add(new DataGridViewTextBoxColumn { Name = "ColStatus", HeaderText = "상태", Width = 70 });
+
+			m_dgvAccounts.Columns["ColName"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
+			m_dgvAccounts.Columns["ColStatus"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+
+			pnlGridContainer.Controls.Add(m_dgvAccounts);
 		}
 		public bool Initialize()
 		{
@@ -57,50 +78,7 @@ namespace PC_Setting
 		/// <summary>
 		/// 
 		/// </summary>
-		private bool Initialize_DataGridView()
-		{
-			try
-			{
 
-				// Initialize() 또는 그리드 설정 부분에 추가
-				m_dgvAccounts.DefaultCellStyle.WrapMode = DataGridViewTriState.True;
-				m_dgvAccounts.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
-				m_dgvAccounts.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
-				m_dgvAccounts.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None; // 수동 제어 우선
-				m_dgvAccounts.RowHeadersVisible = false;      // 왼쪽 끝의 화살표 열 제거
-				m_dgvAccounts.AllowUserToAddRows = false;     // 맨 아래 빈 줄 제거
-				m_dgvAccounts.AllowUserToResizeRows = false;  // 행 높이 수동 조절 막기
-
-				//그리드 기본 디자인 설정
-
-				m_dgvAccounts.AllowUserToAddRows = false;
-
-				// 1. 특정 컬럼이 남는 공간을 비율로 채우게 설정
-				m_dgvAccounts.Columns[0].HeaderText = DEF_COL_NAME; // "항목";
-				m_dgvAccounts.Columns[0].Width = 150;                                                               //dgvRights.Columns["ColName"].Width = 150;
-				m_dgvAccounts.Columns[0].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft; // 항목명은 왼쪽 정렬
-
-				m_dgvAccounts.Columns[1].HeaderText = DEF_COL_CURRENT;
-				m_dgvAccounts.Columns[1].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;                     //dgvRights.Columns["ColCurrent"].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-				m_dgvAccounts.Columns[1].FillWeight = 50; // 비율 50%																						 //dgvRights.Columns["ColCurrent"].FillWeight = 50; // 비율 50%
-				m_dgvAccounts.Columns[1].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft; // 계정 이름은 왼쪽 정렬
-
-				m_dgvAccounts.Columns[2].HeaderText = DEF_COL_STANDARD;
-				m_dgvAccounts.Columns[2].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;                    //dgvRights.Columns["ColStandard"].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-				m_dgvAccounts.Columns[2].FillWeight = 40; // 비율 40%																						 //dgvRights.Columns["ColStandard"].FillWeight = 40; // 비율 40%
-				m_dgvAccounts.Columns[2].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft; // 권장 기준 설명도 왼쪽 정렬
-
-				m_dgvAccounts.Columns[3].HeaderText = DEF_COL_STATUS;
-				m_dgvAccounts.Columns[3].Width = 70;                                                              //dgvRights.Columns["ColStatus"].Width = 70;
-				m_dgvAccounts.Columns[3].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter; // 상태는 중앙 정렬
-
-				return true;
-			}
-			catch (Exception)
-			{
-				return false;
-			}
-		}
 		#endregion
 
 		#region class private
@@ -110,33 +88,29 @@ namespace PC_Setting
 		/// </summary>
 		private void RefreshData()
 		{
-			var data = LocalAccountManager.GetCurrentStatus();
-
-			if (data is null)
+			try
 			{
-				return;
+				if (LocalAccountManager == null)
+					return;
+				var data = LocalAccountManager.GetCurrentStatus();
+				if (data == null) return;
+
+				m_dgvAccounts.Rows.Clear();
+
+				foreach (var entry in data.PolicyMap)
+				{
+					int rowIndex = m_dgvAccounts.Rows.Add();
+					var row = m_dgvAccounts.Rows[rowIndex];
+
+					row.Cells[0].Value = entry.Value.DisplayName;
+					row.Cells[1].Value = entry.Value.CurrentValue;
+					row.Cells[2].Value = entry.Value.StandardValue;
+					row.Cells[3].Value = entry.Value.IsSecure ? "PASS" : "FAIL";
+				}
 			}
-			else
+			catch (Exception ex)
 			{
-
-				UpdateGrid(data);
-			}
-
-
-		}
-		private void UpdateGrid(clLocalAccount data)
-		{
-			m_dgvAccounts.Rows.Clear();
-			foreach (var entry in data.PolicyMap)
-			{
-				int rowIndex = m_dgvAccounts.Rows.Add();
-				var row = m_dgvAccounts.Rows[rowIndex];
-
-				row.Cells[0].Value = entry.Value.DisplayName;
-				row.Cells[1].Value = entry.Value.CurrentValue;
-				row.Cells[2].Value = entry.Value.StandardValue;
-
-				ApplyStatusStyle(row, entry.Value.IsSecure);
+				System.Diagnostics.Debug.WriteLine($"데이터 갱신 중 오류: {ex.Message}");
 			}
 		}
 
@@ -150,26 +124,27 @@ namespace PC_Setting
 		private void OnEditOpenClick(object sender, EventArgs e)
 		{
 			// Guest 계정 등 수정을 위한 로컬 사용자 관리 도구 호출
-			Process.Start("mmc.exe", "lusrmgr.msc");
-		}
-		#endregion
-
-		#region class public
-		/// <summary>
-		/// 
-		/// </summary>
-		public void OnMenuSelected()
-		{
-			RefreshData();
+			try
+			{
+				Process.Start("mmc.exe", "lusrmgr.msc");
+			}
+			catch (Exception ex)
+			{
+				MessageBox.Show($"로컬 사용자 및 그룹 관리자를 열 수 없습니다: {ex.Message}");
+			}
 		}
 		#endregion
 
 		#region class event
-
-		private void OnRefreshClick(object sender, EventArgs e)
+		protected override void OnRefreshClick(object sender, EventArgs e)
+		{
+			RefreshData();
+		}
+		public override void OnPageSelected()
 		{
 			RefreshData();
 		}
 		#endregion
+
 	}
 }
