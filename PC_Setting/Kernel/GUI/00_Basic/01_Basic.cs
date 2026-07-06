@@ -302,7 +302,7 @@ namespace PC_Setting
 
 		public override void RefreshData()
 		{
-			ExcuteRefresh();
+			//ExcuteRefresh();
 		}
 
 		#endregion

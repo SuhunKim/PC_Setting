@@ -33,6 +33,9 @@ namespace PC_Setting
 		{
 			this.tlpMain = new System.Windows.Forms.TableLayoutPanel();
 			this.panel1 = new System.Windows.Forms.Panel();
+			this.label2 = new System.Windows.Forms.Label();
+			this.button2 = new System.Windows.Forms.Button();
+			this.label1 = new System.Windows.Forms.Label();
 			this.button1 = new System.Windows.Forms.Button();
 			this.pnlHistory = new System.Windows.Forms.Panel();
 			this.numHistory = new System.Windows.Forms.NumericUpDown();
@@ -54,9 +57,6 @@ namespace PC_Setting
 			this.numMinLen = new System.Windows.Forms.NumericUpDown();
 			this.lblMinLenStatus = new System.Windows.Forms.Label();
 			this.lblTitleMinLen = new System.Windows.Forms.Label();
-			this.label1 = new System.Windows.Forms.Label();
-			this.button2 = new System.Windows.Forms.Button();
-			this.label2 = new System.Windows.Forms.Label();
 			this.tlpMain.SuspendLayout();
 			this.panel1.SuspendLayout();
 			this.pnlHistory.SuspendLayout();
@@ -107,6 +107,47 @@ namespace PC_Setting
 			this.panel1.Size = new System.Drawing.Size(200, 32);
 			this.panel1.TabIndex = 7;
 			// 
+			// label2
+			// 
+			this.label2.Dock = System.Windows.Forms.DockStyle.Left;
+			this.label2.Font = new System.Drawing.Font("맑은 고딕", 10F, System.Drawing.FontStyle.Bold);
+			this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.label2.Location = new System.Drawing.Point(133, 0);
+			this.label2.Name = "label2";
+			this.label2.Size = new System.Drawing.Size(69, 32);
+			this.label2.TabIndex = 9;
+			this.label2.Text = "Apply";
+			this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+			this.label2.Click += new System.EventHandler(this.OnApplyClick);
+			// 
+			// button2
+			// 
+			this.button2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.button2.BackgroundImage = global::PC_Setting.Properties.Resources.Apply32;
+			this.button2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+			this.button2.Dock = System.Windows.Forms.DockStyle.Left;
+			this.button2.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(54)))), ((int)(((byte)(61)))));
+			this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.button2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.button2.Location = new System.Drawing.Point(101, 0);
+			this.button2.Name = "button2";
+			this.button2.Size = new System.Drawing.Size(32, 32);
+			this.button2.TabIndex = 8;
+			this.button2.UseVisualStyleBackColor = false;
+			this.button2.Click += new System.EventHandler(this.OnApplyClick);
+			// 
+			// label1
+			// 
+			this.label1.Dock = System.Windows.Forms.DockStyle.Left;
+			this.label1.Font = new System.Drawing.Font("맑은 고딕", 10F, System.Drawing.FontStyle.Bold);
+			this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.label1.Location = new System.Drawing.Point(32, 0);
+			this.label1.Name = "label1";
+			this.label1.Size = new System.Drawing.Size(69, 32);
+			this.label1.TabIndex = 7;
+			this.label1.Text = "Refresh";
+			this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+			// 
 			// button1
 			// 
 			this.button1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
@@ -125,7 +166,7 @@ namespace PC_Setting
 			// 
 			// pnlHistory
 			// 
-			this.pnlHistory.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(30)))), ((int)(((byte)(30)))));
+			this.pnlHistory.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
 			this.pnlHistory.Controls.Add(this.numHistory);
 			this.pnlHistory.Controls.Add(this.lblHistoryStatus);
 			this.pnlHistory.Controls.Add(this.lblTitleHistory);
@@ -138,7 +179,6 @@ namespace PC_Setting
 			// 
 			// numHistory
 			// 
-			this.numHistory.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
 			this.numHistory.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(17)))), ((int)(((byte)(23)))));
 			this.numHistory.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
 			this.numHistory.Font = new System.Drawing.Font("Consolas", 10F, System.Drawing.FontStyle.Bold);
@@ -156,30 +196,31 @@ namespace PC_Setting
 			// 
 			// lblHistoryStatus
 			// 
-			this.lblHistoryStatus.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+			this.lblHistoryStatus.Dock = System.Windows.Forms.DockStyle.Right;
 			this.lblHistoryStatus.Font = new System.Drawing.Font("맑은 고딕", 10F, System.Drawing.FontStyle.Bold);
 			this.lblHistoryStatus.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(244)))), ((int)(((byte)(75)))), ((int)(((byte)(86)))));
-			this.lblHistoryStatus.Location = new System.Drawing.Point(470, 0);
+			this.lblHistoryStatus.Location = new System.Drawing.Point(484, 0);
 			this.lblHistoryStatus.Name = "lblHistoryStatus";
-			this.lblHistoryStatus.Size = new System.Drawing.Size(80, 66);
+			this.lblHistoryStatus.Size = new System.Drawing.Size(80, 69);
 			this.lblHistoryStatus.TabIndex = 2;
 			this.lblHistoryStatus.Text = "FAIL";
 			this.lblHistoryStatus.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 			// 
 			// lblTitleHistory
 			// 
+			this.lblTitleHistory.Dock = System.Windows.Forms.DockStyle.Left;
 			this.lblTitleHistory.Font = new System.Drawing.Font("맑은 고딕", 10F, System.Drawing.FontStyle.Bold);
 			this.lblTitleHistory.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
-			this.lblTitleHistory.Location = new System.Drawing.Point(20, 0);
+			this.lblTitleHistory.Location = new System.Drawing.Point(0, 0);
 			this.lblTitleHistory.Name = "lblTitleHistory";
-			this.lblTitleHistory.Size = new System.Drawing.Size(250, 66);
+			this.lblTitleHistory.Size = new System.Drawing.Size(250, 69);
 			this.lblTitleHistory.TabIndex = 0;
 			this.lblTitleHistory.Text = "최근 암호 기억 (개수)";
 			this.lblTitleHistory.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 			// 
 			// pnlMinAge
 			// 
-			this.pnlMinAge.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(30)))), ((int)(((byte)(30)))));
+			this.pnlMinAge.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
 			this.pnlMinAge.Controls.Add(this.numMinAge);
 			this.pnlMinAge.Controls.Add(this.lblMinAgeStatus);
 			this.pnlMinAge.Controls.Add(this.lblTitleMinAge);
@@ -210,30 +251,31 @@ namespace PC_Setting
 			// 
 			// lblMinAgeStatus
 			// 
-			this.lblMinAgeStatus.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+			this.lblMinAgeStatus.Dock = System.Windows.Forms.DockStyle.Right;
 			this.lblMinAgeStatus.Font = new System.Drawing.Font("맑은 고딕", 10F, System.Drawing.FontStyle.Bold);
 			this.lblMinAgeStatus.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(244)))), ((int)(((byte)(75)))), ((int)(((byte)(86)))));
-			this.lblMinAgeStatus.Location = new System.Drawing.Point(470, 0);
+			this.lblMinAgeStatus.Location = new System.Drawing.Point(484, 0);
 			this.lblMinAgeStatus.Name = "lblMinAgeStatus";
-			this.lblMinAgeStatus.Size = new System.Drawing.Size(80, 77);
+			this.lblMinAgeStatus.Size = new System.Drawing.Size(80, 67);
 			this.lblMinAgeStatus.TabIndex = 2;
 			this.lblMinAgeStatus.Text = "FAIL";
 			this.lblMinAgeStatus.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 			// 
 			// lblTitleMinAge
 			// 
+			this.lblTitleMinAge.Dock = System.Windows.Forms.DockStyle.Left;
 			this.lblTitleMinAge.Font = new System.Drawing.Font("맑은 고딕", 10F, System.Drawing.FontStyle.Bold);
 			this.lblTitleMinAge.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
-			this.lblTitleMinAge.Location = new System.Drawing.Point(20, 0);
+			this.lblTitleMinAge.Location = new System.Drawing.Point(0, 0);
 			this.lblTitleMinAge.Name = "lblTitleMinAge";
-			this.lblTitleMinAge.Size = new System.Drawing.Size(250, 77);
+			this.lblTitleMinAge.Size = new System.Drawing.Size(250, 67);
 			this.lblTitleMinAge.TabIndex = 0;
 			this.lblTitleMinAge.Text = "최소 암호 사용 기간 (일)";
 			this.lblTitleMinAge.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 			// 
 			// pnlMaxAge
 			// 
-			this.pnlMaxAge.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(30)))), ((int)(((byte)(30)))));
+			this.pnlMaxAge.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
 			this.pnlMaxAge.Controls.Add(this.numMaxAge);
 			this.pnlMaxAge.Controls.Add(this.lblMaxAgeStatus);
 			this.pnlMaxAge.Controls.Add(this.lblTitleMaxAge);
@@ -264,30 +306,31 @@ namespace PC_Setting
 			// 
 			// lblMaxAgeStatus
 			// 
-			this.lblMaxAgeStatus.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+			this.lblMaxAgeStatus.Dock = System.Windows.Forms.DockStyle.Right;
 			this.lblMaxAgeStatus.Font = new System.Drawing.Font("맑은 고딕", 10F, System.Drawing.FontStyle.Bold);
 			this.lblMaxAgeStatus.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(244)))), ((int)(((byte)(75)))), ((int)(((byte)(86)))));
-			this.lblMaxAgeStatus.Location = new System.Drawing.Point(470, 0);
+			this.lblMaxAgeStatus.Location = new System.Drawing.Point(484, 0);
 			this.lblMaxAgeStatus.Name = "lblMaxAgeStatus";
-			this.lblMaxAgeStatus.Size = new System.Drawing.Size(80, 77);
+			this.lblMaxAgeStatus.Size = new System.Drawing.Size(80, 67);
 			this.lblMaxAgeStatus.TabIndex = 2;
 			this.lblMaxAgeStatus.Text = "FAIL";
 			this.lblMaxAgeStatus.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 			// 
 			// lblTitleMaxAge
 			// 
+			this.lblTitleMaxAge.Dock = System.Windows.Forms.DockStyle.Left;
 			this.lblTitleMaxAge.Font = new System.Drawing.Font("맑은 고딕", 10F, System.Drawing.FontStyle.Bold);
 			this.lblTitleMaxAge.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
-			this.lblTitleMaxAge.Location = new System.Drawing.Point(20, 0);
+			this.lblTitleMaxAge.Location = new System.Drawing.Point(0, 0);
 			this.lblTitleMaxAge.Name = "lblTitleMaxAge";
-			this.lblTitleMaxAge.Size = new System.Drawing.Size(250, 77);
+			this.lblTitleMaxAge.Size = new System.Drawing.Size(250, 67);
 			this.lblTitleMaxAge.TabIndex = 0;
 			this.lblTitleMaxAge.Text = "최대 암호 사용 기간 (일)";
 			this.lblTitleMaxAge.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 			// 
 			// pnlComplexity
 			// 
-			this.pnlComplexity.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(30)))), ((int)(((byte)(30)))));
+			this.pnlComplexity.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
 			this.pnlComplexity.Controls.Add(this.chkComplexity);
 			this.pnlComplexity.Controls.Add(this.lblComplexityStatus);
 			this.pnlComplexity.Controls.Add(this.lblTitleComplexity);
@@ -313,30 +356,31 @@ namespace PC_Setting
 			// 
 			// lblComplexityStatus
 			// 
-			this.lblComplexityStatus.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+			this.lblComplexityStatus.Dock = System.Windows.Forms.DockStyle.Right;
 			this.lblComplexityStatus.Font = new System.Drawing.Font("맑은 고딕", 10F, System.Drawing.FontStyle.Bold);
 			this.lblComplexityStatus.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(244)))), ((int)(((byte)(75)))), ((int)(((byte)(86)))));
-			this.lblComplexityStatus.Location = new System.Drawing.Point(470, 0);
+			this.lblComplexityStatus.Location = new System.Drawing.Point(484, 0);
 			this.lblComplexityStatus.Name = "lblComplexityStatus";
-			this.lblComplexityStatus.Size = new System.Drawing.Size(80, 77);
+			this.lblComplexityStatus.Size = new System.Drawing.Size(80, 67);
 			this.lblComplexityStatus.TabIndex = 2;
 			this.lblComplexityStatus.Text = "FAIL";
 			this.lblComplexityStatus.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 			// 
 			// lblTitleComplexity
 			// 
+			this.lblTitleComplexity.Dock = System.Windows.Forms.DockStyle.Left;
 			this.lblTitleComplexity.Font = new System.Drawing.Font("맑은 고딕", 10F, System.Drawing.FontStyle.Bold);
 			this.lblTitleComplexity.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
-			this.lblTitleComplexity.Location = new System.Drawing.Point(20, 0);
+			this.lblTitleComplexity.Location = new System.Drawing.Point(0, 0);
 			this.lblTitleComplexity.Name = "lblTitleComplexity";
-			this.lblTitleComplexity.Size = new System.Drawing.Size(250, 77);
+			this.lblTitleComplexity.Size = new System.Drawing.Size(250, 67);
 			this.lblTitleComplexity.TabIndex = 0;
 			this.lblTitleComplexity.Text = "암호 복잡성 요건 만족 여부";
 			this.lblTitleComplexity.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 			// 
 			// pnlMinLen
 			// 
-			this.pnlMinLen.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(30)))), ((int)(((byte)(30)))));
+			this.pnlMinLen.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
 			this.pnlMinLen.Controls.Add(this.numMinLen);
 			this.pnlMinLen.Controls.Add(this.lblMinLenStatus);
 			this.pnlMinLen.Controls.Add(this.lblTitleMinLen);
@@ -367,67 +411,27 @@ namespace PC_Setting
 			// 
 			// lblMinLenStatus
 			// 
-			this.lblMinLenStatus.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+			this.lblMinLenStatus.Dock = System.Windows.Forms.DockStyle.Right;
 			this.lblMinLenStatus.Font = new System.Drawing.Font("맑은 고딕", 10F, System.Drawing.FontStyle.Bold);
 			this.lblMinLenStatus.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(244)))), ((int)(((byte)(75)))), ((int)(((byte)(86)))));
-			this.lblMinLenStatus.Location = new System.Drawing.Point(470, 0);
+			this.lblMinLenStatus.Location = new System.Drawing.Point(484, 0);
 			this.lblMinLenStatus.Name = "lblMinLenStatus";
-			this.lblMinLenStatus.Size = new System.Drawing.Size(80, 77);
+			this.lblMinLenStatus.Size = new System.Drawing.Size(80, 67);
 			this.lblMinLenStatus.TabIndex = 2;
 			this.lblMinLenStatus.Text = "FAIL";
 			this.lblMinLenStatus.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 			// 
 			// lblTitleMinLen
 			// 
+			this.lblTitleMinLen.Dock = System.Windows.Forms.DockStyle.Left;
 			this.lblTitleMinLen.Font = new System.Drawing.Font("맑은 고딕", 10F, System.Drawing.FontStyle.Bold);
 			this.lblTitleMinLen.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
-			this.lblTitleMinLen.Location = new System.Drawing.Point(20, 0);
+			this.lblTitleMinLen.Location = new System.Drawing.Point(0, 0);
 			this.lblTitleMinLen.Name = "lblTitleMinLen";
-			this.lblTitleMinLen.Size = new System.Drawing.Size(250, 77);
+			this.lblTitleMinLen.Size = new System.Drawing.Size(250, 67);
 			this.lblTitleMinLen.TabIndex = 0;
 			this.lblTitleMinLen.Text = "최소 암호 길이 (자리)";
 			this.lblTitleMinLen.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			// 
-			// label1
-			// 
-			this.label1.Dock = System.Windows.Forms.DockStyle.Left;
-			this.label1.Font = new System.Drawing.Font("맑은 고딕", 10F, System.Drawing.FontStyle.Bold);
-			this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
-			this.label1.Location = new System.Drawing.Point(32, 0);
-			this.label1.Name = "label1";
-			this.label1.Size = new System.Drawing.Size(69, 32);
-			this.label1.TabIndex = 7;
-			this.label1.Text = "Refresh";
-			this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-			// 
-			// button2
-			// 
-			this.button2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
-			this.button2.BackgroundImage = global::PC_Setting.Properties.Resources.Apply32;
-			this.button2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-			this.button2.Dock = System.Windows.Forms.DockStyle.Left;
-			this.button2.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(54)))), ((int)(((byte)(61)))));
-			this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.button2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
-			this.button2.Location = new System.Drawing.Point(101, 0);
-			this.button2.Name = "button2";
-			this.button2.Size = new System.Drawing.Size(32, 32);
-			this.button2.TabIndex = 8;
-			this.button2.UseVisualStyleBackColor = false;
-			this.button2.Click += new System.EventHandler(this.OnApplyClick);
-			// 
-			// label2
-			// 
-			this.label2.Dock = System.Windows.Forms.DockStyle.Left;
-			this.label2.Font = new System.Drawing.Font("맑은 고딕", 10F, System.Drawing.FontStyle.Bold);
-			this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
-			this.label2.Location = new System.Drawing.Point(133, 0);
-			this.label2.Name = "label2";
-			this.label2.Size = new System.Drawing.Size(69, 32);
-			this.label2.TabIndex = 9;
-			this.label2.Text = "Apply";
-			this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-			this.label2.Click += new System.EventHandler(this.OnApplyClick);
 			// 
 			// PasswordPolicyControl
 			// 

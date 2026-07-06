@@ -12,22 +12,37 @@ namespace PC_Setting
 		//상속
 		public override string PageTitle => "시스템 설정 > 권한 및 동작 제어";
 		private readonly Dictionary<string, string> m_menuNameMapper = new Dictionary<string, string>
-		{
-			{ "Dashboard",    "메인 대시보드" },
+				{
+						{ "Dashboard",      "메인 대시보드" },
+						{ "Information",    "PC 정보" },
+						{ "PasswordPolicy", "암호 정책 설정" },
+						{ "UserAccount",    "로컬 계정" },
+						{ "EventAudit",     "보안 정책" },
+						{ "PrivilegeRight", "사용자 권한 할당 감사" },
+						{ "EventLog",       "이벤트 로그 정책" },
+						{ "EventLogPolicy", "이벤트 로그" },
+						{ "NetworkSecurity","네트워크 보안 감사" },
+						{ "NetBIOS",        "NetBIOS 설정 제어" },
+						{ "Setting",        "환경 설정" },
 
-			{ "Information", "PC 정보" },
-			{ "PasswordPolicy", "암호 정책 설정" },
-			{ "UserAccount", "로컬 계정" },
-			{ "EventAudit", "보안 정책" },
-			{ "PrivilegeRight",    "사용자 권한 할당 감사" },
-			
-			{ "EventLog",     "이벤트 로그 정책" },
-			{ "EventLogPolicy", "이벤트 로그" },
+            // --- 암호 정책 서브메뉴 매핑 ---
+            { "MinLen",         "최소 암호 길이" },
+						{ "Complexity",     "암호 복잡성" },
+						{ "MaxAge",         "최대 암호 사용 기간" },
+						{ "MinAge",         "최소 암호 사용 기간" },
+						{ "History",        "최근 암호 기억" },
 
-			{ "NetworkSecurity", "네트워크 보안 감사" },
-			{ "NetBIOS",      "NetBIOS 설정 제어" }
-
-		};
+            // --- 감사 정책 서브메뉴 매핑 ---
+            { "AuditObjectAccess",    "개체 액세스" },
+						{ "AuditAccountManage",   "계정 관리" },
+						{ "AuditAccountLogon",    "계정 로그온" },
+						{ "AuditPrivilegeUse",    "권한 사용" },
+						{ "AuditDSAccess",        "DS 액세스" },
+						{ "AuditLogonEvents",     "로그온/로그오프" },
+						{ "AuditSystemEvents",    "시스템" },
+						{ "AuditPolicyChange",    "정책 변경" },
+						{ "AuditProcessTracking", "세부 추적" }
+				};
 
 		#endregion
 
@@ -46,10 +61,10 @@ namespace PC_Setting
 			this.SuspendLayout();
 
 			Panel header = CreatePageHeader(
-				"환경 설정 및 기능 통제", "SYSTEM INTEGRATION CONFIGURATION",
-				showRefresh: true, showApply: true,
-				onRefresh: (s, e) => RefreshData(),
-				onApply: (s, e) => SaveSettingsToXml()
+					"환경 설정 및 기능 통제", "SYSTEM INTEGRATION CONFIGURATION",
+					showRefresh: true, showApply: true,
+					onRefresh: (s, e) => RefreshData(),
+					onApply: (s, e) => SaveSettingsToXml()
 			);
 
 			this.Controls.Add(header);
@@ -65,13 +80,10 @@ namespace PC_Setting
 			try
 			{
 				bool bSuccess = true;
-
-
 				return bSuccess;
 			}
 			catch (Exception)
 			{
-
 				return false;
 			}
 		}
@@ -91,43 +103,62 @@ namespace PC_Setting
 
 				foreach (DataGridViewRow row in dgvMenuSettings.Rows)
 				{
-					if (row.Cells["colMenuId"].Value == null) continue;
+					string tagStr = row.Tag as string;
+					if (string.IsNullOrEmpty(tagStr)) continue;
 
-					string menuId = row.Cells["colMenuId"].Value.ToString();
+					string[] parts = tagStr.Split('|');
 
-					bool score = Convert.ToBoolean(row.Cells["colUseScore"].Value);
-					bool enable = Convert.ToBoolean(row.Cells["colEnable"].Value);
-					bool refresh = Convert.ToBoolean(row.Cells["colAllowRefresh"].Value);
-					bool edit = Convert.ToBoolean(row.Cells["colAllowEdit"].Value);
-
-					if (manager.Menus.ContainsKey(menuId))
+					// 1. 메인 메뉴 저장 로직
+					if (parts[0] == "Menu")
 					{
-						manager.Menus[menuId].UseScore = score;
-						manager.Menus[menuId].Enable = enable;
-						manager.Menus[manager.Menus[menuId].MenuId].AllowRefresh = refresh; // 
-						manager.Menus[menuId].AllowEdit = edit;
-					}
-					else
-					{
-						manager.Menus[menuId] = new MenuConfig
+						string menuId = parts[1];
+
+						bool score = Convert.ToBoolean(row.Cells["colUseScore"].Value);
+						bool enable = Convert.ToBoolean(row.Cells["colEnable"].Value);
+						bool refresh = Convert.ToBoolean(row.Cells["colAllowRefresh"].Value);
+						bool edit = Convert.ToBoolean(row.Cells["colAllowEdit"].Value);
+
+						if (manager.Menus.ContainsKey(menuId))
 						{
-							MenuId = menuId,
-							UseScore = score,
-							Enable = enable,
-							AllowRefresh = refresh,
-							AllowEdit = edit
-						};
+							manager.Menus[menuId].UseScore = score;
+							manager.Menus[menuId].Enable = enable;
+							manager.Menus[menuId].AllowRefresh = refresh; // 대리님 오타 수정됨
+							manager.Menus[menuId].AllowEdit = edit;
+						}
+						else
+						{
+							manager.Menus[menuId] = new MenuConfig
+							{
+								MenuId = menuId,
+								UseScore = score,
+								Enable = enable,
+								AllowRefresh = refresh,
+								AllowEdit = edit
+							};
+						}
+					}
+					// 2. 하위 옵션(Option) 저장 로직
+					else if (parts[0] == "Option")
+					{
+						string parentId = parts[1];
+						string optKey = parts[2];
+
+						bool optEnable = Convert.ToBoolean(row.Cells["colEnable"].Value);
+
+						if (manager.Menus.ContainsKey(parentId) && manager.Menus[parentId].Options.ContainsKey(optKey))
+						{
+							manager.Menus[parentId].Options[optKey] = optEnable;
+						}
 					}
 				}
 
 				manager.SaveConfig();
-
 				MessageBox.Show("설정이 성공적으로 저장되었습니다.\n변경사항은 메뉴를 이동하거나 재시작할 때 반영됩니다.",
-					"저장 성공", MessageBoxButtons.OK, MessageBoxIcon.Information);
+					 "저장 성공", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
 				if (MainForm != null)
 				{
-					// MainForm.InitializeMenuUI(); // 메인 폼에 메뉴 동적 갱신 함수가 있다면 때려줌
+					// MainForm.InitializeMenuUI();
 				}
 			}
 			catch (Exception ex)
@@ -160,18 +191,49 @@ namespace PC_Setting
 
 				int rowIdx = dgvMenuSettings.Rows.Add();
 				DataGridViewRow row = dgvMenuSettings.Rows[rowIdx];
-
+				row.Tag = $"Menu|{menuId}";
 				row.Cells["colMenuId"].Value = menuId;
 				row.Cells["colMenuName"].Value = friendlyName;
 				row.Cells["colUseScore"].Value = cfg.UseScore;
 				row.Cells["colEnable"].Value = cfg.Enable;
 				row.Cells["colAllowRefresh"].Value = cfg.AllowRefresh;
 				row.Cells["colAllowEdit"].Value = cfg.AllowEdit;
+
+				row.DefaultCellStyle.Font = new Font(dgvMenuSettings.Font, FontStyle.Bold);
+
+				// 2. 하위 옵션(Options) 행 추가
+				if (cfg.Options != null && cfg.Options.Count > 0)
+				{
+					foreach (var opt in cfg.Options)
+					{
+						string optKey = opt.Key;
+						string optName = m_menuNameMapper.ContainsKey(optKey) ? m_menuNameMapper[optKey] : optKey;
+
+						int childRowIdx = dgvMenuSettings.Rows.Add();
+						DataGridViewRow childRow = dgvMenuSettings.Rows[childRowIdx];
+
+						// Tag에 부모ID와 자신의 Key 보관
+						childRow.Tag = $"Option|{menuId}|{optKey}";
+
+						childRow.Cells["colMenuId"].Value = "SubMenu"; // 하위 항목은 ID칸을 비움
+						childRow.Cells["colMenuName"].Value = "  > " + optName; // 들여쓰기로 계층 표현
+
+						// 하위 옵션은 Value(사용 여부)만 있으므로 Enable 컬럼에 매핑
+						childRow.Cells["colEnable"].Value = opt.Value;
+
+						// 나머지 컬럼은 사용하지 않으므로 체크박스 조작 금지 및 회색 처리
+						childRow.Cells["colUseScore"].ReadOnly = true;
+						childRow.Cells["colAllowRefresh"].ReadOnly = true;
+						childRow.Cells["colAllowEdit"].ReadOnly = true;
+
+						Color disabledColor = ColorRGB.C_BG_DISABLED;	// Color.FromArgb(40, 40, 40);
+						childRow.Cells["colUseScore"].Style.BackColor = disabledColor;
+						childRow.Cells["colAllowRefresh"].Style.BackColor = disabledColor;
+						childRow.Cells["colAllowEdit"].Style.BackColor = disabledColor;
+					}
+				}
 			}
 		}
-
-
-
 		#endregion
 
 

@@ -106,7 +106,7 @@ namespace PC_Setting
 					FlatStyle = FlatStyle.Flat,
 					ForeColor = Color.White,
 					BackColor = ColorRGB.C_ACCENT
-				};
+			};
 				btnApply.FlatAppearance.BorderSize = 0;
 
 				// Config 권한에 따른 표시 여부 결정

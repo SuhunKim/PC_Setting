@@ -65,6 +65,9 @@ namespace PC_Setting
 			m_dgvNetwork.Columns["ColName"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
 			m_dgvNetwork.Columns["ColStatus"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
 
+			m_dgvNetwork.AllowUserToResizeRows = false;
+			m_dgvNetwork.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing;
+
 			pnlGridContainer.Controls.Add(m_dgvNetwork);
 		}
 

@@ -114,15 +114,18 @@ namespace PC_Setting
 				numMinAge.Value = pwdData.MinPasswordAge;
 				numHistory.Value = pwdData.PasswordHistoryCount;
 
-				// Config 통제 플래그 반영 활성화 상태 동기화
-				ApplyConfigOptionEnabling();
 
 				// 활성 유무 상태를 고려한 상용 규격 보안 합격 조건 검증 처리 후 하이라이트 매핑
-				SetStatusLabel(lblMinLenStatus, pwdData.MinPasswordLength >= 8, pnlMinLen.Enabled);
+				SetStatusLabel(lblMinLenStatus, pwdData.MinPasswordLength == 8, pnlMinLen.Enabled);
 				SetStatusLabel(lblComplexityStatus, pwdData.PasswordComplexityEnabled, pnlComplexity.Enabled);
 				SetStatusLabel(lblMaxAgeStatus, pwdData.MaxPasswordAge > 0 && pwdData.MaxPasswordAge <= 90, pnlMaxAge.Enabled);
 				SetStatusLabel(lblMinAgeStatus, pwdData.MinPasswordAge >= 1, pnlMinAge.Enabled);
 				SetStatusLabel(lblHistoryStatus, pwdData.PasswordHistoryCount >= 1, pnlHistory.Enabled);
+
+
+
+				// Config 통제 플래그 반영 활성화 상태 동기화
+				ApplyConfigOptionEnabling();
 			}
 			catch (Exception ex)
 			{

@@ -5,9 +5,9 @@
   <Menu ID="PasswordPolicy" Score="true" Enable="true" Refresh="true" Edit="true">
     <Option Key="MinLen" Value="true" />
     <Option Key="Complexity" Value="true" />
-    <Option Key="MaxAge" Value="true" />
-    <Option Key="MinAge" Value="true" />
-    <Option Key="History" Value="true" />
+    <Option Key="MaxAge" Value="false" />
+    <Option Key="MinAge" Value="false" />
+    <Option Key="History" Value="false" />
   </Menu>
   <Menu ID="UserAccount" Score="true" Enable="true" Refresh="true" Edit="true" />
   <Menu ID="EventAudit" Score="true" Enable="true" Refresh="true" Edit="true">

@@ -108,7 +108,8 @@ namespace PC_Setting
 			this.tlpMain.Controls.Add(this.pnlSystemEvents, 0, 7);
 			this.tlpMain.Controls.Add(this.pnlPolicyChange, 0, 8);
 			this.tlpMain.Controls.Add(this.pnlProcessTracking, 0, 9);
-			this.tlpMain.Location = new System.Drawing.Point(3, 0);
+			this.tlpMain.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.tlpMain.Location = new System.Drawing.Point(0, 0);
 			this.tlpMain.Name = "tlpMain";
 			this.tlpMain.Padding = new System.Windows.Forms.Padding(15, 70, 15, 15);
 			this.tlpMain.RowCount = 11;
@@ -123,7 +124,7 @@ namespace PC_Setting
 			this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
 			this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
 			this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
-			this.tlpMain.Size = new System.Drawing.Size(600, 497);
+			this.tlpMain.Size = new System.Drawing.Size(700, 600);
 			this.tlpMain.TabIndex = 0;
 			// 
 			// panel1
@@ -133,9 +134,9 @@ namespace PC_Setting
 			this.panel1.Controls.Add(this.label1);
 			this.panel1.Controls.Add(this.button1);
 			this.panel1.Dock = System.Windows.Forms.DockStyle.Right;
-			this.panel1.Location = new System.Drawing.Point(382, 73);
+			this.panel1.Location = new System.Drawing.Point(482, 73);
 			this.panel1.Name = "panel1";
-			this.panel1.Size = new System.Drawing.Size(200, 33);
+			this.panel1.Size = new System.Drawing.Size(200, 43);
 			this.panel1.TabIndex = 9;
 			// 
 			// label2
@@ -145,7 +146,7 @@ namespace PC_Setting
 			this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
 			this.label2.Location = new System.Drawing.Point(133, 0);
 			this.label2.Name = "label2";
-			this.label2.Size = new System.Drawing.Size(69, 33);
+			this.label2.Size = new System.Drawing.Size(69, 43);
 			this.label2.TabIndex = 9;
 			this.label2.Text = "Apply";
 			this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -162,7 +163,7 @@ namespace PC_Setting
 			this.button2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
 			this.button2.Location = new System.Drawing.Point(101, 0);
 			this.button2.Name = "button2";
-			this.button2.Size = new System.Drawing.Size(32, 33);
+			this.button2.Size = new System.Drawing.Size(32, 43);
 			this.button2.TabIndex = 8;
 			this.button2.UseVisualStyleBackColor = false;
 			this.button2.Click += new System.EventHandler(this.OnApplyClick);
@@ -174,7 +175,7 @@ namespace PC_Setting
 			this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
 			this.label1.Location = new System.Drawing.Point(32, 0);
 			this.label1.Name = "label1";
-			this.label1.Size = new System.Drawing.Size(69, 33);
+			this.label1.Size = new System.Drawing.Size(69, 43);
 			this.label1.TabIndex = 7;
 			this.label1.Text = "Refresh";
 			this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -191,7 +192,7 @@ namespace PC_Setting
 			this.button1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
 			this.button1.Location = new System.Drawing.Point(0, 0);
 			this.button1.Name = "button1";
-			this.button1.Size = new System.Drawing.Size(32, 33);
+			this.button1.Size = new System.Drawing.Size(32, 43);
 			this.button1.TabIndex = 6;
 			this.button1.UseVisualStyleBackColor = false;
 			this.button1.Click += new System.EventHandler(this.OnRefreshClick);
@@ -204,10 +205,10 @@ namespace PC_Setting
 			this.pnlObjectAccess.Controls.Add(this.m_cbAccessSuccess);
 			this.pnlObjectAccess.Controls.Add(this.m_cbAccessFailure);
 			this.pnlObjectAccess.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.pnlObjectAccess.Location = new System.Drawing.Point(18, 112);
+			this.pnlObjectAccess.Location = new System.Drawing.Point(18, 122);
 			this.pnlObjectAccess.Margin = new System.Windows.Forms.Padding(3, 3, 3, 5);
 			this.pnlObjectAccess.Name = "pnlObjectAccess";
-			this.pnlObjectAccess.Size = new System.Drawing.Size(564, 31);
+			this.pnlObjectAccess.Size = new System.Drawing.Size(664, 41);
 			this.pnlObjectAccess.TabIndex = 0;
 			// 
 			// lblTitleObjectAccess
@@ -217,7 +218,7 @@ namespace PC_Setting
 			this.lblTitleObjectAccess.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
 			this.lblTitleObjectAccess.Location = new System.Drawing.Point(75, 0);
 			this.lblTitleObjectAccess.Name = "lblTitleObjectAccess";
-			this.lblTitleObjectAccess.Size = new System.Drawing.Size(200, 31);
+			this.lblTitleObjectAccess.Size = new System.Drawing.Size(200, 41);
 			this.lblTitleObjectAccess.TabIndex = 0;
 			this.lblTitleObjectAccess.Text = "개체 액세스 감사";
 			this.lblTitleObjectAccess.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -229,9 +230,11 @@ namespace PC_Setting
 			this.m_cbAccessEnable.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
 			this.m_cbAccessEnable.Location = new System.Drawing.Point(0, 0);
 			this.m_cbAccessEnable.Name = "m_cbAccessEnable";
-			this.m_cbAccessEnable.Size = new System.Drawing.Size(75, 31);
+			this.m_cbAccessEnable.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+			this.m_cbAccessEnable.Size = new System.Drawing.Size(75, 41);
 			this.m_cbAccessEnable.TabIndex = 1;
 			this.m_cbAccessEnable.Text = "사용";
+			this.m_cbAccessEnable.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 			this.m_cbAccessEnable.UseVisualStyleBackColor = true;
 			// 
 			// m_cbAccessSuccess
@@ -266,10 +269,10 @@ namespace PC_Setting
 			this.pnlAccountManage.Controls.Add(this.m_cbMgrSuccess);
 			this.pnlAccountManage.Controls.Add(this.m_cbMgrFailure);
 			this.pnlAccountManage.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.pnlAccountManage.Location = new System.Drawing.Point(18, 151);
+			this.pnlAccountManage.Location = new System.Drawing.Point(18, 171);
 			this.pnlAccountManage.Margin = new System.Windows.Forms.Padding(3, 3, 3, 5);
 			this.pnlAccountManage.Name = "pnlAccountManage";
-			this.pnlAccountManage.Size = new System.Drawing.Size(564, 31);
+			this.pnlAccountManage.Size = new System.Drawing.Size(664, 41);
 			this.pnlAccountManage.TabIndex = 1;
 			// 
 			// lblTitleAccountManage
@@ -279,7 +282,7 @@ namespace PC_Setting
 			this.lblTitleAccountManage.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
 			this.lblTitleAccountManage.Location = new System.Drawing.Point(75, 0);
 			this.lblTitleAccountManage.Name = "lblTitleAccountManage";
-			this.lblTitleAccountManage.Size = new System.Drawing.Size(200, 31);
+			this.lblTitleAccountManage.Size = new System.Drawing.Size(200, 41);
 			this.lblTitleAccountManage.TabIndex = 0;
 			this.lblTitleAccountManage.Text = "계정 관리 감사";
 			this.lblTitleAccountManage.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -291,9 +294,11 @@ namespace PC_Setting
 			this.m_cbMgrEnable.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
 			this.m_cbMgrEnable.Location = new System.Drawing.Point(0, 0);
 			this.m_cbMgrEnable.Name = "m_cbMgrEnable";
-			this.m_cbMgrEnable.Size = new System.Drawing.Size(75, 31);
+			this.m_cbMgrEnable.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+			this.m_cbMgrEnable.Size = new System.Drawing.Size(75, 41);
 			this.m_cbMgrEnable.TabIndex = 1;
 			this.m_cbMgrEnable.Text = "사용";
+			this.m_cbMgrEnable.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 			this.m_cbMgrEnable.UseVisualStyleBackColor = true;
 			// 
 			// m_cbMgrSuccess
@@ -328,10 +333,10 @@ namespace PC_Setting
 			this.pnlAccountLogon.Controls.Add(this.m_cbAccountLogonSuccess);
 			this.pnlAccountLogon.Controls.Add(this.m_cbAccountLogonFailure);
 			this.pnlAccountLogon.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.pnlAccountLogon.Location = new System.Drawing.Point(18, 190);
+			this.pnlAccountLogon.Location = new System.Drawing.Point(18, 220);
 			this.pnlAccountLogon.Margin = new System.Windows.Forms.Padding(3, 3, 3, 5);
 			this.pnlAccountLogon.Name = "pnlAccountLogon";
-			this.pnlAccountLogon.Size = new System.Drawing.Size(564, 31);
+			this.pnlAccountLogon.Size = new System.Drawing.Size(664, 41);
 			this.pnlAccountLogon.TabIndex = 2;
 			// 
 			// lblTitleAccountLogon
@@ -341,7 +346,7 @@ namespace PC_Setting
 			this.lblTitleAccountLogon.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
 			this.lblTitleAccountLogon.Location = new System.Drawing.Point(75, 0);
 			this.lblTitleAccountLogon.Name = "lblTitleAccountLogon";
-			this.lblTitleAccountLogon.Size = new System.Drawing.Size(200, 31);
+			this.lblTitleAccountLogon.Size = new System.Drawing.Size(200, 41);
 			this.lblTitleAccountLogon.TabIndex = 0;
 			this.lblTitleAccountLogon.Text = "계정 로그온 이벤트 감사";
 			this.lblTitleAccountLogon.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -353,9 +358,11 @@ namespace PC_Setting
 			this.m_cbAccountLogonEnable.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
 			this.m_cbAccountLogonEnable.Location = new System.Drawing.Point(0, 0);
 			this.m_cbAccountLogonEnable.Name = "m_cbAccountLogonEnable";
-			this.m_cbAccountLogonEnable.Size = new System.Drawing.Size(75, 31);
+			this.m_cbAccountLogonEnable.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+			this.m_cbAccountLogonEnable.Size = new System.Drawing.Size(75, 41);
 			this.m_cbAccountLogonEnable.TabIndex = 1;
 			this.m_cbAccountLogonEnable.Text = "사용";
+			this.m_cbAccountLogonEnable.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 			this.m_cbAccountLogonEnable.UseVisualStyleBackColor = true;
 			// 
 			// m_cbAccountLogonSuccess
@@ -390,10 +397,10 @@ namespace PC_Setting
 			this.pnlPrivilegeUse.Controls.Add(this.m_cbPrivilegeUseSuccess);
 			this.pnlPrivilegeUse.Controls.Add(this.m_cbPrivilegeUseFailure);
 			this.pnlPrivilegeUse.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.pnlPrivilegeUse.Location = new System.Drawing.Point(18, 229);
+			this.pnlPrivilegeUse.Location = new System.Drawing.Point(18, 269);
 			this.pnlPrivilegeUse.Margin = new System.Windows.Forms.Padding(3, 3, 3, 5);
 			this.pnlPrivilegeUse.Name = "pnlPrivilegeUse";
-			this.pnlPrivilegeUse.Size = new System.Drawing.Size(564, 31);
+			this.pnlPrivilegeUse.Size = new System.Drawing.Size(664, 41);
 			this.pnlPrivilegeUse.TabIndex = 3;
 			// 
 			// lblTitlePrivilegeUse
@@ -403,7 +410,7 @@ namespace PC_Setting
 			this.lblTitlePrivilegeUse.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
 			this.lblTitlePrivilegeUse.Location = new System.Drawing.Point(75, 0);
 			this.lblTitlePrivilegeUse.Name = "lblTitlePrivilegeUse";
-			this.lblTitlePrivilegeUse.Size = new System.Drawing.Size(200, 31);
+			this.lblTitlePrivilegeUse.Size = new System.Drawing.Size(200, 41);
 			this.lblTitlePrivilegeUse.TabIndex = 0;
 			this.lblTitlePrivilegeUse.Text = "권한 사용 감사";
 			this.lblTitlePrivilegeUse.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -415,9 +422,11 @@ namespace PC_Setting
 			this.m_cbPrivilegeUseEnable.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
 			this.m_cbPrivilegeUseEnable.Location = new System.Drawing.Point(0, 0);
 			this.m_cbPrivilegeUseEnable.Name = "m_cbPrivilegeUseEnable";
-			this.m_cbPrivilegeUseEnable.Size = new System.Drawing.Size(75, 31);
+			this.m_cbPrivilegeUseEnable.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+			this.m_cbPrivilegeUseEnable.Size = new System.Drawing.Size(75, 41);
 			this.m_cbPrivilegeUseEnable.TabIndex = 1;
 			this.m_cbPrivilegeUseEnable.Text = "사용";
+			this.m_cbPrivilegeUseEnable.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 			this.m_cbPrivilegeUseEnable.UseVisualStyleBackColor = true;
 			// 
 			// m_cbPrivilegeUseSuccess
@@ -452,10 +461,10 @@ namespace PC_Setting
 			this.pnlDSAccess.Controls.Add(this.m_cbDSAccessSuccess);
 			this.pnlDSAccess.Controls.Add(this.m_cbDSAccessFailure);
 			this.pnlDSAccess.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.pnlDSAccess.Location = new System.Drawing.Point(18, 268);
+			this.pnlDSAccess.Location = new System.Drawing.Point(18, 318);
 			this.pnlDSAccess.Margin = new System.Windows.Forms.Padding(3, 3, 3, 5);
 			this.pnlDSAccess.Name = "pnlDSAccess";
-			this.pnlDSAccess.Size = new System.Drawing.Size(564, 31);
+			this.pnlDSAccess.Size = new System.Drawing.Size(664, 41);
 			this.pnlDSAccess.TabIndex = 4;
 			// 
 			// lblTitleDSAccess
@@ -465,7 +474,7 @@ namespace PC_Setting
 			this.lblTitleDSAccess.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
 			this.lblTitleDSAccess.Location = new System.Drawing.Point(75, 0);
 			this.lblTitleDSAccess.Name = "lblTitleDSAccess";
-			this.lblTitleDSAccess.Size = new System.Drawing.Size(200, 31);
+			this.lblTitleDSAccess.Size = new System.Drawing.Size(200, 41);
 			this.lblTitleDSAccess.TabIndex = 0;
 			this.lblTitleDSAccess.Text = "디렉터리 서비스 액세스 감사";
 			this.lblTitleDSAccess.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -477,9 +486,11 @@ namespace PC_Setting
 			this.m_cbDSAccessEnable.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
 			this.m_cbDSAccessEnable.Location = new System.Drawing.Point(0, 0);
 			this.m_cbDSAccessEnable.Name = "m_cbDSAccessEnable";
-			this.m_cbDSAccessEnable.Size = new System.Drawing.Size(75, 31);
+			this.m_cbDSAccessEnable.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+			this.m_cbDSAccessEnable.Size = new System.Drawing.Size(75, 41);
 			this.m_cbDSAccessEnable.TabIndex = 1;
 			this.m_cbDSAccessEnable.Text = "사용";
+			this.m_cbDSAccessEnable.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 			this.m_cbDSAccessEnable.UseVisualStyleBackColor = true;
 			// 
 			// m_cbDSAccessSuccess
@@ -514,10 +525,10 @@ namespace PC_Setting
 			this.pnlLogonEvents.Controls.Add(this.m_cbLogonSuccess);
 			this.pnlLogonEvents.Controls.Add(this.m_cbLogonFailure);
 			this.pnlLogonEvents.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.pnlLogonEvents.Location = new System.Drawing.Point(18, 307);
+			this.pnlLogonEvents.Location = new System.Drawing.Point(18, 367);
 			this.pnlLogonEvents.Margin = new System.Windows.Forms.Padding(3, 3, 3, 5);
 			this.pnlLogonEvents.Name = "pnlLogonEvents";
-			this.pnlLogonEvents.Size = new System.Drawing.Size(564, 31);
+			this.pnlLogonEvents.Size = new System.Drawing.Size(664, 41);
 			this.pnlLogonEvents.TabIndex = 5;
 			// 
 			// lblTitleLogonEvents
@@ -527,7 +538,7 @@ namespace PC_Setting
 			this.lblTitleLogonEvents.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
 			this.lblTitleLogonEvents.Location = new System.Drawing.Point(75, 0);
 			this.lblTitleLogonEvents.Name = "lblTitleLogonEvents";
-			this.lblTitleLogonEvents.Size = new System.Drawing.Size(200, 31);
+			this.lblTitleLogonEvents.Size = new System.Drawing.Size(200, 41);
 			this.lblTitleLogonEvents.TabIndex = 0;
 			this.lblTitleLogonEvents.Text = "로그온 이벤트 감사";
 			this.lblTitleLogonEvents.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -539,9 +550,11 @@ namespace PC_Setting
 			this.m_cbLogonEnable.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
 			this.m_cbLogonEnable.Location = new System.Drawing.Point(0, 0);
 			this.m_cbLogonEnable.Name = "m_cbLogonEnable";
-			this.m_cbLogonEnable.Size = new System.Drawing.Size(75, 31);
+			this.m_cbLogonEnable.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+			this.m_cbLogonEnable.Size = new System.Drawing.Size(75, 41);
 			this.m_cbLogonEnable.TabIndex = 1;
 			this.m_cbLogonEnable.Text = "사용";
+			this.m_cbLogonEnable.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 			this.m_cbLogonEnable.UseVisualStyleBackColor = true;
 			// 
 			// m_cbLogonSuccess
@@ -576,10 +589,10 @@ namespace PC_Setting
 			this.pnlSystemEvents.Controls.Add(this.m_cbSystemEventSuccess);
 			this.pnlSystemEvents.Controls.Add(this.m_cbSystemEventFailure);
 			this.pnlSystemEvents.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.pnlSystemEvents.Location = new System.Drawing.Point(18, 346);
+			this.pnlSystemEvents.Location = new System.Drawing.Point(18, 416);
 			this.pnlSystemEvents.Margin = new System.Windows.Forms.Padding(3, 3, 3, 5);
 			this.pnlSystemEvents.Name = "pnlSystemEvents";
-			this.pnlSystemEvents.Size = new System.Drawing.Size(564, 31);
+			this.pnlSystemEvents.Size = new System.Drawing.Size(664, 41);
 			this.pnlSystemEvents.TabIndex = 6;
 			// 
 			// lblTitleSystemEvents
@@ -589,7 +602,7 @@ namespace PC_Setting
 			this.lblTitleSystemEvents.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
 			this.lblTitleSystemEvents.Location = new System.Drawing.Point(75, 0);
 			this.lblTitleSystemEvents.Name = "lblTitleSystemEvents";
-			this.lblTitleSystemEvents.Size = new System.Drawing.Size(200, 31);
+			this.lblTitleSystemEvents.Size = new System.Drawing.Size(200, 41);
 			this.lblTitleSystemEvents.TabIndex = 0;
 			this.lblTitleSystemEvents.Text = "시스템 이벤트 감사";
 			this.lblTitleSystemEvents.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -601,9 +614,11 @@ namespace PC_Setting
 			this.m_cbSystemEventEnable.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
 			this.m_cbSystemEventEnable.Location = new System.Drawing.Point(0, 0);
 			this.m_cbSystemEventEnable.Name = "m_cbSystemEventEnable";
-			this.m_cbSystemEventEnable.Size = new System.Drawing.Size(75, 31);
+			this.m_cbSystemEventEnable.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+			this.m_cbSystemEventEnable.Size = new System.Drawing.Size(75, 41);
 			this.m_cbSystemEventEnable.TabIndex = 1;
 			this.m_cbSystemEventEnable.Text = "사용";
+			this.m_cbSystemEventEnable.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 			this.m_cbSystemEventEnable.UseVisualStyleBackColor = true;
 			// 
 			// m_cbSystemEventSuccess
@@ -638,10 +653,10 @@ namespace PC_Setting
 			this.pnlPolicyChange.Controls.Add(this.m_cbPolicyChangeSuccess);
 			this.pnlPolicyChange.Controls.Add(this.m_cbPolicyChangeFailure);
 			this.pnlPolicyChange.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.pnlPolicyChange.Location = new System.Drawing.Point(18, 385);
+			this.pnlPolicyChange.Location = new System.Drawing.Point(18, 465);
 			this.pnlPolicyChange.Margin = new System.Windows.Forms.Padding(3, 3, 3, 5);
 			this.pnlPolicyChange.Name = "pnlPolicyChange";
-			this.pnlPolicyChange.Size = new System.Drawing.Size(564, 31);
+			this.pnlPolicyChange.Size = new System.Drawing.Size(664, 41);
 			this.pnlPolicyChange.TabIndex = 7;
 			// 
 			// lblTitlePolicyChange
@@ -651,7 +666,7 @@ namespace PC_Setting
 			this.lblTitlePolicyChange.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
 			this.lblTitlePolicyChange.Location = new System.Drawing.Point(75, 0);
 			this.lblTitlePolicyChange.Name = "lblTitlePolicyChange";
-			this.lblTitlePolicyChange.Size = new System.Drawing.Size(200, 31);
+			this.lblTitlePolicyChange.Size = new System.Drawing.Size(200, 41);
 			this.lblTitlePolicyChange.TabIndex = 0;
 			this.lblTitlePolicyChange.Text = "정책 변경 감사";
 			this.lblTitlePolicyChange.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -663,9 +678,11 @@ namespace PC_Setting
 			this.m_cbPolicyChangeEnable.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
 			this.m_cbPolicyChangeEnable.Location = new System.Drawing.Point(0, 0);
 			this.m_cbPolicyChangeEnable.Name = "m_cbPolicyChangeEnable";
-			this.m_cbPolicyChangeEnable.Size = new System.Drawing.Size(75, 31);
+			this.m_cbPolicyChangeEnable.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+			this.m_cbPolicyChangeEnable.Size = new System.Drawing.Size(75, 41);
 			this.m_cbPolicyChangeEnable.TabIndex = 1;
 			this.m_cbPolicyChangeEnable.Text = "사용";
+			this.m_cbPolicyChangeEnable.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 			this.m_cbPolicyChangeEnable.UseVisualStyleBackColor = true;
 			// 
 			// m_cbPolicyChangeSuccess
@@ -700,10 +717,10 @@ namespace PC_Setting
 			this.pnlProcessTracking.Controls.Add(this.m_cbProcessTrackingSuccess);
 			this.pnlProcessTracking.Controls.Add(this.m_cbProcessTrackingFailure);
 			this.pnlProcessTracking.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.pnlProcessTracking.Location = new System.Drawing.Point(18, 424);
+			this.pnlProcessTracking.Location = new System.Drawing.Point(18, 514);
 			this.pnlProcessTracking.Margin = new System.Windows.Forms.Padding(3, 3, 3, 5);
 			this.pnlProcessTracking.Name = "pnlProcessTracking";
-			this.pnlProcessTracking.Size = new System.Drawing.Size(564, 31);
+			this.pnlProcessTracking.Size = new System.Drawing.Size(664, 41);
 			this.pnlProcessTracking.TabIndex = 8;
 			// 
 			// lblTitleProcessTracking
@@ -713,7 +730,7 @@ namespace PC_Setting
 			this.lblTitleProcessTracking.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
 			this.lblTitleProcessTracking.Location = new System.Drawing.Point(75, 0);
 			this.lblTitleProcessTracking.Name = "lblTitleProcessTracking";
-			this.lblTitleProcessTracking.Size = new System.Drawing.Size(200, 31);
+			this.lblTitleProcessTracking.Size = new System.Drawing.Size(200, 41);
 			this.lblTitleProcessTracking.TabIndex = 0;
 			this.lblTitleProcessTracking.Text = "프로세스 추적 감사";
 			this.lblTitleProcessTracking.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -725,9 +742,11 @@ namespace PC_Setting
 			this.m_cbProcessTrackingEnable.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
 			this.m_cbProcessTrackingEnable.Location = new System.Drawing.Point(0, 0);
 			this.m_cbProcessTrackingEnable.Name = "m_cbProcessTrackingEnable";
-			this.m_cbProcessTrackingEnable.Size = new System.Drawing.Size(75, 31);
+			this.m_cbProcessTrackingEnable.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+			this.m_cbProcessTrackingEnable.Size = new System.Drawing.Size(75, 41);
 			this.m_cbProcessTrackingEnable.TabIndex = 1;
 			this.m_cbProcessTrackingEnable.Text = "사용";
+			this.m_cbProcessTrackingEnable.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 			this.m_cbProcessTrackingEnable.UseVisualStyleBackColor = true;
 			// 
 			// m_cbProcessTrackingSuccess
@@ -761,7 +780,7 @@ namespace PC_Setting
 			this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(27)))), ((int)(((byte)(34)))));
 			this.Controls.Add(this.tlpMain);
 			this.Name = "EventAuditControl";
-			this.Size = new System.Drawing.Size(600, 500);
+			this.Size = new System.Drawing.Size(700, 600);
 			this.tlpMain.ResumeLayout(false);
 			this.panel1.ResumeLayout(false);
 			this.pnlObjectAccess.ResumeLayout(false);

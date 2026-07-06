@@ -6,8 +6,8 @@ namespace PC_Setting
 	{
 		// ─── 고급 다크 테마 색상 팔레트 ───────────────────────────────────
 		public static readonly Color C_BG_PANEL = Color.FromArgb(30, 30, 30);
-		public static readonly Color C_BG_CARD = Color.FromArgb(28, 35, 48);
-		public static readonly Color C_BG_DEEP = Color.FromArgb(13, 17, 23);
+		public static readonly Color C_BG_DEEP = Color.FromArgb(25,25,25);
+		public static readonly Color C_BG_CARD = Color.FromArgb(35,35,35);
 		public static readonly Color C_BORDER = Color.FromArgb(48, 54, 61);
 
 		//RGB
@@ -22,11 +22,13 @@ namespace PC_Setting
 		// 다크 테마 색상 
 		public static readonly Color C_BG_SIDEBAR = Color.FromArgb(30, 30, 30);
 		public static readonly Color C_BG_ACTIVE = Color.FromArgb(55, 55, 55);
+		public static readonly Color C_BG_DISABLED = Color.FromArgb(50, 50, 50);
 
 		//Text 
 		public static readonly Color C_TEXT_PRI = Color.FromArgb(230, 237, 243);
 		public static readonly Color C_TEXT_SEC = Color.FromArgb(139, 148, 158);
 		public static readonly Color C_TEXT_DISABLED = Color.FromArgb(100, 100, 100);
+
 
 		//Progress Bar
 
