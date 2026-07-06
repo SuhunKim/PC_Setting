@@ -2,15 +2,8 @@
 {
 	partial class EventLogPolicyControl
 	{
-		/// <summary> 
-		/// 필수 디자이너 변수입니다.
-		/// </summary>
 		private System.ComponentModel.IContainer components = null;
 
-		/// <summary> 
-		/// 사용 중인 모든 리소스를 정리합니다.
-		/// </summary>
-		/// <param name="disposing">관리되는 리소스를 삭제해야 하면 true이고, 그렇지 않으면 false입니다.</param>
 		protected override void Dispose(bool disposing)
 		{
 			if (disposing && (components != null))
@@ -20,59 +13,156 @@
 			base.Dispose(disposing);
 		}
 
-		#region 구성 요소 디자이너에서 생성한 코드
-
-		/// <summary> 
-		/// 디자이너 지원에 필요한 메서드입니다. 
-		/// 이 메서드의 내용을 코드 편집기로 수정하지 마세요.
-		/// </summary>
 		private void InitializeComponent()
 		{
-			this.m_gbSetting1 = new System.Windows.Forms.GroupBox();
-			this.label7 = new System.Windows.Forms.Label();
-			this.lblMaxSize = new System.Windows.Forms.Label();
-			this.label5 = new System.Windows.Forms.Label();
-			this.lblLogPath = new System.Windows.Forms.Label();
+			this.tlpMain = new System.Windows.Forms.TableLayoutPanel();
+			this.pnlTop = new System.Windows.Forms.Panel();
+			this.label1 = new System.Windows.Forms.Label();
+			this.pnlDetail = new System.Windows.Forms.Panel();
+			this.labelTitleDetail = new System.Windows.Forms.Label();
 			this.label4 = new System.Windows.Forms.Label();
 			this.lblLogName = new System.Windows.Forms.Label();
-			this.checkBox4 = new System.Windows.Forms.CheckBox();
+			this.label5 = new System.Windows.Forms.Label();
+			this.lblLogPath = new System.Windows.Forms.Label();
+			this.label7 = new System.Windows.Forms.Label();
+			this.lblMaxSize = new System.Windows.Forms.Label();
+			this.pnlPolicy = new System.Windows.Forms.Panel();
+			this.labelTitlePolicy = new System.Windows.Forms.Label();
+			this.labelPolicyName = new System.Windows.Forms.Label();
+			this.label9 = new System.Windows.Forms.Label();
+			this.lblStandard = new System.Windows.Forms.Label();
 			this.label2 = new System.Windows.Forms.Label();
 			this.lblCurrent = new System.Windows.Forms.Label();
 			this.lblStatus = new System.Windows.Forms.Label();
-			this.m_btnEditorOpen = new System.Windows.Forms.Button();
-			this.m_btnRefresh = new System.Windows.Forms.Button();
-			this.label9 = new System.Windows.Forms.Label();
-			this.lblStandard = new System.Windows.Forms.Label();
-			this.groupBox1 = new System.Windows.Forms.GroupBox();
-			this.checkBox1 = new System.Windows.Forms.CheckBox();
-			this.userTabPage1 = new PC_Setting.UserTabPage();
-			this.label1 = new System.Windows.Forms.Label();
-			this.m_gbSetting1.SuspendLayout();
-			this.groupBox1.SuspendLayout();
+			this.panel2 = new System.Windows.Forms.Panel();
+			this.label3 = new System.Windows.Forms.Label();
+			this.button3 = new System.Windows.Forms.Button();
+			this.tlpMain.SuspendLayout();
+			this.pnlTop.SuspendLayout();
+			this.pnlDetail.SuspendLayout();
+			this.pnlPolicy.SuspendLayout();
+			this.panel2.SuspendLayout();
 			this.SuspendLayout();
 			// 
-			// m_gbSetting1
+			// tlpMain
 			// 
-			this.m_gbSetting1.BackColor = System.Drawing.Color.White;
-			this.m_gbSetting1.Controls.Add(this.label7);
-			this.m_gbSetting1.Controls.Add(this.lblMaxSize);
-			this.m_gbSetting1.Controls.Add(this.label5);
-			this.m_gbSetting1.Controls.Add(this.lblLogPath);
-			this.m_gbSetting1.Controls.Add(this.label4);
-			this.m_gbSetting1.Controls.Add(this.lblLogName);
-			this.m_gbSetting1.Controls.Add(this.checkBox4);
-			this.m_gbSetting1.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.m_gbSetting1.Location = new System.Drawing.Point(3, 104);
-			this.m_gbSetting1.Name = "m_gbSetting1";
-			this.m_gbSetting1.Size = new System.Drawing.Size(580, 178);
-			this.m_gbSetting1.TabIndex = 18;
-			this.m_gbSetting1.TabStop = false;
-			this.m_gbSetting1.Text = "보안 로그 상세 정보";
+			this.tlpMain.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
+			this.tlpMain.ColumnCount = 1;
+			this.tlpMain.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+			this.tlpMain.Controls.Add(this.pnlTop, 0, 0);
+			this.tlpMain.Controls.Add(this.pnlDetail, 0, 1);
+			this.tlpMain.Controls.Add(this.pnlPolicy, 0, 2);
+			this.tlpMain.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.tlpMain.Location = new System.Drawing.Point(0, 0);
+			this.tlpMain.Name = "tlpMain";
+			this.tlpMain.Padding = new System.Windows.Forms.Padding(15, 70, 15, 15);
+			this.tlpMain.RowCount = 4;
+			this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 50F));
+			this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 160F));
+			this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 160F));
+			this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+			this.tlpMain.Size = new System.Drawing.Size(700, 600);
+			this.tlpMain.TabIndex = 0;
+			// 
+			// pnlTop
+			// 
+			this.pnlTop.Controls.Add(this.panel2);
+			this.pnlTop.Controls.Add(this.label1);
+			this.pnlTop.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.pnlTop.Location = new System.Drawing.Point(18, 73);
+			this.pnlTop.Name = "pnlTop";
+			this.pnlTop.Size = new System.Drawing.Size(664, 44);
+			this.pnlTop.TabIndex = 0;
+			// 
+			// label1
+			// 
+			this.label1.AutoSize = true;
+			this.label1.Font = new System.Drawing.Font("맑은 고딕", 9F);
+			this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
+			this.label1.Location = new System.Drawing.Point(0, 15);
+			this.label1.Name = "label1";
+			this.label1.Size = new System.Drawing.Size(301, 15);
+			this.label1.TabIndex = 1;
+			this.label1.Text = "이벤트 뷰어 경로 : [Windows 로그] -> [보안] -> [속성]";
+			// 
+			// pnlDetail
+			// 
+			this.pnlDetail.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlDetail.Controls.Add(this.labelTitleDetail);
+			this.pnlDetail.Controls.Add(this.label4);
+			this.pnlDetail.Controls.Add(this.lblLogName);
+			this.pnlDetail.Controls.Add(this.label5);
+			this.pnlDetail.Controls.Add(this.lblLogPath);
+			this.pnlDetail.Controls.Add(this.label7);
+			this.pnlDetail.Controls.Add(this.lblMaxSize);
+			this.pnlDetail.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.pnlDetail.Location = new System.Drawing.Point(18, 125);
+			this.pnlDetail.Margin = new System.Windows.Forms.Padding(3, 5, 3, 5);
+			this.pnlDetail.Name = "pnlDetail";
+			this.pnlDetail.Size = new System.Drawing.Size(664, 150);
+			this.pnlDetail.TabIndex = 1;
+			// 
+			// labelTitleDetail
+			// 
+			this.labelTitleDetail.AutoSize = true;
+			this.labelTitleDetail.Font = new System.Drawing.Font("맑은 고딕", 11F, System.Drawing.FontStyle.Bold);
+			this.labelTitleDetail.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
+			this.labelTitleDetail.Location = new System.Drawing.Point(15, 15);
+			this.labelTitleDetail.Name = "labelTitleDetail";
+			this.labelTitleDetail.Size = new System.Drawing.Size(144, 20);
+			this.labelTitleDetail.TabIndex = 0;
+			this.labelTitleDetail.Text = "보안 로그 상세 정보";
+			// 
+			// label4
+			// 
+			this.label4.AutoSize = true;
+			this.label4.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold);
+			this.label4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
+			this.label4.Location = new System.Drawing.Point(30, 55);
+			this.label4.Name = "label4";
+			this.label4.Size = new System.Drawing.Size(73, 17);
+			this.label4.TabIndex = 1;
+			this.label4.Text = "전체 이름 :";
+			// 
+			// lblLogName
+			// 
+			this.lblLogName.AutoSize = true;
+			this.lblLogName.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
+			this.lblLogName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.lblLogName.Location = new System.Drawing.Point(115, 55);
+			this.lblLogName.Name = "lblLogName";
+			this.lblLogName.Size = new System.Drawing.Size(34, 17);
+			this.lblLogName.TabIndex = 2;
+			this.lblLogName.Text = "이름";
+			// 
+			// label5
+			// 
+			this.label5.AutoSize = true;
+			this.label5.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold);
+			this.label5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
+			this.label5.Location = new System.Drawing.Point(30, 85);
+			this.label5.Name = "label5";
+			this.label5.Size = new System.Drawing.Size(73, 17);
+			this.label5.TabIndex = 3;
+			this.label5.Text = "로그 경로 :";
+			// 
+			// lblLogPath
+			// 
+			this.lblLogPath.AutoSize = true;
+			this.lblLogPath.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
+			this.lblLogPath.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.lblLogPath.Location = new System.Drawing.Point(115, 85);
+			this.lblLogPath.Name = "lblLogPath";
+			this.lblLogPath.Size = new System.Drawing.Size(34, 17);
+			this.lblLogPath.TabIndex = 4;
+			this.lblLogPath.Text = "경로";
 			// 
 			// label7
 			// 
 			this.label7.AutoSize = true;
-			this.label7.Location = new System.Drawing.Point(40, 117);
+			this.label7.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold);
+			this.label7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
+			this.label7.Location = new System.Drawing.Point(30, 115);
 			this.label7.Name = "label7";
 			this.label7.Size = new System.Drawing.Size(73, 17);
 			this.label7.TabIndex = 5;
@@ -81,220 +171,187 @@
 			// lblMaxSize
 			// 
 			this.lblMaxSize.AutoSize = true;
-			this.lblMaxSize.Location = new System.Drawing.Point(119, 117);
+			this.lblMaxSize.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
+			this.lblMaxSize.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.lblMaxSize.Location = new System.Drawing.Point(115, 115);
 			this.lblMaxSize.Name = "lblMaxSize";
-			this.lblMaxSize.Size = new System.Drawing.Size(42, 17);
-			this.lblMaxSize.TabIndex = 5;
+			this.lblMaxSize.Size = new System.Drawing.Size(40, 17);
+			this.lblMaxSize.TabIndex = 6;
 			this.lblMaxSize.Text = "0 MB";
 			// 
-			// label5
+			// pnlPolicy
 			// 
-			this.label5.AutoSize = true;
-			this.label5.Location = new System.Drawing.Point(39, 84);
-			this.label5.Name = "label5";
-			this.label5.Size = new System.Drawing.Size(73, 17);
-			this.label5.TabIndex = 5;
-			this.label5.Text = "로그 경로 :";
+			this.pnlPolicy.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlPolicy.Controls.Add(this.labelTitlePolicy);
+			this.pnlPolicy.Controls.Add(this.labelPolicyName);
+			this.pnlPolicy.Controls.Add(this.label9);
+			this.pnlPolicy.Controls.Add(this.lblStandard);
+			this.pnlPolicy.Controls.Add(this.label2);
+			this.pnlPolicy.Controls.Add(this.lblCurrent);
+			this.pnlPolicy.Controls.Add(this.lblStatus);
+			this.pnlPolicy.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.pnlPolicy.Location = new System.Drawing.Point(18, 285);
+			this.pnlPolicy.Margin = new System.Windows.Forms.Padding(3, 5, 3, 5);
+			this.pnlPolicy.Name = "pnlPolicy";
+			this.pnlPolicy.Size = new System.Drawing.Size(664, 150);
+			this.pnlPolicy.TabIndex = 2;
 			// 
-			// lblLogPath
+			// labelTitlePolicy
 			// 
-			this.lblLogPath.AutoSize = true;
-			this.lblLogPath.Location = new System.Drawing.Point(118, 84);
-			this.lblLogPath.Name = "lblLogPath";
-			this.lblLogPath.Size = new System.Drawing.Size(34, 17);
-			this.lblLogPath.TabIndex = 5;
-			this.lblLogPath.Text = "경로";
+			this.labelTitlePolicy.AutoSize = true;
+			this.labelTitlePolicy.Font = new System.Drawing.Font("맑은 고딕", 11F, System.Drawing.FontStyle.Bold);
+			this.labelTitlePolicy.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
+			this.labelTitlePolicy.Location = new System.Drawing.Point(15, 15);
+			this.labelTitlePolicy.Name = "labelTitlePolicy";
+			this.labelTitlePolicy.Size = new System.Drawing.Size(109, 20);
+			this.labelTitlePolicy.TabIndex = 0;
+			this.labelTitlePolicy.Text = "정책 상태 평가";
 			// 
-			// label4
+			// labelPolicyName
 			// 
-			this.label4.AutoSize = true;
-			this.label4.Location = new System.Drawing.Point(39, 54);
-			this.label4.Name = "label4";
-			this.label4.Size = new System.Drawing.Size(73, 17);
-			this.label4.TabIndex = 5;
-			this.label4.Text = "전체 이름 :";
+			this.labelPolicyName.AutoSize = true;
+			this.labelPolicyName.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold);
+			this.labelPolicyName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.labelPolicyName.Location = new System.Drawing.Point(16, 50);
+			this.labelPolicyName.Name = "labelPolicyName";
+			this.labelPolicyName.Size = new System.Drawing.Size(341, 17);
+			this.labelPolicyName.TabIndex = 1;
+			this.labelPolicyName.Text = "▶ 보안 로그 최대 크기 도달 시 (SecurityLogRetention)";
 			// 
-			// lblLogName
+			// label9
 			// 
-			this.lblLogName.AutoSize = true;
-			this.lblLogName.Location = new System.Drawing.Point(118, 54);
-			this.lblLogName.Name = "lblLogName";
-			this.lblLogName.Size = new System.Drawing.Size(34, 17);
-			this.lblLogName.TabIndex = 5;
-			this.lblLogName.Text = "이름";
+			this.label9.AutoSize = true;
+			this.label9.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold);
+			this.label9.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
+			this.label9.Location = new System.Drawing.Point(40, 85);
+			this.label9.Name = "label9";
+			this.label9.Size = new System.Drawing.Size(73, 17);
+			this.label9.TabIndex = 2;
+			this.label9.Text = "권장 기준 :";
 			// 
-			// checkBox4
+			// lblStandard
 			// 
-			this.checkBox4.Checked = true;
-			this.checkBox4.CheckState = System.Windows.Forms.CheckState.Checked;
-			this.checkBox4.Font = new System.Drawing.Font("나눔고딕", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.checkBox4.Location = new System.Drawing.Point(16, 31);
-			this.checkBox4.Name = "checkBox4";
-			this.checkBox4.Size = new System.Drawing.Size(401, 20);
-			this.checkBox4.TabIndex = 0;
-			this.checkBox4.Text = "보안 로그 최대 크기 도달 시 (SecurityLogRetention)";
-			this.checkBox4.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-			this.checkBox4.UseVisualStyleBackColor = true;
+			this.lblStandard.AutoSize = true;
+			this.lblStandard.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
+			this.lblStandard.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.lblStandard.Location = new System.Drawing.Point(115, 85);
+			this.lblStandard.Name = "lblStandard";
+			this.lblStandard.Size = new System.Drawing.Size(91, 17);
+			this.lblStandard.TabIndex = 3;
+			this.lblStandard.Text = "로그가 꽉차면";
 			// 
 			// label2
 			// 
 			this.label2.AutoSize = true;
-			this.label2.Location = new System.Drawing.Point(40, 102);
+			this.label2.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold);
+			this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
+			this.label2.Location = new System.Drawing.Point(40, 115);
 			this.label2.Name = "label2";
-			this.label2.Size = new System.Drawing.Size(59, 15);
-			this.label2.TabIndex = 5;
-			this.label2.Text = "현재 설정";
+			this.label2.Size = new System.Drawing.Size(73, 17);
+			this.label2.TabIndex = 4;
+			this.label2.Text = "현재 설정 :";
 			// 
 			// lblCurrent
 			// 
 			this.lblCurrent.AutoSize = true;
-			this.lblCurrent.Location = new System.Drawing.Point(105, 102);
+			this.lblCurrent.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
+			this.lblCurrent.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.lblCurrent.Location = new System.Drawing.Point(115, 115);
 			this.lblCurrent.Name = "lblCurrent";
-			this.lblCurrent.Size = new System.Drawing.Size(71, 15);
+			this.lblCurrent.Size = new System.Drawing.Size(78, 17);
 			this.lblCurrent.TabIndex = 5;
 			this.lblCurrent.Text = "필요한 경우";
 			// 
 			// lblStatus
 			// 
-			this.lblStatus.AutoSize = true;
-			this.lblStatus.Location = new System.Drawing.Point(415, 102);
+			this.lblStatus.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+			this.lblStatus.Font = new System.Drawing.Font("맑은 고딕", 14F, System.Drawing.FontStyle.Bold);
+			this.lblStatus.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(81)))), ((int)(((byte)(73)))));
+			this.lblStatus.Location = new System.Drawing.Point(540, 85);
 			this.lblStatus.Name = "lblStatus";
-			this.lblStatus.Size = new System.Drawing.Size(32, 15);
-			this.lblStatus.TabIndex = 5;
+			this.lblStatus.Size = new System.Drawing.Size(100, 47);
+			this.lblStatus.TabIndex = 6;
 			this.lblStatus.Text = "FAIL";
+			this.lblStatus.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 			// 
-			// m_btnEditorOpen
+			// panel2
 			// 
-			this.m_btnEditorOpen.BackColor = System.Drawing.Color.White;
-			this.m_btnEditorOpen.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.m_btnEditorOpen.Location = new System.Drawing.Point(483, 43);
-			this.m_btnEditorOpen.Name = "m_btnEditorOpen";
-			this.m_btnEditorOpen.Size = new System.Drawing.Size(100, 30);
-			this.m_btnEditorOpen.TabIndex = 27;
-			this.m_btnEditorOpen.Text = "Editor Open";
-			this.m_btnEditorOpen.UseVisualStyleBackColor = false;
-			this.m_btnEditorOpen.Click += new System.EventHandler(this.OnEditOpenClick);
+			this.panel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
+			this.panel2.Controls.Add(this.label3);
+			this.panel2.Controls.Add(this.button3);
+			this.panel2.Location = new System.Drawing.Point(511, 3);
+			this.panel2.Name = "panel2";
+			this.panel2.Size = new System.Drawing.Size(150, 33);
+			this.panel2.TabIndex = 12;
 			// 
-			// m_btnRefresh
+			// label3
 			// 
-			this.m_btnRefresh.BackColor = System.Drawing.Color.White;
-			this.m_btnRefresh.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.m_btnRefresh.Location = new System.Drawing.Point(377, 43);
-			this.m_btnRefresh.Name = "m_btnRefresh";
-			this.m_btnRefresh.Size = new System.Drawing.Size(100, 30);
-			this.m_btnRefresh.TabIndex = 26;
-			this.m_btnRefresh.Text = "ExcuteRefresh";
-			this.m_btnRefresh.UseVisualStyleBackColor = false;
-			this.m_btnRefresh.Click += new System.EventHandler(this.OnRefreshClick);
+			this.label3.Dock = System.Windows.Forms.DockStyle.Left;
+			this.label3.Font = new System.Drawing.Font("맑은 고딕", 10F, System.Drawing.FontStyle.Bold);
+			this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.label3.Location = new System.Drawing.Point(32, 0);
+			this.label3.Name = "label3";
+			this.label3.Size = new System.Drawing.Size(113, 33);
+			this.label3.TabIndex = 10;
+			this.label3.Text = "Editor Open";
+			this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 			// 
-			// label9
+			// button3
 			// 
-			this.label9.AutoSize = true;
-			this.label9.Location = new System.Drawing.Point(40, 65);
-			this.label9.Name = "label9";
-			this.label9.Size = new System.Drawing.Size(59, 15);
-			this.label9.TabIndex = 5;
-			this.label9.Text = "권장 기준";
-			// 
-			// lblStandard
-			// 
-			this.lblStandard.AutoSize = true;
-			this.lblStandard.Location = new System.Drawing.Point(105, 65);
-			this.lblStandard.Name = "lblStandard";
-			this.lblStandard.Size = new System.Drawing.Size(83, 15);
-			this.lblStandard.TabIndex = 5;
-			this.lblStandard.Text = "로그가 꽉차면";
-			// 
-			// groupBox1
-			// 
-			this.groupBox1.BackColor = System.Drawing.Color.White;
-			this.groupBox1.Controls.Add(this.label9);
-			this.groupBox1.Controls.Add(this.lblStandard);
-			this.groupBox1.Controls.Add(this.checkBox1);
-			this.groupBox1.Controls.Add(this.label2);
-			this.groupBox1.Controls.Add(this.lblStatus);
-			this.groupBox1.Controls.Add(this.lblCurrent);
-			this.groupBox1.Font = new System.Drawing.Font("나눔고딕", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.groupBox1.Location = new System.Drawing.Point(3, 288);
-			this.groupBox1.Name = "groupBox1";
-			this.groupBox1.Size = new System.Drawing.Size(580, 178);
-			this.groupBox1.TabIndex = 18;
-			this.groupBox1.TabStop = false;
-			this.groupBox1.Text = "정책 상태 평가";
-			// 
-			// checkBox1
-			// 
-			this.checkBox1.Checked = true;
-			this.checkBox1.CheckState = System.Windows.Forms.CheckState.Checked;
-			this.checkBox1.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.checkBox1.Location = new System.Drawing.Point(16, 31);
-			this.checkBox1.Name = "checkBox1";
-			this.checkBox1.Size = new System.Drawing.Size(401, 20);
-			this.checkBox1.TabIndex = 0;
-			this.checkBox1.Text = "보안 로그 최대 크기 도달 시 (SecurityLogRetention)";
-			this.checkBox1.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-			this.checkBox1.UseVisualStyleBackColor = true;
-			// 
-			// userTabPage1
-			// 
-			this.userTabPage1._subTitle = "컴퓨터 관리 - 이벤트뷰어";
-			this.userTabPage1.BackColor = System.Drawing.Color.White;
-			this.userTabPage1.Location = new System.Drawing.Point(2, 0);
-			this.userTabPage1.Name = "userTabPage1";
-			this.userTabPage1.Size = new System.Drawing.Size(700, 600);
-			this.userTabPage1.TabIndex = 17;
-			// 
-			// label1
-			// 
-			this.label1.AutoSize = true;
-			this.label1.BackColor = System.Drawing.Color.White;
-			this.label1.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-			this.label1.Location = new System.Drawing.Point(16, 51);
-			this.label1.Name = "label1";
-			this.label1.Size = new System.Drawing.Size(301, 15);
-			this.label1.TabIndex = 5;
-			this.label1.Text = "이벤트 뷰어 경로 : [Windows 로그] -> [보안] -> [속성]";
+			this.button3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.button3.BackgroundImage = global::PC_Setting.Properties.Resources.Open;
+			this.button3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+			this.button3.Dock = System.Windows.Forms.DockStyle.Left;
+			this.button3.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(54)))), ((int)(((byte)(61)))));
+			this.button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.button3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.button3.Location = new System.Drawing.Point(0, 0);
+			this.button3.Name = "button3";
+			this.button3.Size = new System.Drawing.Size(32, 33);
+			this.button3.TabIndex = 9;
+			this.button3.UseVisualStyleBackColor = false;
 			// 
 			// EventLogPolicyControl
 			// 
-			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-			this.Controls.Add(this.m_btnEditorOpen);
-			this.Controls.Add(this.m_btnRefresh);
-			this.Controls.Add(this.m_gbSetting1);
-			this.Controls.Add(this.groupBox1);
-			this.Controls.Add(this.label1);
-			this.Controls.Add(this.userTabPage1);
+			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
+			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+			this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(27)))), ((int)(((byte)(34)))));
+			this.Controls.Add(this.tlpMain);
 			this.Name = "EventLogPolicyControl";
 			this.Size = new System.Drawing.Size(700, 600);
-			this.m_gbSetting1.ResumeLayout(false);
-			this.m_gbSetting1.PerformLayout();
-			this.groupBox1.ResumeLayout(false);
-			this.groupBox1.PerformLayout();
+			this.tlpMain.ResumeLayout(false);
+			this.pnlTop.ResumeLayout(false);
+			this.pnlTop.PerformLayout();
+			this.pnlDetail.ResumeLayout(false);
+			this.pnlDetail.PerformLayout();
+			this.pnlPolicy.ResumeLayout(false);
+			this.pnlPolicy.PerformLayout();
+			this.panel2.ResumeLayout(false);
 			this.ResumeLayout(false);
-			this.PerformLayout();
 
 		}
 
-		#endregion
-
-		private UserTabPage userTabPage1;
-		private System.Windows.Forms.GroupBox m_gbSetting1;
-		private System.Windows.Forms.CheckBox checkBox4;
-		private System.Windows.Forms.Label lblStatus;
-		private System.Windows.Forms.Label lblCurrent;
-		private System.Windows.Forms.Button m_btnEditorOpen;
-		private System.Windows.Forms.Button m_btnRefresh;
-		private System.Windows.Forms.Label label2;
-		private System.Windows.Forms.Label lblMaxSize;
-		private System.Windows.Forms.Label lblLogPath;
-		private System.Windows.Forms.Label lblLogName;
-		private System.Windows.Forms.Label label7;
-		private System.Windows.Forms.Label label5;
+		private System.Windows.Forms.TableLayoutPanel tlpMain;
+		private System.Windows.Forms.Panel pnlTop;
+		private System.Windows.Forms.Label label1;
+		private System.Windows.Forms.Panel pnlDetail;
+		private System.Windows.Forms.Label labelTitleDetail;
 		private System.Windows.Forms.Label label4;
+		private System.Windows.Forms.Label lblLogName;
+		private System.Windows.Forms.Label label5;
+		private System.Windows.Forms.Label lblLogPath;
+		private System.Windows.Forms.Label label7;
+		private System.Windows.Forms.Label lblMaxSize;
+		private System.Windows.Forms.Panel pnlPolicy;
+		private System.Windows.Forms.Label labelTitlePolicy;
+		private System.Windows.Forms.Label labelPolicyName;
 		private System.Windows.Forms.Label label9;
 		private System.Windows.Forms.Label lblStandard;
-		private System.Windows.Forms.GroupBox groupBox1;
-		private System.Windows.Forms.CheckBox checkBox1;
-		private System.Windows.Forms.Label label1;
+		private System.Windows.Forms.Label label2;
+		private System.Windows.Forms.Label lblCurrent;
+		private System.Windows.Forms.Label lblStatus;
+		private System.Windows.Forms.Panel panel2;
+		private System.Windows.Forms.Label label3;
+		private System.Windows.Forms.Button button3;
 	}
 }

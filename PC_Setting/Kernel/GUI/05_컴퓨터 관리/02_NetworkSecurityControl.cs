@@ -5,11 +5,14 @@ using System.Windows.Forms;
 
 namespace PC_Setting
 {
-	public partial class NetworkSecurityControl : UserControl, IMenuPage
+	public partial class NetworkSecurityControl : UserControlBase
 	{
 		#region class member
 		private MainForm m_mainControl;
+		public override string MenuId => "Computer_NetworkSecurity";
+		public override string PageTitle => "컴퓨터 관리 > 네트워크 보안";
 
+		private DataGridView m_dgvNetwork;
 		#endregion
 
 		#region class properties
@@ -31,6 +34,7 @@ namespace PC_Setting
 		public NetworkSecurityControl()
 		{
 			InitializeComponent();
+			BuildGridLayout();
 		}
 
 		public bool Initialize()
@@ -39,7 +43,7 @@ namespace PC_Setting
 			{
 				bool bSuccess = true;
 
-				bSuccess &= Initialize_DataGridView();
+				//bSuccess &= Initialize_DataGridView();
 
 				return bSuccess;
 			}
@@ -49,37 +53,26 @@ namespace PC_Setting
 				return false;
 			}
 		}
-		private bool Initialize_DataGridView()
+		private void BuildGridLayout()
 		{
-			try
-			{
-				m_dgvNetwork.DefaultCellStyle.WrapMode = DataGridViewTriState.True;
-				m_dgvNetwork.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
-				m_dgvNetwork.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
-				m_dgvNetwork.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
-				m_dgvNetwork.RowHeadersVisible = false;
-				m_dgvNetwork.AllowUserToAddRows = false;
-				m_dgvNetwork.AllowUserToResizeRows = false;
+			m_dgvNetwork = CreateStyledGrid();
 
-				m_dgvNetwork.Columns.Add(new DataGridViewTextBoxColumn { Name = "ColName", HeaderText = "항목", Width = 150 });
-				m_dgvNetwork.Columns.Add(new DataGridViewTextBoxColumn { Name = "ColCurrent", HeaderText = "현재 설정", AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill, FillWeight = 50 });
-				m_dgvNetwork.Columns.Add(new DataGridViewTextBoxColumn { Name = "ColStandard", HeaderText = "권장 기준", AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill, FillWeight = 50 });
-				m_dgvNetwork.Columns.Add(new DataGridViewTextBoxColumn { Name = "ColStatus", HeaderText = "상태", Width = 70 });
+			m_dgvNetwork.Columns.Add(new DataGridViewTextBoxColumn { Name = "ColName", HeaderText = "항목", Width = 150 });
+			m_dgvNetwork.Columns.Add(new DataGridViewTextBoxColumn { Name = "ColCurrent", HeaderText = "현재 설정", AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill, FillWeight = 50 });
+			m_dgvNetwork.Columns.Add(new DataGridViewTextBoxColumn { Name = "ColStandard", HeaderText = "권장 기준", AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill, FillWeight = 50 });
+			m_dgvNetwork.Columns.Add(new DataGridViewTextBoxColumn { Name = "ColStatus", HeaderText = "상태", Width = 70 });
 
-				m_dgvNetwork.Columns["ColName"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
-				m_dgvNetwork.Columns["ColCurrent"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
-				m_dgvNetwork.Columns["ColStandard"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
-				m_dgvNetwork.Columns["ColStatus"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+			m_dgvNetwork.Columns["ColName"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
+			m_dgvNetwork.Columns["ColStatus"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
 
-				return true;
-			}
-			catch { return false; }
+			pnlGridContainer.Controls.Add(m_dgvNetwork);
 		}
+
 
 		#endregion
 
-		#region class private
-		private void RefreshData()
+		#region class private 
+		public override void RefreshData()
 		{
 			try
 			{
@@ -92,6 +85,10 @@ namespace PC_Setting
 		private void UpdateGrid(clNetworkSecurity data)
 		{
 			m_dgvNetwork.Rows.Clear();
+
+			m_dgvNetwork.SuspendLayout();
+
+
 			foreach (eNetworkPolicy type in Enum.GetValues(typeof(eNetworkPolicy)))
 			{
 				if (!data.PolicyMap.ContainsKey(type)) continue;
@@ -103,42 +100,28 @@ namespace PC_Setting
 				row.Cells["ColName"].Value = $"{item.DisplayName}\n({type})";
 				row.Cells["ColCurrent"].Value = item.CurrentValue;
 				row.Cells["ColStandard"].Value = item.StandardValue;
-
-				ApplyStatusStyle(row, item.IsSecure);
+				row.Cells["ColStatus"].Value = item.IsSecure ? "PASS" : "FAIL";
+				row.Height = 60;
 			}
+
+			m_dgvNetwork.ResumeLayout();
+
 		}
-
-		private void ApplyStatusStyle(DataGridViewRow row, bool isSecure)
-		{
-			if (isSecure)
-			{
-				row.Cells["ColStatus"].Value = "PASS";
-				row.Cells["ColStatus"].Style.ForeColor = Color.Green;
-				row.DefaultCellStyle.BackColor = Color.White;
-			}
-			else
-			{
-				row.Cells["ColStatus"].Value = "FAIL";
-				row.Cells["ColStatus"].Style.ForeColor = Color.Red;
-				row.DefaultCellStyle.BackColor = Color.MistyRose;
-			}
-		}
-
 		#endregion
 
 		#region class public
-
+		public override void OnPageSelected()
+		{
+			RefreshData();
+		}
 		#endregion
 
 		#region class event 
-		private void OnRefreshClick(object sender, EventArgs e) 
+		protected override void OnRefreshClick(object sender, EventArgs e)
 		{
 			RefreshData();
 		}
-		public void OnMenuSelected()
-		{
-			RefreshData();
-		}
+
 		private void OnEditOpenClick(object sender, EventArgs e)
 		{
 			string guide = "관련 설정 도구를 엽니다.\n\n" +
@@ -148,7 +131,7 @@ namespace PC_Setting
 										 "레지스트리 편집기 (regedit)\n\n" +
 										 "를 실행하시겠습니까?";
 
-			if (MessageBox.Show(guide, "보안 설정 변경", MessageBoxButtons.YesNo) == DialogResult.Yes)
+			if (MessageBox.Show(guide, "보안 설정 변경", MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
 			{
 				try
 				{
@@ -156,7 +139,10 @@ namespace PC_Setting
 					//Process.Start("ncpa.cpl");
 					Process.Start("regedit");
 				}
-				catch { }
+				catch (Exception ex)
+				{
+					MessageBox.Show($"실행 오류: {ex.Message}");
+				}
 			}
 		}
 		#endregion
