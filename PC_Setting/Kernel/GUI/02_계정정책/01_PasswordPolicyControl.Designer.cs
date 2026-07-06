@@ -179,6 +179,7 @@ namespace PC_Setting
 			// 
 			// numHistory
 			// 
+			this.numHistory.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
 			this.numHistory.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(17)))), ((int)(((byte)(23)))));
 			this.numHistory.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
 			this.numHistory.Font = new System.Drawing.Font("Consolas", 10F, System.Drawing.FontStyle.Bold);
