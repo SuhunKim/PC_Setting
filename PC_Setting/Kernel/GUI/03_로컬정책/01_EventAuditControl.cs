@@ -194,13 +194,11 @@ namespace PC_Setting
 		#endregion
 
 		#region event
-		// 부모 클래스의 상단 헤더 버튼 이벤트와 연결 (OnRefreshClick -> OnRefreshClicked로 재정의)
 		protected override void OnRefreshClick(object sender, EventArgs e)
 		{
 			RefreshData();
 		}
 
-		// 부모 클래스의 상단 헤더 버튼 이벤트와 연결 (OnApplyClick -> OnApplyClicked로 재정의)
 		protected override void OnApplyClick(object sender, EventArgs e)
 		{
 			{

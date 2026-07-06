@@ -5,11 +5,13 @@ using System.Windows.Forms;
 
 namespace PC_Setting
 {
-	public partial class EventLogPolicyControl : UserControl, IMenuPage
+	public partial class EventLogPolicyControl : UserControlBase
 	{
 		#region class member
 		private MainForm m_mainControl;
 
+		public override string MenuId => "Computer_EventLogPolicy";
+		public override string PageTitle => "컴퓨터 관리 > 이벤트 로그 정책";
 		#endregion
 
 		#region class properties
@@ -31,32 +33,41 @@ namespace PC_Setting
 		{
 			InitializeComponent();
 		}
-
+		public bool Initialize()
+		{
+			try
+			{
+				return true;
+			}
+			catch (Exception)
+			{
+				return false;
+			}
+		}
 		#endregion
 
 		#region class private
 
-		private void RefreshData()
+		public override void RefreshData()
+
 		{
 			try
 			{
+				if (EventLogPolicyManager == null) return;
 				var data = EventLogPolicyManager.GetCurrentStatus();
 
-				// 1. 상세 정보 라벨 업데이트 (디자이너에서 라벨 추가 필요)
 				lblLogName.Text = data.LogName;
 				lblLogPath.Text = data.LogPath;
 				lblMaxSize.Text = data.MaxSize;
 
-				// 2. 정책 상태 라벨 업데이트
 				if (data.PolicyMap.ContainsKey(eEventLogPolicy.SecurityLogRetention))
 				{
 					var item = data.PolicyMap[eEventLogPolicy.SecurityLogRetention];
-
 					lblStandard.Text = item.StandardValue;
 					lblCurrent.Text = item.CurrentValue;
 
 					lblStatus.Text = item.IsSecure ? "PASS" : "FAIL";
-					lblStatus.ForeColor = item.IsSecure ? Color.Green : Color.Red;
+					lblStatus.ForeColor = item.IsSecure ? ColorRGB.C_GREEN : ColorRGB.C_RED;
 				}
 			}
 			catch (Exception ex)
@@ -70,32 +81,17 @@ namespace PC_Setting
 		/// <summary>
 		///  IMenuPage 인터페이스 구현
 		/// </summary>
-		public void OnMenuSelected()
+		public override void OnPageSelected()
+
 		{
 			RefreshData();
 		}
 
-		public bool Initialize()
-		{
-			try
-			{
-				bool bSuccess = true;
-
-
-
-				return bSuccess;
-			}
-			catch (Exception)
-			{
-
-				return false;
-			}
-		}
 
 		#endregion
 
 		#region class event
-		private void OnRefreshClick(object sender, EventArgs e)
+		protected override void OnRefreshClick(object sender, EventArgs e)
 		{
 			RefreshData();
 		}
@@ -109,7 +105,6 @@ namespace PC_Setting
 			{
 				try
 				{
-					// 이벤트 뷰어(eventvwr.msc) 다이렉트 실행
 					Process.Start("mmc.exe", "eventvwr.msc");
 				}
 				catch (Exception ex)
