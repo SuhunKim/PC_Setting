@@ -21,8 +21,6 @@ namespace PC_Setting
 			System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
 			System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
 			this.pnlHeader = new System.Windows.Forms.Panel();
-			this.button1 = new System.Windows.Forms.Button();
-			this.btnRefresh = new System.Windows.Forms.Button();
 			this.lblHeaderSub = new System.Windows.Forms.Label();
 			this.lblHeaderTitle = new System.Windows.Forms.Label();
 			this.pnlTopCard = new System.Windows.Forms.Panel();
@@ -33,17 +31,20 @@ namespace PC_Setting
 			this.ColStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
 			this.ColCategory = new System.Windows.Forms.DataGridViewTextBoxColumn();
 			this.ColPolicyName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+			this.m_pnlRefresh = new System.Windows.Forms.Panel();
+			this.label2 = new System.Windows.Forms.Label();
+			this.button2 = new System.Windows.Forms.Button();
 			this.pnlHeader.SuspendLayout();
 			this.pnlTopCard.SuspendLayout();
 			this.pnlGridContainer.SuspendLayout();
 			((System.ComponentModel.ISupportInitialize)(this.dgvSecurityDetails)).BeginInit();
+			this.m_pnlRefresh.SuspendLayout();
 			this.SuspendLayout();
 			// 
 			// pnlHeader
 			// 
 			this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
-			this.pnlHeader.Controls.Add(this.button1);
-			this.pnlHeader.Controls.Add(this.btnRefresh);
+			this.pnlHeader.Controls.Add(this.m_pnlRefresh);
 			this.pnlHeader.Controls.Add(this.lblHeaderSub);
 			this.pnlHeader.Controls.Add(this.lblHeaderTitle);
 			this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
@@ -51,37 +52,6 @@ namespace PC_Setting
 			this.pnlHeader.Name = "pnlHeader";
 			this.pnlHeader.Size = new System.Drawing.Size(700, 60);
 			this.pnlHeader.TabIndex = 0;
-			// 
-			// button1
-			// 
-			this.button1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-			this.button1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(38)))), ((int)(((byte)(45)))));
-			this.button1.BackgroundImage = global::PC_Setting.Properties.Resources.Refresh32;
-			this.button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-			this.button1.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(54)))), ((int)(((byte)(61)))));
-			this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.button1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
-			this.button1.Location = new System.Drawing.Point(442, 15);
-			this.button1.Name = "button1";
-			this.button1.Size = new System.Drawing.Size(32, 32);
-			this.button1.TabIndex = 2;
-			this.button1.UseVisualStyleBackColor = false;
-			this.button1.Click += new System.EventHandler(this.OnRefreshClick);
-			// 
-			// btnRefresh
-			// 
-			this.btnRefresh.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-			this.btnRefresh.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(38)))), ((int)(((byte)(45)))));
-			this.btnRefresh.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(54)))), ((int)(((byte)(61)))));
-			this.btnRefresh.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.btnRefresh.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
-			this.btnRefresh.Location = new System.Drawing.Point(480, 15);
-			this.btnRefresh.Name = "btnRefresh";
-			this.btnRefresh.Size = new System.Drawing.Size(80, 30);
-			this.btnRefresh.TabIndex = 2;
-			this.btnRefresh.Text = "Refresh";
-			this.btnRefresh.UseVisualStyleBackColor = false;
-			this.btnRefresh.Click += new System.EventHandler(this.OnRefreshClick);
 			// 
 			// lblHeaderSub
 			// 
@@ -224,6 +194,46 @@ namespace PC_Setting
 			this.ColPolicyName.Name = "ColPolicyName";
 			this.ColPolicyName.ReadOnly = true;
 			// 
+			// m_pnlRefresh
+			// 
+			this.m_pnlRefresh.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
+			this.m_pnlRefresh.Controls.Add(this.label2);
+			this.m_pnlRefresh.Controls.Add(this.button2);
+			this.m_pnlRefresh.Location = new System.Drawing.Point(480, 15);
+			this.m_pnlRefresh.Name = "m_pnlRefresh";
+			this.m_pnlRefresh.Size = new System.Drawing.Size(103, 32);
+			this.m_pnlRefresh.TabIndex = 28;
+			// 
+			// label2
+			// 
+			this.label2.BackColor = System.Drawing.Color.Transparent;
+			this.label2.Dock = System.Windows.Forms.DockStyle.Left;
+			this.label2.Font = new System.Drawing.Font("맑은 고딕", 10F, System.Drawing.FontStyle.Bold);
+			this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.label2.Location = new System.Drawing.Point(32, 0);
+			this.label2.Name = "label2";
+			this.label2.Size = new System.Drawing.Size(69, 32);
+			this.label2.TabIndex = 8;
+			this.label2.Text = "Refresh";
+			this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+			this.label2.Click += new System.EventHandler(this.OnRefreshClick);
+			// 
+			// button2
+			// 
+			this.button2.BackColor = System.Drawing.Color.Transparent;
+			this.button2.BackgroundImage = global::PC_Setting.Properties.Resources.Apply1;
+			this.button2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+			this.button2.Dock = System.Windows.Forms.DockStyle.Left;
+			this.button2.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(54)))), ((int)(((byte)(61)))));
+			this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.button2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.button2.Location = new System.Drawing.Point(0, 0);
+			this.button2.Name = "button2";
+			this.button2.Size = new System.Drawing.Size(32, 32);
+			this.button2.TabIndex = 7;
+			this.button2.UseVisualStyleBackColor = false;
+			this.button2.Click += new System.EventHandler(this.OnRefreshClick);
+			// 
 			// BasicControl
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
@@ -240,6 +250,7 @@ namespace PC_Setting
 			this.pnlTopCard.PerformLayout();
 			this.pnlGridContainer.ResumeLayout(false);
 			((System.ComponentModel.ISupportInitialize)(this.dgvSecurityDetails)).EndInit();
+			this.m_pnlRefresh.ResumeLayout(false);
 			this.ResumeLayout(false);
 
 		}
@@ -247,7 +258,6 @@ namespace PC_Setting
 		#endregion
 
 		private System.Windows.Forms.Panel pnlHeader;
-		private System.Windows.Forms.Button btnRefresh;
 		private System.Windows.Forms.Label lblHeaderSub;
 		private System.Windows.Forms.Label lblHeaderTitle;
 		private System.Windows.Forms.Panel pnlTopCard;
@@ -258,6 +268,8 @@ namespace PC_Setting
 		private System.Windows.Forms.DataGridViewTextBoxColumn ColCategory;
 		private System.Windows.Forms.DataGridViewTextBoxColumn ColPolicyName;
 		private CircularProgressBar m_circularChart;
-		private System.Windows.Forms.Button button1;
+		private System.Windows.Forms.Panel m_pnlRefresh;
+		private System.Windows.Forms.Label label2;
+		private System.Windows.Forms.Button button2;
 	}
 }

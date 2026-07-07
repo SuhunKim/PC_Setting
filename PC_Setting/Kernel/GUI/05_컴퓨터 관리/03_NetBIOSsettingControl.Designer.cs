@@ -28,18 +28,18 @@
 			this.rbDisable = new System.Windows.Forms.RadioButton();
 			this.m_lbGlobalStatus = new System.Windows.Forms.Label();
 			this.m_pnTopRight = new System.Windows.Forms.Panel();
-			this.m_pnOpen = new System.Windows.Forms.Panel();
-			this.m_pnRefresh = new System.Windows.Forms.Panel();
+			this.m_pnlRefresh = new System.Windows.Forms.Panel();
 			this.label2 = new System.Windows.Forms.Label();
 			this.button1 = new System.Windows.Forms.Button();
+			this.m_pnlApply = new System.Windows.Forms.Panel();
 			this.label4 = new System.Windows.Forms.Label();
-			this.button2 = new System.Windows.Forms.Button();
+			this.button3 = new System.Windows.Forms.Button();
 			this.tlpMain.SuspendLayout();
 			this.pnlList.SuspendLayout();
 			this.pnlConfig.SuspendLayout();
 			this.m_pnTopRight.SuspendLayout();
-			this.m_pnOpen.SuspendLayout();
-			this.m_pnRefresh.SuspendLayout();
+			this.m_pnlRefresh.SuspendLayout();
+			this.m_pnlApply.SuspendLayout();
 			this.SuspendLayout();
 			// 
 			// tlpMain
@@ -56,7 +56,7 @@
 			this.tlpMain.Name = "tlpMain";
 			this.tlpMain.Padding = new System.Windows.Forms.Padding(15, 70, 15, 15);
 			this.tlpMain.RowCount = 2;
-			this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 50F));
+			this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
 			this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
 			this.tlpMain.Size = new System.Drawing.Size(700, 600);
 			this.tlpMain.TabIndex = 0;
@@ -67,10 +67,10 @@
 			this.pnlList.Controls.Add(this.labelTitleList);
 			this.pnlList.Controls.Add(this.lstAdapters);
 			this.pnlList.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.pnlList.Location = new System.Drawing.Point(18, 123);
+			this.pnlList.Location = new System.Drawing.Point(18, 111);
 			this.pnlList.Margin = new System.Windows.Forms.Padding(3, 3, 5, 3);
 			this.pnlList.Name = "pnlList";
-			this.pnlList.Size = new System.Drawing.Size(260, 459);
+			this.pnlList.Size = new System.Drawing.Size(260, 471);
 			this.pnlList.TabIndex = 0;
 			// 
 			// labelTitleList
@@ -113,10 +113,10 @@
 			this.pnlConfig.Controls.Add(this.rbDisable);
 			this.pnlConfig.Controls.Add(this.m_lbGlobalStatus);
 			this.pnlConfig.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.pnlConfig.Location = new System.Drawing.Point(288, 123);
+			this.pnlConfig.Location = new System.Drawing.Point(288, 111);
 			this.pnlConfig.Margin = new System.Windows.Forms.Padding(5, 3, 3, 3);
 			this.pnlConfig.Name = "pnlConfig";
-			this.pnlConfig.Size = new System.Drawing.Size(394, 459);
+			this.pnlConfig.Size = new System.Drawing.Size(394, 471);
 			this.pnlConfig.TabIndex = 1;
 			// 
 			// labelTitleConfig
@@ -196,7 +196,7 @@
 			this.m_lbGlobalStatus.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
 			this.m_lbGlobalStatus.Font = new System.Drawing.Font("맑은 고딕", 14F, System.Drawing.FontStyle.Bold);
 			this.m_lbGlobalStatus.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(81)))), ((int)(((byte)(73)))));
-			this.m_lbGlobalStatus.Location = new System.Drawing.Point(264, 389);
+			this.m_lbGlobalStatus.Location = new System.Drawing.Point(264, 401);
 			this.m_lbGlobalStatus.Name = "m_lbGlobalStatus";
 			this.m_lbGlobalStatus.Size = new System.Drawing.Size(100, 40);
 			this.m_lbGlobalStatus.TabIndex = 6;
@@ -205,41 +205,33 @@
 			// 
 			// m_pnTopRight
 			// 
-			this.m_pnTopRight.Controls.Add(this.m_pnRefresh);
-			this.m_pnTopRight.Controls.Add(this.m_pnOpen);
+			this.m_pnTopRight.Controls.Add(this.m_pnlRefresh);
+			this.m_pnTopRight.Controls.Add(this.m_pnlApply);
 			this.m_pnTopRight.Location = new System.Drawing.Point(286, 73);
 			this.m_pnTopRight.Name = "m_pnTopRight";
-			this.m_pnTopRight.Size = new System.Drawing.Size(396, 44);
+			this.m_pnTopRight.Size = new System.Drawing.Size(396, 32);
 			this.m_pnTopRight.TabIndex = 16;
 			// 
-			// m_pnOpen
+			// m_pnlRefresh
 			// 
-			this.m_pnOpen.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
-			this.m_pnOpen.Controls.Add(this.label4);
-			this.m_pnOpen.Controls.Add(this.button2);
-			this.m_pnOpen.Location = new System.Drawing.Point(270, 8);
-			this.m_pnOpen.Name = "m_pnOpen";
-			this.m_pnOpen.Size = new System.Drawing.Size(123, 33);
-			this.m_pnOpen.TabIndex = 17;
-			// 
-			// m_pnRefresh
-			// 
-			this.m_pnRefresh.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
-			this.m_pnRefresh.Controls.Add(this.label2);
-			this.m_pnRefresh.Controls.Add(this.button1);
-			this.m_pnRefresh.Location = new System.Drawing.Point(161, 8);
-			this.m_pnRefresh.Name = "m_pnRefresh";
-			this.m_pnRefresh.Size = new System.Drawing.Size(103, 33);
-			this.m_pnRefresh.TabIndex = 18;
+			this.m_pnlRefresh.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
+			this.m_pnlRefresh.Controls.Add(this.label2);
+			this.m_pnlRefresh.Controls.Add(this.button1);
+			this.m_pnlRefresh.Dock = System.Windows.Forms.DockStyle.Right;
+			this.m_pnlRefresh.Location = new System.Drawing.Point(143, 0);
+			this.m_pnlRefresh.Name = "m_pnlRefresh";
+			this.m_pnlRefresh.Size = new System.Drawing.Size(103, 32);
+			this.m_pnlRefresh.TabIndex = 14;
 			// 
 			// label2
 			// 
+			this.label2.BackColor = System.Drawing.Color.Transparent;
 			this.label2.Dock = System.Windows.Forms.DockStyle.Left;
 			this.label2.Font = new System.Drawing.Font("맑은 고딕", 10F, System.Drawing.FontStyle.Bold);
 			this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
 			this.label2.Location = new System.Drawing.Point(32, 0);
 			this.label2.Name = "label2";
-			this.label2.Size = new System.Drawing.Size(69, 33);
+			this.label2.Size = new System.Drawing.Size(69, 32);
 			this.label2.TabIndex = 8;
 			this.label2.Text = "Refresh";
 			this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -247,8 +239,8 @@
 			// 
 			// button1
 			// 
-			this.button1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
-			this.button1.BackgroundImage = global::PC_Setting.Properties.Resources.Refresh32;
+			this.button1.BackColor = System.Drawing.Color.Transparent;
+			this.button1.BackgroundImage = global::PC_Setting.Properties.Resources.Refresh;
 			this.button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
 			this.button1.Dock = System.Windows.Forms.DockStyle.Left;
 			this.button1.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(54)))), ((int)(((byte)(61)))));
@@ -256,39 +248,51 @@
 			this.button1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
 			this.button1.Location = new System.Drawing.Point(0, 0);
 			this.button1.Name = "button1";
-			this.button1.Size = new System.Drawing.Size(32, 33);
+			this.button1.Size = new System.Drawing.Size(32, 32);
 			this.button1.TabIndex = 7;
 			this.button1.UseVisualStyleBackColor = false;
 			this.button1.Click += new System.EventHandler(this.OnRefreshClick);
 			// 
+			// m_pnlApply
+			// 
+			this.m_pnlApply.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
+			this.m_pnlApply.Controls.Add(this.label4);
+			this.m_pnlApply.Controls.Add(this.button3);
+			this.m_pnlApply.Dock = System.Windows.Forms.DockStyle.Right;
+			this.m_pnlApply.Location = new System.Drawing.Point(246, 0);
+			this.m_pnlApply.Name = "m_pnlApply";
+			this.m_pnlApply.Size = new System.Drawing.Size(150, 32);
+			this.m_pnlApply.TabIndex = 15;
+			// 
 			// label4
 			// 
+			this.label4.BackColor = System.Drawing.Color.Transparent;
 			this.label4.Dock = System.Windows.Forms.DockStyle.Left;
 			this.label4.Font = new System.Drawing.Font("맑은 고딕", 10F, System.Drawing.FontStyle.Bold);
 			this.label4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
 			this.label4.Location = new System.Drawing.Point(32, 0);
 			this.label4.Name = "label4";
-			this.label4.Size = new System.Drawing.Size(69, 33);
-			this.label4.TabIndex = 20;
+			this.label4.Size = new System.Drawing.Size(69, 32);
+			this.label4.TabIndex = 21;
 			this.label4.Text = "Apply";
 			this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 			this.label4.Click += new System.EventHandler(this.OnApplyClick);
 			// 
-			// button2
+			// button3
 			// 
-			this.button2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
-			this.button2.BackgroundImage = global::PC_Setting.Properties.Resources.Apply32;
-			this.button2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-			this.button2.Dock = System.Windows.Forms.DockStyle.Left;
-			this.button2.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(54)))), ((int)(((byte)(61)))));
-			this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.button2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
-			this.button2.Location = new System.Drawing.Point(0, 0);
-			this.button2.Name = "button2";
-			this.button2.Size = new System.Drawing.Size(32, 33);
-			this.button2.TabIndex = 19;
-			this.button2.UseVisualStyleBackColor = false;
-			this.button2.Click += new System.EventHandler(this.OnApplyClick);
+			this.button3.BackColor = System.Drawing.Color.Transparent;
+			this.button3.BackgroundImage = global::PC_Setting.Properties.Resources.Apply;
+			this.button3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+			this.button3.Dock = System.Windows.Forms.DockStyle.Left;
+			this.button3.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(54)))), ((int)(((byte)(61)))));
+			this.button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.button3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.button3.Location = new System.Drawing.Point(0, 0);
+			this.button3.Name = "button3";
+			this.button3.Size = new System.Drawing.Size(32, 32);
+			this.button3.TabIndex = 9;
+			this.button3.UseVisualStyleBackColor = false;
+			this.button3.Click += new System.EventHandler(this.OnApplyClick);
 			// 
 			// NetBIOSsettingControl
 			// 
@@ -304,8 +308,8 @@
 			this.pnlConfig.ResumeLayout(false);
 			this.pnlConfig.PerformLayout();
 			this.m_pnTopRight.ResumeLayout(false);
-			this.m_pnOpen.ResumeLayout(false);
-			this.m_pnRefresh.ResumeLayout(false);
+			this.m_pnlRefresh.ResumeLayout(false);
+			this.m_pnlApply.ResumeLayout(false);
 			this.ResumeLayout(false);
 
 		}
@@ -321,12 +325,12 @@
 		private System.Windows.Forms.RadioButton rbDisable;
 		private System.Windows.Forms.Label m_lbGlobalStatus;
 		private System.Windows.Forms.Panel m_pnTopRight;
-		private System.Windows.Forms.Panel m_pnRefresh;
+		private System.Windows.Forms.TableLayoutPanel tlpMain;
+		private System.Windows.Forms.Panel m_pnlRefresh;
 		private System.Windows.Forms.Label label2;
 		private System.Windows.Forms.Button button1;
-		private System.Windows.Forms.Panel m_pnOpen;
-		private System.Windows.Forms.TableLayoutPanel tlpMain;
+		private System.Windows.Forms.Panel m_pnlApply;
 		private System.Windows.Forms.Label label4;
-		private System.Windows.Forms.Button button2;
+		private System.Windows.Forms.Button button3;
 	}
 }

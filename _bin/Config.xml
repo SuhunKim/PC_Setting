@@ -25,5 +25,5 @@
   <Menu ID="EventLogPolicy" Score="true" Enable="true" Refresh="true" Edit="true" />
   <Menu ID="NetworkSecurity" Score="true" Enable="true" Refresh="true" Edit="true" />
   <Menu ID="NetBIOS" Score="true" Enable="true" Refresh="true" Edit="true" />
-  <Menu ID="Setting" Score="false" Enable="true" Refresh="false" Edit="true" />
+  <Menu ID="Setting" Score="true" Enable="true" Refresh="false" Edit="true" />
 </PCSettingConfig>

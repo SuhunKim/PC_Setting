@@ -256,8 +256,9 @@
   <ItemGroup />
   <ItemGroup>
     <None Include="Image\Refresh32.png" />
-    <None Include="Image\Apply32.png" />
     <None Include="Image\Open.png" />
+    <None Include="Image\Refresh.png" />
+    <None Include="Image\Apply.png" />
     <Content Include="PC-Setting.ico" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

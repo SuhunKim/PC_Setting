@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<PCSettingConfig>
+  <Menu ID="Dashboard" Score="false" Enable="true" Refresh="true" Edit="false" />
+  <Menu ID="Information" Score="false" Enable="true" Refresh="true" Edit="false" />
+  <Menu ID="PasswordPolicy" Score="true" Enable="true" Refresh="true" Edit="true">
+    <Option Key="MinLen" Value="true" />
+    <Option Key="Complexity" Value="true" />
+    <Option Key="MaxAge" Value="false" />
+    <Option Key="MinAge" Value="false" />
+    <Option Key="History" Value="false" />
+  </Menu>
+  <Menu ID="UserAccount" Score="true" Enable="true" Refresh="true" Edit="true" />
+  <Menu ID="EventAudit" Score="true" Enable="true" Refresh="true" Edit="true">
+    <Option Key="AuditObjectAccess" Value="false" />
+    <Option Key="AuditAccountManage" Value="true" />
+    <Option Key="AuditAccountLogon" Value="true" />
+    <Option Key="AuditPrivilegeUse" Value="false" />
+    <Option Key="AuditDSAccess" Value="false" />
+    <Option Key="AuditLogonEvents" Value="true" />
+    <Option Key="AuditSystemEvents" Value="true" />
+    <Option Key="AuditPolicyChange" Value="true" />
+    <Option Key="AuditProcessTracking" Value="false" />
+  </Menu>
+  <Menu ID="PrivilegeRight" Score="true" Enable="true" Refresh="true" Edit="true" />
+  <Menu ID="EventLogPolicy" Score="true" Enable="true" Refresh="true" Edit="true" />
+  <Menu ID="NetworkSecurity" Score="true" Enable="true" Refresh="true" Edit="true" />
+  <Menu ID="NetBIOS" Score="true" Enable="true" Refresh="true" Edit="true" />
+  <Menu ID="Setting" Score="false" Enable="true" Refresh="false" Edit="true" />
+</PCSettingConfig>

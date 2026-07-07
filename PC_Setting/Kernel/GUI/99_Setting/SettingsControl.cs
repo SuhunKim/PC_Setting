@@ -60,18 +60,18 @@ namespace PC_Setting
 		{
 			this.SuspendLayout();
 
-			Panel header = CreatePageHeader(
-					"환경 설정 및 기능 통제", "SYSTEM INTEGRATION CONFIGURATION",
-					showRefresh: true, showApply: true,
-					onRefresh: (s, e) => RefreshData(),
-					onApply: (s, e) => SaveSettingsToXml()
-			);
+			//Panel header = CreatePageHeader(
+			//		"환경 설정 및 기능 통제", "SYSTEM INTEGRATION CONFIGURATION",
+			//		showRefresh: true, showApply: true,
+			//		onRefresh: (s, e) => RefreshData(),
+			//		onApply: (s, e) => SaveSettingsToXml()
+			//);
 
-			this.Controls.Add(header);
-			pnlGridContainer.Location = new Point(0, 60);
-			pnlGridContainer.Size = new Size(this.Width, this.Height - 60);
-			header.SendToBack();
-			pnlGridContainer.BringToFront();
+			//this.Controls.Add(header);
+			//pnlGridContainer.Location = new Point(0, 60);
+			//pnlGridContainer.Size = new Size(this.Width, this.Height - 60);
+			//header.SendToBack();
+			//pnlGridContainer.BringToFront();
 
 			this.ResumeLayout(false);
 		}
@@ -215,7 +215,7 @@ namespace PC_Setting
 						// Tag에 부모ID와 자신의 Key 보관
 						childRow.Tag = $"Option|{menuId}|{optKey}";
 
-						childRow.Cells["colMenuId"].Value = "SubMenu"; // 하위 항목은 ID칸을 비움
+						childRow.Cells["colMenuId"].Value = "    SubMenu"; // 하위 항목은 ID칸을 비움
 						childRow.Cells["colMenuName"].Value = "  > " + optName; // 들여쓰기로 계층 표현
 
 						// 하위 옵션은 Value(사용 여부)만 있으므로 Enable 컬럼에 매핑
@@ -236,7 +236,17 @@ namespace PC_Setting
 		}
 		#endregion
 
+		#region class event handlers
+		protected override void OnRefreshClick(object sender, EventArgs e)
+		{
+			RefreshData();
+		}
 
+		protected override void OnApplyClick(object sender, EventArgs e)
+		{
+			SaveSettingsToXml();
+		}
+		#endregion
 	}
 
 }
