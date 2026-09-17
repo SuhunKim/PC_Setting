@@ -85,9 +85,17 @@ namespace PC_Setting
 				};
 
 				// Manager 클래스를 통하여 인프라 값 수정 반영 명령 처리 요구 수행
-				// PasswordPolicyManager.SetPasswordPolicy(updatePolicy);
+				bool bApplied = PasswordPolicyManager.SetPasswordPolicy(updatePolicy);
 
-				MessageBox.Show("수정된 암호 정책이 성공적으로 적용되었습니다.", "적용 성공", MessageBoxButtons.OK, MessageBoxIcon.Information);
+				if (bApplied)
+				{
+					MessageBox.Show("수정된 암호 정책이 성공적으로 적용되었습니다.", "적용 성공", MessageBoxButtons.OK, MessageBoxIcon.Information);
+				}
+				else
+				{
+					MessageBox.Show("암호 정책 적용에 실패했습니다.", "적용 실패", MessageBoxButtons.OK, MessageBoxIcon.Error);
+				}
+
 				RefreshData();
 			}
 			catch (Exception ex)
