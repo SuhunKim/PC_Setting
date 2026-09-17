@@ -97,10 +97,10 @@ namespace PC_Setting
 		/// </summary>
 		private bool SetPasswordComplexity(bool enabled)
 		{
+			string path = Path.Combine(Path.GetTempPath(), "PCSetting_" + Path.GetRandomFileName() + ".inf");
+
 			try
 			{
-				string path = Path.Combine(Environment.CurrentDirectory, "security.inf");
-
 				// 1. 현재 정책 export
 				ProcessStartInfo exportPsi = new ProcessStartInfo();
 
@@ -143,6 +143,15 @@ namespace PC_Setting
 			{
 				return false;
 			}
+			finally
+			{
+				try
+				{
+					if (File.Exists(path))
+						File.Delete(path);
+				}
+				catch { }
+			}
 		}
 
 		#endregion
@@ -154,47 +163,58 @@ namespace PC_Setting
 		/// <returns></returns>
 		public clPasswordPolicy GetPasswordPolicy()
 		{
-			string tempFile = Path.Combine(Path.GetTempPath(), "policy.inf");
-
-			ProcessStartInfo psi = new ProcessStartInfo();
-
-			psi.FileName = "cmd.exe";
-			psi.Arguments = "/c secedit /export /cfg \"" + tempFile + "\"";
-			psi.CreateNoWindow = true;
-			psi.UseShellExecute = false;
-
-			Process proc = Process.Start(psi);
-			proc.WaitForExit();
-
-			string[] lines = File.ReadAllLines(tempFile);
-
+			string tempFile = Path.Combine(Path.GetTempPath(), "PCSetting_" + Path.GetRandomFileName() + ".inf");
 			clPasswordPolicy clmodel = new clPasswordPolicy();
 
-			foreach (string line in lines)
+			try
 			{
-				if (line.StartsWith("MinimumPasswordLength"))   //최소 암호 길이
+				ProcessStartInfo psi = new ProcessStartInfo();
+
+				psi.FileName = "cmd.exe";
+				psi.Arguments = "/c secedit /export /cfg \"" + tempFile + "\"";
+				psi.CreateNoWindow = true;
+				psi.UseShellExecute = false;
+
+				Process proc = Process.Start(psi);
+				proc.WaitForExit();
+
+				string[] lines = File.ReadAllLines(tempFile);
+
+				foreach (string line in lines)
 				{
-					clmodel.MinPasswordLength = GetIntValue(line);
-					m_PasswordPolicy.MinPasswordLength = clmodel.MinPasswordLength;
+					if (line.StartsWith("MinimumPasswordLength"))   //최소 암호 길이
+					{
+						clmodel.MinPasswordLength = GetIntValue(line);
+						m_PasswordPolicy.MinPasswordLength = clmodel.MinPasswordLength;
+					}
+					else if (line.StartsWith("PasswordComplexity"))  //암호는 복잡성을 만족해야 함
+					{
+						clmodel.PasswordComplexityEnabled = GetIntValue(line) == 1;
+						m_PasswordPolicy.PasswordComplexityEnabled = clmodel.PasswordComplexityEnabled;
+					}
+					//else if (line.StartsWith("MaximumPasswordAge"))
+					//{
+					//	clmodel.MaxPasswordAge = GetIntValue(line);
+					//}
+					//else if (line.StartsWith("MinimumPasswordAge"))
+					//{
+					//	clmodel.MinPasswordAge = GetIntValue(line);
+					//}
+					//else if (line.StartsWith("PasswordHistorySize"))
+					//{
+					//	clmodel.PasswordHistoryCount =
+					//			GetIntValue(line);
+					//}
 				}
-				else if (line.StartsWith("PasswordComplexity"))  //암호는 복잡성을 만족해야 함
+			}
+			finally
+			{
+				try
 				{
-					clmodel.PasswordComplexityEnabled = GetIntValue(line) == 1;
-					m_PasswordPolicy.PasswordComplexityEnabled = clmodel.PasswordComplexityEnabled;
+					if (File.Exists(tempFile))
+						File.Delete(tempFile);
 				}
-				//else if (line.StartsWith("MaximumPasswordAge"))
-				//{
-				//	clmodel.MaxPasswordAge = GetIntValue(line);
-				//}
-				//else if (line.StartsWith("MinimumPasswordAge"))
-				//{
-				//	clmodel.MinPasswordAge = GetIntValue(line);
-				//}
-				//else if (line.StartsWith("PasswordHistorySize"))
-				//{
-				//	clmodel.PasswordHistoryCount =
-				//			GetIntValue(line);
-				//}
+				catch { }
 			}
 
 			return clmodel;

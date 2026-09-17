@@ -117,7 +117,7 @@ namespace PC_Setting
 		public clPrivilegeRights GetCurrentRights()
 		{
 			clPrivilegeRights model = new clPrivilegeRights();
-			string tempPath = Path.Combine(Path.GetTempPath(), "priv_dump.inf");
+			string tempPath = Path.Combine(Path.GetTempPath(), "PCSetting_" + Path.GetRandomFileName() + ".inf");
 
 			try
 			{
@@ -157,11 +157,16 @@ namespace PC_Setting
 					// ⑦ 보안 감사 생성 (Local Service, Network Service만)
 					model.RightsMap[ePrivilegeRight.SeAuditPrivilege] = ParseAndCheck(content, "SeAuditPrivilege", "보안 감사 생성", users =>
 						CheckOnlyAllowed(users, DEF_LOCAL_SERVICE_SID, DEF_NETWORK_SERVICE_SID));
-
-					File.Delete(tempPath);
 				}
 			}
 			catch (Exception ex) { System.Diagnostics.Debug.WriteLine(ex.Message); }
+			finally
+			{
+				if (File.Exists(tempPath))
+				{
+					try { File.Delete(tempPath); } catch { }
+				}
+			}
 
 			return model;
 		}

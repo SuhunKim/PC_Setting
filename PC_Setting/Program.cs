@@ -14,6 +14,8 @@ namespace PC_Setting
 		[STAThread]
 		static void Main()
 		{
+			TempFileCleanup.SweepOrphanedTempFiles();
+
 			Application.EnableVisualStyles();
 			Application.SetCompatibleTextRenderingDefault(false);
 			Application.Run(new MainForm());
