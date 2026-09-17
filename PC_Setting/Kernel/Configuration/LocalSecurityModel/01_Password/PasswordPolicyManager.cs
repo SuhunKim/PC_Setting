@@ -98,6 +98,7 @@ namespace PC_Setting
 		private bool SetPasswordComplexity(bool enabled)
 		{
 			string path = Path.Combine(Path.GetTempPath(), "PCSetting_" + Path.GetRandomFileName() + ".inf");
+			string sdbPath = Path.Combine(Path.GetTempPath(), "PCSetting_" + Path.GetRandomFileName() + ".sdb");
 
 			try
 			{
@@ -128,7 +129,7 @@ namespace PC_Setting
 				ProcessStartInfo importPsi = new ProcessStartInfo();
 
 				importPsi.FileName = "cmd.exe";
-				importPsi.Arguments = "/c secedit /configure /db secedit.sdb /cfg \"" + path + "\" /areas SECURITYPOLICY";
+				importPsi.Arguments = "/c secedit /configure /db \"" + sdbPath + "\" /cfg \"" + path + "\" /areas SECURITYPOLICY";
 				importPsi.Verb = "runas";
 				importPsi.CreateNoWindow = true;
 				importPsi.UseShellExecute = true;
@@ -149,6 +150,13 @@ namespace PC_Setting
 				{
 					if (File.Exists(path))
 						File.Delete(path);
+				}
+				catch { }
+
+				try
+				{
+					if (File.Exists(sdbPath))
+						File.Delete(sdbPath);
 				}
 				catch { }
 			}
