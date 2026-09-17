@@ -191,8 +191,7 @@ namespace PC_Setting
 					return "{6997984F-797A-11D9-BED3-505054503030}";
 
 				case eEventAudit.AuditSystemEvents:
-					return "{0CCE9214-69AE-11D9-BED3-505054503030}";
-				//return "{69979848-797A-11D9-BED3-505054503030}";
+					return "{69979848-797A-11D9-BED3-505054503030}";
 
 				case eEventAudit.AuditLogonEvents:
 					return "{69979849-797A-11D9-BED3-505054503030}";
