@@ -176,7 +176,14 @@ namespace PC_Setting
 				psi.UseShellExecute = false;
 
 				Process proc = Process.Start(psi);
+
+				if (proc == null)
+					return clmodel;
+
 				proc.WaitForExit();
+
+				if (!File.Exists(tempFile))
+					return clmodel;
 
 				string[] lines = File.ReadAllLines(tempFile);
 
@@ -206,6 +213,10 @@ namespace PC_Setting
 					//			GetIntValue(line);
 					//}
 				}
+			}
+			catch (Exception ex)
+			{
+				System.Diagnostics.Debug.WriteLine("GetPasswordPolicy Error: " + ex.Message);
 			}
 			finally
 			{
