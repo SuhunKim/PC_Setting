@@ -399,11 +399,11 @@ namespace PC_Setting
 					switch (value)
 					{
 						case 1:
-							success = "enable"; 
+							failure = "enable";
 							break;
 
 						case 2:
-							failure = "enable";
+							success = "enable";
 							break;
 
 						case 3:
