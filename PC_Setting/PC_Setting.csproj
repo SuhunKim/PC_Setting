@@ -89,6 +89,7 @@
     <Compile Include="Kernel\Configuration\LocalSecurityModel\02_EventAudit\EventAuditManager.cs" />
     <Compile Include="Kernel\Configuration\LocalSecurityModel\03_PrivilegeRights\clPrivilegeRights.cs" />
     <Compile Include="Kernel\Configuration\LocalSecurityModel\03_PrivilegeRights\PrivilegeRightsManager.cs" />
+    <Compile Include="Kernel\Configuration\LocalSecurityModel\TempFileCleanup.cs" />
     <Compile Include="Kernel\GUI\00_Basic\01_Basic.cs">
       <SubType>UserControl</SubType>
     </Compile>
