@@ -206,14 +206,15 @@ namespace PC_Setting
 
 			return string.Empty;
 		}
-		private void ApplySystemAudit(string success, string failure)
+		private bool ApplySystemAudit(string success, string failure)
 		{
+			string guid = GetAuditGuid(eEventAudit.AuditSystemEvents);
+
 			ProcessStartInfo psi =new ProcessStartInfo();
 
 			psi.FileName = "auditpol.exe";
 
-			psi.Arguments ="/set /category:\"시스템\" " +"/success:" + success +" /failure:" + failure;
-			//psi.Arguments = "/set /category:\"" + guid + "\" /success:" + success + " /failure:" + failure;
+			psi.Arguments = "/set /category:\"" + guid + "\" /success:" + success + " /failure:" + failure;
 
 			psi.Verb = "runas";
 			psi.UseShellExecute = true;
@@ -226,6 +227,8 @@ namespace PC_Setting
 				proc.WaitForExit();
 
 				System.Diagnostics.Debug.WriteLine("System ExitCode = " + proc.ExitCode);
+
+				return proc.ExitCode == 0;
 			}
 		}
 		#endregion
@@ -412,11 +415,20 @@ namespace PC_Setting
 
 					if (type == eEventAudit.AuditSystemEvents)
 					{
-						ApplySystemAudit(success, failure);
+						if (!ApplySystemAudit(success, failure))
+						{
+							result = false;
+						}
 					}
 					else
 					{
 						string guid = GetAuditGuid(type);
+
+						if (string.IsNullOrEmpty(guid))
+						{
+							result = false;
+							continue;
+						}
 
 						ProcessStartInfo psi =new ProcessStartInfo();
 
@@ -432,44 +444,15 @@ namespace PC_Setting
 						using (Process proc = Process.Start(psi))
 						{
 							proc.WaitForExit();
+
+							if (proc.ExitCode != 0)
+							{
+								result = false;
+
+								System.Diagnostics.Debug.WriteLine("Audit Fail : " + type.ToString() + " ExitCode=" + proc.ExitCode);
+							}
 						}
 					}
-					
-					//	string guid = GetAuditGuid(type);
-
-					//if (string.IsNullOrEmpty(guid))
-					//	continue;
-
-					//string arguments = "/set /category:\"" + guid + "\" /success:" + success + " /failure:" + failure;
-
-					//ProcessStartInfo psi =
-					//	new ProcessStartInfo
-					//	{
-					//		FileName = "auditpol.exe",
-					//		Arguments = arguments,
-					//		Verb = "runas",
-					//		UseShellExecute = true,
-					//		CreateNoWindow = true,
-					//		WindowStyle = ProcessWindowStyle.Hidden
-					//	};
-
-					//using (Process process =Process.Start(psi))
-					//{
-					//	process.WaitForExit();
-
-					//	if (process.ExitCode != 0 )
-					//	{
-					//		result = false;
-
-					//		System.Diagnostics.Debug.WriteLine("Audit Fail : " + type.ToString() + " ExitCode=" + process.ExitCode);
-					//	}
-					//	if (process.ExitCode == 0)
-					//	{
-					//		result = true;
-
-					//		System.Diagnostics.Debug.WriteLine("Audit Success : " + type.ToString() + " ExitCode=" + process.ExitCode);
-					//	}
-					//}
 				}
 			}
 			catch (Exception ex)
