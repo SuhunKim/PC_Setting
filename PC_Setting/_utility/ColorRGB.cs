@@ -32,5 +32,22 @@ namespace PC_Setting
 
 		//Progress Bar
 
+		// ─── 시맨틱 색상 토큰 (docs/design/ui-ux-guidelines.md 기준 별칭) ───────────
+		// 값은 위 상수를 그대로 참조한다 — 기존 사용처(C_BG_PANEL 등)는 그대로 두고,
+		// 새 코드는 역할이 드러나는 아래 이름을 쓴다.
+		public static readonly Color Bg_Base = C_BG_PANEL;            // color.bg.base — 앱 최하단(창) 배경
+		public static readonly Color Bg_Panel = C_BG_DEEP;            // color.bg.panel — 사이드바/상단바 등 구조 영역
+		public static readonly Color Bg_Card = C_BG_CARD;             // color.bg.card — 카드/리스트/입력 필드 배경
+		public static readonly Color Bg_Hover = C_BG_HOVER;           // color.bg.hover — hover 상태 배경
+		public static readonly Color Bg_Selected = C_BG_ACTIVE;       // color.bg.selected — 선택/active 배경
+		public static readonly Color Border = C_BORDER;               // color.border — 카드/구분선 보더
+		public static readonly Color Accent = C_ACCENT;               // color.accent — 주요 액션/포커스
+		public static readonly Color Text_Primary = C_TEXT_PRI;       // color.text.primary
+		public static readonly Color Text_Secondary = C_TEXT_SEC;     // color.text.secondary
+		public static readonly Color Text_Disabled = C_TEXT_DISABLED; // color.text.disabled
+		public static readonly Color Status_Success = C_GREEN;        // color.status.success
+		public static readonly Color Status_Warning = C_YELLOW;       // color.status.warning
+		public static readonly Color Status_Danger = C_RED;           // color.status.danger
+
 	}
 }

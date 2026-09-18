@@ -221,7 +221,7 @@ namespace PC_Setting
 			this.numHistory.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(17)))), ((int)(((byte)(23)))));
 			this.numHistory.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
 			this.numHistory.Font = new System.Drawing.Font("Consolas", 10F, System.Drawing.FontStyle.Bold);
-			this.numHistory.ForeColor = System.Drawing.Color.White;
+			this.numHistory.ForeColor = PC_Setting.ColorRGB.Text_Primary;
 			this.numHistory.Location = new System.Drawing.Point(440, 21);
 			this.numHistory.Maximum = new decimal(new int[] {
             24,
@@ -276,7 +276,7 @@ namespace PC_Setting
 			this.numMinAge.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(17)))), ((int)(((byte)(23)))));
 			this.numMinAge.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
 			this.numMinAge.Font = new System.Drawing.Font("Consolas", 10F, System.Drawing.FontStyle.Bold);
-			this.numMinAge.ForeColor = System.Drawing.Color.White;
+			this.numMinAge.ForeColor = PC_Setting.ColorRGB.Text_Primary;
 			this.numMinAge.Location = new System.Drawing.Point(440, 26);
 			this.numMinAge.Maximum = new decimal(new int[] {
             999,
@@ -331,7 +331,7 @@ namespace PC_Setting
 			this.numMaxAge.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(17)))), ((int)(((byte)(23)))));
 			this.numMaxAge.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
 			this.numMaxAge.Font = new System.Drawing.Font("Consolas", 10F, System.Drawing.FontStyle.Bold);
-			this.numMaxAge.ForeColor = System.Drawing.Color.White;
+			this.numMaxAge.ForeColor = PC_Setting.ColorRGB.Text_Primary;
 			this.numMaxAge.Location = new System.Drawing.Point(440, 26);
 			this.numMaxAge.Maximum = new decimal(new int[] {
             999,
@@ -385,7 +385,7 @@ namespace PC_Setting
 			this.chkComplexity.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
 			this.chkComplexity.AutoSize = true;
 			this.chkComplexity.Font = new System.Drawing.Font("맑은 고딕", 10F, System.Drawing.FontStyle.Bold);
-			this.chkComplexity.ForeColor = System.Drawing.Color.White;
+			this.chkComplexity.ForeColor = PC_Setting.ColorRGB.Text_Primary;
 			this.chkComplexity.Location = new System.Drawing.Point(443, 26);
 			this.chkComplexity.Name = "chkComplexity";
 			this.chkComplexity.Size = new System.Drawing.Size(97, 23);
@@ -436,7 +436,7 @@ namespace PC_Setting
 			this.numMinLen.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(17)))), ((int)(((byte)(23)))));
 			this.numMinLen.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
 			this.numMinLen.Font = new System.Drawing.Font("Consolas", 10F, System.Drawing.FontStyle.Bold);
-			this.numMinLen.ForeColor = System.Drawing.Color.White;
+			this.numMinLen.ForeColor = PC_Setting.ColorRGB.Text_Primary;
 			this.numMinLen.Location = new System.Drawing.Point(440, 26);
 			this.numMinLen.Maximum = new decimal(new int[] {
             20,

@@ -43,7 +43,7 @@ namespace PC_Setting
 		#region class initialize
 		protected UserControlBase()
 		{
-			this.BackColor = ColorRGB.C_BG_PANEL;
+			this.BackColor = ColorRGB.Bg_Base;
 			this.DoubleBuffered = true;
 
 			this.Load += UserControlBase_Load;
@@ -76,7 +76,7 @@ namespace PC_Setting
 		/// </summary>
 		protected virtual void Initialize_Color()
 		{
-			this.BackColor = ColorRGB.C_BG_PANEL;
+			this.BackColor = ColorRGB.Bg_Base;
 		}
 		#endregion
 
@@ -85,11 +85,11 @@ namespace PC_Setting
 		protected Panel CreatePageHeader(string title, string subtitle, bool showRefresh, bool showApply, EventHandler onRefresh, EventHandler onApply)
 		{
 			//1. 배경색
-			Panel header = new Panel { Dock = DockStyle.Top, Height = 60, BackColor = ColorRGB.C_BG_DEEP };
+			Panel header = new Panel { Dock = DockStyle.Top, Height = 60, BackColor = ColorRGB.Bg_Panel };
 
 
-			Label lblTitle = new Label { Text = title, Font = new Font("맑은 고딕", 12, FontStyle.Bold), ForeColor = ColorRGB.C_TEXT_PRI, Location = new Point(15, 10), AutoSize = true };
-			Label lblSub = new Label { Text = subtitle, Font = new Font("Segoe UI", 8, FontStyle.Regular), ForeColor = ColorRGB.C_TEXT_SEC, Location = new Point(16, 32), AutoSize = true };
+			Label lblTitle = new Label { Text = title, Font = new Font("맑은 고딕", 12, FontStyle.Bold), ForeColor = ColorRGB.Text_Primary, Location = new Point(15, 10), AutoSize = true };
+			Label lblSub = new Label { Text = subtitle, Font = new Font("Segoe UI", 8, FontStyle.Regular), ForeColor = ColorRGB.Text_Secondary, Location = new Point(16, 32), AutoSize = true };
 			header.Controls.Add(lblTitle);
 			header.Controls.Add(lblSub);
 
@@ -104,8 +104,8 @@ namespace PC_Setting
 					Location = new Point(header.Width - 125, 15),
 					Anchor = AnchorStyles.Top | AnchorStyles.Right,
 					FlatStyle = FlatStyle.Flat,
-					ForeColor = Color.White,
-					BackColor = ColorRGB.C_ACCENT
+					ForeColor = ColorRGB.Text_Primary,
+					BackColor = ColorRGB.Accent
 			};
 				btnApply.FlatAppearance.BorderSize = 0;
 
@@ -125,10 +125,10 @@ namespace PC_Setting
 					Location = new Point(header.Width - (showApply ? 215 : 95), 15),
 					Anchor = AnchorStyles.Top | AnchorStyles.Right,
 					FlatStyle = FlatStyle.Flat,
-					ForeColor = ColorRGB.C_TEXT_PRI,
-					BackColor = ColorRGB.C_BG_HOVER
+					ForeColor = ColorRGB.Text_Primary,
+					BackColor = ColorRGB.Bg_Hover
 				};
-				btnRef.FlatAppearance.BorderColor = ColorRGB.C_BORDER;
+				btnRef.FlatAppearance.BorderColor = ColorRGB.Border;
 
 				// Config 권한에 따른 표시 여부 결정
 				btnRef.Visible = cfg.AllowRefresh;
@@ -145,9 +145,9 @@ namespace PC_Setting
 			DataGridView grid = new DataGridView
 			{
 				Dock = DockStyle.Fill,
-				BackgroundColor = ColorRGB.C_BG_PANEL,
+				BackgroundColor = ColorRGB.Bg_Base,
 				BorderStyle = BorderStyle.None,
-				GridColor = ColorRGB.C_BORDER,
+				GridColor = ColorRGB.Border,
 				RowHeadersVisible = false,
 				AllowUserToAddRows = false,
 				EnableHeadersVisualStyles = false,
@@ -157,19 +157,19 @@ namespace PC_Setting
 
 			grid.ColumnHeadersDefaultCellStyle = new DataGridViewCellStyle
 			{
-				BackColor = ColorRGB.C_BG_DEEP,
-				ForeColor = ColorRGB.C_TEXT_SEC,
+				BackColor = ColorRGB.Bg_Panel,
+				ForeColor = ColorRGB.Text_Secondary,
 				Font = new Font("맑은 고딕", 9, FontStyle.Bold),
 				Alignment = DataGridViewContentAlignment.MiddleLeft
 			};
 
 			grid.DefaultCellStyle = new DataGridViewCellStyle
 			{
-				BackColor = ColorRGB.C_BG_PANEL,
-				ForeColor = ColorRGB.C_TEXT_PRI,
+				BackColor = ColorRGB.Bg_Base,
+				ForeColor = ColorRGB.Text_Primary,
 				Font = new Font("맑은 고딕", 9),
-				SelectionBackColor = ColorRGB.C_BG_HOVER,
-				SelectionForeColor = ColorRGB.C_TEXT_PRI,
+				SelectionBackColor = ColorRGB.Bg_Hover,
+				SelectionForeColor = ColorRGB.Text_Primary,
 				WrapMode = DataGridViewTriState.True
 			};
 
@@ -177,8 +177,8 @@ namespace PC_Setting
 			{
 				if (e.Value is string val)
 				{
-					if (val == "PASS") { e.CellStyle.ForeColor = ColorRGB.C_GREEN; e.CellStyle.BackColor = Color.FromArgb(15, 63, 185, 80); }
-					else if (val == "FAIL") { e.CellStyle.ForeColor = ColorRGB.C_RED; e.CellStyle.BackColor = Color.FromArgb(15, 248, 81, 73); }
+					if (val == "PASS") { e.CellStyle.ForeColor = ColorRGB.Status_Success; e.CellStyle.BackColor = Color.FromArgb(15, 63, 185, 80); }
+					else if (val == "FAIL") { e.CellStyle.ForeColor = ColorRGB.Status_Danger; e.CellStyle.BackColor = Color.FromArgb(15, 248, 81, 73); }
 				}
 			};
 			return grid;

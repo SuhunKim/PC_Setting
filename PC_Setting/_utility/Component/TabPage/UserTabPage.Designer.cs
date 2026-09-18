@@ -46,7 +46,7 @@ namespace PC_Setting
 			// 
 			// pictureBox1
 			// 
-			this.pictureBox1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(200)))));
+			this.pictureBox1.BackColor = PC_Setting.ColorRGB.Border;
 			this.pictureBox1.Location = new System.Drawing.Point(6, 21);
 			this.pictureBox1.Name = "pictureBox1";
 			this.pictureBox1.Size = new System.Drawing.Size(580, 1);
@@ -57,7 +57,7 @@ namespace PC_Setting
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-			this.BackColor = System.Drawing.Color.WhiteSmoke;
+			this.BackColor = PC_Setting.ColorRGB.Bg_Base;
 			this.Controls.Add(this.m_lbSubTitle);
 			this.Controls.Add(this.pictureBox1);
 			this.Name = "UserTabPage";

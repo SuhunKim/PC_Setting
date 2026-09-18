@@ -34,10 +34,10 @@
 			// 
 			// m_dgvAccounts
 			// 
-			this.m_dgvAccounts.BackgroundColor = System.Drawing.SystemColors.Control;
+			this.m_dgvAccounts.BackgroundColor = PC_Setting.ColorRGB.Bg_Base;
 			this.m_dgvAccounts.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
 			this.m_dgvAccounts.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.m_dgvAccounts.GridColor = System.Drawing.Color.White;
+			this.m_dgvAccounts.GridColor = PC_Setting.ColorRGB.Border;
 			this.m_dgvAccounts.Location = new System.Drawing.Point(0, 0);
 			this.m_dgvAccounts.Name = "m_dgvAccounts";
 			this.m_dgvAccounts.RowHeadersVisible = false;
