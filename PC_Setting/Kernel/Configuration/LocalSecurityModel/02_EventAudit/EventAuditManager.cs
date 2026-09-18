@@ -271,12 +271,21 @@ namespace PC_Setting
 
 					if (string.IsNullOrEmpty(output) || output.Contains("사용법:"))
 					{
-						psinfo.Arguments = "/c \"auditpol /get /subcategory:*\"";
-						using (Process procSub = Process.Start(psinfo))
+						ProcessStartInfo fallbackPsi = new ProcessStartInfo
+						{
+							FileName = auditPolPath,
+							Arguments = "/get /subcategory:*",
+							RedirectStandardOutput = true,
+							UseShellExecute = false,
+							CreateNoWindow = true,
+							StandardOutputEncoding = Encoding.GetEncoding(949)
+						};
+
+						using (Process procSub = Process.Start(fallbackPsi))
 						{
 							output = procSub.StandardOutput.ReadToEnd();
 							procSub.WaitForExit();
-						};
+						}
 					}
 
 					string[] lines = output.Split(new[] { "\r\n", "\n" }, StringSplitOptions.RemoveEmptyEntries);
