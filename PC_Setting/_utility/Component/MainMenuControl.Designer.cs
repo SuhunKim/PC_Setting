@@ -36,8 +36,8 @@ namespace PC_Setting
 			// 
 			// button8
 			// 
-			this.button8.BackColor = System.Drawing.Color.Gainsboro;
-			this.button8.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
+			this.button8.BackColor = PC_Setting.ColorRGB.Bg_Card;
+			this.button8.FlatAppearance.BorderColor = PC_Setting.ColorRGB.Border;
 			this.button8.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.button8.Font = new System.Drawing.Font("나눔고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
 			this.button8.Location = new System.Drawing.Point(0, 61);
@@ -52,8 +52,8 @@ namespace PC_Setting
 			// 
 			// button7
 			// 
-			this.button7.BackColor = System.Drawing.Color.Gainsboro;
-			this.button7.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
+			this.button7.BackColor = PC_Setting.ColorRGB.Bg_Card;
+			this.button7.FlatAppearance.BorderColor = PC_Setting.ColorRGB.Border;
 			this.button7.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.button7.Font = new System.Drawing.Font("나눔고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
 			this.button7.Location = new System.Drawing.Point(0, 34);
@@ -68,8 +68,8 @@ namespace PC_Setting
 			// 
 			// m_btnMain1
 			// 
-			this.m_btnMain1.BackColor = System.Drawing.Color.Gainsboro;
-			this.m_btnMain1.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
+			this.m_btnMain1.BackColor = PC_Setting.ColorRGB.Bg_Card;
+			this.m_btnMain1.FlatAppearance.BorderColor = PC_Setting.ColorRGB.Border;
 			this.m_btnMain1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.m_btnMain1.Font = new System.Drawing.Font("나눔고딕", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
 			this.m_btnMain1.Location = new System.Drawing.Point(0, 0);

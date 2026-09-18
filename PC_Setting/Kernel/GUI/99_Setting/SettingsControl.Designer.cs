@@ -106,9 +106,9 @@
 			this.dgvMenuSettings.Name = "dgvMenuSettings";
 			this.dgvMenuSettings.RowHeadersVisible = false;
 			this.dgvMenuSettings.RowTemplate.DefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
-			this.dgvMenuSettings.RowTemplate.DefaultCellStyle.ForeColor = System.Drawing.Color.WhiteSmoke;
+			this.dgvMenuSettings.RowTemplate.DefaultCellStyle.ForeColor = PC_Setting.ColorRGB.Text_Primary;
 			this.dgvMenuSettings.RowTemplate.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(70)))), ((int)(((byte)(70)))), ((int)(((byte)(70)))));
-			this.dgvMenuSettings.RowTemplate.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.WhiteSmoke;
+			this.dgvMenuSettings.RowTemplate.DefaultCellStyle.SelectionForeColor = PC_Setting.ColorRGB.Text_Primary;
 			this.dgvMenuSettings.RowTemplate.Height = 32;
 			this.dgvMenuSettings.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
 			this.dgvMenuSettings.Size = new System.Drawing.Size(634, 456);

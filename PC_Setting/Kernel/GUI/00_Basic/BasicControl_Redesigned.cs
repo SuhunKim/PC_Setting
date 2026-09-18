@@ -78,7 +78,7 @@ namespace PC_Setting
             this.SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint | ControlStyles.OptimizedDoubleBuffer, true);
 
             // 배경색 설정 (전체적인 대시보드 배경)
-            this.BackColor = Color.FromArgb(245, 247, 249); // 아주 밝은 회색 배경
+            this.BackColor = ColorRGB.Bg_Base;
 
             InitDataGridView();
         }
@@ -122,24 +122,24 @@ namespace PC_Setting
             dgvSecurityDetails.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dgvSecurityDetails.ColumnHeadersHeight = 35; // 헤더 높이 증가
             dgvSecurityDetails.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None; // 헤더 보더 제거
-            dgvSecurityDetails.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(230, 230, 230); // 밝은 회색 헤더 배경
-            dgvSecurityDetails.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(50, 50, 50); // 어두운 글씨색
-            dgvSecurityDetails.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(230, 230, 230); // 선택 시 배경색 유지
+            dgvSecurityDetails.ColumnHeadersDefaultCellStyle.BackColor = ColorRGB.Bg_Panel;
+            dgvSecurityDetails.ColumnHeadersDefaultCellStyle.ForeColor = ColorRGB.Text_Secondary;
+            dgvSecurityDetails.ColumnHeadersDefaultCellStyle.SelectionBackColor = ColorRGB.Bg_Panel; // 선택 시 배경색 유지
             dgvSecurityDetails.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10, FontStyle.Bold); // 폰트 변경
             dgvSecurityDetails.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
 
             // 셀 스타일
-            dgvSecurityDetails.DefaultCellStyle.BackColor = Color.White; // 기본 셀 배경 흰색
-            dgvSecurityDetails.DefaultCellStyle.ForeColor = Color.FromArgb(70, 70, 70); // 기본 셀 글씨색
-            dgvSecurityDetails.DefaultCellStyle.SelectionBackColor = Color.FromArgb(220, 235, 252); // 선택 시 배경색 (옅은 파랑)
-            dgvSecurityDetails.DefaultCellStyle.SelectionForeColor = Color.FromArgb(70, 70, 70); // 선택 시 글씨색 유지
+            dgvSecurityDetails.DefaultCellStyle.BackColor = ColorRGB.Bg_Base;
+            dgvSecurityDetails.DefaultCellStyle.ForeColor = ColorRGB.Text_Primary;
+            dgvSecurityDetails.DefaultCellStyle.SelectionBackColor = ColorRGB.Bg_Hover;
+            dgvSecurityDetails.DefaultCellStyle.SelectionForeColor = ColorRGB.Text_Primary;
             dgvSecurityDetails.DefaultCellStyle.Font = new Font("Segoe UI", 9); // 폰트 변경
             dgvSecurityDetails.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal; // 수평선만 표시
-            dgvSecurityDetails.GridColor = Color.FromArgb(240, 240, 240); // 그리드 선 색상
+            dgvSecurityDetails.GridColor = ColorRGB.Border;
 
             // 행 스타일
             dgvSecurityDetails.RowTemplate.Height = 30; // 행 높이 증가
-            dgvSecurityDetails.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(248, 248, 248); // 짝수 행 배경색
+            dgvSecurityDetails.AlternatingRowsDefaultCellStyle.BackColor = ColorRGB.Bg_Card; // 짝수 행 배경색
 
             // 컬럼 설정
             dgvSecurityDetails.Columns["Status"].HeaderText = "상태";
@@ -242,9 +242,9 @@ namespace PC_Setting
                 {
                     lblPercentage.Text = $"{m_percentage}%";
                     // 색상 팔레트 조정: 더 부드러운 색상 사용
-                    lblPercentage.ForeColor = m_percentage == 100 ? Color.FromArgb(40, 167, 69) : // 안전 (초록)
-                                              (m_percentage >= 70 ? Color.FromArgb(255, 193, 7) : // 주의 (노랑)
-                                                                    Color.FromArgb(220, 53, 69));  // 위험 (빨강)
+                    lblPercentage.ForeColor = m_percentage == 100 ? ColorRGB.Status_Success : // 안전 (초록)
+                                              (m_percentage >= 70 ? ColorRGB.Status_Warning : // 주의 (노랑)
+                                                                    ColorRGB.Status_Danger);  // 위험 (빨강)
                     lblPercentage.Font = new Font("Segoe UI", 24, FontStyle.Bold); // 폰트 크기 및 스타일 조정
                 }
 
@@ -253,7 +253,7 @@ namespace PC_Setting
                     int vulnerableItems = m_totalItems - m_secureItems;
                     lblScoreDetail.Text = $"전체 {m_totalItems}개 항목 중  안전: {m_secureItems}개  취약: {vulnerableItems}개";
                     lblScoreDetail.Font = new Font("Segoe UI", 10, FontStyle.Regular); // 폰트 조정
-                    lblScoreDetail.ForeColor = Color.FromArgb(80, 80, 80); // 글씨색 조정
+                    lblScoreDetail.ForeColor = ColorRGB.Text_Secondary;
                 }
 
                 // 원형 프로그레스 바를 다시 그리도록 Paint 이벤트 강제 호출
@@ -286,12 +286,12 @@ namespace PC_Setting
                 string status = e.Value.ToString();
                 if (status == "안전")
                 {
-                    e.CellStyle.ForeColor = Color.FromArgb(40, 167, 69); // 초록색
+                    e.CellStyle.ForeColor = ColorRGB.Status_Success;
                     e.CellStyle.Font = new Font(dgvSecurityDetails.Font, FontStyle.Bold);
                 }
                 else if (status == "취약")
                 {
-                    e.CellStyle.ForeColor = Color.FromArgb(220, 53, 69); // 빨간색
+                    e.CellStyle.ForeColor = ColorRGB.Status_Danger;
                     e.CellStyle.Font = new Font(dgvSecurityDetails.Font, FontStyle.Bold);
                 }
             }
@@ -317,7 +317,7 @@ namespace PC_Setting
             e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
 
             // 1. 배경 회색 원 (취약하거나 아직 채워지지 않은 기본 베이스 영역)
-            using (Pen bgPen = new Pen(Color.FromArgb(230, 230, 230), thickness)) // 더 밝은 회색
+            using (Pen bgPen = new Pen(ColorRGB.Border, thickness))
             {
                 e.Graphics.DrawEllipse(bgPen, rect);
             }
@@ -328,9 +328,9 @@ namespace PC_Setting
                 float sweepAngle = (360f * m_percentage) / 100f;
 
                 // 퍼센트 구간별 직관적인 테마 색상 (상용 보안 프로그램 스타일 고성능 컬러칩)
-                Color progressColor = m_percentage == 100 ? Color.FromArgb(40, 167, 69) :   // 완벽 (초록)
-                                                            (m_percentage >= 70 ? Color.FromArgb(255, 193, 7) :  // 주의 (노랑)
-                                                                                  Color.FromArgb(220, 53, 69));   // 위험 (빨강)
+                Color progressColor = m_percentage == 100 ? ColorRGB.Status_Success :   // 완벽 (초록)
+                                                            (m_percentage >= 70 ? ColorRGB.Status_Warning :  // 주의 (노랑)
+                                                                                  ColorRGB.Status_Danger);   // 위험 (빨강)
 
                 using (Pen progressPen = new Pen(progressColor, thickness))
                 {

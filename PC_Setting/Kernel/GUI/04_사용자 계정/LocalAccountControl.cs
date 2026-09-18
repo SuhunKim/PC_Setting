@@ -117,8 +117,8 @@ namespace PC_Setting
 		private void ApplyStatusStyle(DataGridViewRow row, bool isSecure)
 		{
 			row.Cells[3].Value = isSecure ? "PASS" : "FAIL";
-			row.Cells[3].Style.ForeColor = isSecure ? Color.Green : Color.Red;
-			row.DefaultCellStyle.BackColor = isSecure ? Color.White : Color.MistyRose;
+			row.Cells[3].Style.ForeColor = isSecure ? ColorRGB.Status_Success : ColorRGB.Status_Danger;
+			row.DefaultCellStyle.BackColor = isSecure ? ColorRGB.Bg_Base : Color.FromArgb(30, ColorRGB.Status_Danger.R, ColorRGB.Status_Danger.G, ColorRGB.Status_Danger.B);
 		}
 
 		private void OnEditOpenClick(object sender, EventArgs e)

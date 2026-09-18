@@ -64,7 +64,7 @@
 			this.m_MenuSettings.Dock = System.Windows.Forms.DockStyle.Top;
 			this.m_MenuSettings.FlatAppearance.BorderSize = 0;
 			this.m_MenuSettings.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.m_MenuSettings.ForeColor = System.Drawing.Color.White;
+			this.m_MenuSettings.ForeColor = PC_Setting.ColorRGB.Text_Primary;
 			this.m_MenuSettings.Location = new System.Drawing.Point(0, 555);
 			this.m_MenuSettings.Name = "m_MenuSettings";
 			this.m_MenuSettings.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
@@ -92,7 +92,7 @@
 			this.m_SubMenuNetBIOS.Dock = System.Windows.Forms.DockStyle.Top;
 			this.m_SubMenuNetBIOS.FlatAppearance.BorderSize = 0;
 			this.m_SubMenuNetBIOS.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.m_SubMenuNetBIOS.ForeColor = System.Drawing.Color.White;
+			this.m_SubMenuNetBIOS.ForeColor = PC_Setting.ColorRGB.Text_Primary;
 			this.m_SubMenuNetBIOS.Location = new System.Drawing.Point(0, 90);
 			this.m_SubMenuNetBIOS.Name = "m_SubMenuNetBIOS";
 			this.m_SubMenuNetBIOS.Padding = new System.Windows.Forms.Padding(35, 0, 0, 0);
@@ -109,7 +109,7 @@
 			this.m_SubMenuNetwork.Dock = System.Windows.Forms.DockStyle.Top;
 			this.m_SubMenuNetwork.FlatAppearance.BorderSize = 0;
 			this.m_SubMenuNetwork.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.m_SubMenuNetwork.ForeColor = System.Drawing.Color.White;
+			this.m_SubMenuNetwork.ForeColor = PC_Setting.ColorRGB.Text_Primary;
 			this.m_SubMenuNetwork.Location = new System.Drawing.Point(0, 45);
 			this.m_SubMenuNetwork.Name = "m_SubMenuNetwork";
 			this.m_SubMenuNetwork.Padding = new System.Windows.Forms.Padding(35, 0, 0, 0);
@@ -126,7 +126,7 @@
 			this.m_SubMenuEventLog.Dock = System.Windows.Forms.DockStyle.Top;
 			this.m_SubMenuEventLog.FlatAppearance.BorderSize = 0;
 			this.m_SubMenuEventLog.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.m_SubMenuEventLog.ForeColor = System.Drawing.Color.White;
+			this.m_SubMenuEventLog.ForeColor = PC_Setting.ColorRGB.Text_Primary;
 			this.m_SubMenuEventLog.Location = new System.Drawing.Point(0, 0);
 			this.m_SubMenuEventLog.Name = "m_SubMenuEventLog";
 			this.m_SubMenuEventLog.Padding = new System.Windows.Forms.Padding(35, 0, 0, 0);
@@ -144,7 +144,7 @@
 			this.m_MenuComputerMgr.FlatAppearance.BorderSize = 0;
 			this.m_MenuComputerMgr.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.m_MenuComputerMgr.Font = new System.Drawing.Font("맑은 고딕", 10F, System.Drawing.FontStyle.Bold);
-			this.m_MenuComputerMgr.ForeColor = System.Drawing.Color.White;
+			this.m_MenuComputerMgr.ForeColor = PC_Setting.ColorRGB.Text_Primary;
 			this.m_MenuComputerMgr.Location = new System.Drawing.Point(0, 370);
 			this.m_MenuComputerMgr.Name = "m_MenuComputerMgr";
 			this.m_MenuComputerMgr.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
@@ -170,7 +170,7 @@
 			this.m_SubMenuPrivilege.Dock = System.Windows.Forms.DockStyle.Top;
 			this.m_SubMenuPrivilege.FlatAppearance.BorderSize = 0;
 			this.m_SubMenuPrivilege.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.m_SubMenuPrivilege.ForeColor = System.Drawing.Color.White;
+			this.m_SubMenuPrivilege.ForeColor = PC_Setting.ColorRGB.Text_Primary;
 			this.m_SubMenuPrivilege.Location = new System.Drawing.Point(0, 45);
 			this.m_SubMenuPrivilege.Name = "m_SubMenuPrivilege";
 			this.m_SubMenuPrivilege.Padding = new System.Windows.Forms.Padding(35, 0, 0, 0);
@@ -187,7 +187,7 @@
 			this.m_SubMenuAudit.Dock = System.Windows.Forms.DockStyle.Top;
 			this.m_SubMenuAudit.FlatAppearance.BorderSize = 0;
 			this.m_SubMenuAudit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.m_SubMenuAudit.ForeColor = System.Drawing.Color.White;
+			this.m_SubMenuAudit.ForeColor = PC_Setting.ColorRGB.Text_Primary;
 			this.m_SubMenuAudit.Location = new System.Drawing.Point(0, 0);
 			this.m_SubMenuAudit.Name = "m_SubMenuAudit";
 			this.m_SubMenuAudit.Padding = new System.Windows.Forms.Padding(35, 0, 0, 0);
@@ -205,7 +205,7 @@
 			this.m_MenuLocalPolicy.FlatAppearance.BorderSize = 0;
 			this.m_MenuLocalPolicy.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.m_MenuLocalPolicy.Font = new System.Drawing.Font("맑은 고딕", 10F, System.Drawing.FontStyle.Bold);
-			this.m_MenuLocalPolicy.ForeColor = System.Drawing.Color.White;
+			this.m_MenuLocalPolicy.ForeColor = PC_Setting.ColorRGB.Text_Primary;
 			this.m_MenuLocalPolicy.Location = new System.Drawing.Point(0, 230);
 			this.m_MenuLocalPolicy.Name = "m_MenuLocalPolicy";
 			this.m_MenuLocalPolicy.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
@@ -230,7 +230,7 @@
 			this.m_SubMenuLocalAccount.Dock = System.Windows.Forms.DockStyle.Top;
 			this.m_SubMenuLocalAccount.FlatAppearance.BorderSize = 0;
 			this.m_SubMenuLocalAccount.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.m_SubMenuLocalAccount.ForeColor = System.Drawing.Color.White;
+			this.m_SubMenuLocalAccount.ForeColor = PC_Setting.ColorRGB.Text_Primary;
 			this.m_SubMenuLocalAccount.Location = new System.Drawing.Point(0, 45);
 			this.m_SubMenuLocalAccount.Name = "m_SubMenuLocalAccount";
 			this.m_SubMenuLocalAccount.Padding = new System.Windows.Forms.Padding(35, 0, 0, 0);
@@ -247,7 +247,7 @@
 			this.m_SubMenuPassword.Dock = System.Windows.Forms.DockStyle.Top;
 			this.m_SubMenuPassword.FlatAppearance.BorderSize = 0;
 			this.m_SubMenuPassword.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.m_SubMenuPassword.ForeColor = System.Drawing.Color.White;
+			this.m_SubMenuPassword.ForeColor = PC_Setting.ColorRGB.Text_Primary;
 			this.m_SubMenuPassword.Location = new System.Drawing.Point(0, 0);
 			this.m_SubMenuPassword.Name = "m_SubMenuPassword";
 			this.m_SubMenuPassword.Padding = new System.Windows.Forms.Padding(35, 0, 0, 0);
@@ -265,7 +265,7 @@
 			this.m_MenuPolicy.FlatAppearance.BorderSize = 0;
 			this.m_MenuPolicy.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.m_MenuPolicy.Font = new System.Drawing.Font("맑은 고딕", 10F, System.Drawing.FontStyle.Bold);
-			this.m_MenuPolicy.ForeColor = System.Drawing.Color.White;
+			this.m_MenuPolicy.ForeColor = PC_Setting.ColorRGB.Text_Primary;
 			this.m_MenuPolicy.Location = new System.Drawing.Point(0, 90);
 			this.m_MenuPolicy.Name = "m_MenuPolicy";
 			this.m_MenuPolicy.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
@@ -277,11 +277,11 @@
 			// 
 			// m_MenuInfo
 			// 
-			this.m_MenuInfo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(30)))), ((int)(((byte)(30)))));
+			this.m_MenuInfo.BackColor = PC_Setting.ColorRGB.Bg_Base;
 			this.m_MenuInfo.Dock = System.Windows.Forms.DockStyle.Top;
 			this.m_MenuInfo.FlatAppearance.BorderSize = 0;
 			this.m_MenuInfo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.m_MenuInfo.ForeColor = System.Drawing.Color.White;
+			this.m_MenuInfo.ForeColor = PC_Setting.ColorRGB.Text_Primary;
 			this.m_MenuInfo.Location = new System.Drawing.Point(0, 45);
 			this.m_MenuInfo.Name = "m_MenuInfo";
 			this.m_MenuInfo.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
@@ -298,7 +298,7 @@
 			this.m_MenuDashboard.Dock = System.Windows.Forms.DockStyle.Top;
 			this.m_MenuDashboard.FlatAppearance.BorderSize = 0;
 			this.m_MenuDashboard.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.m_MenuDashboard.ForeColor = System.Drawing.Color.White;
+			this.m_MenuDashboard.ForeColor = PC_Setting.ColorRGB.Text_Primary;
 			this.m_MenuDashboard.Location = new System.Drawing.Point(0, 0);
 			this.m_MenuDashboard.Name = "m_MenuDashboard";
 			this.m_MenuDashboard.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
@@ -322,7 +322,7 @@
 			// MainForm
 			// 
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-			this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(30)))), ((int)(((byte)(30)))));
+			this.BackColor = PC_Setting.ColorRGB.Bg_Base;
 			this.ClientSize = new System.Drawing.Size(922, 600);
 			this.Controls.Add(this.panel3);
 			this.Controls.Add(this.panel2);
