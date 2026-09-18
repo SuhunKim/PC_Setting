@@ -2,12 +2,18 @@
 using System;
 using System.Collections.Generic;
 using System.Management;
+using System.Text.RegularExpressions;
 
 namespace PC_Setting
 {
 	public class NetbiosPolicyManager
 	{
 		#region class member
+
+		// WMI SettingID(예: {4D36E972-E325-11CE-BFC1-08002BE10318})와 같은
+		// 레지스트리 하위 키용 GUID 형식만 허용한다.
+		private static readonly Regex GuidPattern =
+			new Regex(@"^\{[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}\}$");
 
 		#endregion
 
@@ -107,7 +113,7 @@ namespace PC_Setting
 		// 2. 특정 어댑터에 NetBIOS 설정 적용하기
 		public bool ApplyNetbiosSetting(string settingID, uint optionValue)
 		{
-			if (string.IsNullOrEmpty(settingID)) return false;
+			if (string.IsNullOrEmpty(settingID) || !GuidPattern.IsMatch(settingID)) return false;
 
 			try
 			{
