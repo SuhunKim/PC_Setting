@@ -79,19 +79,23 @@ namespace PC_Setting
 		/// </summary>
 		private bool isInstalled(string fileName)
 		{
-			var key = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall");
-
-			foreach (var sub in key.GetSubKeyNames())
+			using (var key = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall"))
 			{
-				var subkey = key.OpenSubKey(sub);
-				var displayName = subkey.GetValue("DisplayName") as string;
+				if (key == null) return false;
 
-				if (!string.IsNullOrEmpty(displayName) && displayName.Contains(fileName))
-					return true;
+				foreach (var sub in key.GetSubKeyNames())
+				{
+					using (var subkey = key.OpenSubKey(sub))
+					{
+						var displayName = subkey?.GetValue("DisplayName") as string;
+
+						if (!string.IsNullOrEmpty(displayName) && displayName.Contains(fileName))
+							return true;
+					}
+				}
 			}
 
 			return false;
-
 		}
 		/// <summary>
 		/// 
