@@ -85,6 +85,12 @@ git worktree list
 ## 4. push → 확인 → PR 생성
 
 - push는 공유 상태를 변경하므로 매번 사용자 확인을 받은 뒤 진행한다.
+- **push 하기 직전에 반드시** `git fetch origin && git log HEAD..origin/master --oneline`
+  으로 이 브랜치가 `origin/master` 대비 뒤처져 있는지 확인한다. 한 줄이라도 나오면
+  (= 다른 이슈가 그 사이 먼저 머지됨) push 전에 아래 "`_bin/PC_Setting.exe` 바이너리
+  충돌 방지" 절차대로 먼저 `origin/master`를 merge하고 재빌드부터 한다. GitHub이
+  충돌을 보여줄 때 대응하는 게 아니라, **push 전에 매번 선제적으로 점검**하는 것이
+  원칙이다 (워크트리를 만든 시점 이후 master가 앞서 나갔을 가능성이 항상 있음).
 - PR도 `gh` CLI 없이 수동으로 생성한다. Claude는 아래 템플릿으로 **제목 + 본문**을
   텍스트로 제공하고, 사용자가 GitHub 웹에서 PR을 생성한다:
 ```markdown
@@ -147,3 +153,17 @@ PR이 머지된 뒤, 해당 브랜치에 **더 반영하거나 수정할 항목�
      - 빌드: `MSBuild.exe PC_Setting.sln /p:Configuration=Debug` (`dotnet build`는 리소스 관련 오류로 이 구형 .NET Framework 4.8 WinForms 프로젝트를 빌드하지 못하므로, Visual Studio에 포함된 `MSBuild.exe`를 사용해야 한다. 예: `C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Current\Bin\amd64\MSBuild.exe`)
   3. 새로 빌드된 `_bin/PC_Setting.exe`를 `git add` 하여 충돌을 해소하고 커밋/푸시한다.
 - 코드만 리뷰/수정할 때는 매 커밋마다 무리해서 바이너리를 재빌드해 커밋하지 않아도 되지만, PR을 올리기 직전에는 최신 소스로 재빌드된 바이너리를 포함해야 충돌 없이 병합된다.
+- **여러 이슈를 병렬 워크트리로 동시에 진행 중일 때 특히 주의**: 워크트리 A를 만든 뒤
+  워크트리 B의 PR이 먼저 머지되면, A는 그 시점부터 이미 `master`보다 뒤처진 상태다.
+  A의 PR을 열 때 반드시 위 "push 전 선제 점검" 단계를 거쳐야 하며, "충돌이 안 떴으니
+  괜찮겠지"라고 넘어가면 안 된다 — GitHub의 충돌 표시는 push 시점 기준이라, push 전에
+  다른 브랜치가 먼저 머지되는 경우를 놓치기 쉽다.
+
+### 재발 사례 (참고)
+
+- 2026-09-21, 이슈 #14 (`fix-issue14`, NetbiosPolicyManager GUID 검증): 같은 날 먼저
+  머지된 이슈 #13(`fix-issue13`)이 `_bin/PC_Setting.exe`를 갱신하면서, 뒤이어 올린
+  이슈 #14 PR에서 동일한 바이너리 충돌이 재발했다. 원인은 이슈 #14를 push하기 전에
+  `origin/master` 대비 뒤처짐 여부를 점검하지 않은 것 — 즉 이 문서의 절차 자체가
+  없어서가 아니라 **push 전 점검을 실제로 실행하지 않아서** 발생했다. 그래서 위
+  "push 하기 직전에 반드시" 문구를 4번 섹션에 명시적으로 추가했다.
