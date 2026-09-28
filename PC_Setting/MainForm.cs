@@ -224,17 +224,20 @@ namespace PC_Setting
 			BindMenuButton(m_MenuInfo, "Information");
 
 			// pnlSubAccount 내부
-			BindMenuButton(m_SubMenuPassword, "Policy_Password");
-			BindMenuButton(m_SubMenuLocalAccount, "Policy_UserAccount");
+			// Config.xml/ActiveMenuManager의 Menu ID(canonical key)와 반드시 일치해야
+			// GetConfig(configId)가 실제 설정을 찾는다 (불일치 시 항상 기본값 Enable=true로 폴백되어
+			// 환경설정에서 비활성화해도 메뉴가 계속 활성 상태로 보이는 원인이 됨)
+			BindMenuButton(m_SubMenuPassword, "PasswordPolicy");
+			BindMenuButton(m_SubMenuLocalAccount, "UserAccount");
 
 			// pnlSubPolicy 내부
-			BindMenuButton(m_SubMenuAudit, "Policy_EventAudit");
-			BindMenuButton(m_SubMenuPrivilege, "Policy_PrivilegeRight");
+			BindMenuButton(m_SubMenuAudit, "EventAudit");
+			BindMenuButton(m_SubMenuPrivilege, "PrivilegeRight");
 
 			// pnlSubComputer 내부
-			BindMenuButton(m_SubMenuEventLog, "Computer_EventLogPolicy");
-			BindMenuButton(m_SubMenuNetwork, "Computer_NetworkSecurity");
-			BindMenuButton(m_SubMenuNetBIOS, "Computer_NetBIOS");
+			BindMenuButton(m_SubMenuEventLog, "EventLogPolicy");
+			BindMenuButton(m_SubMenuNetwork, "NetworkSecurity");
+			BindMenuButton(m_SubMenuNetBIOS, "NetBIOS");
 
 			// 환경 설정
 			BindMenuButton(m_MenuSettings, "Setting");

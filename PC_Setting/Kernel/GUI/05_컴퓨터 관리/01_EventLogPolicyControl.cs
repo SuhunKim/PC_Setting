@@ -10,7 +10,7 @@ namespace PC_Setting
 		#region class member
 		private MainForm m_mainControl;
 
-		public override string MenuId => "Computer_EventLogPolicy";
+		public override string MenuId => "EventLogPolicy";
 		public override string PageTitle => "컴퓨터 관리 > 이벤트 로그 정책";
 		#endregion
 

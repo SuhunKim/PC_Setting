@@ -243,11 +243,20 @@ namespace PC_Setting
 		/// </summary>
 		public bool SetPasswordPolicy(clPasswordPolicy model)
 		{
+			return SetPasswordPolicy(model, true, true);
+		}
+
+		/// <summary>
+		/// 설정 화면에서 비활성화한 항목은 applyMinLen/applyComplexity를 false로 넘겨
+		/// 해당 시스템 명령 자체를 실행하지 않도록 한다(막아둔 항목 무수정 보장).
+		/// </summary>
+		public bool SetPasswordPolicy(clPasswordPolicy model, bool applyMinLen, bool applyComplexity)
+		{
 			try
 			{
-				bool bSetLength = SetMinPasswordLength(model.MinPasswordLength);
+				bool bSetLength = !applyMinLen || SetMinPasswordLength(model.MinPasswordLength);
 
-				bool bSetComplexity = SetPasswordComplexity(model.PasswordComplexityEnabled);
+				bool bSetComplexity = !applyComplexity || SetPasswordComplexity(model.PasswordComplexityEnabled);
 
 				return bSetLength && bSetComplexity;
 			}

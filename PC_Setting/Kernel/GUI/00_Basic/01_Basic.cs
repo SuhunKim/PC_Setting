@@ -164,6 +164,16 @@ namespace PC_Setting
 			m_dtSecurityStatus.Rows.Add(isSecure ? "PASS" : "FAIL", category, name);
 		}
 
+		/// <summary>
+		/// 환경설정에서 해당 메뉴가 비활성(Enable=false)이거나 점수 미반영(UseScore=false)으로
+		/// 지정된 경우 대시보드 집계 대상에서 통째로 제외한다.
+		/// </summary>
+		private bool IsMenuCountedOnDashboard(string menuId)
+		{
+			MenuConfig cfg = ActiveMenuManager.Instance.GetConfig(menuId);
+			return cfg.Enable && cfg.UseScore;
+		}
+
 		private void UpdateSecurityProgress()
 		{
 			m_totalItems = 0;
@@ -173,7 +183,7 @@ namespace PC_Setting
 			// 1. 암호 정책
 			try
 			{
-				if (PasswordPolicyManager != null)
+				if (PasswordPolicyManager != null && IsMenuCountedOnDashboard("PasswordPolicy"))
 				{
 					clPasswordPolicy data = PasswordPolicyManager.GetPasswordPolicy();  //GetCurrentStatus();
 					if (!(data is null))	//.PasswordComplexityEnabled != null ||data.MinPasswordLength >=0 )
@@ -191,7 +201,7 @@ namespace PC_Setting
 			// 2. 로컬 계정 보안
 			try
 			{
-				if (LocalAccountManager != null)
+				if (LocalAccountManager != null && IsMenuCountedOnDashboard("UserAccount"))
 				{
 					var data = LocalAccountManager.GetCurrentStatus();
 					if (data?.PolicyMap != null) foreach (var kvp in data.PolicyMap)
@@ -203,7 +213,7 @@ namespace PC_Setting
 			// 3. 감사 정책
 			try
 			{
-				if (EventAuditManager != null)
+				if (EventAuditManager != null && IsMenuCountedOnDashboard("EventAudit"))
 				{
 					var data = EventAuditManager.GetAuditPolicy();  //GetCurrentAuditPolicy();
 					if (!(data is null))
@@ -231,7 +241,7 @@ namespace PC_Setting
 			// 4. 사용자 권한 할당
 			try
 			{
-				if (PrivilegeRightsManager != null)
+				if (PrivilegeRightsManager != null && IsMenuCountedOnDashboard("PrivilegeRight"))
 				{
 					var data = PrivilegeRightsManager.GetCurrentRights();
 					if (data?.RightsMap != null) foreach (var kvp in data.RightsMap)
@@ -243,7 +253,7 @@ namespace PC_Setting
 			// 5. 이벤트 로그 정책
 			try
 			{
-				if (EventLogPolicyManager != null)
+				if (EventLogPolicyManager != null && IsMenuCountedOnDashboard("EventLogPolicy"))
 				{
 					var data = EventLogPolicyManager.GetCurrentStatus();
 					if (data?.PolicyMap != null) foreach (var kvp in data.PolicyMap)
@@ -255,7 +265,7 @@ namespace PC_Setting
 			// 6. 네트워크 보안
 			try
 			{
-				if (NetworkSecurityManager != null)
+				if (NetworkSecurityManager != null && IsMenuCountedOnDashboard("NetworkSecurity"))
 				{
 					var data = NetworkSecurityManager.GetCurrentStatus();
 					if (data?.PolicyMap != null) foreach (var kvp in data.PolicyMap)
@@ -267,7 +277,7 @@ namespace PC_Setting
 			// 7. NetBIOS 설정
 			try
 			{
-				if (NetbiosPolicyManager != null)
+				if (NetbiosPolicyManager != null && IsMenuCountedOnDashboard("NetBIOS"))
 				{
 					var data = NetbiosPolicyManager.GetAdapters();
 					if (data != null) foreach (var item in data)

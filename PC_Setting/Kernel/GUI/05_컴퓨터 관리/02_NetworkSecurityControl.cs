@@ -9,7 +9,7 @@ namespace PC_Setting
 	{
 		#region class member
 		private MainForm m_mainControl;
-		public override string MenuId => "Computer_NetworkSecurity";
+		public override string MenuId => "NetworkSecurity";
 		public override string PageTitle => "컴퓨터 관리 > 네트워크 보안";
 
 		private DataGridView m_dgvNetwork;
