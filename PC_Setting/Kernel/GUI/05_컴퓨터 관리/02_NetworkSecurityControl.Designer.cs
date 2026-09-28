@@ -32,7 +32,7 @@
 			// 
 			// tlpMain
 			// 
-			this.tlpMain.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
+			this.tlpMain.BackColor = PC_Setting.ColorRGB.Bg_Panel;
 			this.tlpMain.ColumnCount = 1;
 			this.tlpMain.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
 			this.tlpMain.Controls.Add(this.pnlTop, 0, 0);
@@ -59,7 +59,7 @@
 			// 
 			// pnlGridContainer
 			// 
-			this.pnlGridContainer.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlGridContainer.BackColor = PC_Setting.ColorRGB.Bg_Card;
 			this.pnlGridContainer.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.pnlGridContainer.Location = new System.Drawing.Point(18, 111);
 			this.pnlGridContainer.Name = "pnlGridContainer";
@@ -69,7 +69,7 @@
 			// 
 			// panel1
 			// 
-			this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
+			this.panel1.BackColor = PC_Setting.ColorRGB.Bg_Panel;
 			this.panel1.Controls.Add(this.label6);
 			this.panel1.Controls.Add(this.button1);
 			this.panel1.Dock = System.Windows.Forms.DockStyle.Right;
@@ -110,7 +110,7 @@
 			// 
 			// panel2
 			// 
-			this.panel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
+			this.panel2.BackColor = PC_Setting.ColorRGB.Bg_Panel;
 			this.panel2.Controls.Add(this.label3);
 			this.panel2.Controls.Add(this.button3);
 			this.panel2.Dock = System.Windows.Forms.DockStyle.Right;
@@ -153,7 +153,7 @@
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-			this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(27)))), ((int)(((byte)(34)))));
+			this.BackColor = PC_Setting.ColorRGB.Bg_Base;
 			this.Controls.Add(this.tlpMain);
 			this.Name = "NetworkSecurityControl";
 			this.Size = new System.Drawing.Size(700, 600);

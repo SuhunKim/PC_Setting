@@ -99,7 +99,7 @@ namespace PC_Setting
 			// 
 			// tlpMain
 			// 
-			this.tlpMain.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
+			this.tlpMain.BackColor = PC_Setting.ColorRGB.Bg_Panel;
 			this.tlpMain.ColumnCount = 1;
 			this.tlpMain.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
 			this.tlpMain.Controls.Add(this.pnlObjectAccess, 0, 1);
@@ -133,7 +133,7 @@ namespace PC_Setting
 			// 
 			// pnlObjectAccess
 			// 
-			this.pnlObjectAccess.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlObjectAccess.BackColor = PC_Setting.ColorRGB.Bg_Card;
 			this.pnlObjectAccess.Controls.Add(this.lblTitleObjectAccess);
 			this.pnlObjectAccess.Controls.Add(this.m_cbAccessEnable);
 			this.pnlObjectAccess.Controls.Add(this.m_cbAccessSuccess);
@@ -197,7 +197,7 @@ namespace PC_Setting
 			// 
 			// pnlAccountManage
 			// 
-			this.pnlAccountManage.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlAccountManage.BackColor = PC_Setting.ColorRGB.Bg_Card;
 			this.pnlAccountManage.Controls.Add(this.lblTitleAccountManage);
 			this.pnlAccountManage.Controls.Add(this.m_cbMgrEnable);
 			this.pnlAccountManage.Controls.Add(this.m_cbMgrSuccess);
@@ -261,7 +261,7 @@ namespace PC_Setting
 			// 
 			// pnlAccountLogon
 			// 
-			this.pnlAccountLogon.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlAccountLogon.BackColor = PC_Setting.ColorRGB.Bg_Card;
 			this.pnlAccountLogon.Controls.Add(this.lblTitleAccountLogon);
 			this.pnlAccountLogon.Controls.Add(this.m_cbAccountLogonEnable);
 			this.pnlAccountLogon.Controls.Add(this.m_cbAccountLogonSuccess);
@@ -325,7 +325,7 @@ namespace PC_Setting
 			// 
 			// pnlPrivilegeUse
 			// 
-			this.pnlPrivilegeUse.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlPrivilegeUse.BackColor = PC_Setting.ColorRGB.Bg_Card;
 			this.pnlPrivilegeUse.Controls.Add(this.lblTitlePrivilegeUse);
 			this.pnlPrivilegeUse.Controls.Add(this.m_cbPrivilegeUseEnable);
 			this.pnlPrivilegeUse.Controls.Add(this.m_cbPrivilegeUseSuccess);
@@ -389,7 +389,7 @@ namespace PC_Setting
 			// 
 			// pnlDSAccess
 			// 
-			this.pnlDSAccess.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlDSAccess.BackColor = PC_Setting.ColorRGB.Bg_Card;
 			this.pnlDSAccess.Controls.Add(this.lblTitleDSAccess);
 			this.pnlDSAccess.Controls.Add(this.m_cbDSAccessEnable);
 			this.pnlDSAccess.Controls.Add(this.m_cbDSAccessSuccess);
@@ -453,7 +453,7 @@ namespace PC_Setting
 			// 
 			// pnlLogonEvents
 			// 
-			this.pnlLogonEvents.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlLogonEvents.BackColor = PC_Setting.ColorRGB.Bg_Card;
 			this.pnlLogonEvents.Controls.Add(this.lblTitleLogonEvents);
 			this.pnlLogonEvents.Controls.Add(this.m_cbLogonEnable);
 			this.pnlLogonEvents.Controls.Add(this.m_cbLogonSuccess);
@@ -517,7 +517,7 @@ namespace PC_Setting
 			// 
 			// pnlSystemEvents
 			// 
-			this.pnlSystemEvents.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlSystemEvents.BackColor = PC_Setting.ColorRGB.Bg_Card;
 			this.pnlSystemEvents.Controls.Add(this.lblTitleSystemEvents);
 			this.pnlSystemEvents.Controls.Add(this.m_cbSystemEventEnable);
 			this.pnlSystemEvents.Controls.Add(this.m_cbSystemEventSuccess);
@@ -581,7 +581,7 @@ namespace PC_Setting
 			// 
 			// pnlPolicyChange
 			// 
-			this.pnlPolicyChange.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlPolicyChange.BackColor = PC_Setting.ColorRGB.Bg_Card;
 			this.pnlPolicyChange.Controls.Add(this.lblTitlePolicyChange);
 			this.pnlPolicyChange.Controls.Add(this.m_cbPolicyChangeEnable);
 			this.pnlPolicyChange.Controls.Add(this.m_cbPolicyChangeSuccess);
@@ -645,7 +645,7 @@ namespace PC_Setting
 			// 
 			// pnlProcessTracking
 			// 
-			this.pnlProcessTracking.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlProcessTracking.BackColor = PC_Setting.ColorRGB.Bg_Card;
 			this.pnlProcessTracking.Controls.Add(this.lblTitleProcessTracking);
 			this.pnlProcessTracking.Controls.Add(this.m_cbProcessTrackingEnable);
 			this.pnlProcessTracking.Controls.Add(this.m_cbProcessTrackingSuccess);
@@ -719,7 +719,7 @@ namespace PC_Setting
 			// 
 			// m_pnlRefresh
 			// 
-			this.m_pnlRefresh.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
+			this.m_pnlRefresh.BackColor = PC_Setting.ColorRGB.Bg_Panel;
 			this.m_pnlRefresh.Controls.Add(this.label1);
 			this.m_pnlRefresh.Controls.Add(this.button1);
 			this.m_pnlRefresh.Dock = System.Windows.Forms.DockStyle.Right;
@@ -760,7 +760,7 @@ namespace PC_Setting
 			// 
 			// m_pnlApply
 			// 
-			this.m_pnlApply.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
+			this.m_pnlApply.BackColor = PC_Setting.ColorRGB.Bg_Panel;
 			this.m_pnlApply.Controls.Add(this.label4);
 			this.m_pnlApply.Controls.Add(this.button3);
 			this.m_pnlApply.Dock = System.Windows.Forms.DockStyle.Right;
@@ -803,7 +803,7 @@ namespace PC_Setting
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-			this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(27)))), ((int)(((byte)(34)))));
+			this.BackColor = PC_Setting.ColorRGB.Bg_Base;
 			this.Controls.Add(this.tlpMain);
 			this.Name = "EventAuditControl";
 			this.Size = new System.Drawing.Size(700, 600);
