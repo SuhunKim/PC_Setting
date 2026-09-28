@@ -148,6 +148,10 @@ namespace PC_Setting
 				{
 					row.EnableCheckBox.Checked = isManaged;
 
+					// "사용" 여부는 환경설정 화면에서만 변경하도록 하고, 이 화면에서는 상태만
+					// 반영(읽기 전용)한다. 그렇지 않으면 여기서 다시 체크하고 Apply를 눌러
+					// 환경설정에서 막아둔 항목을 되살릴 수 있게 된다.
+					row.EnableCheckBox.Enabled = false;
 
 					if (row.SuccessCheckBox != null) row.SuccessCheckBox.Enabled = isManaged;
 					if (row.FailureCheckBox != null) row.FailureCheckBox.Enabled = isManaged;
