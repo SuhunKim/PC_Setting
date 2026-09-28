@@ -43,7 +43,7 @@ namespace PC_Setting
 			// 
 			// pnlHeader
 			// 
-			this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
+			this.pnlHeader.BackColor = PC_Setting.ColorRGB.Bg_Panel;
 			this.pnlHeader.Controls.Add(this.m_pnlRefresh);
 			this.pnlHeader.Controls.Add(this.lblHeaderSub);
 			this.pnlHeader.Controls.Add(this.lblHeaderTitle);
@@ -77,7 +77,7 @@ namespace PC_Setting
 			// 
 			// pnlTopCard
 			// 
-			this.pnlTopCard.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlTopCard.BackColor = PC_Setting.ColorRGB.Bg_Card;
 			this.pnlTopCard.Controls.Add(this.m_circularChart);
 			this.pnlTopCard.Controls.Add(this.lblScoreDetail);
 			this.pnlTopCard.Dock = System.Windows.Forms.DockStyle.Top;
@@ -114,7 +114,7 @@ namespace PC_Setting
 			// 
 			// pnlGridContainer
 			// 
-			this.pnlGridContainer.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
+			this.pnlGridContainer.BackColor = PC_Setting.ColorRGB.Bg_Card;
 			this.pnlGridContainer.Controls.Add(this.dgvSecurityDetails);
 			this.pnlGridContainer.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.pnlGridContainer.Location = new System.Drawing.Point(0, 220);
@@ -128,14 +128,14 @@ namespace PC_Setting
 			this.dgvSecurityDetails.AllowUserToAddRows = false;
 			this.dgvSecurityDetails.AllowUserToDeleteRows = false;
 			this.dgvSecurityDetails.AllowUserToResizeRows = false;
-			this.dgvSecurityDetails.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.dgvSecurityDetails.BackgroundColor = PC_Setting.ColorRGB.Bg_Card;
 			this.dgvSecurityDetails.BorderStyle = System.Windows.Forms.BorderStyle.None;
 			this.dgvSecurityDetails.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.Single;
 			dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-			dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(30)))), ((int)(((byte)(30)))));
+			dataGridViewCellStyle1.BackColor = PC_Setting.ColorRGB.Bg_Panel;
 			dataGridViewCellStyle1.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Bold);
 			dataGridViewCellStyle1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
-			dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(30)))), ((int)(((byte)(30)))));
+			dataGridViewCellStyle1.SelectionBackColor = PC_Setting.ColorRGB.Bg_Panel;
 			dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
 			dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
 			this.dgvSecurityDetails.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
@@ -146,7 +146,7 @@ namespace PC_Setting
             this.ColCategory,
             this.ColPolicyName});
 			dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-			dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(38)))), ((int)(((byte)(35)))));
+			dataGridViewCellStyle2.BackColor = PC_Setting.ColorRGB.Bg_Card;
 			dataGridViewCellStyle2.Font = new System.Drawing.Font("맑은 고딕", 9F);
 			dataGridViewCellStyle2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
 			dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(44)))), ((int)(((byte)(50)))), ((int)(((byte)(45)))));
@@ -196,7 +196,7 @@ namespace PC_Setting
 			// 
 			// m_pnlRefresh
 			// 
-			this.m_pnlRefresh.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
+			this.m_pnlRefresh.BackColor = PC_Setting.ColorRGB.Bg_Panel;
 			this.m_pnlRefresh.Controls.Add(this.label2);
 			this.m_pnlRefresh.Controls.Add(this.button2);
 			this.m_pnlRefresh.Location = new System.Drawing.Point(480, 15);
@@ -238,7 +238,7 @@ namespace PC_Setting
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-			this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(27)))), ((int)(((byte)(34)))));
+			this.BackColor = PC_Setting.ColorRGB.Bg_Base;
 			this.Controls.Add(this.pnlGridContainer);
 			this.Controls.Add(this.pnlTopCard);
 			this.Controls.Add(this.pnlHeader);

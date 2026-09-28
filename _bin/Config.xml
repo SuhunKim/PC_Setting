@@ -2,7 +2,7 @@
 <PCSettingConfig>
   <Menu ID="Dashboard" Score="false" Enable="true" Refresh="true" Edit="false" />
   <Menu ID="Information" Score="false" Enable="true" Refresh="true" Edit="false" />
-  <Menu ID="PasswordPolicy" Score="true" Enable="true" Refresh="true" Edit="true">
+  <Menu ID="PasswordPolicy" Score="true" Enable="true" Refresh="true" Edit="false">
     <Option Key="MinLen" Value="true" />
     <Option Key="Complexity" Value="true" />
     <Option Key="MaxAge" Value="false" />

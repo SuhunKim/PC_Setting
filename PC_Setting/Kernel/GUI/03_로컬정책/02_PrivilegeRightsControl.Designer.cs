@@ -33,7 +33,7 @@
 			// 
 			// tlpMain
 			// 
-			this.tlpMain.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
+			this.tlpMain.BackColor = PC_Setting.ColorRGB.Bg_Panel;
 			this.tlpMain.ColumnCount = 1;
 			this.tlpMain.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
 			this.tlpMain.Controls.Add(this.pnlTop, 0, 0);
@@ -61,7 +61,7 @@
 			// 
 			// m_pnlRefresh
 			// 
-			this.m_pnlRefresh.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
+			this.m_pnlRefresh.BackColor = PC_Setting.ColorRGB.Bg_Panel;
 			this.m_pnlRefresh.Controls.Add(this.label2);
 			this.m_pnlRefresh.Controls.Add(this.button2);
 			this.m_pnlRefresh.Dock = System.Windows.Forms.DockStyle.Right;
@@ -153,7 +153,7 @@
 			// 
 			// pnlGridContainer
 			// 
-			this.pnlGridContainer.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlGridContainer.BackColor = PC_Setting.ColorRGB.Bg_Card;
 			this.pnlGridContainer.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.pnlGridContainer.Location = new System.Drawing.Point(18, 111);
 			this.pnlGridContainer.Name = "pnlGridContainer";
@@ -165,7 +165,7 @@
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-			this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(27)))), ((int)(((byte)(34)))));
+			this.BackColor = PC_Setting.ColorRGB.Bg_Base;
 			this.Controls.Add(this.tlpMain);
 			this.Name = "PrivilegeRightsControl";
 			this.Size = new System.Drawing.Size(700, 600);

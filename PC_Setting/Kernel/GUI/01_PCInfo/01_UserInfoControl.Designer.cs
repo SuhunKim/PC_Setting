@@ -51,7 +51,7 @@
 			// 
 			// tlpMain
 			// 
-			this.tlpMain.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
+			this.tlpMain.BackColor = PC_Setting.ColorRGB.Bg_Panel;
 			this.tlpMain.ColumnCount = 2;
 			this.tlpMain.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
 			this.tlpMain.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
@@ -74,7 +74,7 @@
 			// 
 			// pnlSecurity
 			// 
-			this.pnlSecurity.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlSecurity.BackColor = PC_Setting.ColorRGB.Bg_Card;
 			this.pnlSecurity.Controls.Add(this.lblV3Status);
 			this.pnlSecurity.Controls.Add(this.lblTitleV3);
 			this.pnlSecurity.Controls.Add(this.lblEPSStatus);
@@ -180,7 +180,7 @@
 			// 
 			// pnlNetwork
 			// 
-			this.pnlNetwork.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlNetwork.BackColor = PC_Setting.ColorRGB.Bg_Card;
 			this.pnlNetwork.Controls.Add(this.m_txtMacAddr);
 			this.pnlNetwork.Controls.Add(this.lblTitleNetwork);
 			this.pnlNetwork.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -221,7 +221,7 @@
 			// 
 			// pnlOS
 			// 
-			this.pnlOS.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlOS.BackColor = PC_Setting.ColorRGB.Bg_Card;
 			this.pnlOS.Controls.Add(this.lblOSVersion);
 			this.pnlOS.Controls.Add(this.m_btnCheckSN);
 			this.pnlOS.Controls.Add(this.lblTitleOS);
@@ -273,7 +273,7 @@
 			// 
 			// pnlUpdate
 			// 
-			this.pnlUpdate.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlUpdate.BackColor = PC_Setting.ColorRGB.Bg_Card;
 			this.pnlUpdate.Controls.Add(this.lblUpdateStatus);
 			this.pnlUpdate.Controls.Add(this.m_btnCheckUpdate);
 			this.pnlUpdate.Controls.Add(this.lblTitleUpdate);
@@ -325,7 +325,7 @@
 			// 
 			// m_pnlRefresh
 			// 
-			this.m_pnlRefresh.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
+			this.m_pnlRefresh.BackColor = PC_Setting.ColorRGB.Bg_Panel;
 			this.m_pnlRefresh.Controls.Add(this.label2);
 			this.m_pnlRefresh.Controls.Add(this.button2);
 			this.m_pnlRefresh.Dock = System.Windows.Forms.DockStyle.Right;
@@ -366,7 +366,7 @@
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-			this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
+			this.BackColor = PC_Setting.ColorRGB.Bg_Base;
 			this.Controls.Add(this.tlpMain);
 			this.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
 			this.Name = "UserInfoControl";
