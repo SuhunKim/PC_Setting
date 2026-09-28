@@ -44,7 +44,7 @@
 			// 
 			// tlpMain
 			// 
-			this.tlpMain.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
+			this.tlpMain.BackColor = PC_Setting.ColorRGB.Bg_Panel;
 			this.tlpMain.ColumnCount = 2;
 			this.tlpMain.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 40F));
 			this.tlpMain.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 60F));
@@ -63,7 +63,7 @@
 			// 
 			// pnlList
 			// 
-			this.pnlList.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlList.BackColor = PC_Setting.ColorRGB.Bg_Card;
 			this.pnlList.Controls.Add(this.labelTitleList);
 			this.pnlList.Controls.Add(this.lstAdapters);
 			this.pnlList.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -89,7 +89,7 @@
 			this.lstAdapters.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-			this.lstAdapters.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.lstAdapters.BackColor = PC_Setting.ColorRGB.Bg_Card;
 			this.lstAdapters.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
 			this.lstAdapters.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
 			this.lstAdapters.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
@@ -104,7 +104,7 @@
 			// 
 			// pnlConfig
 			// 
-			this.pnlConfig.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlConfig.BackColor = PC_Setting.ColorRGB.Bg_Card;
 			this.pnlConfig.Controls.Add(this.labelTitleConfig);
 			this.pnlConfig.Controls.Add(this.label1);
 			this.pnlConfig.Controls.Add(this.m_lbSelected);
@@ -214,7 +214,7 @@
 			// 
 			// m_pnlRefresh
 			// 
-			this.m_pnlRefresh.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
+			this.m_pnlRefresh.BackColor = PC_Setting.ColorRGB.Bg_Panel;
 			this.m_pnlRefresh.Controls.Add(this.label2);
 			this.m_pnlRefresh.Controls.Add(this.button1);
 			this.m_pnlRefresh.Dock = System.Windows.Forms.DockStyle.Right;
@@ -255,7 +255,7 @@
 			// 
 			// m_pnlApply
 			// 
-			this.m_pnlApply.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
+			this.m_pnlApply.BackColor = PC_Setting.ColorRGB.Bg_Panel;
 			this.m_pnlApply.Controls.Add(this.label4);
 			this.m_pnlApply.Controls.Add(this.button3);
 			this.m_pnlApply.Dock = System.Windows.Forms.DockStyle.Right;
@@ -298,7 +298,7 @@
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-			this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(27)))), ((int)(((byte)(34)))));
+			this.BackColor = PC_Setting.ColorRGB.Bg_Base;
 			this.Controls.Add(this.tlpMain);
 			this.Name = "NetBIOSsettingControl";
 			this.Size = new System.Drawing.Size(700, 600);

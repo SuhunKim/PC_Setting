@@ -50,7 +50,7 @@
 			// 
 			// tlpMain
 			// 
-			this.tlpMain.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
+			this.tlpMain.BackColor = PC_Setting.ColorRGB.Bg_Panel;
 			this.tlpMain.ColumnCount = 1;
 			this.tlpMain.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
 			this.tlpMain.Controls.Add(this.pnlTop, 0, 0);
@@ -80,7 +80,7 @@
 			// 
 			// panel1
 			// 
-			this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
+			this.panel1.BackColor = PC_Setting.ColorRGB.Bg_Panel;
 			this.panel1.Controls.Add(this.label6);
 			this.panel1.Controls.Add(this.button1);
 			this.panel1.Dock = System.Windows.Forms.DockStyle.Right;
@@ -121,7 +121,7 @@
 			// 
 			// panel2
 			// 
-			this.panel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
+			this.panel2.BackColor = PC_Setting.ColorRGB.Bg_Panel;
 			this.panel2.Controls.Add(this.label3);
 			this.panel2.Controls.Add(this.button3);
 			this.panel2.Dock = System.Windows.Forms.DockStyle.Right;
@@ -173,7 +173,7 @@
 			// 
 			// pnlDetail
 			// 
-			this.pnlDetail.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlDetail.BackColor = PC_Setting.ColorRGB.Bg_Card;
 			this.pnlDetail.Controls.Add(this.labelTitleDetail);
 			this.pnlDetail.Controls.Add(this.label4);
 			this.pnlDetail.Controls.Add(this.lblLogName);
@@ -267,7 +267,7 @@
 			// 
 			// pnlPolicy
 			// 
-			this.pnlPolicy.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlPolicy.BackColor = PC_Setting.ColorRGB.Bg_Card;
 			this.pnlPolicy.Controls.Add(this.labelTitlePolicy);
 			this.pnlPolicy.Controls.Add(this.labelPolicyName);
 			this.pnlPolicy.Controls.Add(this.label9);
@@ -364,7 +364,7 @@
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-			this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(27)))), ((int)(((byte)(34)))));
+			this.BackColor = PC_Setting.ColorRGB.Bg_Base;
 			this.Controls.Add(this.tlpMain);
 			this.Name = "EventLogPolicyControl";
 			this.Size = new System.Drawing.Size(700, 600);

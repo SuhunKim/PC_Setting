@@ -122,7 +122,7 @@ namespace PC_Setting
 			// 
 			// m_pnlRefresh
 			// 
-			this.m_pnlRefresh.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
+			this.m_pnlRefresh.BackColor = PC_Setting.ColorRGB.Bg_Panel;
 			this.m_pnlRefresh.Controls.Add(this.label1);
 			this.m_pnlRefresh.Controls.Add(this.button1);
 			this.m_pnlRefresh.Dock = System.Windows.Forms.DockStyle.Right;
@@ -163,7 +163,7 @@ namespace PC_Setting
 			// 
 			// m_pnlApply
 			// 
-			this.m_pnlApply.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
+			this.m_pnlApply.BackColor = PC_Setting.ColorRGB.Bg_Panel;
 			this.m_pnlApply.Controls.Add(this.label4);
 			this.m_pnlApply.Controls.Add(this.button3);
 			this.m_pnlApply.Dock = System.Windows.Forms.DockStyle.Right;
@@ -204,7 +204,7 @@ namespace PC_Setting
 			// 
 			// pnlHistory
 			// 
-			this.pnlHistory.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlHistory.BackColor = PC_Setting.ColorRGB.Bg_Card;
 			this.pnlHistory.Controls.Add(this.numHistory);
 			this.pnlHistory.Controls.Add(this.lblHistoryStatus);
 			this.pnlHistory.Controls.Add(this.lblTitleHistory);
@@ -259,7 +259,7 @@ namespace PC_Setting
 			// 
 			// pnlMinAge
 			// 
-			this.pnlMinAge.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlMinAge.BackColor = PC_Setting.ColorRGB.Bg_Card;
 			this.pnlMinAge.Controls.Add(this.numMinAge);
 			this.pnlMinAge.Controls.Add(this.lblMinAgeStatus);
 			this.pnlMinAge.Controls.Add(this.lblTitleMinAge);
@@ -314,7 +314,7 @@ namespace PC_Setting
 			// 
 			// pnlMaxAge
 			// 
-			this.pnlMaxAge.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlMaxAge.BackColor = PC_Setting.ColorRGB.Bg_Card;
 			this.pnlMaxAge.Controls.Add(this.numMaxAge);
 			this.pnlMaxAge.Controls.Add(this.lblMaxAgeStatus);
 			this.pnlMaxAge.Controls.Add(this.lblTitleMaxAge);
@@ -369,7 +369,7 @@ namespace PC_Setting
 			// 
 			// pnlComplexity
 			// 
-			this.pnlComplexity.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlComplexity.BackColor = PC_Setting.ColorRGB.Bg_Card;
 			this.pnlComplexity.Controls.Add(this.chkComplexity);
 			this.pnlComplexity.Controls.Add(this.lblComplexityStatus);
 			this.pnlComplexity.Controls.Add(this.lblTitleComplexity);
@@ -419,7 +419,7 @@ namespace PC_Setting
 			// 
 			// pnlMinLen
 			// 
-			this.pnlMinLen.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.pnlMinLen.BackColor = PC_Setting.ColorRGB.Bg_Card;
 			this.pnlMinLen.Controls.Add(this.numMinLen);
 			this.pnlMinLen.Controls.Add(this.lblMinLenStatus);
 			this.pnlMinLen.Controls.Add(this.lblTitleMinLen);
@@ -476,7 +476,7 @@ namespace PC_Setting
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-			this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
+			this.BackColor = PC_Setting.ColorRGB.Bg_Base;
 			this.Controls.Add(this.tlpMain);
 			this.Name = "PasswordPolicyControl";
 			this.Size = new System.Drawing.Size(700, 600);

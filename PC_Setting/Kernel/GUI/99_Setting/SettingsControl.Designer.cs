@@ -57,7 +57,7 @@
 			// 
 			// pnlGridContainer
 			// 
-			this.pnlGridContainer.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
+			this.pnlGridContainer.BackColor = PC_Setting.ColorRGB.Bg_Card;
 			this.pnlGridContainer.Controls.Add(this.dgvMenuSettings);
 			this.pnlGridContainer.Location = new System.Drawing.Point(18, 76);
 			this.pnlGridContainer.Name = "pnlGridContainer";
@@ -70,11 +70,11 @@
 			this.dgvMenuSettings.AllowUserToAddRows = false;
 			this.dgvMenuSettings.AllowUserToDeleteRows = false;
 			this.dgvMenuSettings.AllowUserToResizeRows = false;
-			this.dgvMenuSettings.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(30)))), ((int)(((byte)(30)))));
+			this.dgvMenuSettings.BackgroundColor = PC_Setting.ColorRGB.Bg_Card;
 			this.dgvMenuSettings.BorderStyle = System.Windows.Forms.BorderStyle.None;
 			this.dgvMenuSettings.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.Single;
 			dataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-			dataGridViewCellStyle9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(50)))), ((int)(((byte)(50)))));
+			dataGridViewCellStyle9.BackColor = PC_Setting.ColorRGB.Bg_Panel;
 			dataGridViewCellStyle9.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Bold);
 			dataGridViewCellStyle9.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
 			dataGridViewCellStyle9.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(75)))), ((int)(((byte)(75)))), ((int)(((byte)(75)))));
@@ -91,7 +91,7 @@
             this.colAllowRefresh,
             this.colAllowEdit});
 			dataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-			dataGridViewCellStyle10.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(27)))), ((int)(((byte)(34)))));
+			dataGridViewCellStyle10.BackColor = PC_Setting.ColorRGB.Bg_Card;
 			dataGridViewCellStyle10.Font = new System.Drawing.Font("맑은 고딕", 9F);
 			dataGridViewCellStyle10.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
 			dataGridViewCellStyle10.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(38)))), ((int)(((byte)(45)))));
@@ -105,7 +105,7 @@
 			this.dgvMenuSettings.MultiSelect = false;
 			this.dgvMenuSettings.Name = "dgvMenuSettings";
 			this.dgvMenuSettings.RowHeadersVisible = false;
-			this.dgvMenuSettings.RowTemplate.DefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
+			this.dgvMenuSettings.RowTemplate.DefaultCellStyle.BackColor = PC_Setting.ColorRGB.Bg_Card;
 			this.dgvMenuSettings.RowTemplate.DefaultCellStyle.ForeColor = PC_Setting.ColorRGB.Text_Primary;
 			this.dgvMenuSettings.RowTemplate.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(70)))), ((int)(((byte)(70)))), ((int)(((byte)(70)))));
 			this.dgvMenuSettings.RowTemplate.DefaultCellStyle.SelectionForeColor = PC_Setting.ColorRGB.Text_Primary;
@@ -152,7 +152,7 @@
 			// 
 			// tlpMain
 			// 
-			this.tlpMain.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(25)))), ((int)(((byte)(25)))));
+			this.tlpMain.BackColor = PC_Setting.ColorRGB.Bg_Panel;
 			this.tlpMain.ColumnCount = 1;
 			this.tlpMain.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
 			this.tlpMain.Controls.Add(this.pnlGridContainer, 0, 1);
@@ -274,7 +274,7 @@
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-			this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(27)))), ((int)(((byte)(34)))));
+			this.BackColor = PC_Setting.ColorRGB.Bg_Base;
 			this.Controls.Add(this.tlpMain);
 			this.Name = "SettingsControl";
 			this.Size = new System.Drawing.Size(700, 600);

@@ -26,6 +26,13 @@ namespace PC_Setting
 		private Dictionary<int, int> m_lastMenuHistory = new Dictionary<int, int>();  //카테고리별 메뉴 히스토리 기억
 
 		/// <summary>
+		/// 활성 메뉴 좌측에 표시되는 3px 액센트 바.
+		/// 기존에는 활성 메뉴를 배경색 변경만으로 표시해 색만으로 구분해야 했음(접근성 문제) —
+		/// 배경색 변경 시 이 바를 함께 이동시켜 이중으로 표시한다.
+		/// </summary>
+		private Panel m_pnlActiveIndicator = null;
+
+		/// <summary>
 		/// Manager member
 		/// </summary>
 		private InfoManager m_infoManager;
@@ -192,6 +199,7 @@ namespace PC_Setting
 			Initialize();
 
 			UIMenuChanged(m_iCurrentMenu);
+			SetActiveMenuButton(m_MenuDashboard); // 시작 시 기본 선택 메뉴(대시보드)도 활성 표시되도록
 		}
 
 		private void Initialize_MenuUI()
@@ -486,6 +494,30 @@ namespace PC_Setting
 
 			}
 		}
+		/// <summary>
+		/// 사이드바에서 button을 활성 메뉴로 표시한다 (배경색 + 좌측 액센트 바).
+		/// </summary>
+		private void SetActiveMenuButton(Button button)
+		{
+			if (button == null) return;
+
+			if (_currentActiveMenu != null && _currentActiveMenu != button)
+			{
+				_currentActiveMenu.BackColor = ColorRGB.C_BG_SIDEBAR;
+			}
+			_currentActiveMenu = button;
+			_currentActiveMenu.BackColor = ColorRGB.C_BG_ACTIVE;
+
+			if (m_pnlActiveIndicator == null)
+			{
+				m_pnlActiveIndicator = new Panel { Width = 3, BackColor = ColorRGB.Accent };
+			}
+			m_pnlActiveIndicator.Parent = button.Parent;
+			m_pnlActiveIndicator.Location = new Point(0, button.Top);
+			m_pnlActiveIndicator.Height = button.Height;
+			m_pnlActiveIndicator.Visible = true;
+			m_pnlActiveIndicator.BringToFront();
+		}
 		#endregion
 
 		#region class public
@@ -583,12 +615,7 @@ namespace PC_Setting
 			if (button.Tag == null)
 				return;
 
-			if (_currentActiveMenu != null && _currentActiveMenu != button)
-			{
-				_currentActiveMenu.BackColor = ColorRGB.C_BG_SIDEBAR;
-			}
-			_currentActiveMenu = button;
-			_currentActiveMenu.BackColor = ColorRGB.C_BG_ACTIVE;
+			SetActiveMenuButton(button);
 
 			int iTag = Convert.ToInt32(button.Tag);
 			int iCategory = (iTag / 10) * 10;
