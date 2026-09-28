@@ -7,7 +7,7 @@ namespace PC_Setting
 	public partial class PasswordPolicyControl : UserControlBase
 	{
 		#region class member
-		public override string MenuId => "Policy_Password";
+		public override string MenuId => "PasswordPolicy";
 		public override string PageTitle => "계정 정책 > 암호 정책";
 		#endregion
 
@@ -42,7 +42,7 @@ namespace PC_Setting
 		{
 			if (!isEnabled)
 			{
-				lbl.Text = "SKIP";
+				lbl.Text = "N/A";
 				lbl.ForeColor = ColorRGB.C_TEXT_SEC;
 				return;
 			}
@@ -56,11 +56,11 @@ namespace PC_Setting
 			MenuConfig cfg = ActiveMenuManager.Instance.GetConfig(MenuId);
 
 			// XML 파일의 하위 옵션 설정 상태에 따른 입력 컨트롤 활성/비활성화 통제
-			bool useMinLen				=true;	//=		cfg.Options.ContainsKey("MinLen") ? cfg.Options["MinLen"] : true;
-			bool useComplexity		=true;	//= cfg.Options.ContainsKey("Complexity") ? cfg.Options["Complexity"] : true;
-			bool useMaxAge				=true;	//= cfg.Options.ContainsKey("MaxAge") ? cfg.Options["MaxAge"] : false;
-			bool useMinAge				=true;  //= cfg.Options.ContainsKey("MinAge") ? cfg.Options["MinAge"] : false;
-			bool useHistory				= true;	//= cfg.Options.ContainsKey("History") ? cfg.Options["History"] : false;
+			bool useMinLen			= cfg.Options.ContainsKey("MinLen") ? cfg.Options["MinLen"] : true;
+			bool useComplexity	= cfg.Options.ContainsKey("Complexity") ? cfg.Options["Complexity"] : true;
+			bool useMaxAge			= cfg.Options.ContainsKey("MaxAge") ? cfg.Options["MaxAge"] : false;
+			bool useMinAge			= cfg.Options.ContainsKey("MinAge") ? cfg.Options["MinAge"] : false;
+			bool useHistory			= cfg.Options.ContainsKey("History") ? cfg.Options["History"] : false;
 
 			pnlMinLen.Enabled = useMinLen;
 			pnlComplexity.Enabled = useComplexity;
@@ -75,17 +75,22 @@ namespace PC_Setting
 			{
 				if (PasswordPolicyManager == null) return;
 
+				// 설정에서 막아둔(비활성) 항목은 화면 값 대신 현재 시스템 값을 그대로 사용해
+				// SetPasswordPolicy가 해당 항목을 실질적으로 변경하지 않도록 한다.
+				clPasswordPolicy current = PasswordPolicyManager.GetPasswordPolicy();
+
 				clPasswordPolicy updatePolicy = new clPasswordPolicy
 				{
-					MinPasswordLength = Convert.ToInt32(numMinLen.Value),
-					PasswordComplexityEnabled = chkComplexity.Checked,
+					MinPasswordLength = pnlMinLen.Enabled ? Convert.ToInt32(numMinLen.Value) : current.MinPasswordLength,
+					PasswordComplexityEnabled = pnlComplexity.Enabled ? chkComplexity.Checked : current.PasswordComplexityEnabled,
 					MaxPasswordAge = Convert.ToInt32(numMaxAge.Value),
 					MinPasswordAge = Convert.ToInt32(numMinAge.Value),
 					PasswordHistoryCount = Convert.ToInt32(numHistory.Value)
 				};
 
 				// Manager 클래스를 통하여 인프라 값 수정 반영 명령 처리 요구 수행
-				bool bApplied = PasswordPolicyManager.SetPasswordPolicy(updatePolicy);
+				// 비활성 항목은 applyMinLen/applyComplexity를 false로 넘겨 시스템 명령 자체를 건너뛴다
+				bool bApplied = PasswordPolicyManager.SetPasswordPolicy(updatePolicy, pnlMinLen.Enabled, pnlComplexity.Enabled);
 
 				if (bApplied)
 				{
@@ -123,17 +128,16 @@ namespace PC_Setting
 				numHistory.Value = pwdData.PasswordHistoryCount;
 
 
+				// Config 통제 플래그 반영 활성화 상태 동기화 (상태 라벨 계산보다 먼저 수행해야
+				// pnlXxx.Enabled가 이번 새로고침의 최신 설정값을 반영한 상태로 아래에서 쓰인다)
+				ApplyConfigOptionEnabling();
+
 				// 활성 유무 상태를 고려한 상용 규격 보안 합격 조건 검증 처리 후 하이라이트 매핑
 				SetStatusLabel(lblMinLenStatus, pwdData.MinPasswordLength == 8, pnlMinLen.Enabled);
 				SetStatusLabel(lblComplexityStatus, pwdData.PasswordComplexityEnabled, pnlComplexity.Enabled);
 				SetStatusLabel(lblMaxAgeStatus, pwdData.MaxPasswordAge > 0 && pwdData.MaxPasswordAge <= 90, pnlMaxAge.Enabled);
 				SetStatusLabel(lblMinAgeStatus, pwdData.MinPasswordAge >= 1, pnlMinAge.Enabled);
 				SetStatusLabel(lblHistoryStatus, pwdData.PasswordHistoryCount >= 1, pnlHistory.Enabled);
-
-
-
-				// Config 통제 플래그 반영 활성화 상태 동기화
-				ApplyConfigOptionEnabling();
 			}
 			catch (Exception ex)
 			{

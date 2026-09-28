@@ -17,7 +17,7 @@ namespace PC_Setting
 
 		#region class member
 		private MainForm m_mainControl;
-		public override string MenuId => "Policy_UserAccount";
+		public override string MenuId => "UserAccount";
 		public override string PageTitle => "계정 정책 > 로컬 계정 보안";
 
 		private DataGridView m_dgvAccounts;
@@ -86,7 +86,7 @@ namespace PC_Setting
 		/// <summary>
 		/// 
 		/// </summary>
-		private void RefreshData()
+		public override void RefreshData()
 		{
 			try
 			{
