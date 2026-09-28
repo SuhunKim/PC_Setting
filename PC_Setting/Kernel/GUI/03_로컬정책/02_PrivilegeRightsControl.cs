@@ -22,7 +22,7 @@ namespace PC_Setting
 		#region class member
 		private MainForm m_mainControl;
 
-		public override string MenuId => "Policy_PrivilegeRight";
+		public override string MenuId => "PrivilegeRight";
 		public override string PageTitle => "로컬 정책 > 사용자 권한 할당";
 
 		private DataGridView dgvRights;

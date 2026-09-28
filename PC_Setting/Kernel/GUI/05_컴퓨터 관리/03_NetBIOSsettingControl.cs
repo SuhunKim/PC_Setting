@@ -9,7 +9,7 @@ namespace PC_Setting
 	{
 		#region class member
 		private MainForm m_mainControl;
-		public override string MenuId => "Computer_NetBIOS";
+		public override string MenuId => "NetBIOS";
 		public override string PageTitle => "컴퓨터 관리 > NetBIOS 설정";
 
 		#endregion
