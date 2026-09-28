@@ -49,17 +49,28 @@
 ### 이슈별 새 브랜치 = 새 워크트리
 
 새로운 이슈를 작업할 때는 기존 폴더에서 `git checkout`으로 브랜치를 전환하지 말고,
-**Claude Code의 `EnterWorktree` 툴로 별도 워크트리를 만들어 작업한다.** 이렇게 하면 여러
-이슈를 동시에 독립된 폴더에서 빌드/실행/테스트할 수 있다.
+**`git worktree add`로 별도 폴더를 만들어 작업한다.** 이렇게 하면 여러 이슈를 동시에
+독립된 폴더에서 빌드/실행/테스트할 수 있다.
 
-### 이름 규칙
+### 폴더/브랜치 명명 규칙
 
-- 워크트리 폴더명 = 브랜치명으로 통일한다 (접두사를 따로 붙이지 않는다).
+- 저장소 루트(`.git`이 있는 폴더)를 기준으로, 그 바로 아래에 형제 폴더로 생성한다.
+- 폴더명: `PC_Setting-issue<번호>` (예: `PC_Setting-issue9`)
 - 브랜치명: `fix-issue<번호>` (버그 수정) 또는 `feature-issue<번호>` (신규 기능)
   예: `fix-issue9`, `feature-issue12`
-- `EnterWorktree({ name: "fix-issue9" })` 로 생성하면 `.claude/worktrees/fix-issue9`에
-  워크트리가, 동일한 이름의 브랜치가 자동으로 만들어진다. (`git worktree add`를 수동으로
-  실행하지 않는다.)
+
+### 새 이슈 작업 시작 절차
+
+저장소 루트에서 실행 (현재 작업 폴더가 저장소 루트가 아니면 `git rev-parse --show-toplevel`로 확인 후 이동):
+
+```bash
+git worktree add PC_Setting-issue<번호> -b fix-issue<번호>
+```
+
+- 이미 원격/로컬에 브랜치가 존재하면 `-b` 없이:
+```bash
+git worktree add PC_Setting-issue<번호> fix-issue<번호>
+```
 
 ### 작업 중 확인
 
@@ -73,9 +84,15 @@ git worktree list
 
 ### 작업 종료 시 정리
 
-머지가 끝나 더 이상 필요 없어지면 `ExitWorktree({ action: "remove" })`로 워크트리와
-브랜치를 함께 정리한다. 커밋되지 않은 변경사항이 있으면 실패하므로, 먼저 커밋/스태시
-여부를 확인한다.
+브랜치가 머지되어 더 이상 필요 없어지면:
+
+```bash
+git worktree remove PC_Setting-issue<번호>
+git branch -d fix-issue<번호>
+```
+
+`git worktree remove`는 워크트리 폴더에 커밋되지 않은 변경사항이 있으면 실패하니,
+먼저 커밋/스태시 여부를 확인한다.
 
 ## 3. 커밋 메시지 규칙
 
@@ -135,9 +152,11 @@ Closes #<번호>
 PR이 머지된 뒤, 해당 브랜치에 **더 반영하거나 수정할 항목이 남아있지 않다면** 아래를
 모두 정리한다:
 
-- 로컬 브랜치 + 워크트리: `ExitWorktree({ action: "remove" })`. 실패하면(다른 프로세스가
-  파일을 잠그고 있는 등) `git branch -d <브랜치명>`으로 로컬 브랜치만 먼저 지우고, 워크트리
-  폴더는 잠금이 풀린 뒤 수동으로 삭제해도 된다.
+- 로컬 브랜치 + 워크트리: `git worktree remove <워크트리 폴더>` 후 `git branch -d <브랜치명>`.
+  워크트리 폴더에 커밋되지 않은 변경사항이 있으면 `git worktree remove`가 실패하므로,
+  먼저 커밋/스태시 여부를 확인한다. 그래도 실패하면(다른 프로세스가 파일을 잠그고 있는
+  등) `git branch -d <브랜치명>`으로 로컬 브랜치만 먼저 지우고, 워크트리 폴더는 잠금이
+  풀린 뒤 수동으로 삭제해도 된다.
 - 원격 브랜치: `git push origin --delete <브랜치명>`.
 
 단, 같은 브랜치에서 후속 커밋(리뷰 피드백 반영, 추가 수정 등)이 더 예정되어 있다면
