@@ -54,7 +54,9 @@
 
 ### 폴더/브랜치 명명 규칙
 
-- 저장소 루트(`.git`이 있는 폴더)를 기준으로, 그 바로 아래에 형제 폴더로 생성한다.
+- 저장소 루트(`.git`이 있는 폴더, 예: `D:\Server\Git_PCSetting\PC_Setting`)의 **상위 폴더**
+  (`D:\Server\Git_PCSetting\`)에 저장소 루트와 **형제 폴더**로 생성한다. 저장소 루트 안쪽에
+  만들면 master의 `git status`에 untracked로 잡히므로 반드시 `../`로 지정한다.
 - 폴더명: `PC_Setting-issue<번호>` (예: `PC_Setting-issue9`)
 - 브랜치명: `fix-issue<번호>` (버그 수정) 또는 `feature-issue<번호>` (신규 기능)
   예: `fix-issue9`, `feature-issue12`
@@ -64,12 +66,12 @@
 저장소 루트에서 실행 (현재 작업 폴더가 저장소 루트가 아니면 `git rev-parse --show-toplevel`로 확인 후 이동):
 
 ```bash
-git worktree add PC_Setting-issue<번호> -b fix-issue<번호>
+git worktree add ../PC_Setting-issue<번호> -b fix-issue<번호>
 ```
 
 - 이미 원격/로컬에 브랜치가 존재하면 `-b` 없이:
 ```bash
-git worktree add PC_Setting-issue<번호> fix-issue<번호>
+git worktree add ../PC_Setting-issue<번호> fix-issue<번호>
 ```
 
 ### 작업 중 확인
@@ -87,7 +89,7 @@ git worktree list
 브랜치가 머지되어 더 이상 필요 없어지면:
 
 ```bash
-git worktree remove PC_Setting-issue<번호>
+git worktree remove ../PC_Setting-issue<번호>
 git branch -d fix-issue<번호>
 ```
 
