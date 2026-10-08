@@ -33,6 +33,7 @@
 			this.pnlOS = new System.Windows.Forms.Panel();
 			this.lblOSVersion = new System.Windows.Forms.Label();
 			this.m_btnCheckSN = new System.Windows.Forms.Button();
+			this.m_btnOSInfo = new System.Windows.Forms.Button();
 			this.lblTitleOS = new System.Windows.Forms.Label();
 			this.pnlUpdate = new System.Windows.Forms.Panel();
 			this.lblUpdateStatus = new System.Windows.Forms.Label();
@@ -223,6 +224,7 @@
 			// 
 			this.pnlOS.BackColor = PC_Setting.ColorRGB.Bg_Card;
 			this.pnlOS.Controls.Add(this.lblOSVersion);
+			this.pnlOS.Controls.Add(this.m_btnOSInfo);
 			this.pnlOS.Controls.Add(this.m_btnCheckSN);
 			this.pnlOS.Controls.Add(this.lblTitleOS);
 			this.pnlOS.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -259,6 +261,21 @@
 			this.m_btnCheckSN.Text = "정품 인증 확인";
 			this.m_btnCheckSN.UseVisualStyleBackColor = false;
 			this.m_btnCheckSN.Click += new System.EventHandler(this.OnCheckWindowSN);
+			//
+			// m_btnOSInfo
+			//
+			this.m_btnOSInfo.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+			this.m_btnOSInfo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(50)))), ((int)(((byte)(50)))));
+			this.m_btnOSInfo.FlatAppearance.BorderSize = 0;
+			this.m_btnOSInfo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.m_btnOSInfo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.m_btnOSInfo.Location = new System.Drawing.Point(89, 137);
+			this.m_btnOSInfo.Name = "m_btnOSInfo";
+			this.m_btnOSInfo.Size = new System.Drawing.Size(100, 30);
+			this.m_btnOSInfo.TabIndex = 3;
+			this.m_btnOSInfo.Text = "Windows 정보";
+			this.m_btnOSInfo.UseVisualStyleBackColor = false;
+			this.m_btnOSInfo.Click += new System.EventHandler(this.OnOpenWindowsAbout);
 			// 
 			// lblTitleOS
 			// 
@@ -397,6 +414,7 @@
 		private System.Windows.Forms.Label lblTitleSecurity;
 		private System.Windows.Forms.Label lblTitleNetwork;
 		private System.Windows.Forms.Button m_btnCheckSN;
+		private System.Windows.Forms.Button m_btnOSInfo;
 		private System.Windows.Forms.Button m_btnCheckUpdate;
 		private System.Windows.Forms.Label lblOSVersion;
 		private System.Windows.Forms.Label lblUpdateStatus;
