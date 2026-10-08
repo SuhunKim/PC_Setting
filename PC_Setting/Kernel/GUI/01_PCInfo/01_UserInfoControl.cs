@@ -223,6 +223,21 @@ namespace PC_Setting
 			}
 		}
 
+		/// <summary>
+		/// Windows 설정 앱의 시스템 > 정보 화면 열기
+		/// </summary>
+		private void OnOpenWindowsAbout(object sender, EventArgs e)
+		{
+			try
+			{
+				Process.Start(new ProcessStartInfo("ms-settings:about") { UseShellExecute = true });
+			}
+			catch (Exception ex)
+			{
+				MessageBox.Show($"Windows 설정 열기 실패: {ex.Message}");
+			}
+		}
+
 		#endregion
 
 	}
