@@ -238,6 +238,21 @@ namespace PC_Setting
 			}
 		}
 
+		/// <summary>
+		/// 장치 관리자(devmgmt.msc) 열기
+		/// </summary>
+		private void OnOpenDeviceManager(object sender, EventArgs e)
+		{
+			try
+			{
+				Process.Start(new ProcessStartInfo("devmgmt.msc") { UseShellExecute = true });
+			}
+			catch (Exception ex)
+			{
+				MessageBox.Show($"장치 관리자 열기 실패: {ex.Message}");
+			}
+		}
+
 		#endregion
 
 	}
