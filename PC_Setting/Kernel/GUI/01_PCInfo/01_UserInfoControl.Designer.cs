@@ -34,6 +34,7 @@
 			this.lblOSVersion = new System.Windows.Forms.Label();
 			this.m_btnCheckSN = new System.Windows.Forms.Button();
 			this.m_btnOSInfo = new System.Windows.Forms.Button();
+			this.m_btnDeviceMgr = new System.Windows.Forms.Button();
 			this.lblTitleOS = new System.Windows.Forms.Label();
 			this.pnlUpdate = new System.Windows.Forms.Panel();
 			this.lblUpdateStatus = new System.Windows.Forms.Label();
@@ -224,6 +225,7 @@
 			// 
 			this.pnlOS.BackColor = PC_Setting.ColorRGB.Bg_Card;
 			this.pnlOS.Controls.Add(this.lblOSVersion);
+			this.pnlOS.Controls.Add(this.m_btnDeviceMgr);
 			this.pnlOS.Controls.Add(this.m_btnOSInfo);
 			this.pnlOS.Controls.Add(this.m_btnCheckSN);
 			this.pnlOS.Controls.Add(this.lblTitleOS);
@@ -254,9 +256,9 @@
 			this.m_btnCheckSN.FlatAppearance.BorderSize = 0;
 			this.m_btnCheckSN.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.m_btnCheckSN.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
-			this.m_btnCheckSN.Location = new System.Drawing.Point(199, 137);
+			this.m_btnCheckSN.Location = new System.Drawing.Point(202, 137);
 			this.m_btnCheckSN.Name = "m_btnCheckSN";
-			this.m_btnCheckSN.Size = new System.Drawing.Size(100, 30);
+			this.m_btnCheckSN.Size = new System.Drawing.Size(97, 30);
 			this.m_btnCheckSN.TabIndex = 1;
 			this.m_btnCheckSN.Text = "정품 인증 확인";
 			this.m_btnCheckSN.UseVisualStyleBackColor = false;
@@ -269,13 +271,28 @@
 			this.m_btnOSInfo.FlatAppearance.BorderSize = 0;
 			this.m_btnOSInfo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.m_btnOSInfo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
-			this.m_btnOSInfo.Location = new System.Drawing.Point(89, 137);
+			this.m_btnOSInfo.Location = new System.Drawing.Point(105, 137);
 			this.m_btnOSInfo.Name = "m_btnOSInfo";
-			this.m_btnOSInfo.Size = new System.Drawing.Size(100, 30);
+			this.m_btnOSInfo.Size = new System.Drawing.Size(92, 30);
 			this.m_btnOSInfo.TabIndex = 3;
 			this.m_btnOSInfo.Text = "Windows 정보";
 			this.m_btnOSInfo.UseVisualStyleBackColor = false;
 			this.m_btnOSInfo.Click += new System.EventHandler(this.OnOpenWindowsAbout);
+			//
+			// m_btnDeviceMgr
+			//
+			this.m_btnDeviceMgr.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+			this.m_btnDeviceMgr.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(50)))), ((int)(((byte)(50)))));
+			this.m_btnDeviceMgr.FlatAppearance.BorderSize = 0;
+			this.m_btnDeviceMgr.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.m_btnDeviceMgr.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.m_btnDeviceMgr.Location = new System.Drawing.Point(20, 137);
+			this.m_btnDeviceMgr.Name = "m_btnDeviceMgr";
+			this.m_btnDeviceMgr.Size = new System.Drawing.Size(80, 30);
+			this.m_btnDeviceMgr.TabIndex = 4;
+			this.m_btnDeviceMgr.Text = "장치 관리자";
+			this.m_btnDeviceMgr.UseVisualStyleBackColor = false;
+			this.m_btnDeviceMgr.Click += new System.EventHandler(this.OnOpenDeviceManager);
 			// 
 			// lblTitleOS
 			// 
@@ -415,6 +432,7 @@
 		private System.Windows.Forms.Label lblTitleNetwork;
 		private System.Windows.Forms.Button m_btnCheckSN;
 		private System.Windows.Forms.Button m_btnOSInfo;
+		private System.Windows.Forms.Button m_btnDeviceMgr;
 		private System.Windows.Forms.Button m_btnCheckUpdate;
 		private System.Windows.Forms.Label lblOSVersion;
 		private System.Windows.Forms.Label lblUpdateStatus;
