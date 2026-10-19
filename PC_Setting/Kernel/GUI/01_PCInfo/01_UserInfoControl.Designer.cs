@@ -35,6 +35,7 @@
 			this.m_btnCheckSN = new System.Windows.Forms.Button();
 			this.m_btnOSInfo = new System.Windows.Forms.Button();
 			this.m_btnDeviceMgr = new System.Windows.Forms.Button();
+			this.m_btnDevCapture = new System.Windows.Forms.Button();
 			this.lblTitleOS = new System.Windows.Forms.Label();
 			this.pnlUpdate = new System.Windows.Forms.Panel();
 			this.lblUpdateStatus = new System.Windows.Forms.Label();
@@ -225,6 +226,7 @@
 			// 
 			this.pnlOS.BackColor = PC_Setting.ColorRGB.Bg_Card;
 			this.pnlOS.Controls.Add(this.lblOSVersion);
+			this.pnlOS.Controls.Add(this.m_btnDevCapture);
 			this.pnlOS.Controls.Add(this.m_btnDeviceMgr);
 			this.pnlOS.Controls.Add(this.m_btnOSInfo);
 			this.pnlOS.Controls.Add(this.m_btnCheckSN);
@@ -245,7 +247,7 @@
 			this.lblOSVersion.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
 			this.lblOSVersion.Location = new System.Drawing.Point(20, 60);
 			this.lblOSVersion.Name = "lblOSVersion";
-			this.lblOSVersion.Size = new System.Drawing.Size(279, 61);
+			this.lblOSVersion.Size = new System.Drawing.Size(279, 36);
 			this.lblOSVersion.TabIndex = 2;
 			this.lblOSVersion.Text = "Loading OS Version...";
 			// 
@@ -293,6 +295,21 @@
 			this.m_btnDeviceMgr.Text = "장치 관리자";
 			this.m_btnDeviceMgr.UseVisualStyleBackColor = false;
 			this.m_btnDeviceMgr.Click += new System.EventHandler(this.OnOpenDeviceManager);
+			//
+			// m_btnDevCapture
+			//
+			this.m_btnDevCapture.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+			this.m_btnDevCapture.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(50)))), ((int)(((byte)(50)))));
+			this.m_btnDevCapture.FlatAppearance.BorderSize = 0;
+			this.m_btnDevCapture.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.m_btnDevCapture.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.m_btnDevCapture.Location = new System.Drawing.Point(20, 100);
+			this.m_btnDevCapture.Name = "m_btnDevCapture";
+			this.m_btnDevCapture.Size = new System.Drawing.Size(279, 30);
+			this.m_btnDevCapture.TabIndex = 5;
+			this.m_btnDevCapture.Text = "장치 관리자 캡처 (PNG 저장)";
+			this.m_btnDevCapture.UseVisualStyleBackColor = false;
+			this.m_btnDevCapture.Click += new System.EventHandler(this.OnCaptureDeviceManager);
 			// 
 			// lblTitleOS
 			// 
@@ -433,6 +450,7 @@
 		private System.Windows.Forms.Button m_btnCheckSN;
 		private System.Windows.Forms.Button m_btnOSInfo;
 		private System.Windows.Forms.Button m_btnDeviceMgr;
+		private System.Windows.Forms.Button m_btnDevCapture;
 		private System.Windows.Forms.Button m_btnCheckUpdate;
 		private System.Windows.Forms.Label lblOSVersion;
 		private System.Windows.Forms.Label lblUpdateStatus;
