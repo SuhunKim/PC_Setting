@@ -305,9 +305,9 @@
 			this.m_btnDevCapture.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
 			this.m_btnDevCapture.Location = new System.Drawing.Point(20, 100);
 			this.m_btnDevCapture.Name = "m_btnDevCapture";
-			this.m_btnDevCapture.Size = new System.Drawing.Size(279, 30);
+			this.m_btnDevCapture.Size = new System.Drawing.Size(80, 30);
 			this.m_btnDevCapture.TabIndex = 5;
-			this.m_btnDevCapture.Text = "장치 관리자 캡처 (PNG 저장)";
+			this.m_btnDevCapture.Text = "장치 캡처";
 			this.m_btnDevCapture.UseVisualStyleBackColor = false;
 			this.m_btnDevCapture.Click += new System.EventHandler(this.OnCaptureDeviceManager);
 			// 

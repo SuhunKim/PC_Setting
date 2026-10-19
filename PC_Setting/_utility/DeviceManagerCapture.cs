@@ -46,13 +46,19 @@ namespace PC_Setting
 
 			// 호출 앱이 DPI 비인식이어도 다른 프로세스 창 좌표를 실제 픽셀로 얻도록 이 스레드만 Per-Monitor로 전환
 			IntPtr prevDpi = NativeMethods.EnterPerMonitorDpi();
-			Process proc = null;
+			if (Environment.Is64BitOperatingSystem && !Environment.Is64BitProcess)
+				throw new Exception("32비트로 실행 중이라 64비트 장치 관리자를 제어할 수 없습니다. (AnyCPU/x64로 실행 필요)");
+
+			// mmc.exe가 실행 직후 다른 프로세스로 넘기고 종료하는 경우가 있어,
+			// 시작한 Process 객체 대신 실행 후 새로 생긴 mmc의 장치 관리자 창을 찾아 사용한다.
+			HashSet<int> before = new HashSet<int>();
+			foreach (Process p in Process.GetProcessesByName("mmc")) { before.Add(p.Id); p.Dispose(); }
+			int mmcPid = 0;
 			try
 			{
-				proc = Process.Start(new ProcessStartInfo("mmc.exe", "devmgmt.msc") { UseShellExecute = true });
-				if (proc == null) throw new Exception("장치 관리자를 실행하지 못했습니다.");
+				using (Process.Start(new ProcessStartInfo("mmc.exe", "devmgmt.msc") { UseShellExecute = true })) { }
 
-				IntPtr hMain = WaitMainWindow(proc);
+				IntPtr hMain = WaitMainWindow(before, out mmcPid);
 				NativeMethods.ShowWindow(hMain, 9); // SW_RESTORE
 				NativeMethods.MoveWindow(hMain, 0, 0, 1000, NativeMethods.GetSystemMetrics(1), true); // SM_CYSCREEN
 				Thread.Sleep(500);
@@ -73,43 +79,73 @@ namespace PC_Setting
 			}
 			finally
 			{
-				try { if (proc != null && !proc.HasExited) proc.Kill(); } catch { }
+				if (mmcPid != 0)
+				{
+					try { using (Process p = Process.GetProcessById(mmcPid)) p.Kill(); } catch { }
+				}
 				NativeMethods.RestoreDpi(prevDpi);
 			}
 		}
 
 		#region private
 
-		private static IntPtr WaitMainWindow(Process p)
+		/// <summary>
+		/// 실행 전에 없던 mmc 프로세스의 장치 트리를 가진 최상위 창을 기다려 반환한다.
+		/// </summary>
+		private static IntPtr WaitMainWindow(HashSet<int> before, out int pid)
 		{
 			for (int i = 0; i < 100; i++)
 			{
 				Thread.Sleep(300);
-				p.Refresh();
-				if (p.HasExited) throw new Exception("mmc.exe가 바로 종료되었습니다.");
-				if (p.MainWindowHandle != IntPtr.Zero) return p.MainWindowHandle;
+				IntPtr found = IntPtr.Zero;
+				int foundPid = 0;
+				NativeMethods.EnumWindows((h, l) =>
+				{
+					if (!NativeMethods.IsWindowVisible(h)) return true;
+					uint wp;
+					NativeMethods.GetWindowThreadProcessId(h, out wp);
+					if (before.Contains((int)wp)) return true;
+					try
+					{
+						using (Process pr = Process.GetProcessById((int)wp))
+						{
+							if (!string.Equals(pr.ProcessName, "mmc", StringComparison.OrdinalIgnoreCase)) return true;
+						}
+					}
+					catch { return true; }
+					if (FindTree(h) == IntPtr.Zero) return true; // 스플래시 등 트리가 없는 창 제외
+					found = h; foundPid = (int)wp;
+					return false;
+				}, IntPtr.Zero);
+				if (found != IntPtr.Zero) { pid = foundPid; return found; }
 			}
+			pid = 0;
 			throw new Exception("장치 관리자 창을 찾지 못했습니다.");
+		}
+
+		private static IntPtr FindTree(IntPtr main)
+		{
+			IntPtr found = IntPtr.Zero;
+			NativeMethods.EnumChildWindows(main, (c, l) =>
+			{
+				StringBuilder sb = new StringBuilder(64);
+				NativeMethods.GetClassName(c, sb, 64);
+				if (sb.ToString() == "SysTreeView32") { found = c; return false; }
+				return true;
+			}, IntPtr.Zero);
+			return found;
 		}
 
 		private static IntPtr WaitTree(IntPtr main)
 		{
 			for (int i = 0; i < 100; i++)
 			{
-				IntPtr found = IntPtr.Zero;
-				NativeMethods.EnumChildWindows(main, (c, l) =>
-				{
-					StringBuilder sb = new StringBuilder(64);
-					NativeMethods.GetClassName(c, sb, 64);
-					if (sb.ToString() == "SysTreeView32") { found = c; return false; }
-					return true;
-				}, IntPtr.Zero);
-				if (found != IntPtr.Zero) return found;
+				IntPtr tree = FindTree(main);
+				if (tree != IntPtr.Zero) return tree;
 				Thread.Sleep(300);
 			}
 			throw new Exception("장치 트리를 찾지 못했습니다.");
 		}
-
 		/// <summary>
 		/// 장치 열거가 끝나 카테고리 수가 안정될 때까지 대기
 		/// </summary>
@@ -308,6 +344,8 @@ namespace PC_Setting
 			[DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h, IntPtr hdc, uint flags);
 			[DllImport("user32.dll")] public static extern IntPtr SendMessage(IntPtr h, uint msg, IntPtr w, IntPtr l);
 			[DllImport("user32.dll")] public static extern bool EnumChildWindows(IntPtr p, EnumProc cb, IntPtr l);
+			[DllImport("user32.dll")] public static extern bool EnumWindows(EnumProc cb, IntPtr l);
+			[DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
 			[DllImport("user32.dll", CharSet = CharSet.Auto)] public static extern int GetClassName(IntPtr h, StringBuilder sb, int max);
 			[DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
 			[DllImport("user32.dll")] public static extern int GetSystemMetrics(int idx);
