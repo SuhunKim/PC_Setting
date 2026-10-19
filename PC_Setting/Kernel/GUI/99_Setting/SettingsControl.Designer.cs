@@ -47,12 +47,18 @@
 			this.panel3 = new System.Windows.Forms.Panel();
 			this.label4 = new System.Windows.Forms.Label();
 			this.button3 = new System.Windows.Forms.Button();
+			this.pnlCapturePath = new System.Windows.Forms.Panel();
+			this.lblCapturePath = new System.Windows.Forms.Label();
+			this.txtCapturePath = new System.Windows.Forms.TextBox();
+			this.btnBrowseCapturePath = new System.Windows.Forms.Button();
+			this.lblCaptureHint = new System.Windows.Forms.Label();
 			this.pnlGridContainer.SuspendLayout();
 			((System.ComponentModel.ISupportInitialize)(this.dgvMenuSettings)).BeginInit();
 			this.tlpMain.SuspendLayout();
 			this.panel1.SuspendLayout();
 			this.panel2.SuspendLayout();
 			this.panel3.SuspendLayout();
+			this.pnlCapturePath.SuspendLayout();
 			this.SuspendLayout();
 			// 
 			// pnlGridContainer
@@ -157,6 +163,7 @@
 			this.tlpMain.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
 			this.tlpMain.Controls.Add(this.pnlGridContainer, 0, 1);
 			this.tlpMain.Controls.Add(this.panel1, 0, 0);
+			this.tlpMain.Controls.Add(this.pnlCapturePath, 0, 2);
 			this.tlpMain.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.tlpMain.Location = new System.Drawing.Point(0, 0);
 			this.tlpMain.Name = "tlpMain";
@@ -164,7 +171,7 @@
 			this.tlpMain.RowCount = 3;
 			this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
 			this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-			this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+			this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 82F));
 			this.tlpMain.Size = new System.Drawing.Size(700, 600);
 			this.tlpMain.TabIndex = 1;
 			// 
@@ -270,6 +277,68 @@
 			this.button3.UseVisualStyleBackColor = false;
 			this.button3.Click += new System.EventHandler(this.OnApplyClick);
 			// 
+			// pnlCapturePath
+			// 
+			this.pnlCapturePath.BackColor = PC_Setting.ColorRGB.Bg_Card;
+			this.pnlCapturePath.Controls.Add(this.lblCaptureHint);
+			this.pnlCapturePath.Controls.Add(this.btnBrowseCapturePath);
+			this.pnlCapturePath.Controls.Add(this.txtCapturePath);
+			this.pnlCapturePath.Controls.Add(this.lblCapturePath);
+			this.pnlCapturePath.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.pnlCapturePath.Location = new System.Drawing.Point(18, 568);
+			this.pnlCapturePath.Name = "pnlCapturePath";
+			this.pnlCapturePath.Size = new System.Drawing.Size(664, 76);
+			this.pnlCapturePath.TabIndex = 2;
+			// 
+			// lblCapturePath
+			// 
+			this.lblCapturePath.AutoSize = true;
+			this.lblCapturePath.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Bold);
+			this.lblCapturePath.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.lblCapturePath.Location = new System.Drawing.Point(15, 9);
+			this.lblCapturePath.Name = "lblCapturePath";
+			this.lblCapturePath.Size = new System.Drawing.Size(112, 15);
+			this.lblCapturePath.TabIndex = 0;
+			this.lblCapturePath.Text = "캡처 이미지 저장 경로";
+			// 
+			// txtCapturePath
+			// 
+			this.txtCapturePath.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+			this.txtCapturePath.BackColor = PC_Setting.ColorRGB.Bg_Panel;
+			this.txtCapturePath.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+			this.txtCapturePath.ForeColor = PC_Setting.ColorRGB.Text_Primary;
+			this.txtCapturePath.Location = new System.Drawing.Point(15, 29);
+			this.txtCapturePath.Name = "txtCapturePath";
+			this.txtCapturePath.Size = new System.Drawing.Size(540, 23);
+			this.txtCapturePath.TabIndex = 1;
+			// 
+			// btnBrowseCapturePath
+			// 
+			this.btnBrowseCapturePath.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+			this.btnBrowseCapturePath.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(50)))), ((int)(((byte)(50)))));
+			this.btnBrowseCapturePath.FlatAppearance.BorderSize = 0;
+			this.btnBrowseCapturePath.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.btnBrowseCapturePath.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.btnBrowseCapturePath.Location = new System.Drawing.Point(562, 28);
+			this.btnBrowseCapturePath.Name = "btnBrowseCapturePath";
+			this.btnBrowseCapturePath.Size = new System.Drawing.Size(87, 25);
+			this.btnBrowseCapturePath.TabIndex = 2;
+			this.btnBrowseCapturePath.Text = "찾아보기";
+			this.btnBrowseCapturePath.UseVisualStyleBackColor = false;
+			this.btnBrowseCapturePath.Click += new System.EventHandler(this.OnBrowseCapturePath);
+			// 
+			// lblCaptureHint
+			// 
+			this.lblCaptureHint.AutoSize = true;
+			this.lblCaptureHint.Font = new System.Drawing.Font("맑은 고딕", 8F);
+			this.lblCaptureHint.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
+			this.lblCaptureHint.Location = new System.Drawing.Point(15, 55);
+			this.lblCaptureHint.Name = "lblCaptureHint";
+			this.lblCaptureHint.Size = new System.Drawing.Size(300, 13);
+			this.lblCaptureHint.TabIndex = 3;
+			this.lblCaptureHint.Text = "※ 비워두면 실행 파일 옆 captures 폴더에 저장 (Apply 시 적용)";
+			// 
 			// SettingsControl
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
@@ -285,6 +354,8 @@
 			this.panel1.PerformLayout();
 			this.panel2.ResumeLayout(false);
 			this.panel3.ResumeLayout(false);
+			this.pnlCapturePath.ResumeLayout(false);
+			this.pnlCapturePath.PerformLayout();
 			this.ResumeLayout(false);
 
 		}
@@ -307,5 +378,10 @@
 		private System.Windows.Forms.Panel panel2;
 		private System.Windows.Forms.Panel panel3;
 		private System.Windows.Forms.Label lblGuide;
+		private System.Windows.Forms.Panel pnlCapturePath;
+		private System.Windows.Forms.Label lblCapturePath;
+		private System.Windows.Forms.TextBox txtCapturePath;
+		private System.Windows.Forms.Button btnBrowseCapturePath;
+		private System.Windows.Forms.Label lblCaptureHint;
 	}
 }
