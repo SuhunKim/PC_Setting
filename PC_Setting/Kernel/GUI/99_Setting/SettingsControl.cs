@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.IO;
 using System.Windows.Forms;
 
 namespace PC_Setting
@@ -101,6 +102,20 @@ namespace PC_Setting
 
 				var manager = ActiveMenuManager.Instance;
 
+				// 캡처 저장 경로: 사용 가능한 폴더인지 확인(없으면 생성)한 뒤 반영
+				string captureDir = txtCapturePath.Text.Trim();
+				if (captureDir.Length > 0)
+				{
+					try { Directory.CreateDirectory(ActiveMenuManager.ResolveDirectory(captureDir)); }
+					catch (Exception ex)
+					{
+						MessageBox.Show($"캡처 저장 경로를 사용할 수 없습니다.\n{ex.Message}", "저장 경로 오류",
+							MessageBoxButtons.OK, MessageBoxIcon.Warning);
+						return;
+					}
+				}
+				manager.CaptureDir = captureDir;
+
 				foreach (DataGridViewRow row in dgvMenuSettings.Rows)
 				{
 					string tagStr = row.Tag as string;
@@ -178,6 +193,7 @@ namespace PC_Setting
 			if (dgvMenuSettings == null) return;
 
 			dgvMenuSettings.Rows.Clear();
+			txtCapturePath.Text = ActiveMenuManager.Instance.CaptureDir;
 
 			// 인스턴스 전역 조회
 			var menuConfigs = ActiveMenuManager.Instance.Menus;
@@ -240,6 +256,21 @@ namespace PC_Setting
 		protected override void OnRefreshClick(object sender, EventArgs e)
 		{
 			RefreshData();
+		}
+
+		/// <summary>
+		/// 캡처 저장 경로 폴더 선택
+		/// </summary>
+		private void OnBrowseCapturePath(object sender, EventArgs e)
+		{
+			using (FolderBrowserDialog dlg = new FolderBrowserDialog())
+			{
+				dlg.Description = "장치 관리자 캡처 이미지를 저장할 폴더를 선택하세요.";
+				string current = txtCapturePath.Text.Trim();
+				try { dlg.SelectedPath = ActiveMenuManager.ResolveDirectory(current); } catch { }
+				if (dlg.ShowDialog(this) == DialogResult.OK)
+					txtCapturePath.Text = dlg.SelectedPath;
+			}
 		}
 
 		protected override void OnApplyClick(object sender, EventArgs e)

@@ -28,6 +28,12 @@ namespace PC_Setting
 		private readonly string ConfigPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Config.xml");
 		public Dictionary<string, MenuConfig> Menus { get; private set; }
 
+		/// <summary>
+		/// 장치 관리자 캡처 이미지 저장 폴더 (Config.xml의 Capture/@Dir 원본 값).
+		/// 비어 있으면 실행 파일 옆 captures 폴더, 상대 경로면 실행 파일 기준.
+		/// </summary>
+		public string CaptureDir { get; set; } = "";
+
 		private ActiveMenuManager()
 		{
 			Menus = new Dictionary<string, MenuConfig>();
@@ -37,6 +43,7 @@ namespace PC_Setting
 		public void LoadConfig()
 		{
 			Menus.Clear();
+			CaptureDir = "";
 			if (!File.Exists(ConfigPath))
 			{
 				CreateDefaultConfig(); // 파일이 없으면 기본값 생성
@@ -46,6 +53,7 @@ namespace PC_Setting
 			try
 			{
 				XDocument doc = XDocument.Load(ConfigPath);
+				CaptureDir = doc.Root?.Element("Capture")?.Attribute("Dir")?.Value ?? "";
 				foreach (var element in doc.Descendants("Menu"))
 				{
 					var cfg = new MenuConfig
@@ -79,6 +87,25 @@ namespace PC_Setting
 			return new MenuConfig { MenuId = menuId, UseScore = true, Enable = true, AllowRefresh = true, AllowEdit = true }; // 기본값
 		}
 
+		/// <summary>
+		/// 캡처 저장 폴더의 실제 경로 (설정값이 비어 있으면 실행 파일 옆 captures)
+		/// </summary>
+		public string GetCaptureDirectory()
+		{
+			return ResolveDirectory(CaptureDir);
+		}
+
+		/// <summary>
+		/// 빈 값은 실행 파일 옆 captures, 상대 경로는 실행 파일 기준으로 풀어 전체 경로를 반환한다.
+		/// </summary>
+		public static string ResolveDirectory(string dir)
+		{
+			string baseDir = AppDomain.CurrentDomain.BaseDirectory;
+			if (string.IsNullOrWhiteSpace(dir)) return Path.Combine(baseDir, "captures");
+			dir = dir.Trim();
+			return Path.GetFullPath(Path.IsPathRooted(dir) ? dir : Path.Combine(baseDir, dir));
+		}
+
 		public void SaveConfig()
 		{
 			XDocument doc = new XDocument(new XElement("PCSettingConfig"));
@@ -98,6 +125,8 @@ namespace PC_Setting
 				}
 				doc.Root.Add(menuNode);
 			}
+			if (!string.IsNullOrWhiteSpace(CaptureDir))
+				doc.Root.Add(new XElement("Capture", new XAttribute("Dir", CaptureDir)));
 			doc.Save(ConfigPath);
 		}
 

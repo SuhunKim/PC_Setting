@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Diagnostics;
 using System.Drawing;
-using System.IO;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -265,7 +264,7 @@ namespace PC_Setting
 			m_btnDevCapture.Text = "캡처 중...";
 			try
 			{
-				string dir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "captures");
+				string dir = ActiveMenuManager.Instance.GetCaptureDirectory();
 				string file = await Task.Run(() => DeviceManagerCapture.Capture(dir));
 
 				MessageBox.Show($"장치 관리자 캡처 저장 완료\n{file}");
