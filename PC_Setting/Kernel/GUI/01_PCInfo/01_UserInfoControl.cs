@@ -253,6 +253,34 @@ namespace PC_Setting
 			}
 		}
 
+		/// <summary>
+		/// 장치 관리자의 주요 카테고리(네트워크/디스크/디스플레이/컴퓨터/프로세서)를 펼쳐
+		/// 전체를 PNG 한 장으로 저장 (실행 파일 옆 captures 폴더)
+		/// </summary>
+		private async void OnCaptureDeviceManager(object sender, EventArgs e)
+		{
+			string btnText = m_btnDevCapture.Text;
+			m_btnDevCapture.Enabled = false;
+			m_btnDevCapture.Text = "캡처 중...";
+			try
+			{
+				string dir = ActiveMenuManager.Instance.GetCaptureDirectory();
+				string file = await Task.Run(() => DeviceManagerCapture.Capture(dir));
+
+				MessageBox.Show($"장치 관리자 캡처 저장 완료\n{file}");
+				Process.Start("explorer.exe", $"/select,\"{file}\"");
+			}
+			catch (Exception ex)
+			{
+				MessageBox.Show($"장치 관리자 캡처 실패: {ex.Message}");
+			}
+			finally
+			{
+				m_btnDevCapture.Text = btnText;
+				m_btnDevCapture.Enabled = true;
+			}
+		}
+
 		#endregion
 
 	}

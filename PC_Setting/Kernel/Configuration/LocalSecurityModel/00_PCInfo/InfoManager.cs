@@ -79,18 +79,27 @@ namespace PC_Setting
 		/// </summary>
 		private bool isInstalled(string fileName)
 		{
-			using (var key = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall"))
+			// 64비트 프로세스는 기본 뷰에서 32비트 프로그램이 보이지 않으므로 WOW6432Node 경로도 함께 확인한다
+			string[] registryPaths = {
+				@"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall",
+				@"SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall"
+			};
+
+			foreach (var path in registryPaths)
 			{
-				if (key == null) return false;
-
-				foreach (var sub in key.GetSubKeyNames())
+				using (var key = Registry.LocalMachine.OpenSubKey(path))
 				{
-					using (var subkey = key.OpenSubKey(sub))
-					{
-						var displayName = subkey?.GetValue("DisplayName") as string;
+					if (key == null) continue;
 
-						if (!string.IsNullOrEmpty(displayName) && displayName.Contains(fileName))
-							return true;
+					foreach (var sub in key.GetSubKeyNames())
+					{
+						using (var subkey = key.OpenSubKey(sub))
+						{
+							var displayName = subkey?.GetValue("DisplayName") as string;
+
+							if (!string.IsNullOrEmpty(displayName) && displayName.Contains(fileName))
+								return true;
+						}
 					}
 				}
 			}
