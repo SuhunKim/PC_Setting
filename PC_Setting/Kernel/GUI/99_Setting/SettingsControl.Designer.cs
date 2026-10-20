@@ -337,7 +337,7 @@
 			this.lblCaptureHint.Name = "lblCaptureHint";
 			this.lblCaptureHint.Size = new System.Drawing.Size(300, 13);
 			this.lblCaptureHint.TabIndex = 3;
-			this.lblCaptureHint.Text = "※ 비워두면 실행 파일 옆 captures 폴더에 저장 (Apply 시 적용)";
+			this.lblCaptureHint.Text = "※ 비워두면 바탕화면에 저장 (Apply 시 적용)";
 			// 
 			// SettingsControl
 			// 
