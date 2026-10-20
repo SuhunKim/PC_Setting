@@ -255,7 +255,7 @@ namespace PC_Setting
 
 		/// <summary>
 		/// 장치 관리자의 주요 카테고리(네트워크/디스크/디스플레이/컴퓨터/프로세서)를 펼쳐
-		/// 전체를 PNG 한 장으로 저장 (실행 파일 옆 captures 폴더)
+		/// 전체를 PNG 한 장으로 저장 (환경설정의 캡처 저장 경로, 비어 있으면 바탕화면)
 		/// </summary>
 		private async void OnCaptureDeviceManager(object sender, EventArgs e)
 		{
