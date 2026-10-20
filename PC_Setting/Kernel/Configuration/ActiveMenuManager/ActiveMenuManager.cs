@@ -30,7 +30,7 @@ namespace PC_Setting
 
 		/// <summary>
 		/// 장치 관리자 캡처 이미지 저장 폴더 (Config.xml의 Capture/@Dir 원본 값).
-		/// 비어 있으면 실행 파일 옆 captures 폴더, 상대 경로면 실행 파일 기준.
+		/// 비어 있으면 바탕화면, 상대 경로면 실행 파일 기준.
 		/// </summary>
 		public string CaptureDir { get; set; } = "";
 
@@ -88,7 +88,7 @@ namespace PC_Setting
 		}
 
 		/// <summary>
-		/// 캡처 저장 폴더의 실제 경로 (설정값이 비어 있으면 실행 파일 옆 captures)
+		/// 캡처 저장 폴더의 실제 경로 (설정값이 비어 있으면 바탕화면)
 		/// </summary>
 		public string GetCaptureDirectory()
 		{
@@ -96,12 +96,17 @@ namespace PC_Setting
 		}
 
 		/// <summary>
-		/// 빈 값은 실행 파일 옆 captures, 상대 경로는 실행 파일 기준으로 풀어 전체 경로를 반환한다.
+		/// 빈 값은 바탕화면, 상대 경로는 실행 파일 기준으로 풀어 전체 경로를 반환한다.
 		/// </summary>
 		public static string ResolveDirectory(string dir)
 		{
 			string baseDir = AppDomain.CurrentDomain.BaseDirectory;
-			if (string.IsNullOrWhiteSpace(dir)) return Path.Combine(baseDir, "captures");
+			if (string.IsNullOrWhiteSpace(dir))
+			{
+				// OneDrive 등으로 옮겨진 바탕화면도 실제 경로로 얻는다. 얻지 못하는 환경이면 실행 파일 옆 captures.
+				string desktop = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
+				return string.IsNullOrEmpty(desktop) ? Path.Combine(baseDir, "captures") : desktop;
+			}
 			dir = dir.Trim();
 			return Path.GetFullPath(Path.IsPathRooted(dir) ? dir : Path.Combine(baseDir, dir));
 		}
