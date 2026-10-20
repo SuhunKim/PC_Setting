@@ -37,6 +37,8 @@
 			this.m_btnDeviceMgr = new System.Windows.Forms.Button();
 			this.m_btnDevCapture = new System.Windows.Forms.Button();
 			this.m_btnInfoCapture = new System.Windows.Forms.Button();
+			this.lblCaptureGroup = new System.Windows.Forms.Label();
+			this.lblShortcutGroup = new System.Windows.Forms.Label();
 			this.lblTitleOS = new System.Windows.Forms.Label();
 			this.pnlUpdate = new System.Windows.Forms.Panel();
 			this.lblUpdateStatus = new System.Windows.Forms.Label();
@@ -227,6 +229,8 @@
 			// 
 			this.pnlOS.BackColor = PC_Setting.ColorRGB.Bg_Card;
 			this.pnlOS.Controls.Add(this.lblOSVersion);
+			this.pnlOS.Controls.Add(this.lblCaptureGroup);
+			this.pnlOS.Controls.Add(this.lblShortcutGroup);
 			this.pnlOS.Controls.Add(this.m_btnInfoCapture);
 			this.pnlOS.Controls.Add(this.m_btnDevCapture);
 			this.pnlOS.Controls.Add(this.m_btnDeviceMgr);
@@ -242,26 +246,25 @@
 			// 
 			// lblOSVersion
 			// 
-			this.lblOSVersion.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
+			this.lblOSVersion.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
 			this.lblOSVersion.Font = new System.Drawing.Font("맑은 고딕", 10F);
 			this.lblOSVersion.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
-			this.lblOSVersion.Location = new System.Drawing.Point(20, 60);
+			this.lblOSVersion.Location = new System.Drawing.Point(20, 52);
 			this.lblOSVersion.Name = "lblOSVersion";
-			this.lblOSVersion.Size = new System.Drawing.Size(279, 36);
+			this.lblOSVersion.Size = new System.Drawing.Size(279, 22);
 			this.lblOSVersion.TabIndex = 2;
 			this.lblOSVersion.Text = "Loading OS Version...";
 			// 
 			// m_btnCheckSN
 			// 
-			this.m_btnCheckSN.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+			this.m_btnCheckSN.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
 			this.m_btnCheckSN.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(50)))), ((int)(((byte)(50)))));
 			this.m_btnCheckSN.FlatAppearance.BorderSize = 0;
 			this.m_btnCheckSN.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.m_btnCheckSN.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
-			this.m_btnCheckSN.Location = new System.Drawing.Point(202, 137);
+			this.m_btnCheckSN.Location = new System.Drawing.Point(202, 148);
 			this.m_btnCheckSN.Name = "m_btnCheckSN";
+			this.m_btnCheckSN.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 			this.m_btnCheckSN.Size = new System.Drawing.Size(97, 30);
 			this.m_btnCheckSN.TabIndex = 1;
 			this.m_btnCheckSN.Text = "정품 인증 확인";
@@ -270,13 +273,14 @@
 			//
 			// m_btnOSInfo
 			//
-			this.m_btnOSInfo.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+			this.m_btnOSInfo.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
 			this.m_btnOSInfo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(50)))), ((int)(((byte)(50)))));
 			this.m_btnOSInfo.FlatAppearance.BorderSize = 0;
 			this.m_btnOSInfo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.m_btnOSInfo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
-			this.m_btnOSInfo.Location = new System.Drawing.Point(105, 137);
+			this.m_btnOSInfo.Location = new System.Drawing.Point(105, 148);
 			this.m_btnOSInfo.Name = "m_btnOSInfo";
+			this.m_btnOSInfo.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 			this.m_btnOSInfo.Size = new System.Drawing.Size(92, 30);
 			this.m_btnOSInfo.TabIndex = 3;
 			this.m_btnOSInfo.Text = "Windows 정보";
@@ -285,13 +289,14 @@
 			//
 			// m_btnDeviceMgr
 			//
-			this.m_btnDeviceMgr.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+			this.m_btnDeviceMgr.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
 			this.m_btnDeviceMgr.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(50)))), ((int)(((byte)(50)))));
 			this.m_btnDeviceMgr.FlatAppearance.BorderSize = 0;
 			this.m_btnDeviceMgr.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.m_btnDeviceMgr.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
-			this.m_btnDeviceMgr.Location = new System.Drawing.Point(20, 137);
+			this.m_btnDeviceMgr.Location = new System.Drawing.Point(20, 148);
 			this.m_btnDeviceMgr.Name = "m_btnDeviceMgr";
+			this.m_btnDeviceMgr.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 			this.m_btnDeviceMgr.Size = new System.Drawing.Size(80, 30);
 			this.m_btnDeviceMgr.TabIndex = 4;
 			this.m_btnDeviceMgr.Text = "장치 관리자";
@@ -300,13 +305,14 @@
 			//
 			// m_btnDevCapture
 			//
-			this.m_btnDevCapture.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+			this.m_btnDevCapture.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
 			this.m_btnDevCapture.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(50)))), ((int)(((byte)(50)))));
 			this.m_btnDevCapture.FlatAppearance.BorderSize = 0;
 			this.m_btnDevCapture.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.m_btnDevCapture.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
-			this.m_btnDevCapture.Location = new System.Drawing.Point(20, 100);
+			this.m_btnDevCapture.Location = new System.Drawing.Point(20, 97);
 			this.m_btnDevCapture.Name = "m_btnDevCapture";
+			this.m_btnDevCapture.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 			this.m_btnDevCapture.Size = new System.Drawing.Size(80, 30);
 			this.m_btnDevCapture.TabIndex = 5;
 			this.m_btnDevCapture.Text = "장치 캡처";
@@ -315,18 +321,43 @@
 			//
 			// m_btnInfoCapture
 			//
-			this.m_btnInfoCapture.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+			this.m_btnInfoCapture.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
 			this.m_btnInfoCapture.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(50)))), ((int)(((byte)(50)))));
 			this.m_btnInfoCapture.FlatAppearance.BorderSize = 0;
 			this.m_btnInfoCapture.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.m_btnInfoCapture.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
-			this.m_btnInfoCapture.Location = new System.Drawing.Point(105, 100);
+			this.m_btnInfoCapture.Location = new System.Drawing.Point(105, 97);
 			this.m_btnInfoCapture.Name = "m_btnInfoCapture";
+			this.m_btnInfoCapture.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 			this.m_btnInfoCapture.Size = new System.Drawing.Size(80, 30);
 			this.m_btnInfoCapture.TabIndex = 6;
 			this.m_btnInfoCapture.Text = "정보 캡처";
 			this.m_btnInfoCapture.UseVisualStyleBackColor = false;
 			this.m_btnInfoCapture.Click += new System.EventHandler(this.OnCapturePCInfo);
+			//
+			// lblCaptureGroup
+			//
+			this.lblCaptureGroup.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+			this.lblCaptureGroup.AutoSize = true;
+			this.lblCaptureGroup.Font = new System.Drawing.Font("맑은 고딕", 8F);
+			this.lblCaptureGroup.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
+			this.lblCaptureGroup.Location = new System.Drawing.Point(20, 82);
+			this.lblCaptureGroup.Name = "lblCaptureGroup";
+			this.lblCaptureGroup.Size = new System.Drawing.Size(24, 13);
+			this.lblCaptureGroup.TabIndex = 7;
+			this.lblCaptureGroup.Text = "캡처";
+			//
+			// lblShortcutGroup
+			//
+			this.lblShortcutGroup.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+			this.lblShortcutGroup.AutoSize = true;
+			this.lblShortcutGroup.Font = new System.Drawing.Font("맑은 고딕", 8F);
+			this.lblShortcutGroup.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
+			this.lblShortcutGroup.Location = new System.Drawing.Point(20, 133);
+			this.lblShortcutGroup.Name = "lblShortcutGroup";
+			this.lblShortcutGroup.Size = new System.Drawing.Size(48, 13);
+			this.lblShortcutGroup.TabIndex = 8;
+			this.lblShortcutGroup.Text = "바로가기";
 			// 
 			// lblTitleOS
 			// 
@@ -469,6 +500,8 @@
 		private System.Windows.Forms.Button m_btnDeviceMgr;
 		private System.Windows.Forms.Button m_btnDevCapture;
 		private System.Windows.Forms.Button m_btnInfoCapture;
+		private System.Windows.Forms.Label lblCaptureGroup;
+		private System.Windows.Forms.Label lblShortcutGroup;
 		private System.Windows.Forms.Button m_btnCheckUpdate;
 		private System.Windows.Forms.Label lblOSVersion;
 		private System.Windows.Forms.Label lblUpdateStatus;
