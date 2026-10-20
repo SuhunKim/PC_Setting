@@ -36,6 +36,7 @@
 			this.m_btnOSInfo = new System.Windows.Forms.Button();
 			this.m_btnDeviceMgr = new System.Windows.Forms.Button();
 			this.m_btnDevCapture = new System.Windows.Forms.Button();
+			this.m_btnInfoCapture = new System.Windows.Forms.Button();
 			this.lblTitleOS = new System.Windows.Forms.Label();
 			this.pnlUpdate = new System.Windows.Forms.Panel();
 			this.lblUpdateStatus = new System.Windows.Forms.Label();
@@ -226,6 +227,7 @@
 			// 
 			this.pnlOS.BackColor = PC_Setting.ColorRGB.Bg_Card;
 			this.pnlOS.Controls.Add(this.lblOSVersion);
+			this.pnlOS.Controls.Add(this.m_btnInfoCapture);
 			this.pnlOS.Controls.Add(this.m_btnDevCapture);
 			this.pnlOS.Controls.Add(this.m_btnDeviceMgr);
 			this.pnlOS.Controls.Add(this.m_btnOSInfo);
@@ -310,6 +312,21 @@
 			this.m_btnDevCapture.Text = "장치 캡처";
 			this.m_btnDevCapture.UseVisualStyleBackColor = false;
 			this.m_btnDevCapture.Click += new System.EventHandler(this.OnCaptureDeviceManager);
+			//
+			// m_btnInfoCapture
+			//
+			this.m_btnInfoCapture.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+			this.m_btnInfoCapture.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(50)))), ((int)(((byte)(50)))));
+			this.m_btnInfoCapture.FlatAppearance.BorderSize = 0;
+			this.m_btnInfoCapture.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.m_btnInfoCapture.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
+			this.m_btnInfoCapture.Location = new System.Drawing.Point(105, 100);
+			this.m_btnInfoCapture.Name = "m_btnInfoCapture";
+			this.m_btnInfoCapture.Size = new System.Drawing.Size(80, 30);
+			this.m_btnInfoCapture.TabIndex = 6;
+			this.m_btnInfoCapture.Text = "정보 캡처";
+			this.m_btnInfoCapture.UseVisualStyleBackColor = false;
+			this.m_btnInfoCapture.Click += new System.EventHandler(this.OnCapturePCInfo);
 			// 
 			// lblTitleOS
 			// 
@@ -451,6 +468,7 @@
 		private System.Windows.Forms.Button m_btnOSInfo;
 		private System.Windows.Forms.Button m_btnDeviceMgr;
 		private System.Windows.Forms.Button m_btnDevCapture;
+		private System.Windows.Forms.Button m_btnInfoCapture;
 		private System.Windows.Forms.Button m_btnCheckUpdate;
 		private System.Windows.Forms.Label lblOSVersion;
 		private System.Windows.Forms.Label lblUpdateStatus;

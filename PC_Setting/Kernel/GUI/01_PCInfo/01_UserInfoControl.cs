@@ -281,6 +281,33 @@ namespace PC_Setting
 			}
 		}
 
+		/// <summary>
+		/// Windows 설정 > 시스템 > 정보 화면('관련' 이전까지)을 PNG 한 장으로 저장 (환경설정의 캡처 저장 경로)
+		/// </summary>
+		private async void OnCapturePCInfo(object sender, EventArgs e)
+		{
+			string btnText = m_btnInfoCapture.Text;
+			m_btnInfoCapture.Enabled = false;
+			m_btnInfoCapture.Text = "캡처 중...";
+			try
+			{
+				string dir = ActiveMenuManager.Instance.GetCaptureDirectory();
+				string file = await Task.Run(() => WindowsInfoCapture.Capture(dir));
+
+				MessageBox.Show($"PC 정보 캡처 저장 완료\n{file}");
+				Process.Start("explorer.exe", $"/select,\"{file}\"");
+			}
+			catch (Exception ex)
+			{
+				MessageBox.Show($"PC 정보 캡처 실패: {ex.Message}");
+			}
+			finally
+			{
+				m_btnInfoCapture.Text = btnText;
+				m_btnInfoCapture.Enabled = true;
+			}
+		}
+
 		#endregion
 
 	}
