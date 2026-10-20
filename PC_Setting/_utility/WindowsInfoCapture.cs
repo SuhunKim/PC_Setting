@@ -212,6 +212,7 @@ namespace PC_Setting
 			public double Percent;        // 스크롤 위치(%)
 			public double ViewPercent;    // 전체 대비 보이는 영역(%)
 			public double ViewportPx;     // 보이는 영역 높이(px)
+			public double ViewportTop;    // 보이는 영역의 위쪽 y(px, 캡처 이미지 기준). 그 위는 고정 헤더
 			public double HeadingY = -1;  // 이 캡처 안에서 '관련' 제목의 위쪽 y(px). 보이지 않으면 -1
 		}
 
@@ -290,6 +291,7 @@ namespace PC_Setting
 				{
 					p.ViewPercent = sc.Pattern.Current.VerticalViewSize;
 					p.ViewportPx = sc.Element.Current.BoundingRectangle.Height / scale;
+					p.ViewportTop = ToImageY(h, sc.Element.Current.BoundingRectangle.Top, scale);
 				}
 				p.HeadingY = FindHeadingY(h, sc, scale);
 			}
@@ -338,14 +340,22 @@ namespace PC_Setting
 					if (r.Top < vp.Top || r.Bottom > vp.Bottom) return -1; // 스크롤 영역 안에 온전히 보일 때만
 				}
 
-				NativeMethods.RECT win, vis;
-				NativeMethods.GetWindowRect(h, out win);
-				if (NativeMethods.DwmGetWindowAttribute(h, 9, out vis, 16) != 0) vis = win;
-				System.Windows.Rect fr = frame.Current.BoundingRectangle;
-				return (r.Top - fr.Top) / scale - (vis.T - win.T);
+				return ToImageY(h, r.Top, scale);
 			}
 			catch (ElementNotAvailableException) { return -1; }
 			catch (InvalidOperationException) { return -1; }
+		}
+
+		/// <summary>
+		/// UI Automation의 화면 y(px)를 GrabFrame이 돌려준 이미지 기준 y(px)로 바꾼다.
+		/// </summary>
+		private static double ToImageY(IntPtr h, double screenY, double scale)
+		{
+			NativeMethods.RECT win, vis;
+			NativeMethods.GetWindowRect(h, out win);
+			if (NativeMethods.DwmGetWindowAttribute(h, 9, out vis, 16) != 0) vis = win;
+			System.Windows.Rect fr = AutomationElement.FromHandle(h).Current.BoundingRectangle;
+			return (screenY - fr.Top) / scale - (vis.T - win.T);
 		}
 
 		/// <summary>
@@ -456,7 +466,7 @@ namespace PC_Setting
 			for (int k = 1; k < pages.Count; k++)
 			{
 				int[] cur = ReadPixels(pages[k].Image);
-				int d = FindShift(prev, cur, w, h, ExpectedShift(pages[k - 1], pages[k]));
+				int d = FindShift(prev, cur, w, h, ExpectedShift(pages[k - 1], pages[k]), Math.Max(0, (int)pages[k].ViewportTop));
 				if (d <= 0) break;
 				if (second == null) second = cur;
 				deltas.Add(d);
@@ -557,20 +567,20 @@ namespace PC_Setting
 		///   완전 일치가 아니라 허용 오차(PixelTolerance)로 비교한다.
 		/// - 글자 가장자리가 충분한 띠만 기준으로 삼는다(빈 여백/배경 그라데이션 띠는 위치를 특정할 수 없음).
 		/// </summary>
-		private static int FindShift(int[] prev, int[] cur, int w, int h, int expected)
+		private static int FindShift(int[] prev, int[] cur, int w, int h, int expected, int minY)
 		{
 			int x0 = (int)(w * 0.45), x1 = (int)(w * 0.95), sw = x1 - x0;
 			if (expected > 0)
 			{
-				int d = FindShiftNear(prev, cur, w, h, x0, sw, expected, 8);
+				int d = FindShiftNear(prev, cur, w, h, x0, sw, expected, 8, minY);
 				if (d > 0) return d;
 			}
-			return FindShiftFull(prev, cur, w, h, x0, sw);
+			return FindShiftFull(prev, cur, w, h, x0, sw, minY);
 		}
 
-		private static int FindShiftNear(int[] prev, int[] cur, int w, int h, int x0, int sw, int expected, int slack)
+		private static int FindShiftNear(int[] prev, int[] cur, int w, int h, int x0, int sw, int expected, int slack, int minY)
 		{
-			for (int y0 = h - BandRows - 6; y0 > h / 3; y0 -= BandRows)
+			for (int y0 = h - BandRows - 6; y0 > h / 3; y0 -= BandRows / 3)
 			{
 				int strong = CountStrong(prev, w, x0, sw, y0, BandRows);
 				if (strong < 60) continue;
@@ -579,7 +589,7 @@ namespace PC_Setting
 				for (int d = Math.Max(1, expected - slack); d <= expected + slack; d++)
 				{
 					int y = y0 - d;
-					if (y < 0) break;
+					if (y < minY) break; // 새 페이지에서 고정 헤더에 가려지는 위치는 비교하지 않는다
 					int mm = Mismatches(prev, cur, w, x0, sw, y0, y, BandRows, cap);
 					if (mm < best) { best = mm; bestD = d; }
 				}
@@ -588,9 +598,9 @@ namespace PC_Setting
 			return 0;
 		}
 
-		private static int FindShiftFull(int[] prev, int[] cur, int w, int h, int x0, int sw)
+		private static int FindShiftFull(int[] prev, int[] cur, int w, int h, int x0, int sw, int minY)
 		{
-			for (int y0 = h - BandRows - 6; y0 > h / 3; y0 -= BandRows)
+			for (int y0 = h - BandRows - 6; y0 > h / 3; y0 -= BandRows / 3)
 			{
 				int strong = CountStrong(prev, w, x0, sw, y0, BandRows);
 				if (strong < 60) continue;
@@ -599,7 +609,7 @@ namespace PC_Setting
 				int cap = distinct + (distinct / 6) + 1;
 
 				int best = int.MaxValue, bestY = -1, second = int.MaxValue;
-				for (int y = 0; y < y0; y++)
+				for (int y = minY; y < y0; y++)
 				{
 					int mm = Mismatches(prev, cur, w, x0, sw, y0, y, BandRows, cap);
 					if (mm < best)
