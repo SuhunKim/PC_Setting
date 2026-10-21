@@ -6,6 +6,26 @@
 이슈 생성 → 브랜치+워크트리 생성 → 작업 → 커밋 → push 요청/승인 → 확인 → PR 생성 → 머지 → 정리+docs 기록
 ```
 
+## 0. 기능 추가/수정 요청을 받으면 (대화 중 추가 요청 포함)
+
+사용자가 에이전트에게 기능 추가나 버그 수정을 요청하면 — 대화의 첫 요청이든, 다른 작업
+도중 "이것도 추가해줘"처럼 덧붙인 요청이든 — **현재 폴더에서 바로 코드를 수정하지 않고**
+아래 순서부터 진행한다:
+
+1. 아래 1-1 기준으로 이슈 범위(기능 단위)를 정한다. 진행 중인 이슈와 다른 기능이면
+   새 이슈로 분리한다. 애매하면 사용자에게 먼저 확인한다.
+2. 아래 1번 템플릿으로 이슈 제목/본문 초안을 제공하고, 사용자가 GitHub 웹에서 생성한
+   **이슈 번호를 받는다.**
+3. 그 번호로 아래 2번 절차에 따라 브랜치+워크트리(`../PC_Setting-issue<번호>`)를 만들고,
+   **그 워크트리 폴더 안에서만** 코드를 수정/빌드/커밋한다.
+
+- 이슈 번호를 받기 전에는 코드 수정을 시작하지 않는다 (코드 조사/설계 같은 읽기 작업은 가능).
+- 저장소 루트 폴더(`master`나 docs 브랜치가 체크아웃된 곳)나 다른 이슈의 워크트리에서
+  새 기능 코드를 수정하지 않는다.
+- 진행 중인 이슈 범위 안의 보완(리뷰 피드백 반영, 같은 기능의 후속 수정)은 새 이슈를 만들지
+  않고 해당 이슈의 기존 브랜치/워크트리에서 이어서 한다.
+- 사용자가 "이슈 없이 바로 해줘"처럼 명시적으로 다르게 지시한 경우에만 예외로 한다.
+
 ## 1. 이슈 생성 (GitHub 웹, 수동)
 
 이 저장소에는 `gh` CLI가 없다. Claude는 아래 형식의 제목/본문 **초안 텍스트**를 채팅에 제공하고,
@@ -54,7 +74,9 @@
 
 ### 폴더/브랜치 명명 규칙
 
-- 저장소 루트(`.git`이 있는 폴더)를 기준으로, 그 바로 아래에 형제 폴더로 생성한다.
+- 저장소 루트(`.git`이 있는 폴더, 예: `D:\Server\Git_PCSetting\PC_Setting`)의 **상위 폴더**
+  (`D:\Server\Git_PCSetting\`)에 저장소 루트와 **형제 폴더**로 생성한다. 저장소 루트 안쪽에
+  만들면 master의 `git status`에 untracked로 잡히므로 반드시 `../`로 지정한다.
 - 폴더명: `PC_Setting-issue<번호>` (예: `PC_Setting-issue9`)
 - 브랜치명: `fix-issue<번호>` (버그 수정) 또는 `feature-issue<번호>` (신규 기능)
   예: `fix-issue9`, `feature-issue12`
@@ -64,12 +86,12 @@
 저장소 루트에서 실행 (현재 작업 폴더가 저장소 루트가 아니면 `git rev-parse --show-toplevel`로 확인 후 이동):
 
 ```bash
-git worktree add PC_Setting-issue<번호> -b fix-issue<번호>
+git worktree add ../PC_Setting-issue<번호> -b fix-issue<번호>
 ```
 
 - 이미 원격/로컬에 브랜치가 존재하면 `-b` 없이:
 ```bash
-git worktree add PC_Setting-issue<번호> fix-issue<번호>
+git worktree add ../PC_Setting-issue<번호> fix-issue<번호>
 ```
 
 ### 작업 중 확인
@@ -87,7 +109,7 @@ git worktree list
 브랜치가 머지되어 더 이상 필요 없어지면:
 
 ```bash
-git worktree remove PC_Setting-issue<번호>
+git worktree remove ../PC_Setting-issue<번호>
 git branch -d fix-issue<번호>
 ```
 
