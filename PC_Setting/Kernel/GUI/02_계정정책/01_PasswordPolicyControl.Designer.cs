@@ -217,12 +217,12 @@ namespace PC_Setting
 			// 
 			// numHistory
 			// 
-			this.numHistory.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+			this.numHistory.Anchor = System.Windows.Forms.AnchorStyles.Right;
 			this.numHistory.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(17)))), ((int)(((byte)(23)))));
 			this.numHistory.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
 			this.numHistory.Font = new System.Drawing.Font("Consolas", 10F, System.Drawing.FontStyle.Bold);
 			this.numHistory.ForeColor = PC_Setting.ColorRGB.Text_Primary;
-			this.numHistory.Location = new System.Drawing.Point(440, 21);
+			this.numHistory.Location = new System.Drawing.Point(440, 33);
 			this.numHistory.Maximum = new decimal(new int[] {
             24,
             0,
@@ -272,12 +272,12 @@ namespace PC_Setting
 			// 
 			// numMinAge
 			// 
-			this.numMinAge.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+			this.numMinAge.Anchor = System.Windows.Forms.AnchorStyles.Right;
 			this.numMinAge.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(17)))), ((int)(((byte)(23)))));
 			this.numMinAge.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
 			this.numMinAge.Font = new System.Drawing.Font("Consolas", 10F, System.Drawing.FontStyle.Bold);
 			this.numMinAge.ForeColor = PC_Setting.ColorRGB.Text_Primary;
-			this.numMinAge.Location = new System.Drawing.Point(440, 26);
+			this.numMinAge.Location = new System.Drawing.Point(440, 32);
 			this.numMinAge.Maximum = new decimal(new int[] {
             999,
             0,
@@ -327,12 +327,12 @@ namespace PC_Setting
 			// 
 			// numMaxAge
 			// 
-			this.numMaxAge.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+			this.numMaxAge.Anchor = System.Windows.Forms.AnchorStyles.Right;
 			this.numMaxAge.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(17)))), ((int)(((byte)(23)))));
 			this.numMaxAge.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
 			this.numMaxAge.Font = new System.Drawing.Font("Consolas", 10F, System.Drawing.FontStyle.Bold);
 			this.numMaxAge.ForeColor = PC_Setting.ColorRGB.Text_Primary;
-			this.numMaxAge.Location = new System.Drawing.Point(440, 26);
+			this.numMaxAge.Location = new System.Drawing.Point(440, 32);
 			this.numMaxAge.Maximum = new decimal(new int[] {
             999,
             0,
@@ -382,11 +382,11 @@ namespace PC_Setting
 			// 
 			// chkComplexity
 			// 
-			this.chkComplexity.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+			this.chkComplexity.Anchor = System.Windows.Forms.AnchorStyles.Right;
 			this.chkComplexity.AutoSize = true;
 			this.chkComplexity.Font = new System.Drawing.Font("맑은 고딕", 10F, System.Drawing.FontStyle.Bold);
 			this.chkComplexity.ForeColor = PC_Setting.ColorRGB.Text_Primary;
-			this.chkComplexity.Location = new System.Drawing.Point(443, 26);
+			this.chkComplexity.Location = new System.Drawing.Point(443, 32);
 			this.chkComplexity.Name = "chkComplexity";
 			this.chkComplexity.Size = new System.Drawing.Size(97, 23);
 			this.chkComplexity.TabIndex = 4;
@@ -432,12 +432,12 @@ namespace PC_Setting
 			// 
 			// numMinLen
 			// 
-			this.numMinLen.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+			this.numMinLen.Anchor = System.Windows.Forms.AnchorStyles.Right;
 			this.numMinLen.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(17)))), ((int)(((byte)(23)))));
 			this.numMinLen.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
 			this.numMinLen.Font = new System.Drawing.Font("Consolas", 10F, System.Drawing.FontStyle.Bold);
 			this.numMinLen.ForeColor = PC_Setting.ColorRGB.Text_Primary;
-			this.numMinLen.Location = new System.Drawing.Point(440, 26);
+			this.numMinLen.Location = new System.Drawing.Point(440, 32);
 			this.numMinLen.Maximum = new decimal(new int[] {
             20,
             0,
@@ -474,8 +474,7 @@ namespace PC_Setting
 			// 
 			// PasswordPolicyControl
 			// 
-			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
-			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
 			this.BackColor = PC_Setting.ColorRGB.Bg_Base;
 			this.Controls.Add(this.tlpMain);
 			this.Name = "PasswordPolicyControl";

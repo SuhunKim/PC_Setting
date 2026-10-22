@@ -173,10 +173,11 @@ namespace PC_Setting
 			// 
 			// m_cbAccessSuccess
 			// 
+			this.m_cbAccessSuccess.Anchor = System.Windows.Forms.AnchorStyles.Left;
 			this.m_cbAccessSuccess.AutoSize = true;
 			this.m_cbAccessSuccess.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
 			this.m_cbAccessSuccess.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
-			this.m_cbAccessSuccess.Location = new System.Drawing.Point(418, 8);
+			this.m_cbAccessSuccess.Location = new System.Drawing.Point(418, 11);
 			this.m_cbAccessSuccess.Name = "m_cbAccessSuccess";
 			this.m_cbAccessSuccess.Size = new System.Drawing.Size(50, 19);
 			this.m_cbAccessSuccess.TabIndex = 2;
@@ -185,10 +186,11 @@ namespace PC_Setting
 			// 
 			// m_cbAccessFailure
 			// 
+			this.m_cbAccessFailure.Anchor = System.Windows.Forms.AnchorStyles.Left;
 			this.m_cbAccessFailure.AutoSize = true;
 			this.m_cbAccessFailure.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
 			this.m_cbAccessFailure.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
-			this.m_cbAccessFailure.Location = new System.Drawing.Point(498, 8);
+			this.m_cbAccessFailure.Location = new System.Drawing.Point(498, 11);
 			this.m_cbAccessFailure.Name = "m_cbAccessFailure";
 			this.m_cbAccessFailure.Size = new System.Drawing.Size(50, 19);
 			this.m_cbAccessFailure.TabIndex = 3;
@@ -237,10 +239,11 @@ namespace PC_Setting
 			// 
 			// m_cbMgrSuccess
 			// 
+			this.m_cbMgrSuccess.Anchor = System.Windows.Forms.AnchorStyles.Left;
 			this.m_cbMgrSuccess.AutoSize = true;
 			this.m_cbMgrSuccess.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
 			this.m_cbMgrSuccess.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
-			this.m_cbMgrSuccess.Location = new System.Drawing.Point(418, 8);
+			this.m_cbMgrSuccess.Location = new System.Drawing.Point(418, 11);
 			this.m_cbMgrSuccess.Name = "m_cbMgrSuccess";
 			this.m_cbMgrSuccess.Size = new System.Drawing.Size(50, 19);
 			this.m_cbMgrSuccess.TabIndex = 2;
@@ -249,10 +252,11 @@ namespace PC_Setting
 			// 
 			// m_cbMgrFailure
 			// 
+			this.m_cbMgrFailure.Anchor = System.Windows.Forms.AnchorStyles.Left;
 			this.m_cbMgrFailure.AutoSize = true;
 			this.m_cbMgrFailure.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
 			this.m_cbMgrFailure.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
-			this.m_cbMgrFailure.Location = new System.Drawing.Point(498, 8);
+			this.m_cbMgrFailure.Location = new System.Drawing.Point(498, 11);
 			this.m_cbMgrFailure.Name = "m_cbMgrFailure";
 			this.m_cbMgrFailure.Size = new System.Drawing.Size(50, 19);
 			this.m_cbMgrFailure.TabIndex = 3;
@@ -301,10 +305,11 @@ namespace PC_Setting
 			// 
 			// m_cbAccountLogonSuccess
 			// 
+			this.m_cbAccountLogonSuccess.Anchor = System.Windows.Forms.AnchorStyles.Left;
 			this.m_cbAccountLogonSuccess.AutoSize = true;
 			this.m_cbAccountLogonSuccess.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
 			this.m_cbAccountLogonSuccess.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
-			this.m_cbAccountLogonSuccess.Location = new System.Drawing.Point(418, 8);
+			this.m_cbAccountLogonSuccess.Location = new System.Drawing.Point(418, 11);
 			this.m_cbAccountLogonSuccess.Name = "m_cbAccountLogonSuccess";
 			this.m_cbAccountLogonSuccess.Size = new System.Drawing.Size(50, 19);
 			this.m_cbAccountLogonSuccess.TabIndex = 2;
@@ -313,10 +318,11 @@ namespace PC_Setting
 			// 
 			// m_cbAccountLogonFailure
 			// 
+			this.m_cbAccountLogonFailure.Anchor = System.Windows.Forms.AnchorStyles.Left;
 			this.m_cbAccountLogonFailure.AutoSize = true;
 			this.m_cbAccountLogonFailure.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
 			this.m_cbAccountLogonFailure.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
-			this.m_cbAccountLogonFailure.Location = new System.Drawing.Point(498, 8);
+			this.m_cbAccountLogonFailure.Location = new System.Drawing.Point(498, 11);
 			this.m_cbAccountLogonFailure.Name = "m_cbAccountLogonFailure";
 			this.m_cbAccountLogonFailure.Size = new System.Drawing.Size(50, 19);
 			this.m_cbAccountLogonFailure.TabIndex = 3;
@@ -365,10 +371,11 @@ namespace PC_Setting
 			// 
 			// m_cbPrivilegeUseSuccess
 			// 
+			this.m_cbPrivilegeUseSuccess.Anchor = System.Windows.Forms.AnchorStyles.Left;
 			this.m_cbPrivilegeUseSuccess.AutoSize = true;
 			this.m_cbPrivilegeUseSuccess.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
 			this.m_cbPrivilegeUseSuccess.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
-			this.m_cbPrivilegeUseSuccess.Location = new System.Drawing.Point(418, 8);
+			this.m_cbPrivilegeUseSuccess.Location = new System.Drawing.Point(418, 11);
 			this.m_cbPrivilegeUseSuccess.Name = "m_cbPrivilegeUseSuccess";
 			this.m_cbPrivilegeUseSuccess.Size = new System.Drawing.Size(50, 19);
 			this.m_cbPrivilegeUseSuccess.TabIndex = 2;
@@ -377,10 +384,11 @@ namespace PC_Setting
 			// 
 			// m_cbPrivilegeUseFailure
 			// 
+			this.m_cbPrivilegeUseFailure.Anchor = System.Windows.Forms.AnchorStyles.Left;
 			this.m_cbPrivilegeUseFailure.AutoSize = true;
 			this.m_cbPrivilegeUseFailure.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
 			this.m_cbPrivilegeUseFailure.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
-			this.m_cbPrivilegeUseFailure.Location = new System.Drawing.Point(498, 8);
+			this.m_cbPrivilegeUseFailure.Location = new System.Drawing.Point(498, 11);
 			this.m_cbPrivilegeUseFailure.Name = "m_cbPrivilegeUseFailure";
 			this.m_cbPrivilegeUseFailure.Size = new System.Drawing.Size(50, 19);
 			this.m_cbPrivilegeUseFailure.TabIndex = 3;
@@ -429,10 +437,11 @@ namespace PC_Setting
 			// 
 			// m_cbDSAccessSuccess
 			// 
+			this.m_cbDSAccessSuccess.Anchor = System.Windows.Forms.AnchorStyles.Left;
 			this.m_cbDSAccessSuccess.AutoSize = true;
 			this.m_cbDSAccessSuccess.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
 			this.m_cbDSAccessSuccess.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
-			this.m_cbDSAccessSuccess.Location = new System.Drawing.Point(418, 8);
+			this.m_cbDSAccessSuccess.Location = new System.Drawing.Point(418, 11);
 			this.m_cbDSAccessSuccess.Name = "m_cbDSAccessSuccess";
 			this.m_cbDSAccessSuccess.Size = new System.Drawing.Size(50, 19);
 			this.m_cbDSAccessSuccess.TabIndex = 2;
@@ -441,10 +450,11 @@ namespace PC_Setting
 			// 
 			// m_cbDSAccessFailure
 			// 
+			this.m_cbDSAccessFailure.Anchor = System.Windows.Forms.AnchorStyles.Left;
 			this.m_cbDSAccessFailure.AutoSize = true;
 			this.m_cbDSAccessFailure.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
 			this.m_cbDSAccessFailure.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
-			this.m_cbDSAccessFailure.Location = new System.Drawing.Point(498, 8);
+			this.m_cbDSAccessFailure.Location = new System.Drawing.Point(498, 11);
 			this.m_cbDSAccessFailure.Name = "m_cbDSAccessFailure";
 			this.m_cbDSAccessFailure.Size = new System.Drawing.Size(50, 19);
 			this.m_cbDSAccessFailure.TabIndex = 3;
@@ -493,10 +503,11 @@ namespace PC_Setting
 			// 
 			// m_cbLogonSuccess
 			// 
+			this.m_cbLogonSuccess.Anchor = System.Windows.Forms.AnchorStyles.Left;
 			this.m_cbLogonSuccess.AutoSize = true;
 			this.m_cbLogonSuccess.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
 			this.m_cbLogonSuccess.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
-			this.m_cbLogonSuccess.Location = new System.Drawing.Point(418, 8);
+			this.m_cbLogonSuccess.Location = new System.Drawing.Point(418, 11);
 			this.m_cbLogonSuccess.Name = "m_cbLogonSuccess";
 			this.m_cbLogonSuccess.Size = new System.Drawing.Size(50, 19);
 			this.m_cbLogonSuccess.TabIndex = 2;
@@ -505,10 +516,11 @@ namespace PC_Setting
 			// 
 			// m_cbLogonFailure
 			// 
+			this.m_cbLogonFailure.Anchor = System.Windows.Forms.AnchorStyles.Left;
 			this.m_cbLogonFailure.AutoSize = true;
 			this.m_cbLogonFailure.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
 			this.m_cbLogonFailure.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
-			this.m_cbLogonFailure.Location = new System.Drawing.Point(498, 8);
+			this.m_cbLogonFailure.Location = new System.Drawing.Point(498, 11);
 			this.m_cbLogonFailure.Name = "m_cbLogonFailure";
 			this.m_cbLogonFailure.Size = new System.Drawing.Size(50, 19);
 			this.m_cbLogonFailure.TabIndex = 3;
@@ -557,10 +569,11 @@ namespace PC_Setting
 			// 
 			// m_cbSystemEventSuccess
 			// 
+			this.m_cbSystemEventSuccess.Anchor = System.Windows.Forms.AnchorStyles.Left;
 			this.m_cbSystemEventSuccess.AutoSize = true;
 			this.m_cbSystemEventSuccess.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
 			this.m_cbSystemEventSuccess.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
-			this.m_cbSystemEventSuccess.Location = new System.Drawing.Point(418, 8);
+			this.m_cbSystemEventSuccess.Location = new System.Drawing.Point(418, 11);
 			this.m_cbSystemEventSuccess.Name = "m_cbSystemEventSuccess";
 			this.m_cbSystemEventSuccess.Size = new System.Drawing.Size(50, 19);
 			this.m_cbSystemEventSuccess.TabIndex = 2;
@@ -569,10 +582,11 @@ namespace PC_Setting
 			// 
 			// m_cbSystemEventFailure
 			// 
+			this.m_cbSystemEventFailure.Anchor = System.Windows.Forms.AnchorStyles.Left;
 			this.m_cbSystemEventFailure.AutoSize = true;
 			this.m_cbSystemEventFailure.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
 			this.m_cbSystemEventFailure.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
-			this.m_cbSystemEventFailure.Location = new System.Drawing.Point(498, 8);
+			this.m_cbSystemEventFailure.Location = new System.Drawing.Point(498, 11);
 			this.m_cbSystemEventFailure.Name = "m_cbSystemEventFailure";
 			this.m_cbSystemEventFailure.Size = new System.Drawing.Size(50, 19);
 			this.m_cbSystemEventFailure.TabIndex = 3;
@@ -621,10 +635,11 @@ namespace PC_Setting
 			// 
 			// m_cbPolicyChangeSuccess
 			// 
+			this.m_cbPolicyChangeSuccess.Anchor = System.Windows.Forms.AnchorStyles.Left;
 			this.m_cbPolicyChangeSuccess.AutoSize = true;
 			this.m_cbPolicyChangeSuccess.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
 			this.m_cbPolicyChangeSuccess.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
-			this.m_cbPolicyChangeSuccess.Location = new System.Drawing.Point(418, 10);
+			this.m_cbPolicyChangeSuccess.Location = new System.Drawing.Point(418, 11);
 			this.m_cbPolicyChangeSuccess.Name = "m_cbPolicyChangeSuccess";
 			this.m_cbPolicyChangeSuccess.Size = new System.Drawing.Size(50, 19);
 			this.m_cbPolicyChangeSuccess.TabIndex = 2;
@@ -633,10 +648,11 @@ namespace PC_Setting
 			// 
 			// m_cbPolicyChangeFailure
 			// 
+			this.m_cbPolicyChangeFailure.Anchor = System.Windows.Forms.AnchorStyles.Left;
 			this.m_cbPolicyChangeFailure.AutoSize = true;
 			this.m_cbPolicyChangeFailure.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
 			this.m_cbPolicyChangeFailure.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
-			this.m_cbPolicyChangeFailure.Location = new System.Drawing.Point(498, 10);
+			this.m_cbPolicyChangeFailure.Location = new System.Drawing.Point(498, 11);
 			this.m_cbPolicyChangeFailure.Name = "m_cbPolicyChangeFailure";
 			this.m_cbPolicyChangeFailure.Size = new System.Drawing.Size(50, 19);
 			this.m_cbPolicyChangeFailure.TabIndex = 3;
@@ -685,10 +701,11 @@ namespace PC_Setting
 			// 
 			// m_cbProcessTrackingSuccess
 			// 
+			this.m_cbProcessTrackingSuccess.Anchor = System.Windows.Forms.AnchorStyles.Left;
 			this.m_cbProcessTrackingSuccess.AutoSize = true;
 			this.m_cbProcessTrackingSuccess.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
 			this.m_cbProcessTrackingSuccess.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
-			this.m_cbProcessTrackingSuccess.Location = new System.Drawing.Point(418, 10);
+			this.m_cbProcessTrackingSuccess.Location = new System.Drawing.Point(418, 11);
 			this.m_cbProcessTrackingSuccess.Name = "m_cbProcessTrackingSuccess";
 			this.m_cbProcessTrackingSuccess.Size = new System.Drawing.Size(50, 19);
 			this.m_cbProcessTrackingSuccess.TabIndex = 2;
@@ -697,10 +714,11 @@ namespace PC_Setting
 			// 
 			// m_cbProcessTrackingFailure
 			// 
+			this.m_cbProcessTrackingFailure.Anchor = System.Windows.Forms.AnchorStyles.Left;
 			this.m_cbProcessTrackingFailure.AutoSize = true;
 			this.m_cbProcessTrackingFailure.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
 			this.m_cbProcessTrackingFailure.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
-			this.m_cbProcessTrackingFailure.Location = new System.Drawing.Point(498, 10);
+			this.m_cbProcessTrackingFailure.Location = new System.Drawing.Point(498, 11);
 			this.m_cbProcessTrackingFailure.Name = "m_cbProcessTrackingFailure";
 			this.m_cbProcessTrackingFailure.Size = new System.Drawing.Size(50, 19);
 			this.m_cbProcessTrackingFailure.TabIndex = 3;
@@ -801,8 +819,7 @@ namespace PC_Setting
 			// 
 			// EventAuditControl
 			// 
-			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
-			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
 			this.BackColor = PC_Setting.ColorRGB.Bg_Base;
 			this.Controls.Add(this.tlpMain);
 			this.Name = "EventAuditControl";
