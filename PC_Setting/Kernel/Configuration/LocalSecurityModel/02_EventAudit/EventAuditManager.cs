@@ -1,9 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.IO;
-using System.Linq;
-using System.Text;
+using System.Runtime.InteropServices;
 
 namespace PC_Setting
 {
@@ -56,117 +54,65 @@ namespace PC_Setting
 		}
 		#endregion
 
+		#region native
+		[StructLayout(LayoutKind.Sequential)]
+		private struct AUDIT_POLICY_INFORMATION
+		{
+			public Guid AuditSubCategoryGuid;
+			public uint AuditingInformation;
+			public Guid AuditCategoryGuid;
+		}
+
+		private const uint POLICY_AUDIT_EVENT_SUCCESS = 0x1;
+		private const uint POLICY_AUDIT_EVENT_FAILURE = 0x2;
+
+		[DllImport("advapi32.dll", SetLastError = true)]
+		[return: MarshalAs(UnmanagedType.U1)]
+		private static extern bool AuditQuerySystemPolicy(Guid[] pSubCategoryGuids, uint dwPolicyCount, out IntPtr ppAuditPolicy);
+
+		[DllImport("advapi32.dll")]
+		private static extern void AuditFree(IntPtr buffer);
+		#endregion
+
 		#region class private
 		/// <summary>
-		/// 
+		/// 범주 값을 대표하는 서브카테고리 GUID (OS 언어와 무관)
 		/// </summary>
-		//private bool ConvertAuditType(string sName, out eEventAudit type)
-		//{
-		//	foreach (eEventAudit item in Enum.GetValues(typeof(eEventAudit)))
-		//	{
-		//		string sKRName = GetAuditKRName(item);
-
-		//		if (sKRName.Trim().Equals(sName.Trim()))        //if (sKRName.Contains(sName))
-		//		{
-		//			type = item;
-
-		//			return true;
-		//		}
-		//	}
-
-		//	type = eEventAudit.AuditObjectAccess;
-
-		//	return false;
-		//}
-		private List<string> GetSubCategoryList(
-			eEventAudit type)
+		/// <remarks>
+		/// 기존에는 auditpol /get /category:* 의 한글 출력에서 범주명(계정 관리 등)이 포함된 줄마다
+		/// 값을 덮어써서, 범주명이 포함된 "마지막 줄"의 서브카테고리 값이 범주 값이 되었다.
+		/// 한글 Windows에서의 결과를 그대로 유지하기 위해 그 서브카테고리를 GUID로 직접 읽는다.
+		/// DS 액세스 / 세부 추적은 범주명이 포함된 서브카테고리 줄이 없어 항상 0이었으므로 그대로 둔다.
+		/// </remarks>
+		private string GetAuditSubCategoryGuid(eEventAudit type)
 		{
-			List<string> list =
-				new List<string>();
-
 			switch (type)
 			{
-				case eEventAudit.AuditObjectAccess:
-
-					list.Add("파일 시스템");
-					list.Add("레지스트리");
-					list.Add("커널 개체");
-
-					break;
-
 				case eEventAudit.AuditAccountManage:
-
-					list.Add("사용자 계정 관리");
-					list.Add("보안 그룹 관리");
-
-					break;
+					return "{0CCE9235-69AE-11D9-BED3-505054503030}";   //사용자 계정 관리
 
 				case eEventAudit.AuditAccountLogon:
-
-					list.Add("자격 증명 유효성 검사");
-
-					break;
-
-				case eEventAudit.AuditPrivilegeUse:
-
-					list.Add("민감한 권한 사용");
-
-					break;
-
-				case eEventAudit.AuditDSAccess:
-
-					list.Add("디렉터리 서비스 액세스");
-
-					break;
-
-				case eEventAudit.AuditSystemEvents:
-
-					list.Add("보안 상태 변경");
-					list.Add("시스템 무결성");
-
-					break;
+					return "{0CCE9241-69AE-11D9-BED3-505054503030}";   //기타 계정 로그온 이벤트
 
 				case eEventAudit.AuditLogonEvents:
-
-					list.Add("로그온");
-					list.Add("로그오프");
-
-					break;
+					return "{0CCE921C-69AE-11D9-BED3-505054503030}";   //기타 로그온/로그오프 이벤트
 
 				case eEventAudit.AuditPolicyChange:
+					return "{0CCE9234-69AE-11D9-BED3-505054503030}";   //기타 정책 변경 이벤트
 
-					list.Add("감사 정책 변경");
+				case eEventAudit.AuditSystemEvents:
+					return "{0CCE9214-69AE-11D9-BED3-505054503030}";   //기타 시스템 이벤트
 
-					break;
+				case eEventAudit.AuditObjectAccess:
+					return "{0CCE9227-69AE-11D9-BED3-505054503030}";   //기타 개체 액세스 이벤트
 
+				case eEventAudit.AuditPrivilegeUse:
+					return "{0CCE9228-69AE-11D9-BED3-505054503030}";   //중요한 권한 사용
+
+				//N/A (기존에도 항상 0)
+				case eEventAudit.AuditDSAccess:
 				case eEventAudit.AuditProcessTracking:
-
-					list.Add("프로세스 생성");
-
-					break;
-			}
-
-			return list;
-		}
-		/// <summary>
-		/// 
-		/// </summary>
-		private string GetAuditKRName(eEventAudit type)
-		{
-			switch (type)
-			{
-				case eEventAudit.AuditAccountManage: return "계정 관리";
-				case eEventAudit.AuditAccountLogon: return "계정 로그온";
-				case eEventAudit.AuditLogonEvents: return "로그온";
-				case eEventAudit.AuditPolicyChange: return "정책 변경";
-				case eEventAudit.AuditSystemEvents: return "시스템 이벤트";
-
-
-				//N/A
-				case eEventAudit.AuditObjectAccess: return "개체 액세스";
-				case eEventAudit.AuditPrivilegeUse: return "권한 사용";
-				case eEventAudit.AuditDSAccess: return "DS 액세스";
-				case eEventAudit.AuditProcessTracking: return "세부 추적";
+					return string.Empty;
 			}
 
 			return string.Empty;
@@ -244,82 +190,51 @@ namespace PC_Setting
 
 			try
 			{
-				ProcessStartInfo psinfo = new ProcessStartInfo();
+				//auditpol 출력은 OS 언어(및 콘솔 코드 페이지)에 따라 지역화되므로 문자열 대신
+				//서브카테고리 GUID로 시스템 감사 정책을 직접 조회한다.
+				Dictionary<Guid, eEventAudit> guidMap = new Dictionary<Guid, eEventAudit>();
 
-				string windir = Environment.GetEnvironmentVariable("WinDir");
-				string sysnative = Path.Combine(windir, "Sysnative");
-				string system32 = Path.Combine(windir, "System32");
-
-				string auditPolPath = Directory.Exists(sysnative)
-						? Path.Combine(sysnative, "auditpol.exe")
-						: Path.Combine(system32, "auditpol.exe");
-
-				psinfo.FileName = auditPolPath;
-				psinfo.Arguments = "/get /category:*";
-
-				psinfo.RedirectStandardOutput = true;
-				psinfo.UseShellExecute = false;
-				psinfo.CreateNoWindow = true;
-				psinfo.StandardOutputEncoding = Encoding.GetEncoding(949);
-
-				using (Process proc = Process.Start(psinfo))
+				foreach (eEventAudit item in Enum.GetValues(typeof(eEventAudit)))
 				{
-					if (proc == null) return model;
+					string guid = GetAuditSubCategoryGuid(item);
+					if (string.IsNullOrEmpty(guid)) continue;
 
-					string output = proc.StandardOutput.ReadToEnd();
-					proc.WaitForExit();
+					guidMap[new Guid(guid)] = item;
+				}
 
-					if (string.IsNullOrEmpty(output) || output.Contains("사용법:"))
+				Guid[] guids = new Guid[guidMap.Count];
+				guidMap.Keys.CopyTo(guids, 0);
+
+				IntPtr buffer;
+				if (!AuditQuerySystemPolicy(guids, (uint)guids.Length, out buffer))
+				{
+					System.Diagnostics.Debug.WriteLine("AuditQuerySystemPolicy Error : " + Marshal.GetLastWin32Error());
+				}
+				else
+				{
+					try
 					{
-						ProcessStartInfo fallbackPsi = new ProcessStartInfo
-						{
-							FileName = auditPolPath,
-							Arguments = "/get /subcategory:*",
-							RedirectStandardOutput = true,
-							UseShellExecute = false,
-							CreateNoWindow = true,
-							StandardOutputEncoding = Encoding.GetEncoding(949)
-						};
+						int size = Marshal.SizeOf(typeof(AUDIT_POLICY_INFORMATION));
 
-						using (Process procSub = Process.Start(fallbackPsi))
+						for (int i = 0; i < guids.Length; i++)
 						{
-							output = procSub.StandardOutput.ReadToEnd();
-							procSub.WaitForExit();
+							AUDIT_POLICY_INFORMATION info = (AUDIT_POLICY_INFORMATION)Marshal.PtrToStructure(
+									new IntPtr(buffer.ToInt64() + (long)i * size), typeof(AUDIT_POLICY_INFORMATION));
+
+							eEventAudit type;
+							if (!guidMap.TryGetValue(info.AuditSubCategoryGuid, out type)) continue;
+
+							//기존 값 체계 유지 : 성공 = 2 / 실패 = 1 / 성공 + 실패 = 3
+							int val = 0;
+							if ((info.AuditingInformation & POLICY_AUDIT_EVENT_SUCCESS) != 0) val |= 2;
+							if ((info.AuditingInformation & POLICY_AUDIT_EVENT_FAILURE) != 0) val |= 1;
+
+							model.AuditItems[type] = val;
 						}
 					}
-
-					string[] lines = output.Split(new[] { "\r\n", "\n" }, StringSplitOptions.RemoveEmptyEntries);
-
-					var sortedTypes = Enum.GetValues(typeof(eEventAudit))
-							.Cast<eEventAudit>()
-							.OrderByDescending(t => GetAuditKRName(t).Length)
-							.ToList();
-
-					foreach (string rawLine in lines)
+					finally
 					{
-						string line = rawLine.Trim();
-
-						foreach (eEventAudit type in sortedTypes)
-						{
-							string krName = GetAuditKRName(type);
-
-							//if (line.Contains("시스템") || line.Contains("System"))
-							//{
-
-							//	break;
-							//}
-
-							if (line.Contains(krName))
-							{
-								int val = 0;
-								if (line.Contains("성공")) val |= 2;
-								if (line.Contains("실패")) val |= 1;
-
-								model.AuditItems[type] = val;
-
-								break;
-							}
-						}
+						AuditFree(buffer);
 					}
 				}
 			}
