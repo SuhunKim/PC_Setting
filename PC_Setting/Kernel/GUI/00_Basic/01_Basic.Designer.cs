@@ -236,8 +236,7 @@ namespace PC_Setting
 			// 
 			// BasicControl
 			// 
-			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
-			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
 			this.BackColor = PC_Setting.ColorRGB.Bg_Base;
 			this.Controls.Add(this.pnlGridContainer);
 			this.Controls.Add(this.pnlTopCard);
