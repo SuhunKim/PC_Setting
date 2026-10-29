@@ -2,7 +2,6 @@
 using System.Text;
 using System.Windows.Forms;
 using System.Drawing;
-using APS.FORM.SHEET;
 
 namespace Kornic.BlockControlFoundation
 {
@@ -476,77 +475,6 @@ namespace Kornic.BlockControlFoundation
 		}
 
 
-		#region cross spread methods
-
-		public delegate void ReloadSpreadText(APSSheet sheet, int row, int col, int rowCount, int colCount, string sData);
-		/// <summary>
-		/// 
-		/// </summary>
-		public static void SheetTextCrossThread(APSSheet sheet, int row, int col, int rowCount, int colCount, string sData)
-		{
-			try
-			{
-				if (sheet.InvokeRequired)
-				{
-					ReloadSpreadText reload = new ReloadSpreadText(SheetTextCrossThread);
-					sheet.Invoke(reload, new object[] { sheet, row, col, rowCount, colCount, sData });
-				}
-				else
-				{
-					sheet.SetClipValue(row, col, rowCount, colCount, sData);
-				}
-			}
-			catch { }
-		}
-
-		public delegate void ReloadApsSheetCellType(APS.FORM.SHEET.APSSheet sheet, int iRow, int iCol, APS.FORM.SHEET.eCellTypes cellType, object value, byte[] imageBuffer);
-		/// <summary>
-		/// 
-		/// </summary
-		public static void SpreadCellTypeCrossThread(APS.FORM.SHEET.APSSheet sheet, int iRow, int iCol, APS.FORM.SHEET.eCellTypes cellType, object value, byte[] imageBuffer)
-		{
-			try
-			{
-				if (sheet.InvokeRequired)
-				{
-					ReloadApsSheetCellType reload = new ReloadApsSheetCellType(SpreadCellTypeCrossThread);
-					sheet.Invoke(reload, new object[] { sheet, iRow, iCol, cellType, imageBuffer });
-				}
-				else
-				{
-					sheet.SetCellType(iRow, iCol, cellType, imageBuffer);
-
-				}
-			}
-			catch { }
-		}
-		
-		public delegate void ReloadApsSheetRow(APS.FORM.SHEET.APSSheet sheet, int irowCount);
-		/// <summary>
-		/// 
-		/// </summary>
-		public static void SpreadRowCountCrossThread(APS.FORM.SHEET.APSSheet sheet, int irowCount)
-		{
-			try
-			{
-				if (sheet.InvokeRequired)
-				{
-					ReloadApsSheetRow reload = new ReloadApsSheetRow(SpreadRowCountCrossThread);
-					sheet.Invoke(reload, new object[] { sheet, irowCount });
-				}
-				else
-				{
-					sheet.RowCount = irowCount;
-
-				}
-			}
-			catch { }
-		}
-
-
-
-
-		#endregion
 	}
 
 	
