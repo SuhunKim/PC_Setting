@@ -38,18 +38,6 @@
     <ApplicationIcon>PC-Setting.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="APS.FORM.SHEET">
-      <HintPath>..\..\..\..\자동화관련 프로그램\98. Driver\2025\FORM DLL\APS.FORM.SHEET.dll</HintPath>
-    </Reference>
-    <Reference Include="APS.ICON">
-      <HintPath>..\..\..\..\_Project\A6_IT_BRP\_source\1. CIM\SDC.A6.BIP.UV\_bin\APS.ICON.dll</HintPath>
-    </Reference>
-    <Reference Include="DotNetZip">
-      <HintPath>..\..\..\..\자동화관련 프로그램\98. Driver\2025\FORM DLL\DotNetZip.dll</HintPath>
-    </Reference>
-    <Reference Include="LocalSecurityEditor, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\packages\LocalSecurityEditor.1.0.0\lib\net472\LocalSecurityEditor.dll</HintPath>
-    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Activities" />
     <Reference Include="System.Core" />
@@ -66,15 +54,6 @@
     <Reference Include="UIAutomationClient" />
     <Reference Include="UIAutomationTypes" />
     <Reference Include="WindowsBase" />
-    <Reference Include="unvell.ReoGrid">
-      <HintPath>..\..\..\..\자동화관련 프로그램\98. Driver\2025\FORM DLL\unvell.ReoGrid.dll</HintPath>
-    </Reference>
-    <Reference Include="unvell.ReoGrid.resources">
-      <HintPath>..\..\..\..\자동화관련 프로그램\98. Driver\2025\FORM DLL\2.3.0.1\it\unvell.ReoGrid.resources.dll</HintPath>
-    </Reference>
-    <Reference Include="unvell.ReoScript">
-      <HintPath>..\..\..\..\자동화관련 프로그램\98. Driver\2025\FORM DLL\unvell.ReoScript.dll</HintPath>
-    </Reference>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Kernel\Configuration\ActiveMenuManager\ActiveMenuManager.cs" />

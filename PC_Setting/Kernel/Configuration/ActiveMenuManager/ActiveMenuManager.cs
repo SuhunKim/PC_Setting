@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Xml.Linq;
-using static unvell.Common.Win32Lib.Win32;
 
 namespace PC_Setting
 {
@@ -157,9 +156,9 @@ namespace PC_Setting
 			var pwdCfg = new MenuConfig { MenuId = "PasswordPolicy", UseScore = true, Enable = true, AllowRefresh = true, AllowEdit = true };
 			pwdCfg.Options.Add("MinLen", true);
 			pwdCfg.Options.Add("Complexity", true);
-			pwdCfg.Options.Add("MaxAge", true);
-			pwdCfg.Options.Add("MinAge", true);
-			pwdCfg.Options.Add("History", true);
+			pwdCfg.Options.Add("MaxAge", false);
+			pwdCfg.Options.Add("MinAge", false);
+			pwdCfg.Options.Add("History", false);
 			Menus.Add("PasswordPolicy", pwdCfg);
 
 			// 4. 계정 정책 > 로컬 계정
@@ -170,11 +169,13 @@ namespace PC_Setting
 			//Menus.Add("EventAudit", new MenuConfig { MenuId = "EventAudit", UseScore = true, Enable = true, AllowRefresh = true, AllowEdit = true });
 			// 5. 로컬 정책 > 감사 정책
 			var auditCfg = new MenuConfig { MenuId = "EventAudit", UseScore = true, Enable = true, AllowRefresh = true, AllowEdit = true };
-			// 감사 정책 9개 항목에 대한 검사 활성화 여부 기본값 (true) 세팅
+			// 감사 정책 9개 항목의 검사 활성화 기본값. 배포용 Config.xml과 동일하게 유지한다
+			// (Config.xml 없이 exe만 배포해도 같은 기준으로 점검되도록).
 			string[] auditKeys = { "AuditObjectAccess", "AuditAccountManage", "AuditAccountLogon", "AuditPrivilegeUse", "AuditDSAccess", "AuditLogonEvents", "AuditSystemEvents", "AuditPolicyChange", "AuditProcessTracking" };
+			var auditDefaultOn = new HashSet<string> { "AuditAccountManage", "AuditAccountLogon", "AuditLogonEvents", "AuditSystemEvents", "AuditPolicyChange" };
 			foreach (string key in auditKeys)
 			{
-				auditCfg.Options.Add(key, true);
+				auditCfg.Options.Add(key, auditDefaultOn.Contains(key));
 			}
 			Menus.Add("EventAudit", auditCfg);
 
