@@ -133,11 +133,11 @@ namespace PC_Setting
 				ApplyConfigOptionEnabling();
 
 				// 활성 유무 상태를 고려한 상용 규격 보안 합격 조건 검증 처리 후 하이라이트 매핑
-				SetStatusLabel(lblMinLenStatus, pwdData.MinPasswordLength == 8, pnlMinLen.Enabled);
+				SetStatusLabel(lblMinLenStatus, pwdData.IsMinLengthSecure, pnlMinLen.Enabled);
 				SetStatusLabel(lblComplexityStatus, pwdData.PasswordComplexityEnabled, pnlComplexity.Enabled);
-				SetStatusLabel(lblMaxAgeStatus, pwdData.MaxPasswordAge > 0 && pwdData.MaxPasswordAge <= 90, pnlMaxAge.Enabled);
-				SetStatusLabel(lblMinAgeStatus, pwdData.MinPasswordAge >= 1, pnlMinAge.Enabled);
-				SetStatusLabel(lblHistoryStatus, pwdData.PasswordHistoryCount >= 1, pnlHistory.Enabled);
+				SetStatusLabel(lblMaxAgeStatus, pwdData.IsMaxAgeSecure, pnlMaxAge.Enabled);
+				SetStatusLabel(lblMinAgeStatus, pwdData.IsMinAgeSecure, pnlMinAge.Enabled);
+				SetStatusLabel(lblHistoryStatus, pwdData.IsHistorySecure, pnlHistory.Enabled);
 			}
 			catch (Exception ex)
 			{
