@@ -19,6 +19,8 @@
 		{
 			this.tlpMain = new System.Windows.Forms.TableLayoutPanel();
 			this.pnlSecurity = new System.Windows.Forms.Panel();
+			this.lblV3Name = new System.Windows.Forms.Label();
+			this.lblEPSName = new System.Windows.Forms.Label();
 			this.lblV3Status = new System.Windows.Forms.Label();
 			this.lblTitleV3 = new System.Windows.Forms.Label();
 			this.lblEPSStatus = new System.Windows.Forms.Label();
@@ -81,6 +83,8 @@
 			// pnlSecurity
 			// 
 			this.pnlSecurity.BackColor = PC_Setting.ColorRGB.Bg_Card;
+			this.pnlSecurity.Controls.Add(this.lblV3Name);
+			this.pnlSecurity.Controls.Add(this.lblEPSName);
 			this.pnlSecurity.Controls.Add(this.lblV3Status);
 			this.pnlSecurity.Controls.Add(this.lblTitleV3);
 			this.pnlSecurity.Controls.Add(this.lblEPSStatus);
@@ -95,9 +99,29 @@
 			this.pnlSecurity.Name = "pnlSecurity";
 			this.pnlSecurity.Size = new System.Drawing.Size(319, 232);
 			this.pnlSecurity.TabIndex = 2;
-			// 
+			//
+			// lblV3Name
+			//
+			this.lblV3Name.AutoEllipsis = true;
+			this.lblV3Name.Font = new System.Drawing.Font("맑은 고딕", 8F);
+			this.lblV3Name.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
+			this.lblV3Name.Location = new System.Drawing.Point(100, 182);
+			this.lblV3Name.Name = "lblV3Name";
+			this.lblV3Name.Size = new System.Drawing.Size(215, 18);
+			this.lblV3Name.TabIndex = 10;
+			//
+			// lblEPSName
+			//
+			this.lblEPSName.AutoEllipsis = true;
+			this.lblEPSName.Font = new System.Drawing.Font("맑은 고딕", 8F);
+			this.lblEPSName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
+			this.lblEPSName.Location = new System.Drawing.Point(100, 137);
+			this.lblEPSName.Name = "lblEPSName";
+			this.lblEPSName.Size = new System.Drawing.Size(215, 18);
+			this.lblEPSName.TabIndex = 9;
+			//
 			// lblV3Status
-			// 
+			//
 			this.lblV3Status.AutoSize = true;
 			this.lblV3Status.Font = new System.Drawing.Font("맑은 고딕", 10F, System.Drawing.FontStyle.Bold);
 			this.lblV3Status.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
@@ -507,6 +531,8 @@
 		private System.Windows.Forms.Label lblTitleFDesk;
 		private System.Windows.Forms.Label lblFDeskStatus;
 		private System.Windows.Forms.Label lblFDeskVer;
+		private System.Windows.Forms.Label lblV3Name;
+		private System.Windows.Forms.Label lblEPSName;
 		private System.Windows.Forms.Label lblV3Status;
 		private System.Windows.Forms.Label lblTitleV3;
 		private System.Windows.Forms.Label lblEPSStatus;

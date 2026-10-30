@@ -77,8 +77,10 @@ namespace PC_Setting
 		/// <summary>
 		/// 
 		/// </summary>
-		private bool isInstalled(string fileName)
+		private List<string> FindInstalledPrograms(string fileName)
 		{
+			List<string> found = new List<string>();
+
 			// 64비트 프로세스는 기본 뷰에서 32비트 프로그램이 보이지 않으므로 WOW6432Node 경로도 함께 확인한다
 			string[] registryPaths = {
 				@"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall",
@@ -97,14 +99,15 @@ namespace PC_Setting
 						{
 							var displayName = subkey?.GetValue("DisplayName") as string;
 
-							if (!string.IsNullOrEmpty(displayName) && displayName.Contains(fileName))
-								return true;
+							if (!string.IsNullOrEmpty(displayName) && displayName.Contains(fileName)
+									&& !found.Contains(displayName))
+								found.Add(displayName);
 						}
 					}
 				}
 			}
 
-			return false;
+			return found;
 		}
 		/// <summary>
 		/// 
@@ -218,9 +221,14 @@ namespace PC_Setting
 			m_pcinfo.OSVersion = GetWindowsVersion();
 			m_pcinfo.MacAddress = GetMacAddress();
 
-			m_pcinfo.IsFDeskInstalled = isInstalled("fDesk");
-			m_pcinfo.IsEPSInstalled = isInstalled("EPS");
-			m_pcinfo.IsV3Installed = isInstalled("V3");
+			// 판정은 DisplayName.Contains(키워드) 그대로 두고, 일치한 프로그램 이름을 함께 보관해 화면에 표시한다
+			m_pcinfo.IsFDeskInstalled = FindInstalledPrograms("fDesk").Count > 0;
+
+			m_pcinfo.EPSPrograms = FindInstalledPrograms("EPS");
+			m_pcinfo.IsEPSInstalled = m_pcinfo.EPSPrograms.Count > 0;
+
+			m_pcinfo.V3Programs = FindInstalledPrograms("V3");
+			m_pcinfo.IsV3Installed = m_pcinfo.V3Programs.Count > 0;
 
 			if (m_pcinfo.IsFDeskInstalled)
 			{

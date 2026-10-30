@@ -42,6 +42,18 @@ namespace PC_Setting
 			get;
 			set;
 		}
+		/// <summary>EPS 키워드에 일치한 설치 프로그램 이름</summary>
+		public List<string> EPSPrograms
+		{
+			get;
+			set;
+		} = new List<string>();
+		/// <summary>V3 키워드에 일치한 설치 프로그램 이름</summary>
+		public List<string> V3Programs
+		{
+			get;
+			set;
+		} = new List<string>();
 		public clWindowsUpdateInfo Updateinfo
 		{
 			get; set;
