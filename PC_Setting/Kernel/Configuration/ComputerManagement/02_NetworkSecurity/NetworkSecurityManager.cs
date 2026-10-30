@@ -1,5 +1,6 @@
 ﻿using Microsoft.Win32;   
 using System;
+using System.Collections.Generic;
 using System.Management;
 
 namespace PC_Setting
@@ -44,17 +45,25 @@ namespace PC_Setting
 			try
 			{
 				// 1. 디폴트 공유 폴더 검사
-				using (ManagementObjectSearcher searcher = new ManagementObjectSearcher("SELECT * FROM Win32_Share WHERE Name='C$' OR Name='D$' OR Name='ADMIN$'"))
+				// 관리 공유(ADMIN$, C$, D$ 등 모든 드라이브 공유)를 전부 찾는다.
+				// Type 2147483648 = 관리용 디스크 공유. IPC$(2147483651)와 사용자가 만든 공유는 제외된다.
+				List<string> adminShares = new List<string>();
+
+				using (ManagementObjectSearcher searcher = new ManagementObjectSearcher("SELECT Name FROM Win32_Share WHERE Type = 2147483648"))
 				{
-					var shares = searcher.Get();
-					model.PolicyMap[eNetworkPolicy.DefaultShareFolder] = new NetworkPolicyItem
-					{
-						DisplayName = "디폴트 공유 폴더",
-						CurrentValue = shares.Count > 0 ? "C$, D$ 등 공유 감지" : "제거됨 (안전)",
-						StandardValue = "기본 공유 제거 (IPC$ 제외)",
-						IsSecure = (shares.Count == 0)
-					};
+					foreach (ManagementObject share in searcher.Get())
+						adminShares.Add(Convert.ToString(share["Name"]));
 				}
+
+				adminShares.Sort(StringComparer.OrdinalIgnoreCase);
+
+				model.PolicyMap[eNetworkPolicy.DefaultShareFolder] = new NetworkPolicyItem
+				{
+					DisplayName = "디폴트 공유 폴더",
+					CurrentValue = adminShares.Count > 0 ? string.Join(", ", adminShares) + " 공유 감지" : "관리 공유 없음 (IPC$ 제외)",
+					StandardValue = "ADMIN$, C$, D$ 등 미 존재 (IPC$ 허용)",
+					IsSecure = (adminShares.Count == 0)
+				};
 
 				// 2. Null Session 차단 검사 (Registry)
 				string regPath = @"SYSTEM\CurrentControlSet\Control\LSA";
