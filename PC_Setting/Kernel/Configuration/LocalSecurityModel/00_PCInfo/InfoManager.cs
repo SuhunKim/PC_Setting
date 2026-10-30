@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Management;
 using System.Net.NetworkInformation;
 
 namespace PC_Setting
@@ -40,11 +41,27 @@ namespace PC_Setting
 			}
 		}
 
+		/// <summary>
+		/// Windows Update 카드의 고급 옵션 표시 문구
+		/// </summary>
+		public string UpdateAdvancedOptionToString
+		{
+			get
+			{
+				string state = m_pcinfo.IncludeMicrosoftProducts.HasValue
+						? (m_pcinfo.IncludeMicrosoftProducts.Value ? "포함" : "미포함")
+						: "확인 불가";
+
+				return "고급옵션" + Environment.NewLine +
+							 "- Microsoft 제품에 대한 업데이트 " + state;
+			}
+		}
+
 		#endregion
 
 		#region class initialize
 		/// <summary>
-		/// 
+		///
 		/// </summary>
 		public InfoManager()
 		{
@@ -183,6 +200,28 @@ namespace PC_Setting
 			{
 				List<string> macList = new List<string>();
 
+				// 물리 어댑터(PhysicalAdapter=True)만 조회해 Hyper-V/VirtualBox/Wi-Fi Direct/WAN Miniport 등 가상 어댑터를 제외한다
+				try
+				{
+					using (ManagementObjectSearcher searcher = new ManagementObjectSearcher(
+							"SELECT MACAddress FROM Win32_NetworkAdapter WHERE PhysicalAdapter = True AND MACAddress IS NOT NULL"))
+					{
+						foreach (ManagementObject adapter in searcher.Get())
+						{
+							string wmiMac = Convert.ToString(adapter["MACAddress"]).Replace(':', '-').ToUpperInvariant();
+							if (!string.IsNullOrEmpty(wmiMac) && !macList.Contains(wmiMac))
+								macList.Add(wmiMac);
+						}
+					}
+
+					return macList;
+				}
+				catch (Exception)
+				{
+					// WMI 조회에 실패하면 아래 NetworkInterface 방식(가상 어댑터 포함)으로 대체한다
+					macList.Clear();
+				}
+
 				foreach (NetworkInterface nic in NetworkInterface.GetAllNetworkInterfaces())
 				{
 					// 이더넷이나 무선랜이면서, MAC 주소가 비어있지 않은 경우만
@@ -226,6 +265,9 @@ namespace PC_Setting
 			{
 				m_pcinfo.FDeskVersion = GetVersion("fDesk");
 			}
+
+			LoadWindowsUpdateSettings();
+
 			return m_pcinfo;
 		}
 		/// <summary>
@@ -237,6 +279,9 @@ namespace PC_Setting
 			{
 				WindowsUpdateChecker checker = new WindowsUpdateChecker();
 				m_pcinfo.Updateinfo = checker.CheckUpdates();
+
+				// 검색이 끝나면 OS의 마지막 검색 성공 시각이 갱신되므로 다시 읽는다
+				LoadWindowsUpdateSettings();
 
 				return m_pcinfo.Updateinfo;
 			}
@@ -253,7 +298,11 @@ namespace PC_Setting
 		{
 			string statusText;
 
-			if (!info.IsSuccess)
+			if (info == null)
+			{
+				statusText = "업데이트 확인 필요";
+			}
+			else if (!info.IsSuccess)
 			{
 				statusText = "확인 실패";
 			}
@@ -266,10 +315,68 @@ namespace PC_Setting
 				statusText = info.UpdateCount + "개의 업데이트 필요";
 			}
 
-			string timeText = FormatLastCheckTime(DateTime.Now);
+			// 이 PC(Windows Update)가 실제로 마지막 검색에 성공한 시각을 표시한다
+			string timeText = FormatLastCheckTime(m_pcinfo.LastSearchSuccessTime);
 
 			return statusText + Environment.NewLine +
 						 "마지막으로 확인한 날짜 : " + timeText;
+		}
+
+		/// <summary>
+		/// Windows Update의 마지막 검색 성공 시각과 고급 옵션
+		/// "Windows 업데이트 시 다른 Microsoft 제품 업데이트 받기" 상태를 조회한다.
+		/// </summary>
+		private void LoadWindowsUpdateSettings()
+		{
+			m_pcinfo.LastSearchSuccessTime = DateTime.MinValue;
+			m_pcinfo.IncludeMicrosoftProducts = null;
+
+			try
+			{
+				Type autoUpdateType = Type.GetTypeFromProgID("Microsoft.Update.AutoUpdate");
+				if (autoUpdateType != null)
+				{
+					dynamic autoUpdate = Activator.CreateInstance(autoUpdateType);
+					object lastSearch = autoUpdate.Results.LastSearchSuccessDate;
+
+					// 검색 이력이 없으면 값이 비어 있거나 DateTime이 아닌 값(VT_EMPTY)으로 온다
+					// WUA가 돌려주는 시각은 Kind가 Unspecified인 UTC 값이다 (이벤트 로그와 9시간 차이로 확인)
+					if (lastSearch is DateTime)
+						m_pcinfo.LastSearchSuccessTime = DateTime.SpecifyKind((DateTime)lastSearch, DateTimeKind.Utc).ToLocalTime();
+				}
+			}
+			catch (Exception ex)
+			{
+				System.Diagnostics.Debug.WriteLine("LastSearchSuccessDate Error : " + ex.Message);
+			}
+
+			try
+			{
+				// Microsoft Update 서비스가 자동 업데이트(AU)에 등록되어 있으면 "Microsoft 제품 업데이트 포함"이 켜진 상태다
+				const string MicrosoftUpdateServiceId = "7971f918-a847-4430-9279-4a52d1efe18d";
+
+				Type serviceManagerType = Type.GetTypeFromProgID("Microsoft.Update.ServiceManager");
+				if (serviceManagerType != null)
+				{
+					dynamic serviceManager = Activator.CreateInstance(serviceManagerType);
+					bool included = false;
+
+					foreach (dynamic service in serviceManager.Services)
+					{
+						if (string.Equals((string)service.ServiceID, MicrosoftUpdateServiceId, StringComparison.OrdinalIgnoreCase))
+						{
+							included = (bool)service.IsRegisteredWithAU;
+							break;
+						}
+					}
+
+					m_pcinfo.IncludeMicrosoftProducts = included;
+				}
+			}
+			catch (Exception ex)
+			{
+				System.Diagnostics.Debug.WriteLine("MicrosoftUpdateService Error : " + ex.Message);
+			}
 		}
 		private string FormatLastCheckTime(DateTime dt)
 		{

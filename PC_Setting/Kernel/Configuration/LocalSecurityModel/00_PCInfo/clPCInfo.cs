@@ -51,6 +51,18 @@ namespace PC_Setting
 			get;
 			set;
 		}
+		/// <summary>Windows Update가 마지막으로 검색에 성공한 시각(로컬). 알 수 없으면 DateTime.MinValue</summary>
+		public DateTime LastSearchSuccessTime
+		{
+			get;
+			set;
+		}
+		/// <summary>고급 옵션 "다른 Microsoft 제품 업데이트 받기" 상태. 조회 실패 시 null</summary>
+		public bool? IncludeMicrosoftProducts
+		{
+			get;
+			set;
+		}
 		#endregion
 
 		#region class initialize
