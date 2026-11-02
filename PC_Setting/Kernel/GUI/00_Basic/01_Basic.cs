@@ -206,8 +206,19 @@ namespace PC_Setting
 					clPasswordPolicy data = PasswordPolicyManager.GetPasswordPolicy();  //GetCurrentStatus();
 					if (!(data is null))	//.PasswordComplexityEnabled != null ||data.MinPasswordLength >=0 )
 					{
-						AddRow(data.PasswordComplexityEnabled, "암호 정책", "암호는 복잡성을 만족해야 함");
-						AddRow(data.MinPasswordLength==8, "암호 정책", "최소 암호 길이"); //kvp.Value.DisplayName ?? kvp.Key.ToString());
+						// 암호 정책 화면과 동일하게 Config.xml 옵션이 켜진 항목만 점수에 반영한다
+						MenuConfig pwdCfg = ActiveMenuManager.Instance.GetConfig("PasswordPolicy");
+
+						if (pwdCfg.IsOptionOn("Complexity", true))
+							AddRow(data.PasswordComplexityEnabled, "암호 정책", "암호는 복잡성을 만족해야 함");
+						if (pwdCfg.IsOptionOn("MinLen", true))
+							AddRow(data.IsMinLengthSecure, "암호 정책", "최소 암호 길이");
+						if (pwdCfg.IsOptionOn("MaxAge", false))
+							AddRow(data.IsMaxAgeSecure, "암호 정책", "최대 암호 사용 기간");
+						if (pwdCfg.IsOptionOn("MinAge", false))
+							AddRow(data.IsMinAgeSecure, "암호 정책", "최소 암호 사용 기간");
+						if (pwdCfg.IsOptionOn("History", false))
+							AddRow(data.IsHistorySecure, "암호 정책", "최근 암호 기억");
 
 
 
@@ -331,15 +342,11 @@ namespace PC_Setting
 
 		}
 
+		/// <summary>
+		/// 메뉴 진입 시 MainForm이 IMenuPage.OnMenuSelected()로 호출하는 base 구현이
+		/// RefreshData()를 부르므로, 대시보드 갱신은 여기서 수행한다.
+		/// </summary>
 		public override void RefreshData()
-		{
-			//ExcuteRefresh();
-		}
-
-		#endregion
-
-		#region class public
-		public void OnMenuSelected()
 		{
 			ExcuteRefresh();
 		}
@@ -348,7 +355,7 @@ namespace PC_Setting
 
 		#region class event
 
-		private void OnRefreshClick(object sender, EventArgs e)
+		protected override void OnRefreshClick(object sender, EventArgs e)
 		{
 			ExcuteRefresh();
 		}

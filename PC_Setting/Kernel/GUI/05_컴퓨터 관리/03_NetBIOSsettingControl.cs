@@ -111,14 +111,7 @@ namespace PC_Setting
 
 		#region class event 
 		/// <summary>
-		/// 
-		/// </summary>
-		public void OnMenuSelected()
-		{
-			RefreshData();
-		}
-		/// <summary>
-		/// 
+		///
 		/// </summary>
 		protected override void OnRefreshClick(object sender, EventArgs e)
 		{

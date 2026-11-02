@@ -30,7 +30,17 @@ namespace PC_Setting
 		#endregion
 
 		#region class public
+		/// <summary>최소 암호 길이: 8자 이상이면 안전</summary>
+		public bool IsMinLengthSecure { get { return MinPasswordLength >= 8; } }
 
+		/// <summary>최대 암호 사용 기간: 1~90일(0은 만료 없음)이면 안전</summary>
+		public bool IsMaxAgeSecure { get { return MaxPasswordAge > 0 && MaxPasswordAge <= 90; } }
+
+		/// <summary>최소 암호 사용 기간: 1일 이상이면 안전</summary>
+		public bool IsMinAgeSecure { get { return MinPasswordAge >= 1; } }
+
+		/// <summary>최근 암호 기억: 1개 이상이면 안전</summary>
+		public bool IsHistorySecure { get { return PasswordHistoryCount >= 1; } }
 		#endregion
 	}
 	public class CompareResult
