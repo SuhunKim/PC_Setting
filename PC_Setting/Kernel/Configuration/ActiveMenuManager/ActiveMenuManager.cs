@@ -18,6 +18,14 @@ namespace PC_Setting
 		/// </summary>
 		public Dictionary<string, bool> Options { get; set; } = new Dictionary<string, bool>();
 
+		/// <summary>
+		/// 하위 옵션의 사용 여부. 키가 없으면 defaultValue를 반환한다.
+		/// </summary>
+		public bool IsOptionOn(string key, bool defaultValue)
+		{
+			bool value;
+			return Options != null && Options.TryGetValue(key, out value) ? value : defaultValue;
+		}
 	}
 	public class ActiveMenuManager
 	{

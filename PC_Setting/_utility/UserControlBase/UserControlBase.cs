@@ -81,6 +81,37 @@ namespace PC_Setting
 		#endregion
 
 		#region class private
+		private Label m_lblAdminRequired;
+
+		/// <summary>
+		/// 관리자 권한이 없어 정보를 조회할 수 없는 메뉴의 화면 상단에 안내 문구를 표시/숨김한다.
+		/// </summary>
+		protected void ShowAdminRequiredBanner(bool show)
+		{
+			if (m_lblAdminRequired == null)
+			{
+				if (!show) return;
+
+				m_lblAdminRequired = new Label
+				{
+					Text = AdminHelper.AdminRequiredMessage,
+					Font = new Font("맑은 고딕", 9.5F, FontStyle.Bold),
+					ForeColor = ColorRGB.C_RED,
+					BackColor = ColorRGB.Bg_Base,
+					AutoSize = false,
+					Dock = DockStyle.Top,
+					Height = 40,
+					Padding = new Padding(24, 10, 24, 0)
+				};
+				this.Controls.Add(m_lblAdminRequired);
+			}
+
+			m_lblAdminRequired.Visible = show;
+
+			// Dock 배치는 z-order가 가장 뒤(인덱스가 큰) 컨트롤부터 처리되므로, 맨 뒤로 보내야
+			// 안내 문구가 위쪽을 먼저 차지하고 Fill 컨트롤이 나머지 영역을 사용한다
+			if (show) m_lblAdminRequired.SendToBack();
+		}
 
 		protected Panel CreatePageHeader(string title, string subtitle, bool showRefresh, bool showApply, EventHandler onRefresh, EventHandler onApply)
 		{

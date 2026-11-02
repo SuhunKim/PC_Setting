@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
 using System.Windows.Forms;
@@ -174,22 +175,50 @@ namespace PC_Setting
 			return cfg.Enable && cfg.UseScore;
 		}
 
+		/// <summary>관리자 권한이 없어 조회하지 못해 집계에서 제외한 메뉴 이름</summary>
+		private readonly List<string> m_adminSkipped = new List<string>();
+
+		/// <summary>
+		/// 집계 대상 메뉴이면서 조회 가능한지 확인한다. secedit/감사 정책 조회가 필요한 메뉴는
+		/// 관리자 권한이 없으면 0/FAIL로 오판정되므로 집계에서 제외하고 안내 문구에 남긴다.
+		/// </summary>
+		private bool CanQueryOnDashboard(string menuId, string displayName)
+		{
+			if (!IsMenuCountedOnDashboard(menuId)) return false;
+			if (AdminHelper.IsAdministrator) return true;
+
+			m_adminSkipped.Add(displayName);
+			return false;
+		}
+
 		private void UpdateSecurityProgress()
 		{
 			m_totalItems = 0;
 			m_secureItems = 0;
+			m_adminSkipped.Clear();
 			if (m_dtSecurityStatus != null) m_dtSecurityStatus.Clear();
 
 			// 1. 암호 정책
 			try
 			{
-				if (PasswordPolicyManager != null && IsMenuCountedOnDashboard("PasswordPolicy"))
+				if (PasswordPolicyManager != null && CanQueryOnDashboard("PasswordPolicy", "암호 정책"))
 				{
 					clPasswordPolicy data = PasswordPolicyManager.GetPasswordPolicy();  //GetCurrentStatus();
 					if (!(data is null))	//.PasswordComplexityEnabled != null ||data.MinPasswordLength >=0 )
 					{
-						AddRow(data.PasswordComplexityEnabled, "암호 정책", "암호는 복잡성을 만족해야 함");
-						AddRow(data.MinPasswordLength==8, "암호 정책", "최소 암호 길이"); //kvp.Value.DisplayName ?? kvp.Key.ToString());
+						// 암호 정책 화면과 동일하게 Config.xml 옵션이 켜진 항목만 점수에 반영한다
+						MenuConfig pwdCfg = ActiveMenuManager.Instance.GetConfig("PasswordPolicy");
+
+						if (pwdCfg.IsOptionOn("Complexity", true))
+							AddRow(data.PasswordComplexityEnabled, "암호 정책", "암호는 복잡성을 만족해야 함");
+						if (pwdCfg.IsOptionOn("MinLen", true))
+							AddRow(data.IsMinLengthSecure, "암호 정책", "최소 암호 길이");
+						if (pwdCfg.IsOptionOn("MaxAge", false))
+							AddRow(data.IsMaxAgeSecure, "암호 정책", "최대 암호 사용 기간");
+						if (pwdCfg.IsOptionOn("MinAge", false))
+							AddRow(data.IsMinAgeSecure, "암호 정책", "최소 암호 사용 기간");
+						if (pwdCfg.IsOptionOn("History", false))
+							AddRow(data.IsHistorySecure, "암호 정책", "최근 암호 기억");
 
 
 
@@ -213,7 +242,7 @@ namespace PC_Setting
 			// 3. 감사 정책
 			try
 			{
-				if (EventAuditManager != null && IsMenuCountedOnDashboard("EventAudit"))
+				if (EventAuditManager != null && CanQueryOnDashboard("EventAudit", "감사 정책"))
 				{
 					var data = EventAuditManager.GetAuditPolicy();  //GetCurrentAuditPolicy();
 					if (!(data is null))
@@ -241,7 +270,7 @@ namespace PC_Setting
 			// 4. 사용자 권한 할당
 			try
 			{
-				if (PrivilegeRightsManager != null && IsMenuCountedOnDashboard("PrivilegeRight"))
+				if (PrivilegeRightsManager != null && CanQueryOnDashboard("PrivilegeRight", "사용자 권한 할당"))
 				{
 					var data = PrivilegeRightsManager.GetCurrentRights();
 					if (data?.RightsMap != null) foreach (var kvp in data.RightsMap)
@@ -300,6 +329,9 @@ namespace PC_Setting
 				if (lblScoreDetail != null)
 				{
 					lblScoreDetail.Text = string.Format("총 {0}개 점검 항목 중\n[정상 운영: {1}개]   [보안 취약: {2}개]", m_totalItems, m_secureItems, m_totalItems - m_secureItems);
+
+					if (m_adminSkipped.Count > 0)
+						lblScoreDetail.Text += "\n※ 관리자 권한이 필요해 집계에서 제외\n   (" + string.Join(", ", m_adminSkipped) + ")";
 				}
 			}
 			catch (Exception ex)
@@ -310,15 +342,11 @@ namespace PC_Setting
 
 		}
 
+		/// <summary>
+		/// 메뉴 진입 시 MainForm이 IMenuPage.OnMenuSelected()로 호출하는 base 구현이
+		/// RefreshData()를 부르므로, 대시보드 갱신은 여기서 수행한다.
+		/// </summary>
 		public override void RefreshData()
-		{
-			//ExcuteRefresh();
-		}
-
-		#endregion
-
-		#region class public
-		public void OnMenuSelected()
 		{
 			ExcuteRefresh();
 		}
@@ -327,7 +355,7 @@ namespace PC_Setting
 
 		#region class event
 
-		private void OnRefreshClick(object sender, EventArgs e)
+		protected override void OnRefreshClick(object sender, EventArgs e)
 		{
 			ExcuteRefresh();
 		}
