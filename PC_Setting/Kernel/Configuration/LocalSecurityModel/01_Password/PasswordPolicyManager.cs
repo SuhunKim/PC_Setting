@@ -207,19 +207,18 @@ namespace PC_Setting
 						clmodel.PasswordComplexityEnabled = GetIntValue(line) == 1;
 						m_PasswordPolicy.PasswordComplexityEnabled = clmodel.PasswordComplexityEnabled;
 					}
-					//else if (line.StartsWith("MaximumPasswordAge"))
-					//{
-					//	clmodel.MaxPasswordAge = GetIntValue(line);
-					//}
-					//else if (line.StartsWith("MinimumPasswordAge"))
-					//{
-					//	clmodel.MinPasswordAge = GetIntValue(line);
-					//}
-					//else if (line.StartsWith("PasswordHistorySize"))
-					//{
-					//	clmodel.PasswordHistoryCount =
-					//			GetIntValue(line);
-					//}
+					else if (line.StartsWith("MaximumPasswordAge"))  //최대 암호 사용 기간 (-1 = 만료 없음 → 0으로 표시)
+					{
+						clmodel.MaxPasswordAge = Math.Max(0, GetIntValue(line));
+					}
+					else if (line.StartsWith("MinimumPasswordAge"))  //최소 암호 사용 기간
+					{
+						clmodel.MinPasswordAge = Math.Max(0, GetIntValue(line));
+					}
+					else if (line.StartsWith("PasswordHistorySize"))  //최근 암호 기억
+					{
+						clmodel.PasswordHistoryCount = Math.Max(0, GetIntValue(line));
+					}
 				}
 			}
 			catch (Exception ex)
