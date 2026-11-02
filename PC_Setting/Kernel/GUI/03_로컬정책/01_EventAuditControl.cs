@@ -168,6 +168,19 @@ namespace PC_Setting
 			{
 				if (EventAuditManager == null) return;
 
+				// 관리자 권한이 없으면 AuditQuerySystemPolicy가 실패해 전부 감사 안 함(0)으로 보이므로, 안내만 하고 값을 갱신하지 않는다
+				ShowAdminRequiredBanner(!AdminHelper.IsAdministrator);
+				if (!AdminHelper.IsAdministrator)
+				{
+					ApplyConfigOptionEnabling();
+					foreach (AuditRow row in m_AuditRows.Values)
+					{
+						if (row.SuccessCheckBox != null) row.SuccessCheckBox.Checked = false;
+						if (row.FailureCheckBox != null) row.FailureCheckBox.Checked = false;
+					}
+					return;
+				}
+
 				clEventAudit model = EventAuditManager.GetAuditPolicy();
 				if (model == null) return;
 
@@ -225,6 +238,13 @@ namespace PC_Setting
 		{
 			try
 			{
+				// 조회하지 못한 값이 그대로 적용되지 않도록 관리자 권한이 없으면 적용하지 않는다
+				if (!AdminHelper.IsAdministrator)
+				{
+					MessageBox.Show("관리자 권한으로 실행해야 감사 정책을 적용할 수 있습니다.", "관리자 권한 필요", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+					return;
+				}
+
 				if (IsSecurityPolicyEditorRunning())
 				{
 					MessageBox.Show("로컬 보안 정책 창을 닫은 후 다시 시도해주세요.", "적용 불가", MessageBoxButtons.OK, MessageBoxIcon.Warning);
