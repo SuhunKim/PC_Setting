@@ -117,6 +117,15 @@ namespace PC_Setting
 			try
 			{
 				if (PrivilegeRightsManager == null) return;
+
+				// 관리자 권한이 없으면 secedit 내보내기가 실패해 목록이 비므로, 안내만 하고 표를 비운다
+				ShowAdminRequiredBanner(!AdminHelper.IsAdministrator);
+				if (!AdminHelper.IsAdministrator)
+				{
+					dgvRights.Rows.Clear();
+					return;
+				}
+
 				var privilegeData = PrivilegeRightsManager.GetCurrentRights();
 				if (privilegeData == null) return;
 

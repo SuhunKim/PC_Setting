@@ -75,6 +75,13 @@ namespace PC_Setting
 			{
 				if (PasswordPolicyManager == null) return;
 
+				// 조회하지 못한 값(0/꺼짐)이 그대로 적용되지 않도록 관리자 권한이 없으면 적용하지 않는다
+				if (!AdminHelper.IsAdministrator)
+				{
+					MessageBox.Show("관리자 권한으로 실행해야 암호 정책을 적용할 수 있습니다.", "관리자 권한 필요", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+					return;
+				}
+
 				// 설정에서 막아둔(비활성) 항목은 화면 값 대신 현재 시스템 값을 그대로 사용해
 				// SetPasswordPolicy가 해당 항목을 실질적으로 변경하지 않도록 한다.
 				clPasswordPolicy current = PasswordPolicyManager.GetPasswordPolicy();
@@ -117,6 +124,18 @@ namespace PC_Setting
 			{
 				if (PasswordPolicyManager == null) return;
 
+				// 관리자 권한이 없으면 secedit 조회가 실패해 0/꺼짐으로 보이므로, 안내만 하고 판정하지 않는다
+				ShowAdminRequiredBanner(!AdminHelper.IsAdministrator);
+				if (!AdminHelper.IsAdministrator)
+				{
+					SetStatusLabel(lblMinLenStatus, false, false);
+					SetStatusLabel(lblComplexityStatus, false, false);
+					SetStatusLabel(lblMaxAgeStatus, false, false);
+					SetStatusLabel(lblMinAgeStatus, false, false);
+					SetStatusLabel(lblHistoryStatus, false, false);
+					return;
+				}
+
 				clPasswordPolicy pwdData = PasswordPolicyManager.GetPasswordPolicy();
 				if (pwdData == null) return;
 
@@ -133,11 +152,11 @@ namespace PC_Setting
 				ApplyConfigOptionEnabling();
 
 				// 활성 유무 상태를 고려한 상용 규격 보안 합격 조건 검증 처리 후 하이라이트 매핑
-				SetStatusLabel(lblMinLenStatus, pwdData.MinPasswordLength == 8, pnlMinLen.Enabled);
+				SetStatusLabel(lblMinLenStatus, pwdData.IsMinLengthSecure, pnlMinLen.Enabled);
 				SetStatusLabel(lblComplexityStatus, pwdData.PasswordComplexityEnabled, pnlComplexity.Enabled);
-				SetStatusLabel(lblMaxAgeStatus, pwdData.MaxPasswordAge > 0 && pwdData.MaxPasswordAge <= 90, pnlMaxAge.Enabled);
-				SetStatusLabel(lblMinAgeStatus, pwdData.MinPasswordAge >= 1, pnlMinAge.Enabled);
-				SetStatusLabel(lblHistoryStatus, pwdData.PasswordHistoryCount >= 1, pnlHistory.Enabled);
+				SetStatusLabel(lblMaxAgeStatus, pwdData.IsMaxAgeSecure, pnlMaxAge.Enabled);
+				SetStatusLabel(lblMinAgeStatus, pwdData.IsMinAgeSecure, pnlMinAge.Enabled);
+				SetStatusLabel(lblHistoryStatus, pwdData.IsHistorySecure, pnlHistory.Enabled);
 			}
 			catch (Exception ex)
 			{
