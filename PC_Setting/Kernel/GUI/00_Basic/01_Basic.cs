@@ -321,15 +321,11 @@ namespace PC_Setting
 
 		}
 
+		/// <summary>
+		/// 메뉴 진입 시 MainForm이 IMenuPage.OnMenuSelected()로 호출하는 base 구현이
+		/// RefreshData()를 부르므로, 대시보드 갱신은 여기서 수행한다.
+		/// </summary>
 		public override void RefreshData()
-		{
-			//ExcuteRefresh();
-		}
-
-		#endregion
-
-		#region class public
-		public void OnMenuSelected()
 		{
 			ExcuteRefresh();
 		}
@@ -338,7 +334,7 @@ namespace PC_Setting
 
 		#region class event
 
-		private void OnRefreshClick(object sender, EventArgs e)
+		protected override void OnRefreshClick(object sender, EventArgs e)
 		{
 			ExcuteRefresh();
 		}
