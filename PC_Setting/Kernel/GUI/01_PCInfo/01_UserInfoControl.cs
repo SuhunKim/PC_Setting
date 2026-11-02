@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
 using System.Runtime.InteropServices;
@@ -15,6 +16,7 @@ namespace PC_Setting
 
 		private DateTime m_lastUpdateCheckTime;
 		private MainForm m_mainForm;
+		private readonly ToolTip m_toolTip = new ToolTip();
 		#endregion
 
 		#region class properties
@@ -54,6 +56,25 @@ namespace PC_Setting
 		#endregion
 
 		#region class private
+		/// <summary>
+		/// 설치 판정에 일치한 프로그램 이름을 표시한다. 여러 개면 첫 이름 + "외 N개"로 줄이고
+		/// 전체 목록은 마우스를 올렸을 때 툴팁으로 보여준다.
+		/// </summary>
+		private void ShowProgramNames(Label lbl, List<string> names)
+		{
+			string text = "";
+			string tip = "";
+
+			if (names != null && names.Count > 0)
+			{
+				text = names.Count == 1 ? names[0] : string.Format("{0} 외 {1}개", names[0], names.Count - 1);
+				tip = string.Join("\r\n", names);
+			}
+
+			SetLabelText(lbl, text);
+			m_toolTip.SetToolTip(lbl, tip);
+		}
+
 		// UI 스레드 안전 업데이트 및 설치 상태 텍스트 색상 처리 헬퍼
 		private void UpdateStatusLabel(Label lbl, bool isInstalled, string version = "")
 		{
@@ -155,7 +176,9 @@ namespace PC_Setting
 				SetLabelText(lblFDeskVer, pcinfo.IsFDeskInstalled ? pcinfo.FDeskVersion : "");
 
 				UpdateStatusLabel(lblEPSStatus, pcinfo.IsEPSInstalled);
+				ShowProgramNames(lblEPSName, pcinfo.EPSPrograms);
 				UpdateStatusLabel(lblV3Status, pcinfo.IsV3Installed);
+				ShowProgramNames(lblV3Name, pcinfo.V3Programs);
 			}
 			catch (Exception) { throw; }
 		}
