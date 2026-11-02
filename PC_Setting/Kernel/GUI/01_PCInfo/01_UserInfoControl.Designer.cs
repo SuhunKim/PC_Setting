@@ -44,6 +44,7 @@
 			this.lblTitleOS = new System.Windows.Forms.Label();
 			this.pnlUpdate = new System.Windows.Forms.Panel();
 			this.lblUpdateStatus = new System.Windows.Forms.Label();
+			this.lblUpdateAdvanced = new System.Windows.Forms.Label();
 			this.m_btnCheckUpdate = new System.Windows.Forms.Button();
 			this.lblTitleUpdate = new System.Windows.Forms.Label();
 			this.m_pnlRefresh = new System.Windows.Forms.Panel();
@@ -286,10 +287,10 @@
 			this.m_btnCheckSN.FlatAppearance.BorderSize = 0;
 			this.m_btnCheckSN.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.m_btnCheckSN.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
-			this.m_btnCheckSN.Location = new System.Drawing.Point(202, 148);
+			this.m_btnCheckSN.Location = new System.Drawing.Point(204, 148);
 			this.m_btnCheckSN.Name = "m_btnCheckSN";
 			this.m_btnCheckSN.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			this.m_btnCheckSN.Size = new System.Drawing.Size(97, 30);
+			this.m_btnCheckSN.Size = new System.Drawing.Size(98, 30);
 			this.m_btnCheckSN.TabIndex = 1;
 			this.m_btnCheckSN.Text = "정품 인증 확인";
 			this.m_btnCheckSN.UseVisualStyleBackColor = false;
@@ -302,10 +303,10 @@
 			this.m_btnOSInfo.FlatAppearance.BorderSize = 0;
 			this.m_btnOSInfo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.m_btnOSInfo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
-			this.m_btnOSInfo.Location = new System.Drawing.Point(105, 148);
+			this.m_btnOSInfo.Location = new System.Drawing.Point(103, 148);
 			this.m_btnOSInfo.Name = "m_btnOSInfo";
 			this.m_btnOSInfo.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			this.m_btnOSInfo.Size = new System.Drawing.Size(92, 30);
+			this.m_btnOSInfo.Size = new System.Drawing.Size(98, 30);
 			this.m_btnOSInfo.TabIndex = 3;
 			this.m_btnOSInfo.Text = "Windows 정보";
 			this.m_btnOSInfo.UseVisualStyleBackColor = false;
@@ -397,6 +398,7 @@
 			// pnlUpdate
 			// 
 			this.pnlUpdate.BackColor = PC_Setting.ColorRGB.Bg_Card;
+			this.pnlUpdate.Controls.Add(this.lblUpdateAdvanced);
 			this.pnlUpdate.Controls.Add(this.lblUpdateStatus);
 			this.pnlUpdate.Controls.Add(this.m_btnCheckUpdate);
 			this.pnlUpdate.Controls.Add(this.lblTitleUpdate);
@@ -409,16 +411,24 @@
 			// 
 			// lblUpdateStatus
 			// 
-			this.lblUpdateStatus.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
+			this.lblUpdateStatus.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
 			this.lblUpdateStatus.Font = new System.Drawing.Font("맑은 고딕", 10F);
 			this.lblUpdateStatus.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
 			this.lblUpdateStatus.Location = new System.Drawing.Point(20, 60);
 			this.lblUpdateStatus.Name = "lblUpdateStatus";
-			this.lblUpdateStatus.Size = new System.Drawing.Size(279, 61);
+			this.lblUpdateStatus.Size = new System.Drawing.Size(279, 44);
 			this.lblUpdateStatus.TabIndex = 3;
 			this.lblUpdateStatus.Text = "업데이트 확인 필요";
+			//
+			// lblUpdateAdvanced
+			//
+			this.lblUpdateAdvanced.Font = new System.Drawing.Font("맑은 고딕", 9F);
+			this.lblUpdateAdvanced.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(139)))), ((int)(((byte)(148)))), ((int)(((byte)(158)))));
+			this.lblUpdateAdvanced.Location = new System.Drawing.Point(20, 106);
+			this.lblUpdateAdvanced.Name = "lblUpdateAdvanced";
+			this.lblUpdateAdvanced.Size = new System.Drawing.Size(279, 38);
+			this.lblUpdateAdvanced.TabIndex = 4;
+			this.lblUpdateAdvanced.Text = "고급옵션\r\n- Microsoft 제품에 대한 업데이트 확인 중";
 			// 
 			// m_btnCheckUpdate
 			// 
@@ -427,7 +437,7 @@
 			this.m_btnCheckUpdate.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(54)))), ((int)(((byte)(61)))));
 			this.m_btnCheckUpdate.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.m_btnCheckUpdate.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(237)))), ((int)(((byte)(243)))));
-			this.m_btnCheckUpdate.Location = new System.Drawing.Point(199, 137);
+			this.m_btnCheckUpdate.Location = new System.Drawing.Point(199, 148);
 			this.m_btnCheckUpdate.Name = "m_btnCheckUpdate";
 			this.m_btnCheckUpdate.Size = new System.Drawing.Size(100, 30);
 			this.m_btnCheckUpdate.TabIndex = 2;
@@ -528,6 +538,7 @@
 		private System.Windows.Forms.Button m_btnCheckUpdate;
 		private System.Windows.Forms.Label lblOSVersion;
 		private System.Windows.Forms.Label lblUpdateStatus;
+		private System.Windows.Forms.Label lblUpdateAdvanced;
 		private System.Windows.Forms.Label lblTitleFDesk;
 		private System.Windows.Forms.Label lblFDeskStatus;
 		private System.Windows.Forms.Label lblFDeskVer;

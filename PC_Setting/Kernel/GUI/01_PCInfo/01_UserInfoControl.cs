@@ -144,6 +144,8 @@ namespace PC_Setting
 			{
 				SetLabelText(lblUpdateStatus, sLastUpdate);
 			}
+
+			SetLabelText(lblUpdateAdvanced, InfoManager?.UpdateAdvancedOptionToString);
 		}
 		#endregion
 
@@ -163,14 +165,8 @@ namespace PC_Setting
 				string sMacText = string.Format("{0}\r\n{1}\r\n{2}", "MAC Address", "=================== ", string.Join("\r\n", pcinfo.MacAddress));
 				SetTextBoxText(m_txtMacAddr, sMacText);	// string.Join("\r\n", pcinfo.MacAddress));
 
-				if (InfoManager.PCInfo.Updateinfo is null)
-				{
-					SetLabelText(lblUpdateStatus, "업데이트 확인 필요.");
-				}
-				else
-				{
-					RefreshUpdateInfo();
-				}
+				// 확인 전에도 OS가 기록한 마지막 검색 성공 시각과 고급 옵션 상태를 함께 보여준다
+				RefreshUpdateInfo();
 
 				UpdateStatusLabel(lblFDeskStatus, pcinfo.IsFDeskInstalled);
 				SetLabelText(lblFDeskVer, pcinfo.IsFDeskInstalled ? pcinfo.FDeskVersion : "");
