@@ -9,11 +9,6 @@ namespace PC_Setting
 	{
 		#region class member
 		/// <summary>
-		/// Mouse Move
-		/// </summary>
-		private bool mouseDown;
-		private Point lastLocation;
-		/// <summary>
 		/// Menu Animation 
 		/// </summary>
 		private Timer m_timerMenu = new Timer();
@@ -652,59 +647,6 @@ namespace PC_Setting
 		#endregion
 
 		#region class utility
-		/// <summary>
-		/// 
-		/// </summary>
-		private void OntTitleMouseDown(object sender, MouseEventArgs e)
-		{
-			if (e.Button == MouseButtons.Left)
-			{
-				mouseDown = true;
-				lastLocation = e.Location;
-			}
-		}
-		/// <summary>
-		/// 
-		/// </summary>
-		private void OnTitleMouseUp(object sender, MouseEventArgs e)
-		{
-			mouseDown = false;
-		}
-		/// <summary>
-		/// 
-		/// </summary>
-		private void OnTitleMouseMove(object sender, MouseEventArgs e)
-		{
-			if (mouseDown)
-			{
-				this.Location = new Point(
-						(this.Location.X - lastLocation.X) + e.X,
-						(this.Location.Y - lastLocation.Y) + e.Y);
-
-				this.Update();
-			}
-		}
-		/// <summary>
-		/// minimum
-		/// </summary>
-		private void OnMinMouseClick(object sender, MouseEventArgs e)
-		{
-			this.WindowState = FormWindowState.Minimized;
-		}
-		/// <summary>
-		/// 
-		/// </summary>
-		private void UIMaxMouseClick(object sender, MouseEventArgs e)
-		{
-
-		}
-		/// <summary>
-		/// 
-		/// </summary>
-		private void UICloseMouseClick(object sender, MouseEventArgs e)
-		{
-			this.Close();
-		}
 		/// <summary>
 		/// 
 		/// </summary>
