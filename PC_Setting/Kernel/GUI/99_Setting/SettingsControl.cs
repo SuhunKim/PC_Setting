@@ -61,19 +61,6 @@ namespace PC_Setting
 		{
 			this.SuspendLayout();
 
-			//Panel header = CreatePageHeader(
-			//		"환경 설정 및 기능 통제", "SYSTEM INTEGRATION CONFIGURATION",
-			//		showRefresh: true, showApply: true,
-			//		onRefresh: (s, e) => RefreshData(),
-			//		onApply: (s, e) => SaveSettingsToXml()
-			//);
-
-			//this.Controls.Add(header);
-			//pnlGridContainer.Location = new Point(0, 60);
-			//pnlGridContainer.Size = new Size(this.Width, this.Height - 60);
-			//header.SendToBack();
-			//pnlGridContainer.BringToFront();
-
 			this.ResumeLayout(false);
 		}
 		public bool Initialize()
