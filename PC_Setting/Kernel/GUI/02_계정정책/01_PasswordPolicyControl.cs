@@ -101,7 +101,7 @@ namespace PC_Setting
 
 				if (bApplied)
 				{
-					MessageBox.Show("수정된 암호 정책이 성공적으로 적용되었습니다.", "적용 성공", MessageBoxButtons.OK, MessageBoxIcon.Information);
+					Toast.Success(this, "수정된 암호 정책이 성공적으로 적용되었습니다.");
 				}
 				else
 				{

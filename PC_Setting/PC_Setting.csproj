@@ -151,6 +151,7 @@
     <Compile Include="_utility\Component\CircularProgressBar.Designer.cs">
       <DependentUpon>CircularProgressBar.cs</DependentUpon>
     </Compile>
+    <Compile Include="_utility\Component\Toast.cs" />
     <Compile Include="_utility\Component\MainMenuControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
