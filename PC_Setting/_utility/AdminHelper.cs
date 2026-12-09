@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
 using System.Security.Principal;
+using Microsoft.Win32;
 using System.Windows.Forms;
 
 namespace PC_Setting
@@ -16,6 +17,13 @@ namespace PC_Setting
 	{
 		public const string AdminRequiredMessage =
 			"※ 관리자 권한이 필요합니다. 관리자 권한으로 다시 실행해 주세요. (조회 불가)";
+
+		/// <summary>
+		/// UAC(사용자 계정 컨트롤)가 꺼진 PC에서 관리자 권한이 없을 때의 안내 문구.
+		/// UAC가 꺼져 있으면 Windows가 권한 상승 자체를 막으므로 "다시 실행" 버튼이 효과가 없다.
+		/// </summary>
+		public const string AdminRequiredUacOffMessage =
+			"※ 관리자 권한이 필요합니다. UAC가 꺼져 있어 자동으로 권한을 올릴 수 없으니 관리자 계정으로 로그인해 실행해 주세요. (조회 불가)";
 
 		/// <summary>UAC 승인 창에서 사용자가 "아니요"를 눌렀을 때 ShellExecute가 돌려주는 오류 코드</summary>
 		private const int ERROR_CANCELLED = 1223;
@@ -35,6 +43,29 @@ namespace PC_Setting
 				}
 
 				return m_isAdministrator.Value;
+			}
+		}
+
+		/// <summary>
+		/// UAC가 켜져 있는지(HKLM\...\Policies\System\EnableLUA). 값을 읽지 못하면 켜진 것으로 본다(Windows 기본값).
+		/// 꺼져 있으면 "관리자 권한으로 실행"(runas)이 아무 효과가 없어 재실행으로 권한을 올릴 수 없다.
+		/// </summary>
+		public static bool IsUacEnabled
+		{
+			get
+			{
+				try
+				{
+					using (RegistryKey key = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System"))
+					{
+						object value = key != null ? key.GetValue("EnableLUA") : null;
+						return !(value is int) || (int)value != 0;
+					}
+				}
+				catch
+				{
+					return true;
+				}
 			}
 		}
 

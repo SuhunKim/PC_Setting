@@ -117,7 +117,7 @@ namespace PC_Setting
 			// Dock 처리 순서상 Fill 라벨을 먼저 추가하고 Right 버튼을 나중에 추가해야 버튼이 오른쪽을 먼저 차지한다
 			Label lblMessage = new Label
 			{
-				Text = AdminHelper.AdminRequiredMessage,
+				Text = AdminHelper.IsUacEnabled ? AdminHelper.AdminRequiredMessage : AdminHelper.AdminRequiredUacOffMessage,
 				Font = new Font("맑은 고딕", 9.5F, FontStyle.Bold),
 				ForeColor = ColorRGB.C_RED,
 				BackColor = ColorRGB.Bg_Base,
@@ -127,6 +127,9 @@ namespace PC_Setting
 				Padding = new Padding(24, 0, 0, 0)
 			};
 			banner.Controls.Add(lblMessage);
+
+			// UAC가 꺼진 PC에서는 재실행해도 권한이 오르지 않으므로 효과 없는 버튼은 만들지 않고 안내 문구만 보인다
+			if (!AdminHelper.IsUacEnabled) return banner;
 
 			Button btnRestart = new Button
 			{
