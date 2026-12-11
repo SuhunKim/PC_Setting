@@ -81,36 +81,76 @@ namespace PC_Setting
 		#endregion
 
 		#region class private
-		private Label m_lblAdminRequired;
+		private Panel m_pnlAdminRequired;
 
 		/// <summary>
-		/// 관리자 권한이 없어 정보를 조회할 수 없는 메뉴의 화면 상단에 안내 문구를 표시/숨김한다.
+		/// 관리자 권한이 없어 정보를 조회할 수 없는 메뉴의 화면 상단에 안내 문구와
+		/// "관리자로 다시 실행" 버튼을 표시/숨김한다.
 		/// </summary>
 		protected void ShowAdminRequiredBanner(bool show)
 		{
-			if (m_lblAdminRequired == null)
+			if (m_pnlAdminRequired == null)
 			{
 				if (!show) return;
 
-				m_lblAdminRequired = new Label
-				{
-					Text = AdminHelper.AdminRequiredMessage,
-					Font = new Font("맑은 고딕", 9.5F, FontStyle.Bold),
-					ForeColor = ColorRGB.C_RED,
-					BackColor = ColorRGB.Bg_Base,
-					AutoSize = false,
-					Dock = DockStyle.Top,
-					Height = 40,
-					Padding = new Padding(24, 10, 24, 0)
-				};
-				this.Controls.Add(m_lblAdminRequired);
+				m_pnlAdminRequired = CreateAdminRequiredBanner();
+				this.Controls.Add(m_pnlAdminRequired);
 			}
 
-			m_lblAdminRequired.Visible = show;
+			m_pnlAdminRequired.Visible = show;
 
 			// Dock 배치는 z-order가 가장 뒤(인덱스가 큰) 컨트롤부터 처리되므로, 맨 뒤로 보내야
 			// 안내 문구가 위쪽을 먼저 차지하고 Fill 컨트롤이 나머지 영역을 사용한다
-			if (show) m_lblAdminRequired.SendToBack();
+			if (show) m_pnlAdminRequired.SendToBack();
+		}
+
+		private Panel CreateAdminRequiredBanner()
+		{
+			Panel banner = new Panel
+			{
+				Dock = DockStyle.Top,
+				Height = 40,
+				BackColor = ColorRGB.Bg_Base,
+				Padding = new Padding(0, 6, 24, 6)
+			};
+
+			// Dock 처리 순서상 Fill 라벨을 먼저 추가하고 Right 버튼을 나중에 추가해야 버튼이 오른쪽을 먼저 차지한다
+			Label lblMessage = new Label
+			{
+				Text = AdminHelper.AdminRequiredMessage,
+				Font = new Font("맑은 고딕", 9.5F, FontStyle.Bold),
+				ForeColor = ColorRGB.C_RED,
+				BackColor = ColorRGB.Bg_Base,
+				AutoSize = false,
+				Dock = DockStyle.Fill,
+				TextAlign = ContentAlignment.MiddleLeft,
+				Padding = new Padding(24, 0, 0, 0)
+			};
+			banner.Controls.Add(lblMessage);
+
+			Button btnRestart = new Button
+			{
+				Text = "관리자로 다시 실행",
+				Font = new Font("맑은 고딕", 9F, FontStyle.Bold),
+				Width = 150,
+				Dock = DockStyle.Right,
+				FlatStyle = FlatStyle.Flat,
+				ForeColor = ColorRGB.Text_Primary,
+				BackColor = ColorRGB.Accent,
+				Cursor = Cursors.Hand,
+				UseVisualStyleBackColor = false
+			};
+			btnRestart.FlatAppearance.BorderSize = 0;
+			btnRestart.Click += (s, e) =>
+			{
+				// 대부분의 화면 컨트롤이 MainForm 속성을 자체 선언(CS0108)해 base.MainForm이 비어 있으므로
+				// 속성에 의존하지 않고 이 컨트롤이 올라가 있는 폼을 직접 찾는다
+				MainForm owner = this.FindForm() as MainForm;
+				if (owner != null) owner.RestartAsAdministrator();
+			};
+			banner.Controls.Add(btnRestart);
+
+			return banner;
 		}
 
 		protected Panel CreatePageHeader(string title, string subtitle, bool showRefresh, bool showApply, EventHandler onRefresh, EventHandler onApply)
