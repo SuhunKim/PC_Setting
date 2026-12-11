@@ -142,16 +142,6 @@ namespace PC_Setting
 			doc.Save(ConfigPath);
 		}
 
-		//private void CreateDefaultConfig()
-		//{
-		//	// 초기 기본 세팅 (나중에 '설정' 화면에서 이 값을 바꿀 수 있습니다)
-		//	Menus["Dashboard"] = new MenuConfig { MenuId = "Dashboard", UseScore = false, Enable = true, AllowRefresh = true, AllowEdit = false };
-		//	Menus["Privilege"] = new MenuConfig { MenuId = "Privilege", UseScore = true, Enable = true, AllowRefresh = true, AllowEdit = true };
-		//	Menus["LocalAccount"] = new MenuConfig { MenuId = "LocalAccount", UseScore = true, Enable = true, AllowRefresh = true, AllowEdit = false }; // 예시: Edit 막음
-		//	Menus["EventLog"] = new MenuConfig { MenuId = "EventLog", UseScore = true, Enable = false, AllowRefresh = false, AllowEdit = false }; // 예시: 메뉴 아예 비활성화
-
-		//	SaveConfig();
-		//}
 		private void CreateDefaultConfig()
 		{
 			Menus.Clear();
@@ -173,8 +163,6 @@ namespace PC_Setting
 			Menus.Add("UserAccount", new MenuConfig { MenuId = "UserAccount", UseScore = true, Enable = true, AllowRefresh = true, AllowEdit = true });
 
 
-			//// 5. 로컬 정책 > 감사 정책
-			//Menus.Add("EventAudit", new MenuConfig { MenuId = "EventAudit", UseScore = true, Enable = true, AllowRefresh = true, AllowEdit = true });
 			// 5. 로컬 정책 > 감사 정책
 			var auditCfg = new MenuConfig { MenuId = "EventAudit", UseScore = true, Enable = true, AllowRefresh = true, AllowEdit = true };
 			// 감사 정책 9개 항목의 검사 활성화 기본값. 배포용 Config.xml과 동일하게 유지한다

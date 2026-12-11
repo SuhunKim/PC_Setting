@@ -152,18 +152,6 @@
       <DependentUpon>CircularProgressBar.cs</DependentUpon>
     </Compile>
     <Compile Include="_utility\Component\Toast.cs" />
-    <Compile Include="_utility\Component\MainMenuControl.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="_utility\Component\MainMenuControl.Designer.cs">
-      <DependentUpon>MainMenuControl.cs</DependentUpon>
-    </Compile>
-    <Compile Include="_utility\Component\TabPage\UserTabPage.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="_utility\Component\TabPage\UserTabPage.Designer.cs">
-      <DependentUpon>UserTabPage.cs</DependentUpon>
-    </Compile>
     <Compile Include="_utility\CrossThread.cs" />
     <Compile Include="_utility\DeviceManagerCapture.cs" />
     <Compile Include="_utility\WindowsInfoCapture.cs" />
@@ -217,12 +205,6 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
-    <EmbeddedResource Include="_utility\Component\MainMenuControl.resx">
-      <DependentUpon>MainMenuControl.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="_utility\Component\TabPage\UserTabPage.resx">
-      <DependentUpon>UserTabPage.cs</DependentUpon>
-    </EmbeddedResource>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
