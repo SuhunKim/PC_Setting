@@ -65,11 +65,163 @@ namespace PC_Setting
 				allowEdit = ActiveMenuManager.Instance.Menus[this.MenuId].AllowEdit;
 			}
 
-			// 헤더 자동 생성 및 최상단 배치
-			//Panel autoHeader = CreatePageHeader(PageTitle, PageSubTitle, allowRefresh, allowEdit, OnRefreshClick, OnApplyClick);
-			//this.Controls.Add(autoHeader);
-			//autoHeader.BringToFront();
+			// 모든 화면이 같은 모양의 헤더(제목 + 부제 + 우측 액션)를 갖도록 만든다.
+			// 헤더를 만들지 못해도 화면 자체는 기존대로 동작해야 하므로 예외는 삼킨다.
+			try { BuildPageHeader(); }
+			catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"[PageHeader] {ex.Message}"); }
 		}
+
+		#region 공통 페이지 헤더
+		// 대시보드 헤더(높이 60, 제목 (15,10) 12pt 굵게, 부제 (16,32))를 기준 모양으로 삼는다.
+		private const int PageHeaderHeight = 60;
+		private const int PageHeaderRightMargin = 24;
+		private const int PageHeaderChipGap = 16;
+		private const int PageHeaderChipTop = 14;
+		private const int PageHeaderChipHeight = 32;
+		private static readonly string[] ActionChipTexts = { "Refresh", "Apply", "Editor Open" };
+
+		private Panel m_pnlPageHeader;
+		private readonly System.Collections.Generic.List<Panel> m_headerChips = new System.Collections.Generic.List<Panel>();
+
+		/// <summary>
+		/// 화면이 이미 자기 헤더 패널을 갖고 있으면(대시보드) 그것을 돌려준다. null이면 공통 헤더를 새로 만든다.
+		/// </summary>
+		protected virtual Panel ExistingPageHeader { get { return null; } }
+
+		private void BuildPageHeader()
+		{
+			Panel header = ExistingPageHeader;
+
+			// 화면마다 따로 그려 둔 Refresh / Apply / Editor Open 버튼을 찾아 헤더 오른쪽으로 모은다
+			System.Collections.Generic.List<Panel> chips = new System.Collections.Generic.List<Panel>();
+			CollectActionChips(this, chips, header);
+			chips.Sort((a, b) => Array.IndexOf(ActionChipTexts, ChipText(a)).CompareTo(Array.IndexOf(ActionChipTexts, ChipText(b))));
+
+			if (header == null)
+			{
+				header = new Panel { Dock = DockStyle.Top, Height = PageHeaderHeight, BackColor = ColorRGB.Bg_Panel };
+
+				string title = PageTitle ?? string.Empty;
+				string sub = PageSubTitle;
+				int sep = title.LastIndexOf('>');
+				if (sep >= 0)
+				{
+					sub = title.Substring(0, sep).Trim();
+					title = title.Substring(sep + 1).Trim();
+				}
+
+				header.Controls.Add(new Label { Text = title, Font = new Font("맑은 고딕", 12F, FontStyle.Bold), ForeColor = ColorRGB.Text_Primary, BackColor = Color.Transparent, Location = new Point(15, 10), AutoSize = true });
+				header.Controls.Add(new Label { Text = sub, Font = new Font("맑은 고딕", 8F), ForeColor = ColorRGB.Text_Secondary, BackColor = Color.Transparent, Location = new Point(16, 32), AutoSize = true });
+
+				this.Controls.Add(header);
+				header.SendToBack();   // Dock=Top은 z-order가 뒤쪽일수록 먼저 자리를 잡는다 (Fill 본문이 나머지를 사용)
+			}
+			m_pnlPageHeader = header;
+
+			// 버튼이 있던 줄이 비면 그 줄을 접는다 (헤더로 올라간 만큼 본문이 위로 올라온다)
+			System.Collections.Generic.List<Control> oldParents = new System.Collections.Generic.List<Control>();
+			foreach (Panel chip in chips)
+			{
+				if (chip.Parent != header) oldParents.Add(chip.Parent);
+				MoveChipToHeader(chip, header);
+			}
+			foreach (Control oldParent in oldParents) CollapseEmptyRow(oldParent);
+
+			header.SizeChanged += (s, e) => ArrangeHeaderChips();
+			ArrangeHeaderChips();
+		}
+
+		private static string ChipText(Panel chip)
+		{
+			foreach (Control c in chip.Controls)
+				if (c is Label) return c.Text;
+			return string.Empty;
+		}
+
+		private static void CollectActionChips(Control root, System.Collections.Generic.List<Panel> result, Control header)
+		{
+			foreach (Control c in root.Controls)
+			{
+				Label lbl = c as Label;
+				if (lbl != null && Array.IndexOf(ActionChipTexts, lbl.Text) >= 0)
+				{
+					Panel chip = lbl.Parent as Panel;
+					if (chip != null && HasButton(chip) && !result.Contains(chip)) result.Add(chip);
+				}
+				CollectActionChips(c, result, header);
+			}
+		}
+
+		private static bool HasButton(Control chip)
+		{
+			foreach (Control c in chip.Controls)
+				if (c is Button) return true;
+			return false;
+		}
+
+		private void MoveChipToHeader(Panel chip, Panel header)
+		{
+			int width = 0;
+			foreach (Control c in chip.Controls) width += c.Width;   // 아이콘 + 문구 (안쪽은 왼쪽 Dock이라 딱 맞는다)
+
+			if (chip.Parent != header)
+			{
+				chip.Parent.Controls.Remove(chip);
+				header.Controls.Add(chip);
+			}
+			chip.Dock = DockStyle.None;
+			chip.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			chip.Size = new Size(width, PageHeaderChipHeight);
+			chip.BringToFront();
+			chip.VisibleChanged += (s, e) => ArrangeHeaderChips();
+			m_headerChips.Add(chip);
+		}
+
+		/// <summary>보이는 버튼을 오른쪽 끝부터 같은 간격으로 늘어놓는다.</summary>
+		private void ArrangeHeaderChips()
+		{
+			if (m_pnlPageHeader == null) return;
+			int right = m_pnlPageHeader.ClientSize.Width - PageHeaderRightMargin;
+			for (int i = m_headerChips.Count - 1; i >= 0; i--)
+			{
+				Panel chip = m_headerChips[i];
+				if (!chip.Visible) continue;
+				chip.Left = right - chip.Width;
+				chip.Top = PageHeaderChipTop;
+				right = chip.Left - PageHeaderChipGap;
+			}
+		}
+
+		/// <summary>버튼이 빠져나간 컨테이너가 비었으면 그 컨테이너가 놓인 표(TableLayoutPanel) 행 높이를 0으로 만든다.</summary>
+		private static void CollapseEmptyRow(Control container)
+		{
+			Control cell = container;
+			while (cell != null && !(cell.Parent is TableLayoutPanel)) cell = cell.Parent;
+			if (cell == null || HasVisibleContent(cell)) return;
+
+			TableLayoutPanel table = (TableLayoutPanel)cell.Parent;
+			int row = table.GetRow(cell);
+			if (row >= 0 && row < table.RowStyles.Count)
+			{
+				table.RowStyles[row].SizeType = SizeType.Absolute;
+				table.RowStyles[row].Height = 0;
+			}
+		}
+
+		private static bool HasVisibleContent(Control c)
+		{
+			foreach (Control child in c.Controls)
+			{
+				if (!child.Visible) continue;
+				if (child is Panel || child is TableLayoutPanel || child is FlowLayoutPanel)
+				{
+					if (HasVisibleContent(child)) return true;
+				}
+				else return true;
+			}
+			return false;
+		}
+		#endregion
 
 		/// <summary>
 		/// 하위 폼 컨트롤 색상 일괄 적용

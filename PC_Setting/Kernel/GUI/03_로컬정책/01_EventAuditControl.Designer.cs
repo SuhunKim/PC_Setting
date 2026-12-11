@@ -115,7 +115,7 @@ namespace PC_Setting
 			this.tlpMain.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.tlpMain.Location = new System.Drawing.Point(0, 0);
 			this.tlpMain.Name = "tlpMain";
-			this.tlpMain.Padding = new System.Windows.Forms.Padding(15, 70, 15, 15);
+			this.tlpMain.Padding = new System.Windows.Forms.Padding(15);
 			this.tlpMain.RowCount = 11;
 			this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
 			this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 11.11111F));

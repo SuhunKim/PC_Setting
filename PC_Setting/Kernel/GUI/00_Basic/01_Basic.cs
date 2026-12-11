@@ -26,6 +26,9 @@ namespace PC_Setting
 
 		#region class properties
 		public override string PageTitle => "종합 점검 > 메인 대시보드";
+
+		/// <summary>대시보드는 자기 헤더(제목·부제)를 이미 갖고 있으므로 공통 헤더를 새로 만들지 않고 버튼 위치만 맞춘다.</summary>
+		protected override Panel ExistingPageHeader { get { return pnlHeader; } }
 		/// <summary>
 		/// 
 		/// </summary>
