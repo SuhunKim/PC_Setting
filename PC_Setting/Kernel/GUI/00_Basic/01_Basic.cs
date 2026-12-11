@@ -199,6 +199,7 @@ namespace PC_Setting
 			m_totalItems = 0;
 			m_secureItems = 0;
 			m_adminSkipped.Clear();
+			ShowAdminRequiredBanner(!AdminHelper.IsAdministrator);
 			if (m_dtSecurityStatus != null) m_dtSecurityStatus.Clear();
 
 			// 1. 암호 정책
