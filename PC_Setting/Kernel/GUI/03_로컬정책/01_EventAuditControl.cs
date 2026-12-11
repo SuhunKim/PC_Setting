@@ -287,7 +287,7 @@ namespace PC_Setting
 
 				if (!IsChanged(Applymodel))
 				{
-					MessageBox.Show("감사 정책(Config) 설정이 저장되었습니다.\n(시스템 로컬 보안 정책은 변경된 항목이 없습니다.)", "저장 완료", MessageBoxButtons.OK, MessageBoxIcon.Information);
+					Toast.Success(this, "감사 정책(Config) 설정이 저장되었습니다.\n(시스템 로컬 보안 정책은 변경된 항목이 없습니다.)");
 					RefreshData();
 					return;
 				}
@@ -300,7 +300,7 @@ namespace PC_Setting
 					return;
 				}
 
-				MessageBox.Show("시스템 감사 정책 및 설정이 모두 적용되었습니다.", "성공", MessageBoxButtons.OK, MessageBoxIcon.Information);
+				Toast.Success(this, "시스템 감사 정책 및 설정이 모두 적용되었습니다.");
 				RefreshData();
 			}
 			catch (Exception ex)
