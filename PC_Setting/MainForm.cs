@@ -193,8 +193,8 @@ namespace PC_Setting
 			//Default
 			Initialize();
 
-			UIMenuChanged(m_iCurrentMenu);
-			SetActiveMenuButton(m_MenuDashboard); // 시작 시 기본 선택 메뉴(대시보드)도 활성 표시되도록
+			RestoreStartMenu(StartupOptions.MenuTag ?? m_iCurrentMenu);
+			ApplyStartLocation(StartupOptions.Location);
 		}
 
 		private void Initialize_MenuUI()
@@ -519,6 +519,82 @@ namespace PC_Setting
 		#endregion
 
 		#region class public
+		/// <summary>
+		/// 관리자 권한으로 다시 실행한다. 보고 있던 메뉴와 창 위치를 넘겨 재시작 후 같은 화면에서
+		/// 바로 이어지고, 새 프로세스가 시작되는 즉시 현재 창을 닫는다(확인창/추가 조작 없음).
+		/// UAC 승인 창에서 취소하면 현재 창을 그대로 둔다.
+		/// </summary>
+		public void RestartAsAdministrator()
+		{
+			string error;
+			if (AdminHelper.RestartAsAdministrator(m_iCurrentMenu, this.Location, out error))
+			{
+				this.Close();
+				return;
+			}
+
+			// 취소(error == null)는 조용히 넘어가고, 그 외 실패만 알린다
+			if (error != null)
+				MessageBox.Show("관리자 권한으로 다시 실행하지 못했습니다.\n" + error, "다시 실행 실패", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+		}
+
+		/// <summary>
+		/// 시작 시 지정한 메뉴 Tag의 화면으로 이동하고 사이드바에 활성 표시한다.
+		/// 서브 메뉴면 소속 아코디언을 애니메이션 없이 즉시 펼친다.
+		/// 존재하지 않거나 비활성화된 메뉴면 대시보드로 시작한다.
+		/// </summary>
+		private void RestoreStartMenu(int tag)
+		{
+			Button button = FindMenuButton(tag) ?? m_MenuDashboard;
+			tag = Convert.ToInt32(button.Tag);
+
+			Panel parent = button.Parent as Panel;
+			if (parent != null && m_listSubPanels.Contains(parent))
+				parent.Height = Convert.ToInt32(parent.Tag);
+
+			if (tag % 10 != 0)
+				m_lastMenuHistory[(tag / 10) * 10] = tag;
+
+			UIMenuChanged(tag);
+			SetActiveMenuButton(button);
+		}
+
+		private Button FindMenuButton(int tag)
+		{
+			Button[] pageButtons =
+			{
+				m_MenuDashboard, m_MenuInfo,
+				m_SubMenuPassword, m_SubMenuLocalAccount,
+				m_SubMenuAudit, m_SubMenuPrivilege,
+				m_SubMenuEventLog, m_SubMenuNetwork, m_SubMenuNetBIOS,
+				m_MenuSettings
+			};
+
+			foreach (Button button in pageButtons)
+			{
+				if (button.Enabled && button.Tag != null && Convert.ToInt32(button.Tag) == tag)
+					return button;
+			}
+			return null;
+		}
+
+		/// <summary>넘겨받은 창 위치가 현재 연결된 화면 안이면 그 위치로 시작한다.</summary>
+		private void ApplyStartLocation(Point? location)
+		{
+			if (!location.HasValue) return;
+
+			Rectangle bounds = new Rectangle(location.Value, this.Size);
+			foreach (Screen screen in Screen.AllScreens)
+			{
+				if (screen.WorkingArea.IntersectsWith(bounds))
+				{
+					this.StartPosition = FormStartPosition.Manual;
+					this.Location = location.Value;
+					return;
+				}
+			}
+		}
+
 		/// <summary>
 		/// 
 		/// </summary>

@@ -136,7 +136,7 @@ namespace PC_Setting
 
 					if (success)
 					{
-						MessageBox.Show($"[{selectedAdapter.Description}]\n설정이 성공적으로 적용되었습니다.", "적용 완료", MessageBoxButtons.OK, MessageBoxIcon.Information);
+						Toast.Success(this, $"[{selectedAdapter.Description}]\n설정이 성공적으로 적용되었습니다.");
 						RefreshData();
 					}
 					else
