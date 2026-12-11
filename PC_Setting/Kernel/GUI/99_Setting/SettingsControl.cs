@@ -61,19 +61,6 @@ namespace PC_Setting
 		{
 			this.SuspendLayout();
 
-			//Panel header = CreatePageHeader(
-			//		"환경 설정 및 기능 통제", "SYSTEM INTEGRATION CONFIGURATION",
-			//		showRefresh: true, showApply: true,
-			//		onRefresh: (s, e) => RefreshData(),
-			//		onApply: (s, e) => SaveSettingsToXml()
-			//);
-
-			//this.Controls.Add(header);
-			//pnlGridContainer.Location = new Point(0, 60);
-			//pnlGridContainer.Size = new Size(this.Width, this.Height - 60);
-			//header.SendToBack();
-			//pnlGridContainer.BringToFront();
-
 			this.ResumeLayout(false);
 		}
 		public bool Initialize()
@@ -168,8 +155,8 @@ namespace PC_Setting
 				}
 
 				manager.SaveConfig();
-				MessageBox.Show("설정이 성공적으로 저장되었습니다.\n변경사항은 메뉴를 이동하거나 재시작할 때 반영됩니다.",
-					 "저장 성공", MessageBoxButtons.OK, MessageBoxIcon.Information);
+				// 반영 시점 안내가 함께 있어 다른 토스트보다 오래(5초) 보여준다
+				Toast.Success(this, "설정이 성공적으로 저장되었습니다.\n변경사항은 메뉴를 이동하거나 재시작할 때 반영됩니다.", 5000);
 
 				if (MainForm != null)
 				{
