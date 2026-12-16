@@ -50,7 +50,7 @@
 			this.pnlCapturePath = new System.Windows.Forms.Panel();
 			this.lblCapturePath = new System.Windows.Forms.Label();
 			this.txtCapturePath = new System.Windows.Forms.TextBox();
-			this.btnBrowseCapturePath = new System.Windows.Forms.Button();
+			this.btnBrowseCapturePath = new PC_Setting.RoundedButton();
 			this.lblCaptureHint = new System.Windows.Forms.Label();
 			this.pnlGridContainer.SuspendLayout();
 			((System.ComponentModel.ISupportInitialize)(this.dgvMenuSettings)).BeginInit();
@@ -380,7 +380,7 @@
 		private System.Windows.Forms.Panel pnlCapturePath;
 		private System.Windows.Forms.Label lblCapturePath;
 		private System.Windows.Forms.TextBox txtCapturePath;
-		private System.Windows.Forms.Button btnBrowseCapturePath;
+		private PC_Setting.RoundedButton btnBrowseCapturePath;
 		private System.Windows.Forms.Label lblCaptureHint;
 	}
 }

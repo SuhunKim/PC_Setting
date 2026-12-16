@@ -152,6 +152,7 @@
       <DependentUpon>CircularProgressBar.cs</DependentUpon>
     </Compile>
     <Compile Include="_utility\Component\Toast.cs" />
+    <Compile Include="_utility\Component\RoundedButton.cs" />
     <Compile Include="_utility\Component\SidebarControls.cs" />
     <Compile Include="_utility\Component\SidebarIcons.cs" />
     <Compile Include="_utility\Component\StatusLabel.cs" />
