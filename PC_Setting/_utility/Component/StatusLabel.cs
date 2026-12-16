@@ -32,34 +32,45 @@ namespace PC_Setting
 
 		protected override void OnPaint(PaintEventArgs e)
 		{
-			if (string.IsNullOrEmpty(Text)) return;
+			DrawPill(e.Graphics, Text, ForeColor, new Rectangle(0, 0, Width, Height), Font, PillHeight, PadX, true);
+		}
 
-			Graphics g = e.Graphics;
+		/// <summary>
+		/// area 안에 상태 알약(옅은 배경 + 점 + 글자)을 그린다. 상태 라벨과 표(DataGridView)의 상태 셀이 함께 쓴다.
+		/// center 가 false 면 area 왼쪽에서 8px 띄워 붙인다.
+		/// </summary>
+		public static void DrawPill(Graphics g, string text, Color tone, Rectangle area, Font baseFont, int pillHeight, int padX, bool center)
+		{
+			if (string.IsNullOrEmpty(text)) return;
+
+			SmoothingMode oldMode = g.SmoothingMode;
 			g.SmoothingMode = SmoothingMode.AntiAlias;
 
-			Font font = new Font(Font.FontFamily, 9F, FontStyle.Bold);
+			Font font = new Font(baseFont.FontFamily, 9F, FontStyle.Bold);
 			try
 			{
-				Size textSize = TextRenderer.MeasureText(g, Text, font, new Size(int.MaxValue, int.MaxValue),
+				Size textSize = TextRenderer.MeasureText(g, text, font, new Size(int.MaxValue, int.MaxValue),
 					TextFormatFlags.NoPadding | TextFormatFlags.SingleLine);
-				int width = Math.Min(Width - 2, PadX + DotSize + DotGap + textSize.Width + PadX);
-				RectangleF pill = new RectangleF((Width - width) / 2f, (Height - PillHeight) / 2f, width, PillHeight);
+				int width = Math.Min(area.Width - 2, padX + DotSize + DotGap + textSize.Width + padX);
+				int height = Math.Min(pillHeight, area.Height - 2);
+				float left = center ? area.Left + (area.Width - width) / 2f : area.Left + 8;
+				RectangleF pill = new RectangleF(left, area.Top + (area.Height - height) / 2f, width, height);
 
-				UiPaint.FillRounded(g, Color.FromArgb(36, ForeColor), pill, PillHeight / 2f);
+				UiPaint.FillRounded(g, Color.FromArgb(36, tone), pill, height / 2f);
 
-				float dotY = pill.Top + (PillHeight - DotSize) / 2f;
-				using (SolidBrush dot = new SolidBrush(ForeColor))
-					g.FillEllipse(dot, pill.Left + PadX, dotY, DotSize, DotSize);
+				using (SolidBrush dot = new SolidBrush(tone))
+					g.FillEllipse(dot, pill.Left + padX, pill.Top + (height - DotSize) / 2f, DotSize, DotSize);
 
-				Rectangle textRect = new Rectangle((int)(pill.Left + PadX + DotSize + DotGap), (int)pill.Top,
-					(int)(pill.Width - PadX - DotSize - DotGap), PillHeight);
-				TextRenderer.DrawText(g, Text, font, textRect, ForeColor,
+				int textLeft = (int)(pill.Left + padX + DotSize + DotGap);
+				Rectangle textRect = new Rectangle(textLeft, (int)pill.Top, (int)(pill.Right - textLeft), height);
+				TextRenderer.DrawText(g, text, font, textRect, tone,
 					TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding |
 					TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine);
 			}
 			finally
 			{
 				font.Dispose();
+				g.SmoothingMode = oldMode;
 			}
 		}
 	}

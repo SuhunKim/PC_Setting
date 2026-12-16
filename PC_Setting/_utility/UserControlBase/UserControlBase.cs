@@ -73,7 +73,77 @@ namespace PC_Setting
 			// 카드 패널도 같은 방식으로 둥글게 한다(실패해도 화면 동작에는 영향 없음)
 			try { StyleCards(this); }
 			catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"[Cards] {ex.Message}"); }
+
+			// Designer 로 만든 표(대시보드)는 상태 열이 있을 때 같은 표 스타일을 적용한다
+			try { StyleDesignerGrids(this); }
+			catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"[Grids] {ex.Message}"); }
 		}
+
+		#region 표 스타일
+		private readonly System.Collections.Generic.HashSet<DataGridView> m_styledGrids = new System.Collections.Generic.HashSet<DataGridView>();
+
+		private void StyleDesignerGrids(Control root)
+		{
+			foreach (Control c in root.Controls)
+			{
+				DataGridView grid = c as DataGridView;
+				if (grid != null && !m_styledGrids.Contains(grid) && grid.Columns.Contains("ColStatus"))
+					ApplyGridStyle(grid);
+
+				StyleDesignerGrids(c);
+			}
+		}
+
+		/// <summary>
+		/// 표 공통 스타일: 세로선 없이 가는 가로 구분선, 높이를 키운 보조색 헤더, 선택 행은 옅은 액센트 톤,
+		/// PASS/FAIL/N-A 셀은 알약 배지로 그린다(글자만으로 색을 구분하지 않도록 점 + 글자).
+		/// CreateStyledGrid 가 만드는 표와 Designer 표(대시보드)가 같은 모양이 되도록 한 곳에서 처리한다.
+		/// </summary>
+		protected void ApplyGridStyle(DataGridView grid)
+		{
+			if (!m_styledGrids.Add(grid)) return;
+
+			grid.BorderStyle = BorderStyle.None;
+			grid.GridColor = ColorRGB.Border;
+			grid.EnableHeadersVisualStyles = false;
+
+			// 세로선 없이 각 행 아래에만 가는 선을 둔다. 헤더는 선 없이 배경색으로만 구분한다.
+			grid.CellBorderStyle = DataGridViewCellBorderStyle.Single;
+			grid.AdvancedCellBorderStyle.All = DataGridViewAdvancedCellBorderStyle.None;
+			grid.AdvancedCellBorderStyle.Bottom = DataGridViewAdvancedCellBorderStyle.Single;
+			grid.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
+			grid.AdvancedColumnHeadersBorderStyle.All = DataGridViewAdvancedCellBorderStyle.None;
+			grid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+			grid.ColumnHeadersHeight = 36;
+
+			DataGridViewCellStyle header = grid.ColumnHeadersDefaultCellStyle;
+			header.BackColor = ColorRGB.Bg_Panel;
+			header.ForeColor = ColorRGB.Text_Secondary;
+			header.SelectionBackColor = ColorRGB.Bg_Panel;
+			header.SelectionForeColor = ColorRGB.Text_Secondary;
+			header.Padding = new Padding(8, 0, 8, 0);
+
+			DataGridViewCellStyle cell = grid.DefaultCellStyle;
+			cell.SelectionBackColor = ColorRGB.Bg_Selected;
+			cell.SelectionForeColor = ColorRGB.Text_Primary;
+			cell.Padding = new Padding(8, 2, 8, 2);
+
+			grid.CellPainting += (s, e) =>
+			{
+				if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
+				string value = e.Value as string;
+				if (value != "PASS" && value != "FAIL" && value != "N/A") return;
+
+				// 배경/선택 표시/구분선은 그대로 그리고 글자만 알약 배지로 대신한다
+				e.Paint(e.CellBounds, e.PaintParts & ~DataGridViewPaintParts.ContentForeground);
+
+				Color tone = value == "PASS" ? ColorRGB.Status_Success : (value == "FAIL" ? ColorRGB.Status_Danger : ColorRGB.Text_Secondary);
+				bool center = e.CellStyle.Alignment == DataGridViewContentAlignment.MiddleCenter;
+				StatusLabel.DrawPill(e.Graphics, value, tone, e.CellBounds, e.CellStyle.Font ?? grid.Font, 20, 10, center);
+				e.Handled = true;
+			};
+		}
+		#endregion
 
 		#region 카드 모서리
 		/// <summary>
@@ -86,11 +156,24 @@ namespace PC_Setting
 			foreach (Control c in root.Controls)
 			{
 				Panel panel = c as Panel;
-				if (panel != null && panel.Parent is TableLayoutPanel && panel.BackColor == ColorRGB.Bg_Card)
+				// 높이 1px 짜리 빈 구분 패널 같은 것까지 카드로 그리면 선이 깨져 보이므로 카드다운 크기만 대상으로 한다
+				if (panel != null && panel.Parent is TableLayoutPanel && panel.BackColor == ColorRGB.Bg_Card &&
+					panel.Height >= 24 && panel.Width >= 24 && !HoldsFlushGrid(panel))
 					StyleCard(panel);
 
 				StyleCards(c);
 			}
+		}
+
+		/// <summary>안쪽 여백 없이 표(DataGridView)가 꽉 채우는 컨테이너. 카드 테두리를 그리면 표와 겹쳐 보여서 제외한다.</summary>
+		private static bool HoldsFlushGrid(Panel panel)
+		{
+			foreach (Control c in panel.Controls)
+			{
+				if (c is DataGridView && c.Dock == DockStyle.Fill && panel.Padding.Left < 8)
+					return true;
+			}
+			return false;
 		}
 
 		private static void StyleCard(Panel card)
@@ -512,14 +595,8 @@ namespace PC_Setting
 				WrapMode = DataGridViewTriState.True
 			};
 
-			grid.CellFormatting += (s, e) =>
-			{
-				if (e.Value is string val)
-				{
-					if (val == "PASS") { e.CellStyle.ForeColor = ColorRGB.Status_Success; e.CellStyle.BackColor = Color.FromArgb(15, 63, 185, 80); }
-					else if (val == "FAIL") { e.CellStyle.ForeColor = ColorRGB.Status_Danger; e.CellStyle.BackColor = Color.FromArgb(15, 248, 81, 73); }
-				}
-			};
+			// PASS/FAIL 은 ApplyGridStyle 이 알약 배지로 그린다
+			ApplyGridStyle(grid);
 			return grid;
 		}
 		#endregion
