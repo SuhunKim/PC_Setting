@@ -39,7 +39,7 @@
 			this.lblStandard = new System.Windows.Forms.Label();
 			this.label2 = new System.Windows.Forms.Label();
 			this.lblCurrent = new System.Windows.Forms.Label();
-			this.lblStatus = new System.Windows.Forms.Label();
+			this.lblStatus = new PC_Setting.StatusLabel();
 			this.tlpMain.SuspendLayout();
 			this.pnlTop.SuspendLayout();
 			this.panel1.SuspendLayout();
@@ -398,7 +398,7 @@
 		private System.Windows.Forms.Label lblStandard;
 		private System.Windows.Forms.Label label2;
 		private System.Windows.Forms.Label lblCurrent;
-		private System.Windows.Forms.Label lblStatus;
+		private PC_Setting.StatusLabel lblStatus;
 		private System.Windows.Forms.Panel panel1;
 		private System.Windows.Forms.Label label6;
 		private System.Windows.Forms.Button button1;

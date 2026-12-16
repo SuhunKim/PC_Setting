@@ -154,6 +154,7 @@
     <Compile Include="_utility\Component\Toast.cs" />
     <Compile Include="_utility\Component\SidebarControls.cs" />
     <Compile Include="_utility\Component\SidebarIcons.cs" />
+    <Compile Include="_utility\Component\StatusLabel.cs" />
     <Compile Include="_utility\Component\UiPaint.cs" />
     <Compile Include="_utility\CrossThread.cs" />
     <Compile Include="_utility\DeviceManagerCapture.cs" />

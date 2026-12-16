@@ -69,7 +69,47 @@ namespace PC_Setting
 			// 헤더를 만들지 못해도 화면 자체는 기존대로 동작해야 하므로 예외는 삼킨다.
 			try { BuildPageHeader(); }
 			catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"[PageHeader] {ex.Message}"); }
+
+			// 카드 패널도 같은 방식으로 둥글게 한다(실패해도 화면 동작에는 영향 없음)
+			try { StyleCards(this); }
+			catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"[Cards] {ex.Message}"); }
 		}
+
+		#region 카드 모서리
+		/// <summary>
+		/// 표(TableLayoutPanel) 칸에 놓인 Bg_Card 패널을 둥근 모서리(8px) + 1px 테두리 카드로 바꾼다.
+		/// 패널 배경을 투명으로 두고 Paint 에서 직접 그리므로 자식 컨트롤/Designer 구조는 그대로다.
+		/// 창 가장자리에 붙어 채우는 컨테이너(대시보드의 표 영역 등)는 표 칸이 아니라서 대상에서 빠진다.
+		/// </summary>
+		private static void StyleCards(Control root)
+		{
+			foreach (Control c in root.Controls)
+			{
+				Panel panel = c as Panel;
+				if (panel != null && panel.Parent is TableLayoutPanel && panel.BackColor == ColorRGB.Bg_Card)
+					StyleCard(panel);
+
+				StyleCards(c);
+			}
+		}
+
+		private static void StyleCard(Panel card)
+		{
+			System.Reflection.PropertyInfo db = typeof(Control).GetProperty("DoubleBuffered",
+				System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+			if (db != null) db.SetValue(card, true, null);
+
+			card.BackColor = Color.Transparent;
+			card.Resize += (s, e) => card.Invalidate();
+			card.Paint += (s, e) =>
+			{
+				e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+				RectangleF rect = new RectangleF(0.5f, 0.5f, card.Width - 2f, card.Height - 2f);
+				UiPaint.FillRounded(e.Graphics, ColorRGB.Bg_Card, rect, UiPaint.RadiusCard);
+				UiPaint.DrawRounded(e.Graphics, ColorRGB.Border, 1f, rect, UiPaint.RadiusCard);
+			};
+		}
+		#endregion
 
 		#region 공통 페이지 헤더
 		// 대시보드 헤더(높이 60, 제목 (15,10) 12pt 굵게, 부제 (16,32))를 기준 모양으로 삼는다.

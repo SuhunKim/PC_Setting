@@ -26,7 +26,7 @@
 			this.rbDefault = new System.Windows.Forms.RadioButton();
 			this.rbEnable = new System.Windows.Forms.RadioButton();
 			this.rbDisable = new System.Windows.Forms.RadioButton();
-			this.m_lbGlobalStatus = new System.Windows.Forms.Label();
+			this.m_lbGlobalStatus = new PC_Setting.StatusLabel();
 			this.m_pnTopRight = new System.Windows.Forms.Panel();
 			this.m_pnlRefresh = new System.Windows.Forms.Panel();
 			this.label2 = new System.Windows.Forms.Label();
@@ -322,7 +322,7 @@
 		private System.Windows.Forms.RadioButton rbDefault;
 		private System.Windows.Forms.RadioButton rbEnable;
 		private System.Windows.Forms.RadioButton rbDisable;
-		private System.Windows.Forms.Label m_lbGlobalStatus;
+		private PC_Setting.StatusLabel m_lbGlobalStatus;
 		private System.Windows.Forms.Panel m_pnTopRight;
 		private System.Windows.Forms.TableLayoutPanel tlpMain;
 		private System.Windows.Forms.Panel m_pnlRefresh;
