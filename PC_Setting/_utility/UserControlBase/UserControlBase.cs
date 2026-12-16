@@ -159,8 +159,84 @@ namespace PC_Setting
 			return false;
 		}
 
+		/// <summary>
+		/// 화면마다 따로 그려 둔 액션 칩(아이콘 이미지 + 굵은 글씨)을 공통 모양으로 바꾼다:
+		/// 둥근 모서리(6px) 배경, 16px 선 아이콘, 일반 굵기 글씨. Apply 는 포인트 컬러로 채워 주 동작임을 드러내고
+		/// 나머지는 테두리만 둔 보조 버튼으로 둔다. 클릭 이벤트는 기존 Label/Button 에 이미 연결돼 있어 그대로 쓴다.
+		/// </summary>
+		private static void StyleActionChip(Panel chip)
+		{
+			Label label = null;
+			Button button = null;
+			foreach (Control c in chip.Controls)
+			{
+				if (c is Label) label = (Label)c;
+				else if (c is Button) button = (Button)c;
+			}
+			if (label == null || button == null) return;
+
+			string text = label.Text;
+			bool primary = text == "Apply";
+			SidebarIcon icon = text == "Apply" ? SidebarIcon.Check : (text == "Editor Open" ? SidebarIcon.Open : SidebarIcon.Refresh);
+			Color fore = ColorRGB.Text_Primary;
+
+			chip.BackColor = Color.Transparent;
+
+			button.BackColor = Color.Transparent;
+			button.FlatStyle = FlatStyle.Flat;
+			button.FlatAppearance.BorderSize = 0;
+			button.FlatAppearance.MouseOverBackColor = Color.Transparent;
+			button.FlatAppearance.MouseDownBackColor = Color.Transparent;
+			button.BackgroundImage = SidebarIcons.ToBitmap(icon, 16, fore, primary ? 2f : 1.6f);
+			button.BackgroundImageLayout = ImageLayout.Center;
+			button.Dock = DockStyle.Left;
+			button.Width = 34;
+			button.TabStop = false;
+			button.Cursor = Cursors.Hand;
+
+			label.AutoSize = false;
+			label.Font = new Font("맑은 고딕", 9.5F, primary ? FontStyle.Bold : FontStyle.Regular);
+			label.ForeColor = fore;
+			label.BackColor = Color.Transparent;
+			label.TextAlign = ContentAlignment.MiddleLeft;
+			label.Cursor = Cursors.Hand;
+			label.Dock = DockStyle.Left;
+			label.Width = TextRenderer.MeasureText(text, label.Font).Width + 14;
+
+			bool hover = false;
+			EventHandler enter = (s, e) => { hover = true; chip.Invalidate(); };
+			EventHandler leave = (s, e) =>
+			{
+				// 자식 컨트롤 사이를 지날 때도 Leave 가 오므로 실제로 칩 밖으로 나갔을 때만 해제한다
+				hover = chip.ClientRectangle.Contains(chip.PointToClient(Cursor.Position));
+				chip.Invalidate();
+			};
+			foreach (Control c in new Control[] { chip, label, button })
+			{
+				c.MouseEnter += enter;
+				c.MouseLeave += leave;
+			}
+
+			chip.Paint += (s, e) =>
+			{
+				e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+				RectangleF rect = new RectangleF(0.5f, 0.5f, chip.Width - 2f, chip.Height - 2f);
+				if (primary)
+				{
+					UiPaint.FillRounded(e.Graphics, hover ? Color.FromArgb(75, 147, 249) : ColorRGB.Accent, rect, UiPaint.RadiusButton);
+				}
+				else
+				{
+					if (hover) UiPaint.FillRounded(e.Graphics, ColorRGB.Bg_Hover, rect, UiPaint.RadiusButton);
+					UiPaint.DrawRounded(e.Graphics, ColorRGB.Border, 1f, rect, UiPaint.RadiusButton);
+				}
+			};
+		}
+
 		private void MoveChipToHeader(Panel chip, Panel header)
 		{
+			StyleActionChip(chip);
+
 			int width = 0;
 			foreach (Control c in chip.Controls) width += c.Width;   // 아이콘 + 문구 (안쪽은 왼쪽 Dock이라 딱 맞는다)
 

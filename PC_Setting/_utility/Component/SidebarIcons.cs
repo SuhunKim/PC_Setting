@@ -17,8 +17,10 @@ namespace PC_Setting
 		Globe,      // 네트워크 보안
 		Monitor,    // NetBIOS 설정
 		Gear,       // 환경 설정
-		Check,      // 배지: 정상
-		Alert       // 배지: 주의
+		Check,      // 배지: 정상 / 헤더: 적용
+		Alert,      // 배지: 주의
+		Refresh,    // 헤더: 새로 고침
+		Open        // 헤더: 편집기 열기
 	}
 
 	/// <summary>
@@ -54,6 +56,17 @@ namespace PC_Setting
 			{
 				g.Restore(state);
 			}
+		}
+
+		/// <summary>버튼 BackgroundImage 처럼 이미지가 필요한 곳에 쓰는 아이콘 비트맵.</summary>
+		public static Bitmap ToBitmap(SidebarIcon icon, int size, Color color, float strokeWidth = 1.6f)
+		{
+			Bitmap bmp = new Bitmap(size, size);
+			using (Graphics g = Graphics.FromImage(bmp))
+			{
+				Draw(g, icon, new Rectangle(0, 0, size, size), color, strokeWidth);
+			}
+			return bmp;
 		}
 
 		private static void DrawShape(Graphics g, Pen pen, SidebarIcon icon)
@@ -134,6 +147,17 @@ namespace PC_Setting
 
 				case SidebarIcon.Check:
 					g.DrawLines(pen, new[] { P(4, 12.5f), P(9.5f, 18), P(20, 6.5f) });
+					break;
+
+				case SidebarIcon.Refresh:
+					g.DrawArc(pen, 4f, 4f, 16f, 16f, -7f, -313f);
+					g.DrawLines(pen, new[] { P(20, 4), P(20, 11), P(13, 11) });
+					break;
+
+				case SidebarIcon.Open:
+					g.DrawLines(pen, new[] { P(11, 6), P(5, 6), P(5, 19), P(18, 19), P(18, 13) });
+					g.DrawLines(pen, new[] { P(14, 3), P(21, 3), P(21, 10) });
+					g.DrawLine(pen, P(21, 3), P(10, 14));
 					break;
 
 				case SidebarIcon.Alert:
