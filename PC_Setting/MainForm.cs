@@ -8,24 +8,14 @@ namespace PC_Setting
 	public partial class MainForm : Form
 	{
 		#region class member
-		/// <summary>
-		/// Menu Animation 
-		/// </summary>
-		private Timer m_timerMenu = new Timer();
-		private Panel m_pnlTargetExpand = null;
-		private Panel m_pnlTargetCollapse = null;
-
 		private int m_iCurrentMenu;
-		private List<Panel> m_listSubPanels = new List<Panel>();
-		private Button _currentActiveMenu = null;
-		private Dictionary<int, int> m_lastMenuHistory = new Dictionary<int, int>();  //카테고리별 메뉴 히스토리 기억
 
 		/// <summary>
-		/// 활성 메뉴 좌측에 표시되는 3px 액센트 바.
-		/// 기존에는 활성 메뉴를 배경색 변경만으로 표시해 색만으로 구분해야 했음(접근성 문제) —
-		/// 배경색 변경 시 이 바를 함께 이동시켜 이중으로 표시한다.
+		/// 현재 선택된 사이드바 메뉴. 선택 표시(배경색 + 좌측 액센트 바)는 SidebarButton.Active 가
+		/// 직접 그린다 — 색만으로 구분하지 않도록 이중 표시(접근성).
 		/// </summary>
-		private Panel m_pnlActiveIndicator = null;
+		private SidebarButton _currentActiveMenu = null;
+		private Dictionary<int, int> m_lastMenuHistory = new Dictionary<int, int>();  //카테고리별 메뉴 히스토리 기억
 
 		/// <summary>
 		/// Manager member
@@ -175,10 +165,6 @@ namespace PC_Setting
 		{
 			InitializeComponent();
 
-			//Menu Animation Timer 
-			m_timerMenu.Interval = 10;
-			m_timerMenu.Tick += TimerMenu_Tick;
-
 			m_iCurrentMenu = 0;
 
 			m_lastMenuHistory[0] = 0;
@@ -200,36 +186,26 @@ namespace PC_Setting
 		private void Initialize_MenuUI()
 		{
 			panel2.BackColor = ColorRGB.C_BG_SIDEBAR;
-			m_listSubPanels.Clear();
 
+			// 모든 메뉴를 한 화면에 펼쳐 둔다(그룹 제목 + 항목). 예전 아코디언(펼침/접힘)은 한 번 더
+			// 눌러야 원하는 화면에 닿고 어디에 뭐가 있는지 보이지 않아 없앴다.
 
-			// 1.  서브 패널 등
-			SetupAccordionPanel(pnlSubAccount);
-			SetupAccordionPanel(pnlSubPolicy);
-			SetupAccordionPanel(pnlSubComputer);
-
-			// 2. 카테고리
-			BindCategoryButton(m_MenuPolicy, pnlSubAccount);       // 계정 정책
-			BindCategoryButton(m_MenuLocalPolicy, pnlSubPolicy);   // 로컬 정책 (디자이너에 추가함)
-			BindCategoryButton(m_MenuComputerMgr, pnlSubComputer); // 컴퓨터 관리
-
-
-			// 3. 서브/메인 메뉴 버튼 연동
+			// 서브/메인 메뉴 버튼 연동
 			BindMenuButton(m_MenuDashboard, "Dashboard");
 			BindMenuButton(m_MenuInfo, "Information");
 
-			// pnlSubAccount 내부
+			// 계정 정책
 			// Config.xml/ActiveMenuManager의 Menu ID(canonical key)와 반드시 일치해야
 			// GetConfig(configId)가 실제 설정을 찾는다 (불일치 시 항상 기본값 Enable=true로 폴백되어
 			// 환경설정에서 비활성화해도 메뉴가 계속 활성 상태로 보이는 원인이 됨)
 			BindMenuButton(m_SubMenuPassword, "PasswordPolicy");
 			BindMenuButton(m_SubMenuLocalAccount, "UserAccount");
 
-			// pnlSubPolicy 내부
+			// 로컬 정책
 			BindMenuButton(m_SubMenuAudit, "EventAudit");
 			BindMenuButton(m_SubMenuPrivilege, "PrivilegeRight");
 
-			// pnlSubComputer 내부
+			// 컴퓨터 관리
 			BindMenuButton(m_SubMenuEventLog, "EventLogPolicy");
 			BindMenuButton(m_SubMenuNetwork, "NetworkSecurity");
 			BindMenuButton(m_SubMenuNetBIOS, "NetBIOS");
@@ -237,8 +213,13 @@ namespace PC_Setting
 			// 환경 설정
 			BindMenuButton(m_MenuSettings, "Setting");
 
-			// 초기 상태: 서브메뉴 패널 모두 숨김
-			HideAllSubMenus();
+			// 사이드바 하단: 현재 권한과 버전
+			bool isAdmin = AdminHelper.IsAdministrator;
+			badgePrivilege.Kind = isAdmin ? SidebarBadgeKind.Success : SidebarBadgeKind.Warning;
+			badgePrivilege.Text = isAdmin ? "관리자 권한" : "일반 권한";
+
+			Version version = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version;
+			lblVersion.Text = "v" + version.Major + "." + version.Minor + "." + version.Build;
 		}
 
 
@@ -347,35 +328,11 @@ namespace PC_Setting
 		/// </summary>
 		private void Initialize_Color()
 		{
+			// 사이드바 항목/그룹 제목/배지는 부모(panel2)의 배경색 위에 직접 그리므로 패널 배경만 맞추면 된다.
 			this.BackColor = ColorRGB.C_BG_SIDEBAR;
 			panel2.BackColor = ColorRGB.C_BG_SIDEBAR;
 			panel3.BackColor = ColorRGB.C_BG_SIDEBAR;
-
-			//Panel
-			pnlSubComputer.BackColor = ColorRGB.C_BG_SIDEBAR;
-			pnlSubAccount.BackColor = ColorRGB.C_BG_SIDEBAR;
-			pnlSubPolicy.BackColor = ColorRGB.C_BG_SIDEBAR;
-
-			//Menu
-			m_MenuDashboard.BackColor = ColorRGB.C_BG_SIDEBAR;
-			m_MenuInfo.BackColor = ColorRGB.C_BG_SIDEBAR;
-			m_MenuPolicy.BackColor = ColorRGB.C_BG_SIDEBAR;
-			m_MenuComputerMgr.BackColor = ColorRGB.C_BG_SIDEBAR;
-			m_MenuLocalPolicy.BackColor = ColorRGB.C_BG_SIDEBAR;
-			m_MenuSettings.BackColor = ColorRGB.C_BG_SIDEBAR;
-
-			//SubMenu
-			m_SubMenuPassword.BackColor = ColorRGB.C_BG_SIDEBAR;
-			m_SubMenuLocalAccount.BackColor = ColorRGB.C_BG_SIDEBAR;
-
-			m_SubMenuAudit.BackColor = ColorRGB.C_BG_SIDEBAR;
-			m_SubMenuPrivilege.BackColor = ColorRGB.C_BG_SIDEBAR;
-
-			m_SubMenuEventLog.BackColor = ColorRGB.C_BG_SIDEBAR;
-			m_SubMenuNetwork.BackColor = ColorRGB.C_BG_SIDEBAR;
-			m_SubMenuNetBIOS.BackColor = ColorRGB.C_BG_SIDEBAR;
-
-
+			pnlSidebarFooter.BackColor = ColorRGB.C_BG_SIDEBAR;
 		}
 		#endregion
 
@@ -450,71 +407,30 @@ namespace PC_Setting
 				MessageBox.Show(ex.Message);
 			}
 		}
-		private void BindCategoryButton(Button btn, Panel targetSubPanel)
-		{
-			if (btn == null || targetSubPanel == null) return;
-
-			// 기본 디자인 세팅
-			btn.FlatStyle = FlatStyle.Flat;
-			btn.FlatAppearance.BorderSize = 0;
-			btn.BackColor = ColorRGB.C_BG_SIDEBAR;
-			btn.ForeColor = ColorRGB.C_TEXT_PRI;
-			btn.Cursor = Cursors.Hand;
-
-			btn.Click += (s, e) => ToggleSubMenu(targetSubPanel);
-		}
-		private void BindMenuButton(Button btn, string configId)
+		private void BindMenuButton(SidebarButton btn, string configId)
 		{
 			if (btn == null) return;
-
-			btn.FlatStyle = FlatStyle.Flat;
-			btn.FlatAppearance.BorderSize = 0;
-			btn.BackColor = ColorRGB.C_BG_SIDEBAR;
 
 			// ConfigManager(ActiveMenuManager)에서 권한 확인
 			MenuConfig cfg = ActiveMenuManager.Instance.GetConfig(configId);
 
+			// XML 설정에서 메뉴가 차단되면 비활성(회색, 클릭 불가). hover/선택 표시는 SidebarButton 이 처리한다.
 			if (!cfg.Enable)
-			{
-				// XML 설정에서 메뉴가 차단됨 (회색 처리, 클릭 이벤트 연결 안 함)
-				btn.ForeColor = ColorRGB.C_TEXT_DISABLED;
 				btn.Enabled = false;
-			}
-			else
-			{
-				// 정상 활성화 메뉴
-				btn.ForeColor = ColorRGB.C_TEXT_PRI;
-				btn.Cursor = Cursors.Hand;
-
-				// 마우스 Hover
-				btn.MouseEnter += (s, e) => { if (s != _currentActiveMenu) btn.BackColor = ColorRGB.C_BG_HOVER; };
-				btn.MouseLeave += (s, e) => { if (s != _currentActiveMenu) btn.BackColor = ColorRGB.C_BG_SIDEBAR; };
-
-			}
 		}
 		/// <summary>
 		/// 사이드바에서 button을 활성 메뉴로 표시한다 (배경색 + 좌측 액센트 바).
 		/// </summary>
 		private void SetActiveMenuButton(Button button)
 		{
-			if (button == null) return;
+			SidebarButton menu = button as SidebarButton;
+			if (menu == null) return;
 
-			if (_currentActiveMenu != null && _currentActiveMenu != button)
-			{
-				_currentActiveMenu.BackColor = ColorRGB.C_BG_SIDEBAR;
-			}
-			_currentActiveMenu = button;
-			_currentActiveMenu.BackColor = ColorRGB.C_BG_ACTIVE;
+			if (_currentActiveMenu != null && _currentActiveMenu != menu)
+				_currentActiveMenu.Active = false;
 
-			if (m_pnlActiveIndicator == null)
-			{
-				m_pnlActiveIndicator = new Panel { Width = 3, BackColor = ColorRGB.Accent };
-			}
-			m_pnlActiveIndicator.Parent = button.Parent;
-			m_pnlActiveIndicator.Location = new Point(0, button.Top);
-			m_pnlActiveIndicator.Height = button.Height;
-			m_pnlActiveIndicator.Visible = true;
-			m_pnlActiveIndicator.BringToFront();
+			_currentActiveMenu = menu;
+			_currentActiveMenu.Active = true;
 		}
 		#endregion
 
@@ -540,17 +456,12 @@ namespace PC_Setting
 
 		/// <summary>
 		/// 시작 시 지정한 메뉴 Tag의 화면으로 이동하고 사이드바에 활성 표시한다.
-		/// 서브 메뉴면 소속 아코디언을 애니메이션 없이 즉시 펼친다.
 		/// 존재하지 않거나 비활성화된 메뉴면 대시보드로 시작한다.
 		/// </summary>
 		private void RestoreStartMenu(int tag)
 		{
 			Button button = FindMenuButton(tag) ?? m_MenuDashboard;
 			tag = Convert.ToInt32(button.Tag);
-
-			Panel parent = button.Parent as Panel;
-			if (parent != null && m_listSubPanels.Contains(parent))
-				parent.Height = Convert.ToInt32(parent.Tag);
 
 			if (tag % 10 != 0)
 				m_lastMenuHistory[(tag / 10) * 10] = tag;
@@ -592,88 +503,6 @@ namespace PC_Setting
 					this.Location = location.Value;
 					return;
 				}
-			}
-		}
-
-		/// <summary>
-		/// 
-		/// </summary>
-		public void ToggleSubMenu(Panel subMenuPanel)
-		{
-			if (subMenuPanel == null) return;
-			if (m_timerMenu.Enabled) return; //꼬임 방지
-
-			if (subMenuPanel.Height > 0)
-			{
-				m_pnlTargetCollapse = subMenuPanel;
-				m_pnlTargetExpand = null;
-			}
-			else
-			{
-				m_pnlTargetExpand = subMenuPanel;
-				m_pnlTargetCollapse = null;
-
-				foreach (var pnl in m_listSubPanels)
-				{
-					if (pnl != subMenuPanel && pnl.Height > 0)
-					{
-						m_pnlTargetCollapse = pnl;
-						break;
-					}
-				}
-			}
-			m_timerMenu.Start();
-
-			//if (subMenuPanel == null) return;
-			//bool isCurrentlyVisible = subMenuPanel.Visible;
-
-			//HideAllSubMenus();
-
-			//subMenuPanel.Visible = !isCurrentlyVisible;
-		}
-		/// <summary>
-		/// 
-		/// </summary>
-		private void TimerMenu_Tick(object sender, EventArgs e)
-		{
-			int step = 20; // 애니메이션 속도 조절
-			bool isDone = true;
-
-			// 열려있는 패널 접기
-			if (m_pnlTargetCollapse != null)
-			{
-				m_pnlTargetCollapse.Height -= step;
-				if (m_pnlTargetCollapse.Height <= 0)
-				{
-					m_pnlTargetCollapse.Height = 0;
-				}
-				else { isDone = false; }
-			}
-
-			// 누른 패널 펼치기
-			if (m_pnlTargetExpand != null)
-			{
-				int maxHeight = Convert.ToInt32(m_pnlTargetExpand.Tag); 
-				m_pnlTargetExpand.Height += step;
-				if (m_pnlTargetExpand.Height >= maxHeight)
-				{
-					m_pnlTargetExpand.Height = maxHeight;
-				}
-				else { isDone = false; }
-			}
-
-			if (isDone)
-			{
-				m_timerMenu.Stop();
-				m_pnlTargetCollapse = null;
-				m_pnlTargetExpand = null;
-			}
-		}
-		private void HideAllSubMenus()
-		{
-			foreach (var pnl in m_listSubPanels)
-			{
-				if (pnl != null) pnl.Height = 0;
 			}
 		}
 		#endregion
@@ -719,20 +548,6 @@ namespace PC_Setting
 			}
 
 			UIMenuChanged(iTag);
-		}
-		#endregion
-
-		#region class utility
-		/// <summary>
-		/// 
-		/// </summary>
-		private void SetupAccordionPanel(Panel pnl)
-		{
-			if (pnl == null) return;
-			pnl.Tag = pnl.Height; // 펼쳐졌을 때의 목표 높이를 Tag에 저장! (예: 90, 135 등)
-			pnl.Height = 0;       // 높이를 0으로 만들어 접어둠
-			pnl.Visible = true;   // Visible은 true로 둬야 애니메이션이 보입니다.
-			m_listSubPanels.Add(pnl);
 		}
 		#endregion
 
