@@ -69,7 +69,130 @@ namespace PC_Setting
 			// 헤더를 만들지 못해도 화면 자체는 기존대로 동작해야 하므로 예외는 삼킨다.
 			try { BuildPageHeader(); }
 			catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"[PageHeader] {ex.Message}"); }
+
+			// 카드 패널도 같은 방식으로 둥글게 한다(실패해도 화면 동작에는 영향 없음)
+			try { StyleCards(this); }
+			catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"[Cards] {ex.Message}"); }
+
+			// Designer 로 만든 표(대시보드)는 상태 열이 있을 때 같은 표 스타일을 적용한다
+			try { StyleDesignerGrids(this); }
+			catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"[Grids] {ex.Message}"); }
 		}
+
+		#region 표 스타일
+		private readonly System.Collections.Generic.HashSet<DataGridView> m_styledGrids = new System.Collections.Generic.HashSet<DataGridView>();
+
+		private void StyleDesignerGrids(Control root)
+		{
+			foreach (Control c in root.Controls)
+			{
+				DataGridView grid = c as DataGridView;
+				if (grid != null && !m_styledGrids.Contains(grid) && grid.Columns.Contains("ColStatus"))
+					ApplyGridStyle(grid);
+
+				StyleDesignerGrids(c);
+			}
+		}
+
+		/// <summary>
+		/// 표 공통 스타일: 세로선 없이 가는 가로 구분선, 높이를 키운 보조색 헤더, 선택 행은 옅은 액센트 톤,
+		/// PASS/FAIL/N-A 셀은 알약 배지로 그린다(글자만으로 색을 구분하지 않도록 점 + 글자).
+		/// CreateStyledGrid 가 만드는 표와 Designer 표(대시보드)가 같은 모양이 되도록 한 곳에서 처리한다.
+		/// </summary>
+		protected void ApplyGridStyle(DataGridView grid)
+		{
+			if (!m_styledGrids.Add(grid)) return;
+
+			grid.BorderStyle = BorderStyle.None;
+			grid.GridColor = ColorRGB.Border;
+			grid.EnableHeadersVisualStyles = false;
+
+			// 세로선 없이 각 행 아래에만 가는 선을 둔다. 헤더는 선 없이 배경색으로만 구분한다.
+			grid.CellBorderStyle = DataGridViewCellBorderStyle.Single;
+			grid.AdvancedCellBorderStyle.All = DataGridViewAdvancedCellBorderStyle.None;
+			grid.AdvancedCellBorderStyle.Bottom = DataGridViewAdvancedCellBorderStyle.Single;
+			grid.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
+			grid.AdvancedColumnHeadersBorderStyle.All = DataGridViewAdvancedCellBorderStyle.None;
+			grid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+			grid.ColumnHeadersHeight = 36;
+
+			DataGridViewCellStyle header = grid.ColumnHeadersDefaultCellStyle;
+			header.BackColor = ColorRGB.Bg_Panel;
+			header.ForeColor = ColorRGB.Text_Secondary;
+			header.SelectionBackColor = ColorRGB.Bg_Panel;
+			header.SelectionForeColor = ColorRGB.Text_Secondary;
+			header.Padding = new Padding(8, 0, 8, 0);
+
+			DataGridViewCellStyle cell = grid.DefaultCellStyle;
+			cell.SelectionBackColor = ColorRGB.Bg_Selected;
+			cell.SelectionForeColor = ColorRGB.Text_Primary;
+			cell.Padding = new Padding(8, 2, 8, 2);
+
+			grid.CellPainting += (s, e) =>
+			{
+				if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
+				string value = e.Value as string;
+				if (value != "PASS" && value != "FAIL" && value != "N/A") return;
+
+				// 배경/선택 표시/구분선은 그대로 그리고 글자만 알약 배지로 대신한다
+				e.Paint(e.CellBounds, e.PaintParts & ~DataGridViewPaintParts.ContentForeground);
+
+				Color tone = value == "PASS" ? ColorRGB.Status_Success : (value == "FAIL" ? ColorRGB.Status_Danger : ColorRGB.Text_Secondary);
+				bool center = e.CellStyle.Alignment == DataGridViewContentAlignment.MiddleCenter;
+				StatusLabel.DrawPill(e.Graphics, value, tone, e.CellBounds, e.CellStyle.Font ?? grid.Font, 20, 10, center);
+				e.Handled = true;
+			};
+		}
+		#endregion
+
+		#region 카드 모서리
+		/// <summary>
+		/// 표(TableLayoutPanel) 칸에 놓인 Bg_Card 패널을 둥근 모서리(8px) + 1px 테두리 카드로 바꾼다.
+		/// 패널 배경을 투명으로 두고 Paint 에서 직접 그리므로 자식 컨트롤/Designer 구조는 그대로다.
+		/// 창 가장자리에 붙어 채우는 컨테이너(대시보드의 표 영역 등)는 표 칸이 아니라서 대상에서 빠진다.
+		/// </summary>
+		private static void StyleCards(Control root)
+		{
+			foreach (Control c in root.Controls)
+			{
+				Panel panel = c as Panel;
+				// 높이 1px 짜리 빈 구분 패널 같은 것까지 카드로 그리면 선이 깨져 보이므로 카드다운 크기만 대상으로 한다
+				if (panel != null && panel.Parent is TableLayoutPanel && panel.BackColor == ColorRGB.Bg_Card &&
+					panel.Height >= 24 && panel.Width >= 24 && !HoldsFlushGrid(panel))
+					StyleCard(panel);
+
+				StyleCards(c);
+			}
+		}
+
+		/// <summary>안쪽 여백 없이 표(DataGridView)가 꽉 채우는 컨테이너. 카드 테두리를 그리면 표와 겹쳐 보여서 제외한다.</summary>
+		private static bool HoldsFlushGrid(Panel panel)
+		{
+			foreach (Control c in panel.Controls)
+			{
+				if (c is DataGridView && c.Dock == DockStyle.Fill && panel.Padding.Left < 8)
+					return true;
+			}
+			return false;
+		}
+
+		private static void StyleCard(Panel card)
+		{
+			System.Reflection.PropertyInfo db = typeof(Control).GetProperty("DoubleBuffered",
+				System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+			if (db != null) db.SetValue(card, true, null);
+
+			card.BackColor = Color.Transparent;
+			card.Resize += (s, e) => card.Invalidate();
+			card.Paint += (s, e) =>
+			{
+				e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+				RectangleF rect = new RectangleF(0.5f, 0.5f, card.Width - 2f, card.Height - 2f);
+				UiPaint.FillRounded(e.Graphics, ColorRGB.Bg_Card, rect, UiPaint.RadiusCard);
+				UiPaint.DrawRounded(e.Graphics, ColorRGB.Border, 1f, rect, UiPaint.RadiusCard);
+			};
+		}
+		#endregion
 
 		#region 공통 페이지 헤더
 		// 대시보드 헤더(높이 60, 제목 (15,10) 12pt 굵게, 부제 (16,32))를 기준 모양으로 삼는다.
@@ -159,8 +282,84 @@ namespace PC_Setting
 			return false;
 		}
 
+		/// <summary>
+		/// 화면마다 따로 그려 둔 액션 칩(아이콘 이미지 + 굵은 글씨)을 공통 모양으로 바꾼다:
+		/// 둥근 모서리(6px) 배경, 16px 선 아이콘, 일반 굵기 글씨. Apply 는 포인트 컬러로 채워 주 동작임을 드러내고
+		/// 나머지는 테두리만 둔 보조 버튼으로 둔다. 클릭 이벤트는 기존 Label/Button 에 이미 연결돼 있어 그대로 쓴다.
+		/// </summary>
+		private static void StyleActionChip(Panel chip)
+		{
+			Label label = null;
+			Button button = null;
+			foreach (Control c in chip.Controls)
+			{
+				if (c is Label) label = (Label)c;
+				else if (c is Button) button = (Button)c;
+			}
+			if (label == null || button == null) return;
+
+			string text = label.Text;
+			bool primary = text == "Apply";
+			SidebarIcon icon = text == "Apply" ? SidebarIcon.Check : (text == "Editor Open" ? SidebarIcon.Open : SidebarIcon.Refresh);
+			Color fore = ColorRGB.Text_Primary;
+
+			chip.BackColor = Color.Transparent;
+
+			button.BackColor = Color.Transparent;
+			button.FlatStyle = FlatStyle.Flat;
+			button.FlatAppearance.BorderSize = 0;
+			button.FlatAppearance.MouseOverBackColor = Color.Transparent;
+			button.FlatAppearance.MouseDownBackColor = Color.Transparent;
+			button.BackgroundImage = SidebarIcons.ToBitmap(icon, 16, fore, primary ? 2f : 1.6f);
+			button.BackgroundImageLayout = ImageLayout.Center;
+			button.Dock = DockStyle.Left;
+			button.Width = 34;
+			button.TabStop = false;
+			button.Cursor = Cursors.Hand;
+
+			label.AutoSize = false;
+			label.Font = new Font("맑은 고딕", 9.5F, primary ? FontStyle.Bold : FontStyle.Regular);
+			label.ForeColor = fore;
+			label.BackColor = Color.Transparent;
+			label.TextAlign = ContentAlignment.MiddleLeft;
+			label.Cursor = Cursors.Hand;
+			label.Dock = DockStyle.Left;
+			label.Width = TextRenderer.MeasureText(text, label.Font).Width + 14;
+
+			bool hover = false;
+			EventHandler enter = (s, e) => { hover = true; chip.Invalidate(); };
+			EventHandler leave = (s, e) =>
+			{
+				// 자식 컨트롤 사이를 지날 때도 Leave 가 오므로 실제로 칩 밖으로 나갔을 때만 해제한다
+				hover = chip.ClientRectangle.Contains(chip.PointToClient(Cursor.Position));
+				chip.Invalidate();
+			};
+			foreach (Control c in new Control[] { chip, label, button })
+			{
+				c.MouseEnter += enter;
+				c.MouseLeave += leave;
+			}
+
+			chip.Paint += (s, e) =>
+			{
+				e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+				RectangleF rect = new RectangleF(0.5f, 0.5f, chip.Width - 2f, chip.Height - 2f);
+				if (primary)
+				{
+					UiPaint.FillRounded(e.Graphics, hover ? Color.FromArgb(75, 147, 249) : ColorRGB.Accent, rect, UiPaint.RadiusButton);
+				}
+				else
+				{
+					if (hover) UiPaint.FillRounded(e.Graphics, ColorRGB.Bg_Hover, rect, UiPaint.RadiusButton);
+					UiPaint.DrawRounded(e.Graphics, ColorRGB.Border, 1f, rect, UiPaint.RadiusButton);
+				}
+			};
+		}
+
 		private void MoveChipToHeader(Panel chip, Panel header)
 		{
+			StyleActionChip(chip);
+
 			int width = 0;
 			foreach (Control c in chip.Controls) width += c.Width;   // 아이콘 + 문구 (안쪽은 왼쪽 Dock이라 딱 맞는다)
 
@@ -396,14 +595,8 @@ namespace PC_Setting
 				WrapMode = DataGridViewTriState.True
 			};
 
-			grid.CellFormatting += (s, e) =>
-			{
-				if (e.Value is string val)
-				{
-					if (val == "PASS") { e.CellStyle.ForeColor = ColorRGB.Status_Success; e.CellStyle.BackColor = Color.FromArgb(15, 63, 185, 80); }
-					else if (val == "FAIL") { e.CellStyle.ForeColor = ColorRGB.Status_Danger; e.CellStyle.BackColor = Color.FromArgb(15, 248, 81, 73); }
-				}
-			};
+			// PASS/FAIL 은 ApplyGridStyle 이 알약 배지로 그린다
+			ApplyGridStyle(grid);
 			return grid;
 		}
 		#endregion
