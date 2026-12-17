@@ -18,10 +18,8 @@ namespace PC_Setting
 		public static readonly Color C_BORDER = Color.FromArgb(48, 54, 61);
 
 		//RGB
-		// 상태색은 시안(이슈 #64) 기준으로 맞춘다. 파스텔 연두(154,230,154)는 어두운 배경에서 떠 보여
-		// 가이드의 status.success(#3FB950)로, 빨강은 카드(35,35,35) 위 텍스트 대비 4.5:1을 넘기도록 조금 밝게 조정.
-		public static readonly Color C_RED = Color.FromArgb(247, 112, 122);
-		public static readonly Color C_GREEN = Color.FromArgb(63, 185, 80);
+		public static readonly Color C_RED = Color.FromArgb(244,75,86);
+		public static readonly Color C_GREEN = Color.FromArgb(154, 230, 154);//57, 211, 83);
 		public static readonly Color C_YELLOW = Color.FromArgb(210, 153, 34);
 		public static readonly Color C_PROGRESS_GOOD = Color.FromArgb(154,230,154);
 
@@ -30,10 +28,10 @@ namespace PC_Setting
 		// hover와 active가 둘 다 (55,55,55)로 동일해 마우스를 올렸을 때와 실제 선택된
 		// 메뉴를 구분할 수 없었다. 새 색을 만들지 않고 기존 무채색 계열에서 서로 다른
 		// 명도로 분리한다.
-		public static readonly Color C_BG_HOVER = Color.FromArgb(42, 44, 49);
+		public static readonly Color C_BG_HOVER = Color.FromArgb(40, 40, 40);
 		// 사이드바는 "구조 영역"이므로 bg.panel과 같은 값을 쓴다(기존 값 그대로).
 		public static readonly Color C_BG_SIDEBAR = Color.FromArgb(30, 30, 30);
-		public static readonly Color C_BG_ACTIVE = Color.FromArgb(38, 52, 77); // bg.selected — 액센트를 옅게 얹은 톤(#26344D). hover(무채색)와 확실히 구분되고 좌측 액센트 바와 함께 이중 지표로 사용
+		public static readonly Color C_BG_ACTIVE = Color.FromArgb(48, 48, 48); // bg.selected — hover보다 한 단계 밝은 무채색. 좌측 액센트 바와 함께 이중 지표로 사용
 		public static readonly Color C_BG_DISABLED = Color.FromArgb(50, 50, 50);
 
 		//Text 
