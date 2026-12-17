@@ -361,3 +361,5 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# PC_Setting_AI 빌드 산출물 (1.2부터 커밋하지 않음)
+_bin/
