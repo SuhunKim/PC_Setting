@@ -12,7 +12,7 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>app.ico</ApplicationIcon>
     <Version>1.2.0</Version>
-    <Product>PC Setting AI</Product>
+    <Product>PC Setting</Product>
     <Description>Windows 로컬 보안 점검 / 조치 도구</Description>
     <OutputPath>_bin\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
