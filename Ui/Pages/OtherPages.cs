@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 
 namespace PC_Setting_AI
@@ -394,26 +395,39 @@ namespace PC_Setting_AI
 				root.Children.Add(Ui.Divider());
 				MenuRow mr = new MenuRow { Id = cfg.MenuId };
 				Grid g = RowGrid();
-				g.Children.Add(Ui.Text(Names.ContainsKey(cfg.MenuId) ? Names[cfg.MenuId] : cfg.MenuId, 13.5, true));
+				TextBlock name = Ui.Text(Names.ContainsKey(cfg.MenuId) ? Names[cfg.MenuId] : cfg.MenuId, 13.5, true);
+				name.Margin = new Thickness(21, 0, 0, 0);   // 아코디언 화살표 자리만큼 띄워 메뉴 이름을 맞춘다
+				g.Children.Add(name);
 				mr.Score = Sw(cfg.UseScore); mr.Enable = Sw(cfg.Enable); mr.Refresh = Sw(cfg.AllowRefresh); mr.Edit = Sw(cfg.AllowEdit);
 				CheckBox[] cbs = { mr.Score, mr.Enable, mr.Refresh, mr.Edit };
 				for (int i = 0; i < cbs.Length; i++) { Grid.SetColumn(cbs[i], i + 1); g.Children.Add(cbs[i]); }
-				root.Children.Add(Ui.HoverRow(g, new Thickness(20, 12, 20, 12)));
+				Border main = Ui.HoverRow(g, new Thickness(20, 12, 20, 12));
+				root.Children.Add(main);
 				m_rows.Add(mr);
+				if (cfg.Options.Count == 0) continue;
+
+				// 하위 점검 항목이 있는 메뉴: 카드 안에서 접고 펼치는 영역으로 구분
+				StackPanel subRows = new StackPanel();
+				Border subBox = new Border { CornerRadius = new CornerRadius(6), BorderThickness = new Thickness(1), Margin = new Thickness(12, 0, 12, 12), Padding = new Thickness(0, 4, 0, 4), Child = subRows };
+				subBox.SetResourceReference(Border.BackgroundProperty, "BgPanel");
+				subBox.SetResourceReference(Border.BorderBrushProperty, "BorderBrush1");
+				root.Children.Add(subBox);
+				g.Children.RemoveAt(0);
+				g.Children.Add(AccordionHeader(cfg.MenuId, cfg.Options.Count, main, subBox));
 
 				foreach (KeyValuePair<string, bool> opt in cfg.Options)
 				{
 					Grid og = RowGrid();
-					TextBlock n = Ui.Text("└  " + (Names.ContainsKey(opt.Key) ? Names[opt.Key] : opt.Key), 12.5, false, "TextSec");
-					n.Margin = new Thickness(18, 0, 0, 0);
+					TextBlock n = Ui.Text(Names.ContainsKey(opt.Key) ? Names[opt.Key] : opt.Key, 12.5, false, "TextSec");
+					n.Margin = new Thickness(21, 0, 0, 0);
 					og.Children.Add(n);
 					CheckBox ob = Sw(opt.Value);
 					Grid.SetColumn(ob, 2);
 					og.Children.Add(ob);
 					TextBlock hint = Ui.Text("점검", 11.5, false, "TextDis"); Grid.SetColumn(hint, 1); hint.HorizontalAlignment = HorizontalAlignment.Left;
 					og.Children.Add(hint);
-					Border sub = Ui.HoverRow(og, new Thickness(20, 7, 20, 7));
-					root.Children.Add(sub);
+					// 좌우 7 = 바깥 행(20)에서 영역 여백(12)과 테두리(1)를 뺀 값: 스위치 열이 맞는다
+					subRows.Children.Add(Ui.HoverRow(og, new Thickness(7, 7, 7, 7)));
 					mr.Options[opt.Key] = ob;
 				}
 			}
@@ -423,6 +437,43 @@ namespace PC_Setting_AI
 			foot.Margin = new Thickness(4, 14, 0, 0);
 			Body.Children.Add(foot);
 			return Task.FromResult(0);
+		}
+
+		/// <summary>펼쳐 둔 메뉴 ID (적용 후 화면을 다시 그려도 유지)</summary>
+		private readonly HashSet<string> m_expanded = new HashSet<string>();
+
+		/// <summary>메뉴 이름 자리의 접기/펼치기 버튼. 행의 빈 곳을 눌러도 같이 동작한다.</summary>
+		private ToggleButton AccordionHeader(string menuId, int count, Border row, UIElement body)
+		{
+			TextBlock arrow = Ui.Text("", 10, false, "TextSec");
+			arrow.FontFamily = new FontFamily("Segoe Fluent Icons, Segoe MDL2 Assets");
+			arrow.VerticalAlignment = VerticalAlignment.Center;
+			arrow.Width = 21;
+			TextBlock num = Ui.Text(count + "개 항목", 11.5, false, "TextDis");
+			num.Margin = new Thickness(8, 0, 0, 0);
+			num.VerticalAlignment = VerticalAlignment.Center;
+
+			StackPanel content = new StackPanel { Orientation = Orientation.Horizontal };
+			content.Children.Add(arrow);
+			content.Children.Add(Ui.Text(Names.ContainsKey(menuId) ? Names[menuId] : menuId, 13.5, true));
+			content.Children.Add(num);
+
+			ToggleButton head = new ToggleButton { Content = content, HorizontalAlignment = HorizontalAlignment.Left };
+			head.SetResourceReference(FrameworkElement.StyleProperty, "AccordionHeader");
+
+			Action<bool> show = open =>
+			{
+				arrow.Text = open ? "\uE70D" : "\uE76C";
+				body.Visibility = open ? Visibility.Visible : Visibility.Collapsed;
+				if (open) m_expanded.Add(menuId); else m_expanded.Remove(menuId);
+			};
+			head.IsChecked = m_expanded.Contains(menuId);
+			show(head.IsChecked == true);
+			head.Checked += (s, e) => show(true);
+			head.Unchecked += (s, e) => show(false);
+			row.Cursor = System.Windows.Input.Cursors.Hand;
+			row.MouseLeftButtonUp += (s, e) => head.IsChecked = head.IsChecked != true;
+			return head;
 		}
 
 		private static CheckBox Sw(bool on)
