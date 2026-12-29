@@ -17,7 +17,7 @@ namespace PC_Setting_AI
 			DispatcherUnhandledException += (s, ex) =>
 			{
 				try { File.AppendAllText(Path.Combine(AppPaths.DataDir, "error.log"), DateTime.Now + "\r\n" + ex.Exception + "\r\n\r\n"); } catch { }
-				MessageBox.Show("예기치 않은 오류가 발생했습니다.\n" + ex.Exception.Message, "PC Setting AI", MessageBoxButton.OK, MessageBoxImage.Error);
+				MessageBox.Show("예기치 않은 오류가 발생했습니다.\n" + ex.Exception.Message, "PC Setting", MessageBoxButton.OK, MessageBoxImage.Error);
 				ex.Handled = true;
 			};
 
