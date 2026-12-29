@@ -227,6 +227,25 @@
         </Setter>
     </Style>
 
+    <!-- 아코디언 머리글 (ToggleButton): 글자만 보이고, 키보드 포커스는 밑줄로 표시 -->
+    <Style x:Key="AccordionHeader" TargetType="ToggleButton">
+        <Setter Property="Foreground" Value="{DynamicResource TextPri}"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Border x:Name="Bd" Background="Transparent" BorderThickness="0,0,0,1" BorderBrush="Transparent">
+                        <ContentPresenter VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Accent}"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <!-- 세그먼트 선택 (RadioButton) -->
     <Style x:Key="SegmentButton" TargetType="RadioButton">
         <Setter Property="Foreground" Value="{DynamicResource TextSec}"/>
