@@ -13,11 +13,11 @@ Windows 로컬 보안 설정 점검·조치 도구 **PC Setting AI** (WPF, .NET 
 ## 빌드 / 실행 / 검증
 
 ```bash
-dotnet build PC_Setting_AI.csproj -c Release   # 결과: _bin/PC_Setting_AI.exe
-_bin/PC_Setting_AI.exe                          # 실행 (관리자 권한 권장)
-_bin/PC_Setting_AI.exe --shot <폴더>            # 모든 화면을 PNG로 저장하고 종료 (UI 확인용)
-_bin/PC_Setting_AI.exe --selftest <파일>        # 읽기 전용 전체 점검 리포트
-_bin/PC_Setting_AI.exe --selftest-guard <파일>  # 시스템을 바꾸지 않는 안전장치 점검
+dotnet build PC_Setting_AI.csproj -c Release   # 결과: _bin/PC_Setting.exe
+_bin/PC_Setting.exe                          # 실행 (관리자 권한 권장)
+_bin/PC_Setting.exe --shot <폴더>            # 모든 화면을 PNG로 저장하고 종료 (UI 확인용)
+_bin/PC_Setting.exe --selftest <파일>        # 읽기 전용 전체 점검 리포트
+_bin/PC_Setting.exe --selftest-guard <파일>  # 시스템을 바꾸지 않는 안전장치 점검
 ```
 
 - `--selftest-write`는 시스템 값을 실제로 바꿨다가 되돌리므로 환경 변수 `PCSETTING_AI_ALLOW_WRITE_TEST=1`이 있을 때만 동작한다.

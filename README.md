@@ -6,7 +6,7 @@ Windows 로컬 보안 설정 점검·조치 도구 (PC_Setting 의 기능 동등
 **네이티브 WPF 실행 파일(.NET Framework 4.8)** 이며 웹 서버/브라우저 의존성이 없다. 디자인만 웹앱(다크/라이트, 카드, 배지, 토스트)을 참고했다.
 
 ## 실행
-- `_bin\PC_Setting_AI.exe` (관리자 권한으로 실행 권장 — 암호/감사/권한 점검과 조치는 관리자 필요)
+- `_bin\PC_Setting.exe` (관리자 권한으로 실행 권장 — 암호/감사/권한 점검과 조치는 관리자 필요)
 - 헤더/사이드바의 "관리자 권한으로 다시 실행" 버튼으로 재시작 가능 (UAC 꺼진 PC 대응 포함)
 - 인자: `--menu <MenuId>` 시작 메뉴, `--pos x,y` 창 위치
 
@@ -20,7 +20,7 @@ Windows 로컬 보안 설정 점검·조치 도구 (PC_Setting 의 기능 동등
 - 리포트 내보내기(HTML/CSV/JSON), 라이트/다크 테마, 하드웨어 요약, 단축키(F5 새로고침, Ctrl+S 적용)
 
 ## 빌드
-`dotnet build PC_Setting_AI.csproj -c Release` → `_bin\PC_Setting_AI.exe`
+`dotnet build PC_Setting_AI.csproj -c Release` → `_bin\PC_Setting.exe`
 
 ## 검증용 CLI (헤더리스)
 - `--selftest <파일>` 읽기 전용 전체 점검 리포트
