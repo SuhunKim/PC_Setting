@@ -13,7 +13,6 @@ namespace PC_Setting_AI
 		public string Name;         // 화면 이름
 		public string Standard;     // 권장 기준 설명
 		public string[] Allowed;    // "이 SID 만 허용" (null 이면 사용 안 함)
-		public string[] Required;   // 반드시 포함해야 하는 SID
 		public string[] Forbidden;  // 포함되면 안 되는 SID
 	}
 
@@ -32,7 +31,6 @@ namespace PC_Setting_AI
 		public const string Cat = "사용자 권한 할당";
 
 		private const string ADMIN = "S-1-5-32-544";
-		private const string AUTH_USERS = "S-1-5-11";
 		private const string EVERYONE = "S-1-1-0";
 		private const string BACKUP_OPS = "S-1-5-32-551";
 		private const string SERVER_OPS = "S-1-5-32-549";
@@ -42,7 +40,7 @@ namespace PC_Setting_AI
 		public static readonly PrivilegeDef[] Defs = new PrivilegeDef[]
 		{
 			new PrivilegeDef { Code = "SeSecurityPrivilege", Name = "감사 및 보안 로그 관리", Standard = "• Administrators 그룹만 존재", Allowed = new[] { ADMIN } },
-			new PrivilegeDef { Code = "SeNetworkLogonRight", Name = "네트워크에서 이 컴퓨터 액세스", Standard = "• Admin, Auth Users, AD 및 IIS 계정만 존재 (Everyone 삭제)", Required = new[] { AUTH_USERS }, Forbidden = new[] { EVERYONE } },
+			new PrivilegeDef { Code = "SeNetworkLogonRight", Name = "네트워크에서 이 컴퓨터 액세스", Standard = "• Admin, Auth Users, AD 및 IIS 계정만 존재 (Everyone 삭제)", Forbidden = new[] { EVERYONE } },
 			new PrivilegeDef { Code = "SeInteractiveLogonRight", Name = "로컬 로그온 허용", Standard = "• Admin, Backup/Server Ops 그룹만 존재", Allowed = new[] { ADMIN, BACKUP_OPS, SERVER_OPS } },
 			new PrivilegeDef { Code = "SeShutdownPrivilege", Name = "시스템 종료", Standard = "• Administrators 그룹만 존재 (AD는 Domain Admin 허용)", Allowed = new[] { ADMIN } },
 			new PrivilegeDef { Code = "SeRemoteShutdownPrivilege", Name = "원격 시스템에서 강제 종료", Standard = "• Administrators 그룹만 존재 (AD는 Domain Admin 허용)", Allowed = new[] { ADMIN } },
@@ -87,7 +85,6 @@ namespace PC_Setting_AI
 						if (def.Allowed != null)
 							foreach (string s in sids)
 								if (!def.Allowed.Contains(s)) { secure = false; item.Extra.Add(AccountName(s)); }
-						if (def.Required != null && def.Required.Any(r => !sids.Contains(r))) secure = false;
 						if (def.Forbidden != null)
 							foreach (string s in sids)
 								if (def.Forbidden.Contains(s)) { secure = false; item.Extra.Add(AccountName(s)); }
